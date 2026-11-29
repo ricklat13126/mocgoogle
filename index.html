@@ -83,295 +83,233 @@ body { margin:0; font-family: Georgia, 'Times New Roman', serif; background-colo
 </script>
 </head>
 <body>
-<!-- 3D Depth Box: rooms, one square at a time. Replaces the Main Lobby section. Wheel and touch are scoped to the stage, so the page below still scrolls. -->
+<!-- Back-to-Front Stack: three layers you push through, front to back. All styles, markup, and script for this stack live in this block. Wheel, touch, and arrow keys are scoped to the stack, so the page below still scrolls. -->
 <style>
-#depthbox {
---ink: #f8fafc;
-      --muted: #94a3b8;
-      --panel: #1e293b;
-      --panel-line: #475569;
-      --accent: #38bdf8;
-  background: radial-gradient(circle at 50% 42%, #111b36 0%, #05070f 82%);
-  color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
-  display: flex; flex-direction: column; align-items: center; gap: 18px;
-  padding: 24px 16px 28px;
+#stackbox {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #070d1a;
+  color: #f4d06f;
+  font-family: system-ui, -apple-system, sans-serif;
 }
-#depthbox, #depthbox * { box-sizing: border-box; }
-
-    
-
-    
-
-    #depthbox header { text-align: center; z-index: 10; }
-    #depthbox header h1 { font-size: 1.4rem; letter-spacing: 0.5px; color: var(--accent); }
-    #depthbox header p { font-size: 0.85rem; color: var(--muted); margin-top: 5px; }
-
-    /* ---------- Stage & depth cards ---------- */
-    #depthbox .stage {
-      position: relative;
-      width: clamp(290px, 84vw, 430px);
-      height: clamp(290px, 84vw, 430px);
-      perspective: 900px;
-      margin: auto;
-      touch-action: none; /* stage only: swipes here turn the box */
-    }
-
-    /* faint tunnel rings behind the cards, so the deep reads as deep */
-    #depthbox .stage::before,
-    #depthbox .stage::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border: 1px solid rgba(56, 189, 248, 0.10);
-      border-radius: 18px;
-      pointer-events: none;
-    }
-    #depthbox .stage::before { transform: scale(0.62); }
-    #depthbox .stage::after  { transform: scale(0.34); border-color: rgba(56, 189, 248, 0.06); }
-
-    #depthbox .card {
-      position: absolute;
-      inset: 0;
-      background: rgba(13, 18, 36, 0.97);
-      border: 2px solid var(--accent);
-      border-radius: 18px;
-      box-shadow: 0 0 30px rgba(56, 189, 248, 0.22), inset 0 0 20px rgba(56, 189, 248, 0.15);
-      padding: 26px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
-      pointer-events: none;
-      will-change: transform, opacity;
-    }
-
-    #depthbox .card.front {
-      transform: translateZ(0px) scale(1);
-      opacity: 1;
-      z-index: 4;
-      pointer-events: auto;
-    }
-
-    #depthbox .card.deep {
-      transform: translateZ(-550px) scale(0.45);
-      opacity: 0.25;
-      z-index: 3;
-    }
-
-    #depthbox .card.deep-2 {
-      transform: translateZ(-800px) scale(0.28);
-      opacity: 0.10;
-      z-index: 2;
-    }
-
-    #depthbox .card.hidden-deep {
-      transform: translateZ(-1000px) scale(0.16);
-      opacity: 0;
-      z-index: 1;
-    }
-
-    #depthbox .card.passed {
-      transform: translateZ(380px) scale(1.45);
-      opacity: 0;
-      z-index: 5;
-    }
-
-    #depthbox .tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; font-weight: bold; }
-    #depthbox .card h2 { font-size: 1.5rem; line-height: 1.2; color: #fff; margin: 10px 0; }
-    #depthbox .card p { font-size: 0.95rem; line-height: 1.55; color: #cbd5e1; }
-
-    #depthbox .btn {
-      display: block;
-      padding: 13px 12px;
-      min-height: 44px;
-      border-radius: 10px;
-      font-weight: bold;
-      font-size: 0.95rem;
-      text-align: center;
-      text-decoration: none;
-      color: #060812;
-    }
-    #depthbox .btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-
-    /* ---------- Controls ---------- */
-    #depthbox .controls-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; z-index: 10; }
-    #depthbox .controls { display: flex; gap: 12px; align-items: center; }
-    #depthbox .nav-btn {
-      background: var(--panel);
-      color: #fff;
-      border: 1px solid var(--panel-line);
-      padding: 12px 20px;
-      min-height: 48px;
-      min-width: 110px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: bold;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    #depthbox .nav-btn:active { background: var(--accent); color: #060812; }
-    #depthbox .nav-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-    #depthbox .counter { font-size: 0.85rem; color: var(--muted); min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; }
-
-    #depthbox .dots { display: flex; gap: 7px; }
-    #depthbox .dots button {
-      width: 36px; height: 36px;
-      padding: 0;
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
-    #depthbox .dots button::before {
-      content: "";
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: #334155;
-      transition: background 0.3s ease, transform 0.3s ease;
-    }
-    #depthbox .dots button.on::before { background: var(--accent); transform: scale(1.35); }
-    #depthbox .dots button:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 50%; }
-
-    @media (max-width: 380px) {
-      #depthbox .nav-btn { min-width: 96px; padding: 12px 14px; }
-      #depthbox .card { padding: 22px 20px; }
-      #depthbox .card h2 { font-size: 1.35rem; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      #depthbox .card { transition-duration: 0.15s; }
-    }
+#stackbox, #stackbox * { box-sizing: border-box; }
+/* Edge-to-Edge Full Screen Stage */
+#stackbox .z-stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  perspective: 1000px;
+}
+/* Full Screen Hidden Layers */
+#stackbox .z-box {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #0b162c;
+  border: 3px solid #d4af37;
+  padding: 28px 24px 96px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateZ(-400px) scale(0.8);
+  transition: transform 0.45s ease, opacity 0.45s ease;
+}
+#stackbox .z-box h2 {
+  font-size: 1.8rem;
+  margin-bottom: 14px;
+}
+#stackbox .z-box p {
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: #e8d28a;
+  max-width: 52ch;
+}
+/* Active Front Layer */
+#stackbox .z-box.front {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateZ(0) scale(1);
+}
+/* Passed Layer */
+#stackbox .z-box.passed {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateZ(250px) scale(1.2);
+}
+#stackbox .layer-tag {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #9fb4d8;
+}
+/* Small Round Push Controls */
+#stackbox .push-dock {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  gap: 10px;
+  opacity: 1;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+  z-index: 20;
+}
+#stackbox .push-dock.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#stackbox .push-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #d4af37;
+  background: rgba(11, 22, 44, 0.85);
+  color: #f4d06f;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+#stackbox .push-btn:hover {
+  background: #d4af37;
+  color: #070d1a;
+}
+#stackbox .push-btn:active {
+  transform: scale(0.95);
+}
+#stackbox .push-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+#stackbox .push-btn:disabled:active {
+  transform: none;
+}
+#stackbox .push-btn:focus-visible {
+  outline: 3px solid #f4d06f;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #stackbox .z-box { transition: none; }
+  #stackbox .push-dock { transition: none; }
+  #stackbox .push-btn:active { transform: none; }
+}
 </style>
-<section id="depthbox" aria-label="MocGoogle rooms, one square at a time">
-<header>
-    <h1>MocGooGLE.coM</h1>
-    <p>Scroll or swipe to pull the next square forward</p>
-  </header>
-
-  <div class="stage" id="stage" tabindex="0" aria-label="Rooms, one square at a time, approaching from the deep"></div>
-
-  <div class="controls-wrap">
-    <div class="controls">
-      <button class="nav-btn" id="backBtn" type="button">◀ Back</button>
-      <div class="counter" id="counter" aria-live="polite">1 / 8</div>
-      <button class="nav-btn" id="fwdBtn" type="button">Forward ▶</button>
+<section id="stackbox" aria-label="Back-to-Front Stack" tabindex="0">
+  <div class="z-stage" id="stackStage">
+    <div class="z-box front">
+      <div>
+        <h2>Layer 1: Front Door</h2>
+        <p>Full-screen edge-to-edge frame. Everything behind this layer stays hidden until you push forward.</p>
+      </div>
+      <span class="layer-tag">1 / 3</span>
     </div>
-    <div class="dots" id="dots" aria-label="Jump to a square"></div>
+
+    <div class="z-box">
+      <div>
+        <h2>Layer 2: Inside Room</h2>
+        <p>Pulled straight from the back to the front with zero scrolling.</p>
+      </div>
+      <span class="layer-tag">2 / 3</span>
+    </div>
+
+    <div class="z-box">
+      <div>
+        <h2>Layer 3: Deep Vault</h2>
+        <p>Tap Next to loop back to Layer 1, or Back to step in reverse.</p>
+      </div>
+      <span class="layer-tag">3 / 3</span>
+    </div>
+
+    <!-- Small Round Push Controls: small and round, off to the right. They fade away while the screen sits untouched and come back on any touch. -->
+    <div class="push-dock" id="pushDock">
+      <button class="push-btn back" id="btnBack" type="button" aria-label="Back" title="Back" onclick="pushStep(-1)">&larr;</button>
+      <button class="push-btn next" id="btnNext" type="button" aria-label="Next" title="Next" onclick="pushStep(1)">&rarr;</button>
+    </div>
   </div>
 </section>
 <script>
-const FEED = [
-      { tag: "Front Door", title: "True Freedom", text: "Welcome to MocGoogle. No paywalls, no sign-ups. Scroll forward to pull each room out of the deep.", btn: "Enter Store", link: "index.html", color: "#38bdf8" },
-      { tag: "Game Room", title: "Brainiac Pinball", text: "Hit letters in the 30-position bumper circle, auto-spell words, and claim #1 on the board.", btn: "Play Pinball", link: "brainiac-pinball.html", color: "#facc15" },
-      { tag: "The Shelves", title: "Free Books", text: "Complete original books and alternative physics works kept out in the open to read free.", btn: "Open Books", link: "shelves.html", color: "#4ade80" },
-      { tag: "Audio Room", title: "Science Podcasts", text: "Stream free episodes on gravity, light, energy, and how the universe works.", btn: "Listen Now", link: "podcasts.html", color: "#c084fc" },
-      { tag: "Theater", title: "The Flashy Wall", text: "Moving pictures, visual experiments, Sister, and guest features.", btn: "Watch Videos", link: "watch.html", color: "#f472b6" },
-      { tag: "Voice Tool", title: "The Sound App", text: "Pick a voice tone, type or paste your words, and hear them spoken out loud free.", btn: "Open Sound App", link: "https://muse.ai/s/sound-app-xrz6xs56mwxvxqxt/_QtIj1mEgSojZsiM89f3J1_fBw4ol0camcM9iFyliC4", color: "#22d3ee" },
-      { tag: "Story Room", title: "Dragons", text: "Merlin makes a baby dragon, and the whole family comes after.", btn: "Meet Dragons", link: "dragons.html", color: "#fb923c" },
-      { tag: "Info & Help", title: "About & Contact", text: "Created by Rick Latimer in Oswego, NY. Reach out anytime or read the FAQ.", btn: "Email MocGoogle", link: "mailto:mocgoogle@mocgoogle.com", color: "#a3e635" }
-    ];
+var stackSection = document.getElementById('stackbox');
+var stackStage = document.getElementById('stackStage');
+var boxes = stackStage.querySelectorAll('.z-box');
+var current = 0;
+var wheelLock = false;
 
-    const stage = document.getElementById('stage');
-    const counterEl = document.getElementById('counter');
-    const dotsEl = document.getElementById('dots');
+var btnBack = document.getElementById('btnBack');
+var btnNext = document.getElementById('btnNext');
 
-    const cards = FEED.map(item => {
-      const div = document.createElement('div');
-      div.className = 'card hidden-deep';
-      div.style.borderColor = item.color;
-      div.setAttribute('aria-hidden', 'true');
-      div.innerHTML =
-        '<div>' +
-          '<span class="tag" style="color:' + item.color + '">' + item.tag + '</span>' +
-          '<h2>' + item.title + '</h2>' +
-          '<p>' + item.text + '</p>' +
-        '</div>' +
-        '<a class="btn" style="background:' + item.color + '" href="' + item.link + '" tabindex="-1">' + item.btn + '</a>';
-      stage.appendChild(div);
-      return div;
-    });
+function renderZ() {
+  boxes.forEach(function (box, idx) {
+    box.classList.remove('front', 'passed');
+    if (idx === current) box.classList.add('front');
+    else if (idx < current) box.classList.add('passed');
+  });
+  // Loop wraps around, so both buttons stay live on every layer
+}
 
-    const dots = FEED.map((item, i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('aria-label', 'Go to square ' + (i + 1) + ': ' + item.title);
-      b.addEventListener('click', () => goTo(i));
-      dotsEl.appendChild(b);
-      return b;
-    });
+// Steps loop around: past the last layer wraps back to Layer 1,
+// and back from Layer 1 wraps to the last layer
+function pushStep(dir) {
+  current = (current + dir + boxes.length) % boxes.length;
+  renderZ();
+}
 
-    let index = 0;
-    let busy = false;
+renderZ();
 
-    function updateDepth() {
-      const total = cards.length;
-      const nextIdx = (index + 1) % total;
-      const next2Idx = (index + 2) % total;
-      const prevIdx = (index - 1 + total) % total;
+// The button dock disappears after a few seconds untouched,
+// and any touch, click, key, or wheel movement brings it back
+var dock = document.getElementById('pushDock');
+var idleTimer = null;
 
-      cards.forEach((card, i) => {
-        let cls = 'card hidden-deep';
-        if (i === index) cls = 'card front';
-        else if (i === nextIdx) cls = 'card deep';
-        else if (i === next2Idx) cls = 'card deep-2';
-        else if (i === prevIdx) cls = 'card passed';
-        card.className = cls;
+function wakeDock() {
+  dock.classList.remove('hidden');
+  if (idleTimer) clearTimeout(idleTimer);
+  idleTimer = setTimeout(function () { dock.classList.add('hidden'); }, 3000);
+}
 
-        const isFront = i === index;
-        card.setAttribute('aria-hidden', isFront ? 'false' : 'true');
-        const link = card.querySelector('.btn');
-        if (link) link.tabIndex = isFront ? 0 : -1;
-      });
+stackStage.addEventListener('touchstart', wakeDock, { passive: true });
+stackStage.addEventListener('mousedown', wakeDock);
+stackSection.addEventListener('keydown', wakeDock);
+stackStage.addEventListener('wheel', wakeDock, { passive: true });
 
-      dots.forEach((d, i) => d.classList.toggle('on', i === index));
-      counterEl.textContent = (index + 1) + ' / ' + total;
-    }
+wakeDock();
 
-    function move(dir) {
-      const total = cards.length;
-      index = (index + dir + total) % total;
-      updateDepth();
-    }
+// Mouse wheel or trackpad moves back-to-front instead of scrolling down
+stackStage.addEventListener('wheel', function (e) {
+  e.preventDefault();
+  if (wheelLock) return;
+  wheelLock = true;
+  pushStep(e.deltaY > 0 ? 1 : -1);
+  setTimeout(function () { wheelLock = false; }, 450);
+}, { passive: false });
 
-    function goTo(i) {
-      index = i;
-      updateDepth();
-    }
+// Touch swipe: up moves forward, down moves back
+var touchStartY = null;
+stackStage.addEventListener('touchstart', function (e) {
+  touchStartY = e.changedTouches[0].clientY;
+}, { passive: true });
+stackStage.addEventListener('touchend', function (e) {
+  if (touchStartY === null) return;
+  var dy = touchStartY - e.changedTouches[0].clientY;
+  if (dy > 50) pushStep(1);
+  else if (dy < -50) pushStep(-1);
+  touchStartY = null;
+}, { passive: true });
 
-    document.getElementById('backBtn').addEventListener('click', () => move(-1));
-    document.getElementById('fwdBtn').addEventListener('click', () => move(1));
-
-    stage.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      if (busy) return;
-      busy = true;
-      move(e.deltaY > 0 ? 1 : -1);
-      setTimeout(() => busy = false, 450);
-    }, { passive: false });
-
-    let startY = 0;
-    let startX = 0;
-    stage.addEventListener('touchstart', e => {
-      startY = e.touches[0].clientY;
-      startX = e.touches[0].clientX;
-    }, { passive: true });
-    stage.addEventListener('touchend', e => {
-      const dy = startY - e.changedTouches[0].clientY;
-      const dx = startX - e.changedTouches[0].clientX;
-      if (Math.abs(dy) > 35 && Math.abs(dy) >= Math.abs(dx)) move(dy > 0 ? 1 : -1);
-      else if (Math.abs(dx) > 35) move(dx > 0 ? 1 : -1);
-    }, { passive: true });
-
-    window.addEventListener('keydown', (e) => {
-      if (!(e.target instanceof Element) || !e.target.closest('#depthbox')) return;
-      if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); move(1); }
-      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); move(-1); }
-    });
-
-    updateDepth();
+// Arrow keys move through the stack too, only while focus is inside the stack
+stackSection.addEventListener('keydown', function (e) {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') pushStep(1);
+  else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') pushStep(-1);
+});
 </script>
 
 
