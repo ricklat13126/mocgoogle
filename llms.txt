@@ -1,0 +1,18 @@
+# MocGoogle
+
+> MocGoogle is a free library of books and science podcasts, with free text-to-speech tools. Everything is 100 percent free, no login, no paywall. Free to look, free to listen, and free to carry home.
+
+Made by Richard Latimer of Oswego, New York. Contact: mocgoogle@mocgoogle.com or mocingoogle@mocingoogle.com.
+
+## Rooms
+
+- [True Freedom](https://mocgoogle.com/freedom.html): All people own everything, all kings and all ants at the same time.
+- [The Glass Board](https://mocgoogle.com/board.html): The store's books, kept in the open.
+- [The Flashy Wall](https://mocgoogle.com/watch.html): Moving pictures: Sister, her web, the man himself, and guests.
+- [The Shelves](https://mocgoogle.com/shelves.html): The books and the work, stacked in their rooms.
+- [Podcasts](https://mocgoogle.com/podcasts.html): Star first, push play, no digging. 20 original science podcast episodes, free to stream.
+- [Dragons](https://mocgoogle.com/dragons.html): Merlin makes a baby dragon, and the family comes after.
+- [Sound App](https://muse.ai/s/sound-app-xrz6xs56mwxvxqxt/_QtIj1mEgSojZsiM89f3J1_fBw4ol0camcM9iFyliC4): Pick a tone, give it the words, and hear them spoken. Free.
+- [Brainiac Pinball](https://mocgoogle.com/brainiac-pinball.html): Free pinball word machine.
+- [About](https://mocgoogle.com/about.html): Who made MocGoogle and what you will find here.
+- [Questions & Answers](https://mocgoogle.com/faq.html): Everything is free, no login, what the Sound App does, what moc means.
