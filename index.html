@@ -94,8 +94,8 @@ body { margin:0; font-family: Georgia, 'Times New Roman', serif; background-colo
     overflow-x: hidden !important;
   }
 </style>
-</head>
-<body>
+<style>html,body{max-width:100vw;overflow-x:hidden;margin:0;padding:0}body.layer-locked{overflow:hidden;height:100vh}*{box-sizing:border-box;max-width:100%}.back-btn,#auto-prev{transform:none!important;scale:1!important;display:inline-flex;align-items:center;justify-content:center}.layer-content,.auto-z-layer{padding-bottom:110px}video::-webkit-media-controls{display:none!important}</style></head>
+<body class="layer-locked">
 <!-- Back-to-Front Stack: three layers you push through, front to back. All styles, markup, and script for this stack live in this block. Wheel, touch, and arrow keys are scoped to the stack, so the page below still scrolls. -->
 <style>
 #stackbox {
@@ -485,7 +485,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
 }
 
-.auto-btn.back {
+.auto-btn.back-btn {
   background: #102347;
   color: #d4af37;
   border: 2px solid #d4af37;
@@ -514,7 +514,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
 
   blocks.forEach((block, i) => {
     const layer = document.createElement('div');
-    layer.className = 'auto-z-layer' + (i === 0 ? ' front' : '');
+    layer.className = 'auto-z-layer layer-content' + (i === 0 ? ' front' : '');
     layer.appendChild(block);
     stage.appendChild(layer);
   });
@@ -526,7 +526,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
   dock.className = 'auto-push-dock';
   dock.innerHTML = `
 <span class="auto-count" id="auto-counter">1 / ${blocks.length}</span>
-<button class="auto-btn back" id="auto-prev">&larr; Back</button>
+<button class="auto-btn back-btn" id="auto-prev">&larr; Back</button>
 <button class="auto-btn" id="auto-next">Next &rarr;</button>
 `;
   document.body.appendChild(dock);
