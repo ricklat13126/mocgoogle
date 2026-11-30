@@ -23,6 +23,8 @@ Every piece of code behind this store, labeled and shelved, free to take and use
 
 9. **Brainiac Circle Pinball** - `brainiac-circle-pinball.html`
    A circle pinball game. Free to play, free to download. Live on the store as brainiac-circle-pinball.html.
+   10. **MocGoogle Beat Studio** — `beat-studio.html`
+     A free 4-track 8-step beat maker (kick, snare, hat, bass) with melody keys, tempo control, record-to-download, and a save-offline-app button, stamped MocGoogle.com. Free to play, free to download. Live on the store as beat-studio.html.
 ## Notes
 
 - Everything here is Rick's code as he sent it, word for word, except the responsive wrap, where the under-600 media query was his direction in words and the exact angles live in the Flashy Wall prototype.
