@@ -450,7 +450,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
   transform: translateZ(250px) scale(1.2);
 }
 
-/* Bottom-Right Controls (Stay Crisp, Never Fade) */
+/* Bottom-Right Controls (Small Round Arrows) */
 .auto-push-dock {
   position: fixed;
   bottom: 18px;
@@ -459,28 +459,20 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
   display: flex;
   gap: 10px;
   align-items: center;
-  opacity: 1 !important;
-  pointer-events: auto !important;
+  opacity: 1;
+  pointer-events: auto; transition: opacity 0.4s ease, visibility 0.4s ease;
 }
 
-.auto-count {
-  background: rgba(7, 13, 26, 0.92);
-  color: #f4d06f;
-  border: 1px solid #d4af37;
-  padding: 10px 14px;
-  border-radius: 50px;
-  font-size: 0.85rem;
-  font-weight: 800;
-}
-
+.auto-push-dock.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+  
 .auto-btn {
   background: #d4af37;
   color: #070d1a;
   border: 2px solid #fff3c4;
-  padding: 12px 18px;
-  border-radius: 50px;
-  font-size: 0.95rem;
-  font-weight: 800;
+  width: 44px; height: 44px; padding: 0;
+  border-radius: 50%;
+  font-size: 22px;
+  font-weight: 900; line-height: 1; display: flex; align-items: center; justify-content: center;
   cursor: pointer;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
 }
@@ -491,7 +483,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
   border: 2px solid #d4af37;
 }
 
-.auto-btn:active { transform: scale(0.95); }
+.auto-btn:active { transform: scale(0.95); } .auto-btn:disabled { opacity: 0.35; cursor: default; } .auto-btn:disabled:active { transform: none; } .auto-btn:focus-visible { outline: 3px solid #f4d06f; outline-offset: 2px; }
 </style>
 
 <script>
@@ -521,18 +513,17 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
 
   document.body.appendChild(stage);
 
-  // Create permanent bottom-right controls
+  // Create small round bottom-right arrow controls
   const dock = document.createElement('div');
   dock.className = 'auto-push-dock';
   dock.innerHTML = `
-<span class="auto-count" id="auto-counter">1 / ${blocks.length}</span>
-<button class="auto-btn back-btn" id="auto-prev">&larr; Back</button>
-<button class="auto-btn" id="auto-next">Next &rarr;</button>
+<button class="auto-btn back-btn" id="auto-prev" type="button" aria-label="Previous layer">&larr;</button>
+<button class="auto-btn" id="auto-next" type="button" aria-label="Next layer">&rarr;</button>
 `;
-  document.body.appendChild(dock);
+  document.body.appendChild(dock); var autoDockIdle=null; function wakeAutoDock(){dock.classList.remove('hidden');if(autoDockIdle)clearTimeout(autoDockIdle);autoDockIdle=setTimeout(function(){dock.classList.add('hidden');},3000);} ['touchstart','mousemove','mousedown','keydown','wheel'].forEach(function(ev){document.addEventListener(ev,wakeAutoDock,{passive:true});}); wakeAutoDock();
 
   const layers = stage.querySelectorAll('.auto-z-layer');
-  const counter = document.getElementById('auto-counter');
+  // No counter element in the round-arrow dock.
   let idx = 0, lock = false;
 
   function stepAuto(dir) {
@@ -546,7 +537,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
         l.classList.add('passed');
       }
     });
-    counter.textContent = (idx + 1) + ' / ' + layers.length;
+    // counter.textContent = (idx + 1) + ' / ' + layers.length;
   }
 
   document.getElementById('auto-prev').onclick = () => stepAuto(-1);
