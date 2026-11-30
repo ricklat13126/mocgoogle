@@ -53,8 +53,8 @@
 </style>
 <script data-goatcounter="https://mocgoogle.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
-</head>
-<body>
+<style>html,body{max-width:100vw;overflow-x:hidden;margin:0;padding:0}body.layer-locked{overflow:hidden;height:100vh}*{box-sizing:border-box;max-width:100%}.back-btn{transform:none!important;scale:1!important;display:inline-flex;align-items:center;justify-content:center}#auto-prev{transform:none!important;scale:1!important}.layer-content,.auto-z-layer{padding-bottom:110px}video::-webkit-media-controls{display:none!important}</style></head>
+<body class="layer-locked">
 <style>:root {
       --box-size: clamp(290px, 80vw, 430px);
       --half-size: calc(var(--box-size) / 2);
@@ -1487,7 +1487,7 @@ document.querySelectorAll('.vidbar button').forEach(function(b){b.addEventListen
 
   blocks.forEach((block, i) => {
     const layer = document.createElement('div');
-    layer.className = 'auto-z-layer' + (i === 0 ? ' front' : '');
+    layer.className = 'auto-z-layer layer-content' + (i === 0 ? ' front' : '');
     layer.appendChild(block);
     stage.appendChild(layer);
   });
@@ -1499,7 +1499,7 @@ document.querySelectorAll('.vidbar button').forEach(function(b){b.addEventListen
   dock.className = 'auto-push-dock';
   dock.innerHTML = `
 <span class="auto-count" id="auto-counter">1 / ${blocks.length}</span>
-<button class="auto-btn back" id="auto-prev">&larr; Back</button>
+<button class="auto-btn back-btn" id="auto-prev">&larr; Back</button>
 <button class="auto-btn" id="auto-next">Next &rarr;</button>
 `;
   document.body.appendChild(dock);
