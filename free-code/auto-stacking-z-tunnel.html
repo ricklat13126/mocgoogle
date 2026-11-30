@@ -73,7 +73,7 @@
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
   }
 
-  .auto-btn.back {
+  .auto-btn.back-btn {
     background: #102347;
     color: #d4af37;
     border: 2px solid #d4af37;
@@ -113,7 +113,7 @@
   const dock = document.createElement('div');
   dock.className = 'auto-push-dock';
   dock.innerHTML = `
-    <button class="auto-btn back" id="auto-prev" type="button" aria-label="Previous layer">&larr;</button><button class="auto-btn" id="auto-next" type="button" aria-label="Next layer">&rarr;</button>
+    <button class="auto-btn back-btn" id="auto-prev" type="button" aria-label="Previous layer">&larr;</button><button class="auto-btn" id="auto-next" type="button" aria-label="Next layer">&rarr;</button>
   `;
   document.body.appendChild(dock); var autoDockIdle=null; function wakeAutoDock(){dock.classList.remove('hidden');if(autoDockIdle)clearTimeout(autoDockIdle);autoDockIdle=setTimeout(function(){dock.classList.add('hidden');},3000);} ['touchstart','mousemove','mousedown','keydown','wheel'].forEach(function(ev){document.addEventListener(ev,wakeAutoDock,{passive:true});}); wakeAutoDock();
 
