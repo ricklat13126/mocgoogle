@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>MocGoogle Beat Studio</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background: #040812;
+        min-height: 100vh;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 16px 10px 32px;
+        font-family: system-ui, sans-serif;
+      }
+      @media (min-width: 520px) {
+        body { padding-top: 28px; }
+      }
+    </style>
+    <style>
+  .mm-deck {
+    background: #070d1a;
+    border: 2px solid #d4af37;
+    border-radius: 14px;
+    padding: 12px;
+    max-width: 480px;
+    width: 100%;
+    margin: auto;
+    color: #f4d06f;
+    font-family: system-ui, sans-serif;
+    box-sizing: border-box;
+    user-select: none;
+  }
+  .mm-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 900; font-size: 0.9rem; }
+  .mm-brand { color: #d4af37; }
+  .mm-status { background: #102347; border: 1px solid #d4af37; padding: 3px 8px; border-radius: 6px; font-size: 0.78rem; color: #4ade80; }
+  .mm-transport { display: grid; grid-template-columns: 1.2fr 1.2fr 0.8fr; gap: 8px; margin-bottom: 10px; }
+  .mm-btn { padding: 11px 8px; border-radius: 8px; font-weight: 900; font-size: 0.88rem; cursor: pointer; border: 1px solid #d4af37; touch-action: manipulation; }
+  .mm-btn.gold { background: #d4af37; color: #070d1a; border: 2px solid #fff3c4; }
+  .mm-btn.red { background: #45101a; color: #ff8599; border: 1px solid #ff4d6d; }
+  .mm-btn.red.recording { background: #ff2a55; color: #ffffff; }
+  .mm-btn.blue { background: #102347; color: #d4af37; }
+  .mm-btn.full { width: 100%; margin-top: 6px; }
+  .mm-tempo-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #0b162c; border: 1px solid #d4af37; padding: 6px 10px; border-radius: 8px; margin-bottom: 10px; font-size: 0.85rem; }
+  .mm-tempo-row input { flex: 1; accent-color: #d4af37; }
+  .mm-grid { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+  .mm-row { display: grid; grid-template-columns: 52px repeat(8, 1fr); gap: 4px; align-items: center; }
+  .mm-lbl { font-size: 0.75rem; font-weight: 900; color: #fff3c4; }
+  .mm-pad { aspect-ratio: 1 / 1.15; background: #102347; border: 1px solid #d4af37; border-radius: 6px; cursor: pointer; touch-action: manipulation; }
+  .mm-pad.on { background: #d4af37; box-shadow: 0 0 8px rgba(212, 175, 55, 0.7); }
+  .mm-pad.now { border: 2px solid #ffffff; transform: scale(1.06); }
+  .mm-keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
+  .mm-key { background: #102347; color: #fff3c4; border: 2px solid #d4af37; border-radius: 8px; padding: 12px 4px; font-weight: 900; font-size: 0.85rem; cursor: pointer; touch-action: manipulation; }
+  .mm-key:active { background: #d4af37; color: #070d1a; }
+  .mm-footer { border-top: 1px dashed #d4af37; padding-top: 8px; text-align: center; }
+  .mm-stamp { display: block; color: #f4d06f; font-size: 0.8rem; font-weight: 800; text-decoration: none; }
+  .mm-stamp span { color: #d4af37; text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+<!-- MOCGOOGLE MUSIC MAKER - PART 1 OF 3 (DECK, 8-STEP BEAT GRID & STYLES) -->
+<div class="mm-deck">
+  <div class="mm-top">
+    <span class="mm-brand">&#9733; MOCGOOGLE BEAT STUDIO</span>
+    <span class="mm-status" id="mm-status">READY</span>
+  </div>
+
+  <!-- Main Transport & Save WAV Controls -->
+  <div class="mm-transport">
+    <button class="mm-btn gold" id="mm-play">&#9654; PLAY</button>
+    <button class="mm-btn red" id="mm-rec">&#9679; REC WAV</button>
+    <button class="mm-btn blue" id="mm-clear">&#10006; CLEAR</button>
+  </div>
+
+  <!-- Tempo Slider -->
+  <div class="mm-tempo-row">
+    <label for="mm-bpm">TEMPO: <strong id="mm-bpm-val">110</strong> BPM</label>
+    <input type="range" id="mm-bpm" min="70" max="160" value="110">
+  </div>
+
+  <!-- 4-Track x 8-Step Drum & Bass Grid -->
+  <div class="mm-grid" id="mm-grid">
+    <div class="mm-row" data-track="kick"><span class="mm-lbl">KICK</span></div>
+    <div class="mm-row" data-track="snare"><span class="mm-lbl">SNARE</span></div>
+    <div class="mm-row" data-track="hat"><span class="mm-lbl">HAT</span></div>
+    <div class="mm-row" data-track="bass"><span class="mm-lbl">BASS</span></div>
+  </div>
+
+  <!-- Live Melody / Frequency Keys -->
+  <div class="mm-keys">
+    <button class="mm-key" data-note="261.63">C4<br><small>ROOT</small></button>
+    <button class="mm-key" data-note="329.63">E4<br><small>THIRD</small></button>
+    <button class="mm-key" data-note="392.00">G4<br><small>FIFTH</small></button>
+    <button class="mm-key" data-note="432.00">A4<br><small>432Hz</small></button>
+    <button class="mm-key" data-note="528.00">C5<br><small>528Hz</small></button>
+  </div>
+
+  <!-- MocGoogle.com Stamp & Offline Pocket App Download -->
+  <div class="mm-footer">
+    <a class="mm-stamp" href="https://mocgoogle.com" target="_blank">&#9733; Free Studio by <span>MocGoogle.com</span></a>
+    <button class="mm-btn blue full" id="mm-save-app">&#11015; Save Offline App to Phone</button>
+  </div>
+</div>
+<!-- MOCGOOGLE MUSIC MAKER - PART 2 OF 3 (SOUND ENGINE & SEQUENCER) -->
+<script>
+(function() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let ctx = null;
+  let masterDest = null;
+
+  function initAudio() {
+    if (!ctx) {
+      ctx = new AudioCtx();
+      masterDest = ctx.createMediaStreamDestination();
+      window.mmAudioCtx = ctx;
+      window.mmAudioStream = masterDest.stream;
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+  }
+
+  function routeOut(node) {
+    node.connect(ctx.destination);
+    if (masterDest) node.connect(masterDest);
+  }
+
+  // Synthesized Drum, Bass & Melody Sounds
+  const sounds = {
+    kick(t) {
+      const osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.frequency.setValueAtTime(140, t);
+      osc.frequency.exponentialRampToValueAtTime(38, t + 0.14);
+      g.gain.setValueAtTime(0.9, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+      osc.connect(g); routeOut(g);
+      osc.start(t); osc.stop(t + 0.25);
+    },
+    snare(t) {
+      const buf = ctx.createBuffer(1, ctx.sampleRate * 0.15, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      const noise = ctx.createBufferSource(), g = ctx.createGain();
+      noise.buffer = buf;
+      g.gain.setValueAtTime(0.55, t);
+      g.gain.exponentialRampToValueAtTime(0.01, t + 0.15);
+      noise.connect(g); routeOut(g);
+      noise.start(t);
+    },
+    hat(t) {
+      const buf = ctx.createBuffer(1, ctx.sampleRate * 0.05, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      const noise = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      noise.buffer = buf; f.type = 'highpass'; f.frequency.value = 7000;
+      g.gain.setValueAtTime(0.3, t);
+      g.gain.exponentialRampToValueAtTime(0.01, t + 0.05);
+      noise.connect(f); f.connect(g); routeOut(g);
+      noise.start(t);
+    },
+    bass(t) {
+      const osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(65.41, t); // Deep C2 Bass
+      g.gain.setValueAtTime(0.7, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+      osc.connect(g); routeOut(g);
+      osc.start(t); osc.stop(t + 0.28);
+    },
+    tone(freq) {
+      initAudio();
+      const t = ctx.currentTime;
+      const osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.45, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+      osc.connect(g); routeOut(g);
+      osc.start(t); osc.stop(t + 0.55);
+    }
+  };
+
+  // Build 8-Step Pads with a Starter Groove so you can test right away
+  const tracks = ['kick', 'snare', 'hat', 'bass'];
+  const starter = {
+    kick: [1,0,0,0,1,0,0,0],
+    snare: [0,0,0,0,1,0,0,0],
+    hat: [1,0,1,0,1,0,1,0],
+    bass:  [1,0,0,1,0,0,1,0]
+  };
+  const pads = { kick: [], snare: [], hat: [], bass: [] };
+
+  tracks.forEach(tr => {
+    const row = document.querySelector(`.mm-row[data-track="${tr}"]`);
+    for (let s = 0; s < 8; s++) {
+      const btn = document.createElement('button');
+      btn.className = 'mm-pad' + (starter[tr][s] ? ' on' : '');
+      btn.onclick = () => {
+        initAudio();
+        btn.classList.toggle('on');
+        if (btn.classList.contains('on')) sounds[tr](ctx.currentTime);
+      };
+      row.appendChild(btn);
+      pads[tr].push(btn);
+    }
+  });
+
+  // Live Melody Keys
+  document.querySelectorAll('.mm-key').forEach(k => {
+    k.onpointerdown = () => sounds.tone(parseFloat(k.dataset.note));
+  });
+
+  // Loop Playback Engine
+  let playing = false, step = 0, timer = null;
+  const playBtn = document.getElementById('mm-play');
+  const bpmInput = document.getElementById('mm-bpm');
+  const bpmVal = document.getElementById('mm-bpm-val');
+  const statusEl = document.getElementById('mm-status');
+
+  bpmInput.oninput = () => { bpmVal.textContent = bpmInput.value; };
+
+  function tick() {
+    if (!playing) return;
+    const t = ctx.currentTime;
+    tracks.forEach(tr => {
+      pads[tr].forEach((p, idx) => p.classList.toggle('now', idx === step));
+      if (pads[tr][step].classList.contains('on')) sounds[tr](t);
+    });
+    step = (step + 1) % 8;
+    const stepMs = (60 / parseInt(bpmInput.value) / 2) * 1000;
+    timer = setTimeout(tick, stepMs);
+  }
+
+  playBtn.onclick = () => {
+    initAudio();
+    playing = !playing;
+    if (playing) {
+      step = 0;
+      playBtn.innerHTML = '&#9632; STOP';
+      statusEl.textContent = 'PLAYING';
+      tick();
+    } else {
+      clearTimeout(timer);
+      tracks.forEach(tr => pads[tr].forEach(p => p.classList.remove('now')));
+      playBtn.innerHTML = '&#9654; PLAY';
+      statusEl.textContent = 'READY';
+    }
+  };
+
+  document.getElementById('mm-clear').onclick = () => {
+    tracks.forEach(tr => pads[tr].forEach(p => p.classList.remove('on')));
+  };
+})();
+</script>
+<!-- MOCGOOGLE MUSIC MAKER - PART 3 OF 3 (RECORDER & OFFLINE POCKET APP) -->
+<script>
+(function() {
+  const recBtn = document.getElementById('mm-rec');
+  const saveAppBtn = document.getElementById('mm-save-app');
+  const statusEl = document.getElementById('mm-status');
+  const playBtn = document.getElementById('mm-play');
+  let recorder = null;
+  let chunks = [];
+
+  // Record Beat & Keys Directly to Phone Downloads
+  recBtn.onclick = () => {
+    if (!window.mmAudioStream) {
+      playBtn.click(); // Auto-start audio engine if not running yet
+    }
+    if (!recorder || recorder.state === 'inactive') {
+      chunks = [];
+      recorder = new MediaRecorder(window.mmAudioStream);
+      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'MocGoogle-Beat-' + Date.now() + '.webm';
+        link.click();
+        URL.revokeObjectURL(link.href);
+        statusEl.textContent = 'SAVED BEAT!';
+      };
+      recorder.start();
+      recBtn.classList.add('recording');
+      recBtn.innerHTML = '&#9632; STOP REC';
+      statusEl.textContent = 'RECORDING...';
+    } else {
+      recorder.stop();
+      recBtn.classList.remove('recording');
+      recBtn.innerHTML = '&#9679; REC WAV';
+    }
+  };
+
+  // Save Complete Standalone Offline Studio to Phone (Stamped by MocGoogle.com)
+  saveAppBtn.onclick = () => {
+    const deck = document.querySelector('.mm-deck');
+    const styles = Array.from(document.querySelectorAll('style'))
+      .filter(s => s.textContent.includes('.mm-deck'))
+      .map(s => s.outerHTML).join('\n');
+    const scripts = Array.from(document.querySelectorAll('script'))
+      .filter(s => s.textContent.includes('mm-grid') || s.textContent.includes('mm-rec') || s.textContent.includes('mmAudioCtx'))
+      .map(s => s.outerHTML).join('\n');
+
+    const cleanDeck = deck.cloneNode(true);
+    cleanDeck.querySelectorAll('.mm-pad').forEach(p => p.remove()); // Let script rebuild fresh pads
+
+    const standaloneHTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#070d1a">
+<title>MocGoogle Beat Studio — Offline Pocket App</title>
+<style>
+  body { background: #070d1a; margin: 0; padding: 12px; display: flex; justify-content: center; align-items: center; min-height: 100dvh; }
+</style>
+${styles}
+</head>
+<body>
+${cleanDeck.outerHTML}
+${scripts}
+</body>
+</html>`;
+
+    const blob = new Blob([standaloneHTML], { type: 'text/html' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'MocGoogle-Beat-Studio.html';
+    link.click();
+    URL.revokeObjectURL(link.href);
+  };
+})();
+</script>
+  </body>
+</html>
