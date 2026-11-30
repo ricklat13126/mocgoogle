@@ -63,5 +63,161 @@ body { margin:0; font-family: Georgia, 'Times New Roman', serif; background-colo
   <div class="motto">Where there a will there is a way, that's my answer and I am sticking to it.</div>
   <div class="back"><a href="https://mocgoogle.com">Back to the front of the store</a></div>
 </div>
+
+<!-- AUTO-STACKING Z-TUNNEL PLUG-IN (Drop right before </body> on front page) -->
+<style>
+  html, body {
+    width: 100dvw !important;
+    height: 100dvh !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #070d1a !important;
+  }
+
+  .auto-z-stage {
+    position: fixed;
+    inset: 0;
+    width: 100dvw;
+    height: 100dvh;
+    perspective: 1000px;
+    z-index: 10;
+  }
+
+  .auto-z-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #0b162c;
+    border: 3px solid #d4af37;
+    padding: 24px 20px 96px 20px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateZ(-400px) scale(0.82);
+    transition: transform 0.45s ease, opacity 0.45s ease;
+  }
+
+  .auto-z-layer.front {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateZ(0) scale(1);
+    z-index: 10;
+  }
+
+  .auto-z-layer.passed {
+    transform: translateZ(400px) scale(1.15);
+    opacity: 0;
+  }
+
+  .auto-push-dock {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(7,13,26,0.92);
+    border: 2px solid #d4af37;
+    border-radius: 999px;
+    padding: 8px 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    font-family: Arial, sans-serif;
+  }
+
+  .auto-push-dock .auto-count {
+    color: #f5d76e;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 0 6px;
+    white-space: nowrap;
+  }
+
+  .auto-push-dock .auto-btn {
+    border: 1px solid #d4af37;
+    background: #0b162c;
+    color: #f5d76e;
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .auto-push-dock .auto-btn:hover { background: #d4af37; color: #0b162c; }
+</style>
+<script>
+(function() {
+  const blocks = Array.from(document.body.children).filter(el =>
+    el.tagName !== 'SCRIPT' &&
+    el.tagName !== 'STYLE' &&
+    !el.classList.contains('auto-z-stage') &&
+    !el.classList.contains('auto-push-dock')
+  );
+
+  if (!blocks.length) return;
+
+  const stage = document.createElement('div');
+  stage.className = 'auto-z-stage';
+
+  blocks.forEach((block, i) => {
+    const layer = document.createElement('div');
+    layer.className = 'auto-z-layer' + (i === 0 ? ' front' : '');
+    layer.appendChild(block);
+    stage.appendChild(layer);
+  });
+
+  document.body.appendChild(stage);
+
+  // Create permanent bottom-right controls
+  const dock = document.createElement('div');
+  dock.className = 'auto-push-dock';
+  dock.innerHTML = `
+<span class="auto-count" id="auto-counter">1 / ${blocks.length}</span>
+<button class="auto-btn back" id="auto-prev">&larr; Back</button>
+<button class="auto-btn" id="auto-next">Next &rarr;</button>
+`;
+  document.body.appendChild(dock);
+
+  const layers = stage.querySelectorAll('.auto-z-layer');
+  const counter = document.getElementById('auto-counter');
+  let idx = 0, lock = false;
+
+  function stepAuto(dir) {
+    idx = (idx + dir + layers.length) % layers.length;
+    layers.forEach((l, n) => {
+      l.classList.remove('front', 'passed');
+      if (n === idx) {
+        l.classList.add('front');
+        l.scrollTop = 0; // Reset inner scroll to top when entering layer
+      } else if (n < idx) {
+        l.classList.add('passed');
+      }
+    });
+    counter.textContent = (idx + 1) + ' / ' + layers.length;
+  }
+
+  document.getElementById('auto-prev').onclick = () => stepAuto(-1);
+  document.getElementById('auto-next').onclick = () => stepAuto(1);
+
+  // Only step Z-layer on wheel if the active layer doesn't need inner scrolling
+  window.addEventListener('wheel', (e) => {
+    const active = layers[idx];
+    const canScrollInside = active.scrollHeight > active.clientHeight;
+    if (canScrollInside) {
+      const atTop = active.scrollTop <= 0 && e.deltaY < 0;
+      const atBottom = active.scrollTop + active.clientHeight >= active.scrollHeight - 2 && e.deltaY > 0;
+      if (!atTop && !atBottom) return; // Let tall layers scroll inside themselves first
+    }
+    if (lock) return;
+    lock = true;
+    stepAuto(e.deltaY > 0 ? 1 : -1);
+    setTimeout(() => lock = false, 450);
+  });
+})();
+</script>
 </body>
 </html>
