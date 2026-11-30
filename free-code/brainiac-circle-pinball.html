@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Brainiac Circle Pinball</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: #070d1a;
+        width: 100dvw;
+        height: 100dvh;
+        overflow: hidden;
+      }
+      body {
+        font-family: system-ui, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- BRAINIAC CIRCLE PINBALL - FIXED ONE-WAY GATE, FULL-SCREEN FIT & CENTER SAVER -->
+    <div class="bp-cabinet">
+      <div class="bp-top-bar">
+        <span class="bp-score" id="bp-score">SCORE: 0</span>
+        <button class="bp-launch-btn" id="btn-launch">&#9733; LAUNCH</button>
+      </div>
+
+      <div class="bp-word-bar">
+        <span class="bp-word-text" id="bp-word-out">&#9733; READY</span>
+        <button class="bp-lock-btn" id="bp-lock-btn">&#128274; LOCK</button>
+      </div>
+
+      <div class="bp-bank-box">
+        <span id="bp-letter-count">LETTERS: 0</span>
+        <span class="bp-bank-words" id="bp-auto-words">WORDS: NONE</span>
+      </div>
+
+      <div class="bp-board-wrap">
+        <canvas id="bp-canvas" width="440" height="630"></canvas>
+      </div>
+
+      <div class="bp-flip-row">
+        <button class="bp-side-pad" id="btn-left">&#9664; LEFT</button>
+        <button class="bp-side-pad" id="btn-right">RIGHT &#9654;</button>
+      </div>
+
+      <div class="bp-promo-bar">
+        <a class="bp-stamp-link" href="https://mocgoogle.com" target="_blank" rel="noopener">&#9733; Free Game from <span>MocGoogle.com</span></a>
+        <div class="bp-promo-btns">
+          <button class="bp-promo-btn" id="bp-share-btn">&#128279; Share</button>
+          <button class="bp-promo-btn gold" id="bp-dl-btn">&#11015; Free Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .bp-cabinet {
+        position: fixed;
+        inset: 0;
+        width: 100dvw;
+        height: 100dvh;
+        background: #070d1a;
+        border: 2px solid #d4af37;
+        padding: 6px 8px 10px 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        color: #f4d06f;
+        user-select: none;
+        box-sizing: border-box;
+        overflow-y: auto;
+        font-family: system-ui, sans-serif;
+      }
+      .bp-top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .bp-score { background: #102347; border: 1px solid #d4af37; padding: 6px 8px; border-radius: 8px; color: #fff3c4; font-weight: 900; font-size: 0.8rem; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .bp-launch-btn { background: #d4af37; color: #070d1a; border: 2px solid #fff3c4; padding: 6px 10px; border-radius: 8px; font-weight: 900; font-size: 0.85rem; cursor: pointer; white-space: nowrap; }
+      .bp-word-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+        background: #0b162c;
+        border: 1px solid #d4af37;
+        border-radius: 8px;
+        padding: 5px 10px;
+        flex-shrink: 0;
+      }
+      .bp-word-text {
+        font-family: monospace;
+        font-size: 0.95rem;
+        font-weight: 900;
+        color: #fff3c4;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      .bp-lock-btn {
+        background: #102347;
+        color: #d4af37;
+        border: 1px solid #d4af37;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        font-weight: 800;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .bp-bank-box {
+        background: #0b162c;
+        border: 1px solid #d4af37;
+        border-radius: 8px;
+        padding: 4px 10px;
+        font-size: 0.8rem;
+        color: #fff3c4;
+        display: flex;
+        justify-content: space-between;
+        flex-shrink: 0;
+      }
+      .bp-bank-words { color: #4ade80; font-weight: 900; }
+
+      .bp-board-wrap {
+        width: 100%;
+        aspect-ratio: 440 / 630;
+        max-height: 62dvh;
+        background: #0b162c;
+        border: 2px solid #d4af37;
+        border-radius: 10px;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      #bp-canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .bp-flip-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+      .bp-side-pad {
+        height: 54px;
+        background: #102347;
+        color: #fff3c4;
+        border: 2px solid #d4af37;
+        border-radius: 10px;
+        font-weight: 900;
+        font-size: 1.05rem;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      .bp-side-pad:active { background: #d4af37; color: #070d1a; }
+
+      .bp-promo-bar {
+        margin-top: 4px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .bp-stamp-link {
+        background: #0b162c;
+        border: 1px solid #d4af37;
+        color: #f4d06f;
+        text-align: center;
+        padding: 6px;
+        border-radius: 8px;
+        font-size: 0.8rem;
+        font-weight: 800;
+        text-decoration: none;
+      }
+      .bp-stamp-link span { color: #d4af37; text-decoration: underline; }
+      .bp-promo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .bp-promo-btn {
+        background: #102347;
+        color: #d4af37;
+        border: 1px solid #d4af37;
+        padding: 8px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .bp-promo-btn.gold { background: #d4af37; color: #070d1a; border: 1px solid #fff3c4; }
+    </style>
+
+    <!-- BRAINIAC PINBALL - PIECE 2 OF 2 (GAME SCRIPT) -->
+    <script>
+    (function() {
+      const canvas = document.getElementById('bp-canvas');
+      const ctx = canvas.getContext('2d');
+      const scoreEl = document.getElementById('bp-score');
+      const wordOut = document.getElementById('bp-word-out');
+      const countEl = document.getElementById('bp-letter-count');
+      const wordsEl = document.getElementById('bp-auto-words');
+      const topBar = document.querySelector('.bp-top-bar');
+      const launchBtn = document.getElementById('btn-launch');
+
+      if (topBar && launchBtn && !document.getElementById('bp-bump-btn')) {
+        const bumpBtn = document.createElement('button');
+        bumpBtn.id = 'bp-bump-btn';
+        bumpBtn.textContent = '⚡ BUMP';
+        bumpBtn.style.cssText = 'background:#102347;color:#fff3c4;border:2px solid #d4af37;padding:6px 9px;border-radius:8px;font-weight:900;font-size:0.85rem;cursor:pointer;white-space:nowrap;';
+        topBar.insertBefore(bumpBtn, launchBtn);
+        bumpBtn.onclick = () => {
+          if (ball.active) {
+            ball.vx = (Math.random() < 0.5 ? -1 : 1) * (4.0 + Math.random() * 2.0);
+            ball.vy = -5.8;
+          }
+        };
+      }
+
+      const slots = [
+        '★','A','B','C','D','E','F','G','H','I',
+        'J','K','L','M','N','O','P','Q','R','S',
+        'T','U','V','W','X','Y','Z','.','!','?'
+      ];
+      const center = { x: 220, y: 225, r: 182 };
+
+      const nodes = slots.map((char, i) => {
+        const angle = (i * 12 - 90) * (Math.PI / 180);
+        return {
+          char, index: i,
+          x: center.x + Math.cos(angle) * center.r,
+          y: center.y + Math.sin(angle) * center.r,
+          lit: 0, lost: 0
+        };
+      });
+
+      const ringHoles = [
+        { start: -2.72, end: -2.18 },
+        { start: -0.96, end: -0.42 },
+        { start: 2.15,  end: 2.88  },
+        { start: 0.26,  end: 0.99  }
+      ];
+      const returnGate = { start: 1.25, end: 1.89 };
+      const isGap = (ang, list) => list.some(g => ang >= g.start && ang <= g.end);
+
+      // 4 Escape Holes & 1-Way Return Gate that step from letter to letter (every 12 degrees)
+      const holeSlots = [3, 10, 19, 26]; // Starting letter positions (C, J, S, Z)
+      let gateSlot = 15;                 // Starting bottom return gate position (O)
+      let stepTimer = 0;
+
+      function getSlotAngle(slotIdx) {
+        return ((slotIdx % 30) * 12 - 90) * (Math.PI / 180);
+      }
+
+      function wrapAngle(a) {
+        while (a <= -Math.PI) a += Math.PI * 2;
+        while (a > Math.PI) a -= Math.PI * 2;
+        return a;
+      }
+
+      function isNearSlot(ang, slotList, widthRad = 0.24) {
+        return slotList.some(s => Math.abs(wrapAngle(ang - getSlotAngle(s))) <= widthRad);
+      }
+
+      const bumpers = [
+        { x: 220, y: 155, r: 16, flash: 0 },
+        { x: 165, y: 265, r: 16, flash: 0 },
+        { x: 275, y: 265, r: 16, flash: 0 }
+      ];
+
+      let ball = { x: 220, y: 225, vx: 0, vy: 0, r: 11, active: false, isInside: true };
+      let score = 0, leftUp = false, rightUp = false;
+      let hitTrail = [], lockedShapes = [];
+      let starHits = 0, shieldActive = false, lostThisTrip = false;
+      const foundWords = new Set();
+
+      const wordList = [
+        'STAR','ATOM','TIME','MIND','WAVE','LIGHT','SPACE','GAME','GOLD','BLUE','PLAY','FAST',
+        'LOVE','LIFE','LIVE','LOOK','MOON','SUN','SKY','SEA','WIN','WORD','WORK','FIRE','WIND',
+        'CODE','DATA','MATH','ZERO','GRID','BALL','BAND','FREE','LOCK','ZONE','RING','SPIN',
+        'ACE','ACT','AIR','ALL','AND','ANT','ARC','ART','ASK','BAT','CAR','CAT','DAY','DOG',
+        'EYE','FLY','FUN','GOD','HAT','HOT','ICE','JOY','KEY','LAW','MAN','NEW','NOW','OLD',
+        'ONE','OUT','OWN','PEN','RED','RUN','SAY','SEE','SET','TOP','TRY','TWO','USE','WAY','WHY'
+      ];
+
+      const leftFlipper = { x: 105, y: 525, len: 96, rest: 0.38, up: -0.48, angle: 0.38 };
+      const rightFlipper = { x: 335, y: 525, len: 96, rest: Math.PI - 0.38, up: Math.PI + 0.48, angle: Math.PI - 0.38 };
+
+      const btnL = document.getElementById('btn-left');
+      const btnR = document.getElementById('btn-right');
+      const wrap = document.querySelector('.bp-board-wrap');
+
+      btnL.onpointerdown = () => { leftUp = true; };
+      btnL.onpointerup = btnL.onpointerleave = () => { leftUp = false; };
+      btnR.onpointerdown = () => { rightUp = true; };
+      btnR.onpointerup = btnR.onpointerleave = () => { rightUp = false; };
+
+      wrap.addEventListener('pointerdown', (e) => {
+        const rect = wrap.getBoundingClientRect();
+        if ((e.clientX - rect.left) < rect.width / 2) leftUp = true;
+        else rightUp = true;
+      });
+      window.addEventListener('pointerup', () => { leftUp = false; rightUp = false; });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft' || e.key === 'a') leftUp = true;
+        if (e.key === 'ArrowRight' || e.key === 'd') rightUp = true;
+        if (e.key === ' ') launchBall();
+      });
+      window.addEventListener('keyup', e => {
+        if (e.key === 'ArrowLeft' || e.key === 'a') leftUp = false;
+        if (e.key === 'ArrowRight' || e.key === 'd') rightUp = false;
+      });
+
+      function canSpell(word, pool) {
+        const counts = {};
+        for (const ch of pool) counts[ch] = (counts[ch] || 0) + 1;
+        for (const ch of word) {
+          if (!counts[ch]) return false;
+          counts[ch]--;
+        }
+        return true;
+      }
+
+      function updateTrailUI() {
+        if (hitTrail.length > 9) hitTrail = [hitTrail[0], ...hitTrail.slice(-8)];
+        wordOut.textContent = hitTrail.length > 1 ? hitTrail.map(n => n.char).join(' → ') : '★ READY';
+        const lettersOnly = hitTrail.slice(1).map(n => n.char).filter(c => /^[A-Z]$/.test(c));
+        countEl.textContent = 'HAND: ' + lettersOnly.length + '/8';
+
+        const matched = wordList.find(w => !foundWords.has(w) && canSpell(w, lettersOnly));
+        if (matched) {
+          foundWords.add(matched);
+          score += 250;
+          scoreEl.textContent = '★ WORD: ' + matched + '! +250';
+          wordsEl.textContent = 'WORDS: ' + Array.from(foundWords).join(', ');
+          lockedShapes.push([...hitTrail]);
+          if (lockedShapes.length > 2) lockedShapes.shift();
+          hitTrail = [nodes[0]];
+          wordOut.textContent = '★ SPELLED ' + matched + '!';
+          countEl.textContent = 'HAND: 0/8';
+        }
+      }
+
+      function launchBall() {
+        const side = Math.random() < 0.5 ? -1 : 1;
+        const launchAngle = -Math.PI / 2 + side * (0.35 + Math.random() * 0.45);
+        ball = {
+          x: center.x, y: center.y + 15,
+          vx: Math.cos(launchAngle) * 4.8, vy: Math.sin(launchAngle) * 4.8,
+          r: 11, active: true, isInside: true
+        };
+        nodes[0].lit = 30;
+        hitTrail = [nodes[0]];
+        updateTrailUI();
+        scoreEl.textContent = 'IN PLAY! SCORE: ' + score;
+      }
+      document.getElementById('btn-launch').onclick = launchBall;
+
+      document.getElementById('bp-lock-btn').onclick = function() {
+        if (hitTrail.length < 2) return;
+        lockedShapes.push([...hitTrail]);
+        if (lockedShapes.length > 3) lockedShapes.shift();
+        score += 200;
+        scoreEl.textContent = 'LOCKED! SCORE: ' + score;
+        hitTrail = [nodes[0]];
+        updateTrailUI();
+      };
+
+      function collideSeg(px, py, x1, y1, x2, y2, kick) {
+        const dx = x2 - x1, dy = y2 - y1;
+        const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / (dx * dx + dy * dy)));
+        const cx = x1 + t * dx, cy = y1 + t * dy;
+        const dist = Math.hypot(px - cx, py - cy);
+        if (dist < ball.r + 7 && dist > 0) {
+          const nx = (px - cx) / dist, ny = (py - cy) / dist;
+          ball.x = cx + nx * (ball.r + 7.5);
+          ball.y = cy + ny * (ball.r + 7.5);
+          const dot = ball.vx * nx + ball.vy * ny;
+          ball.vx = (ball.vx - 2 * dot * nx) * 0.9;
+          ball.vy = (ball.vy - 2 * dot * ny) * 0.9 - kick;
+        }
+      }
+
+      function updatePhysics() {
+        leftFlipper.angle += ((leftUp ? leftFlipper.up : leftFlipper.rest) - leftFlipper.angle) * 0.38;
+        rightFlipper.angle += ((rightUp ? rightFlipper.up : rightFlipper.rest) - rightFlipper.angle) * 0.38;
+
+        // Every ~2 seconds (120 frames), shift the 4 glowing holes to new letter positions!
+        // This runs even with no ball in play, so the holes visibly move on the READY board too.
+        stepTimer++;
+        if (stepTimer >= 120) {
+          stepTimer = 0;
+          for (let i = 0; i < holeSlots.length; i++) {
+            holeSlots[i] = (holeSlots[i] + 1) % 30;
+            if (holeSlots[i] === 0) holeSlots[i] = 1; // Keep Gold Star (★) protected at top
+          }
+          // Shift green Return Gate across bottom letters (L through R)
+          gateSlot = 12 + ((gateSlot - 12 + 1) % 7);
+        }
+
+        if (!ball.active) return;
+
+        let dxC = ball.x - center.x, dyC = ball.y - center.y;
+        let distC = Math.hypot(dxC, dyC) || 0.001;
+        let angC = Math.atan2(dyC, dxC);
+
+        if (ball.isInside) {
+      // Gentle electronic field + slight downward drift so ball sweeps top, bottom & escape holes
+      const rx = -dxC / distC;
+      const ry = -dyC / distC;
+      ball.vx += rx * 0.022 - ry * 0.028;
+      ball.vy += ry * 0.022 + rx * 0.028 + 0.045;
+    } else {
+      ball.vy += 0.16;
+    }
+
+    ball.vx *= 0.996;
+    ball.vy *= 0.996;
+    const spd = Math.hypot(ball.vx, ball.vy);
+    const maxSpd = ball.isInside ? 5.6 : 6.6;
+    if (spd > maxSpd) { ball.vx = (ball.vx / spd) * maxSpd; ball.vy = (ball.vy / spd) * maxSpd; }
+    if (ball.isInside && spd < 3.4) { ball.vx *= 1.06; ball.vy *= 1.06; }
+
+    ball.x += ball.vx;
+    ball.y += ball.vy;
+
+        // Strong upward sling from the lower ring to launch ball past W/G to the top
+        if (ball.isInside && ball.y > center.y + 95 && ball.vy > -2.5) {
+          const kickDir = ball.x < center.x ? 1 : -1; // Cross toward opposite upper arc
+          ball.vx = kickDir * (3.2 + Math.random() * 2.5);
+          ball.vy = -7.4;
+        }
+
+        // Automatic anti-stall: a slow ball low inside the circle frees itself
+        if (ball.isInside && ball.y > center.y + 135 && Math.hypot(ball.vx, ball.vy) < 2.2) {
+          ball.vy = -5.2;
+          ball.vx += (Math.random() - 0.5) * 3.5;
+        }
+
+        // Break any straight up-and-down vertical loop inside the circle
+        if (ball.isInside && ball.y > center.y + 120 && (Math.hypot(ball.vx, ball.vy) < 2.6 || Math.abs(ball.vx) < 1.6)) {
+          const kickDir = Math.random() < 0.5 ? -1 : 1;
+          ball.vx = kickDir * (3.6 + Math.random() * 2.2);
+          ball.vy = -5.4;
+        }
+
+        if (ball.x < 16) { ball.x = 16; ball.vx = Math.abs(ball.vx) * 0.9; }
+        if (ball.x > 424) { ball.x = 424; ball.vx = -Math.abs(ball.vx) * 0.9; }
+        if (ball.y < 16) { ball.y = 16; ball.vy = Math.abs(ball.vy) * 0.9; }
+
+        dxC = ball.x - center.x; dyC = ball.y - center.y;
+        distC = Math.hypot(dxC, dyC) || 0.001; angC = Math.atan2(dyC, dxC);
+
+        // Bottom Arc Trampoline: Prevents ball from ever pinching or freezing on the O node
+        if (distC > center.r - 22 && distC < center.r + 16 && dyC > 110) {
+          const kickDir = ball.x <= center.x ? 1 : -1;
+          ball.x = center.x + (dxC / distC) * (center.r - 24);
+          ball.y = center.y + (dyC / distC) * (center.r - 24);
+          ball.vx = kickDir * (3.4 + Math.random() * 2.2);
+          ball.vy = -7.6;
+          ball.isInside = true;
+        }
+
+        dxC = ball.x - center.x; dyC = ball.y - center.y;
+        distC = Math.hypot(dxC, dyC) || 0.001; angC = Math.atan2(dyC, dxC);
+
+        const inHole = isNearSlot(angC, holeSlots, 0.24);
+        const inGate = isNearSlot(angC, [gateSlot], 0.28);
+
+        const nowInside = distC < center.r;
+        // Reset 1-letter outside penalty limit whenever ball returns inside
+    if (nowInside !== ball.isInside) {
+      ball.isInside = nowInside;
+      if (ball.isInside) lostThisTrip = false;
+      scoreEl.textContent = (ball.isInside ? 'INSIDE! ' : 'OUTSIDE! ') + (shieldActive ? '🛡️ ' : '') + 'SCORE: ' + score;
+    }
+
+    // Position-Based Variable Bounce off the 30-Position Ring
+    if (ball.isInside && distC + ball.r > center.r - 6 && !inHole) {
+      const nx = dxC / distC, ny = dyC / distC;
+      ball.x = center.x + nx * (center.r - 6 - ball.r);
+      ball.y = center.y + ny * (center.r - 6 - ball.r);
+
+      // Angle-dependent deflection: Side hits deflect sharply UP/DOWN; Top/Bottom hits deflect diagonally
+      const isSideHit = Math.abs(nx) > 0.65;
+      const twist = isSideHit ? (ny >= 0 ? -0.55 : 0.55) : ((Math.random() - 0.5) * 0.65);
+      const speedMod = isSideHit ? 1.05 : 0.88; // Faster vertical sling off sides, controlled bounce off top/bottom
+
+      const dot = ball.vx * nx + ball.vy * ny;
+      let rvx = (ball.vx - 2 * dot * nx);
+      let rvy = (ball.vy - 2 * dot * ny);
+
+      // Rotate reflection vector by position-based twist angle
+      const cosT = Math.cos(twist), sinT = Math.sin(twist);
+      ball.vx = (rvx * cosT - rvy * sinT) * speedMod;
+      ball.vy = (rvx * sinT + rvy * cosT) * speedMod;
+    }
+
+        const canEnter = inGate && ball.vy < 0;
+        if (!ball.isInside && distC - ball.r < center.r + 4 && distC > center.r - 12 && !canEnter && !inHole) {
+          const nx = dxC / distC, ny = dyC / distC;
+          ball.x = center.x + nx * (center.r + 4 + ball.r);
+          ball.y = center.y + ny * (center.r + 4 + ball.r);
+          const dot = ball.vx * nx + ball.vy * ny;
+          ball.vx = (ball.vx - 2 * dot * nx) * 0.9;
+          ball.vy = (ball.vy - 2 * dot * ny) * 0.9;
+        }
+
+        // Open Outer Lanes: Feed directly onto the bottom funnel rails (no side tubes needed)
+    collideSeg(ball.x, ball.y, 16, 415, 105, 525, 0);  // Left Funnel to Flipper
+    collideSeg(ball.x, ball.y, 424, 415, 335, 525, 0); // Right Funnel to Flipper
+
+        collideSeg(ball.x, ball.y, 16, 435, 105, 525, 0);
+        collideSeg(ball.x, ball.y, 424, 435, 335, 525, 0);
+
+        const lx2 = leftFlipper.x + Math.cos(leftFlipper.angle) * leftFlipper.len;
+        const ly2 = leftFlipper.y + Math.sin(leftFlipper.angle) * leftFlipper.len;
+        collideSeg(ball.x, ball.y, leftFlipper.x, leftFlipper.y, lx2, ly2, leftUp ? 7.6 : 0);
+
+        const rx2 = rightFlipper.x + Math.cos(rightFlipper.angle) * rightFlipper.len;
+        const ry2 = rightFlipper.y + Math.sin(rightFlipper.angle) * rightFlipper.len;
+        collideSeg(ball.x, ball.y, rightFlipper.x, rightFlipper.y, rx2, ry2, rightUp ? 7.6 : 0);
+
+        bumpers.forEach(b => {
+          if (b.flash > 0) b.flash--;
+          const dist = Math.hypot(ball.x - b.x, ball.y - b.y);
+          if (dist < ball.r + b.r) {
+            const nx = (ball.x - b.x) / dist, ny = (ball.y - b.y) / dist;
+            ball.x = b.x + nx * (ball.r + b.r + 1);
+            ball.y = b.y + ny * (ball.r + b.r + 1);
+            ball.vx = nx * 5.4; ball.vy = ny * 5.4;
+            b.flash = 14; score += 50;
+            scoreEl.textContent = (ball.isInside ? 'INSIDE! ' : 'OUTSIDE! ') + 'SCORE: ' + score;
+          }
+        });
+
+        nodes.forEach((n, idx) => {
+      const isFreeSide = Math.abs(n.x - center.x) > 150; // F-J & T-X side letters are FREE & SAFE!
+      if (n.lit > 0) n.lit--;
+      if (n.lost > 0) n.lost--;
+      if (Math.hypot(ball.x - n.x, ball.y - n.y) < ball.r + 18 && n.lit === 0 && n.lost === 0) {
+        if (ball.isInside) {
+          // Hit Gold Star (★) at very top 3 times to earn Gold Letter Shield!
+          if (idx === 0) {
+            n.lit = 32;
+            starHits++;
+            score += 100;
+            if (starHits >= 3 && !shieldActive) {
+              shieldActive = true;
+              scoreEl.textContent = '🛡️ SHIELD LOCKED! SCORE: ' + score;
+            } else {
+              scoreEl.textContent = '★ HIT (' + starHits + '/3)! SCORE: ' + score;
+            }
+          } else if (hitTrail[hitTrail.length - 1] !== n) {
+            n.lit = 32; score += 25; hitTrail.push(n); updateTrailUI();
+            scoreEl.textContent = 'GOT ' + n.char + '! ' + (shieldActive ? '🛡️ ' : '') + 'SCORE: ' + score;
+          }
+        } else if (idx !== 0 && !isFreeSide && !shieldActive && !lostThisTrip && hitTrail.length > 1) {
+          // Far side letters (F-J & T-X) are safe; max 1 letter lost on upper/lower curves
+          n.lost = 32;
+          lostThisTrip = true;
+          const rem = hitTrail.pop();
+          score = Math.max(0, score - 25);
+          updateTrailUI();
+          scoreEl.textContent = 'LOST ' + rem.char + '! SCORE: ' + score;
+        }
+      }
+    });
+
+        if (ball.y > 615) { ball.active = false; score = Math.max(0, score - 100); scoreEl.textContent = 'DRAIN! SCORE: ' + score; }
+      }
+
+      function drawTable() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Draw Ring with Real Open Gaps where the 4 Moving Holes & Green Return Gate sit
+        const pulse = 0.6 + Math.sin(Date.now() * 0.01) * 0.4;
+        for (let s = 0; s < 120; s++) {
+          const a1 = -Math.PI + (s / 120) * Math.PI * 2;
+          const a2 = -Math.PI + ((s + 1) / 120) * Math.PI * 2;
+          const mid = (a1 + a2) / 2;
+
+          if (isNearSlot(mid, holeSlots, 0.24)) continue; // Leave actual open gap in gold ring!
+          ctx.beginPath();
+          ctx.arc(center.x, center.y, center.r, a1, a2);
+          if (isNearSlot(mid, [gateSlot], 0.28)) {
+            ctx.strokeStyle = `rgba(74, 222, 128, ${pulse})`;
+            ctx.lineWidth = 8;
+          } else {
+            ctx.strokeStyle = '#d4af37';
+            ctx.lineWidth = 5;
+          }
+          ctx.stroke();
+        }
+
+        // Draw Outer Left & Right Side Drop Tubes
+    ctx.strokeStyle = 'rgba(212, 175, 55, 0.65)';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(42, 140); ctx.lineTo(42, 435);   // Left Tube Inner Wall
+    ctx.moveTo(398, 140); ctx.lineTo(398, 435); // Right Tube Inner Wall
+    ctx.stroke();
+
+    // Draw Blue Shield Halo around Ring when Gold Star Shield is active
+    if (shieldActive) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(center.x, center.y, center.r + 22, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(74, 222, 128, 0.55)';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+        // Previously locked shapes glow soft blue
+        lockedShapes.forEach(shape => {
+          if (shape.length < 2) return;
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(shape[0].x, shape[0].y);
+          for (let i = 1; i < shape.length; i++) {
+            ctx.lineTo(shape[i].x, shape[i].y);
+          }
+          ctx.closePath();
+          ctx.strokeStyle = 'rgba(100, 180, 255, 0.35)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // Active live geometric word trail in bright gold laser
+        if (hitTrail.length >= 2) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(hitTrail[0].x, hitTrail[0].y);
+          for (let i = 1; i < hitTrail.length; i++) {
+            ctx.lineTo(hitTrail[i].x, hitTrail[i].y);
+          }
+          ctx.strokeStyle = '#fff3c4';
+          ctx.shadowColor = '#d4af37';
+          ctx.shadowBlur = 10;
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 30-Position Nodes: hole slots draw as bright neon orange exit portals, gate slot neon green
+        nodes.forEach((n, i) => {
+          const isExitPortal = holeSlots.includes(i);
+          const isGatePortal = (i === gateSlot);
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, i === 0 ? 20 : 17, 0, Math.PI * 2);
+
+          if (n.lost > 0) ctx.fillStyle = '#ff2a2a';
+          else if (isExitPortal) ctx.fillStyle = '#ff6b00'; // Bright Neon Orange Exit Portal!
+          else if (isGatePortal) ctx.fillStyle = '#22c55e'; // Bright Neon Green Return Gate!
+          else if (i === 0 || n.lit > 0) ctx.fillStyle = '#d4af37';
+          else ctx.fillStyle = '#102347';
+
+          ctx.fill();
+          ctx.strokeStyle = isExitPortal ? '#fff3c4' : isGatePortal ? '#bbf7d0' : '#fff3c4';
+          ctx.lineWidth = (isExitPortal || isGatePortal) ? 3 : 2;
+          ctx.stroke();
+
+          ctx.fillStyle = (i === 0 || n.lit > 0 || n.lost > 0 || isExitPortal || isGatePortal) ? '#070d1a' : '#ffffff';
+          ctx.font = i === 0 ? '900 20px sans-serif' : '900 17px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(n.char, n.x, n.y + 1);
+        });
+
+        // Inner & Outer Bumpers + Center Saver Post
+        bumpers.forEach(b => {
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.fillStyle = b.flash > 0 ? '#fff3c4' : '#163266';
+          ctx.fill();
+          ctx.strokeStyle = '#d4af37';
+          ctx.lineWidth = 4;
+          ctx.stroke();
+        });
+
+        // Funnel Guide Rails
+        ctx.strokeStyle = '#d4af37';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(16, 435); ctx.lineTo(105, 525);
+        ctx.moveTo(424, 435); ctx.lineTo(335, 525);
+        ctx.stroke();
+
+        // Clearly Marked Drain Hole Pit at Bottom
+        ctx.fillStyle = 'rgba(255, 75, 75, 0.16)';
+        ctx.fillRect(112, 580, 216, 38);
+        ctx.strokeStyle = '#ff6b6b';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(112, 580, 216, 38);
+        ctx.fillStyle = '#ff9999';
+        ctx.font = '900 14px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('DRAIN HOLE (-100)', 220, 599);
+
+        // Bold, High-Contrast Flippers
+        [leftFlipper, rightFlipper].forEach(f => {
+          const fx2 = f.x + Math.cos(f.angle) * f.len;
+          const fy2 = f.y + Math.sin(f.angle) * f.len;
+          ctx.strokeStyle = '#fff3c4';
+          ctx.lineWidth = 14;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(f.x, f.y);
+          ctx.lineTo(fx2, fy2);
+          ctx.stroke();
+        });
+
+        // Draw Pinball
+        if (ball.active) {
+          ctx.beginPath();
+          ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.strokeStyle = '#d4af37';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+        }
+      }
+
+      function loop() {
+        updatePhysics();
+        drawTable();
+        requestAnimationFrame(loop);
+      }
+      loop();
+    })();
+    </script>
+
+    <!-- BRAINIAC PINBALL - MOCGOOGLE.COM SHARE & FREE DOWNLOAD -->
+    <script>
+    (function() {
+      const cabinet = document.querySelector('.bp-cabinet');
+      const shareBtn = document.getElementById('bp-share-btn');
+      const dlBtn = document.getElementById('bp-dl-btn');
+      if (!cabinet || !shareBtn || !dlBtn) return;
+
+      shareBtn.onclick = function() {
+        const shareData = {
+          title: 'Brainiac Circle Pinball — MocGoogle.com',
+          text: 'Play Brainiac Circle Pinball free and get your own copy at:',
+          url: 'https://mocgoogle.com'
+        };
+        if (navigator.share) {
+          navigator.share(shareData).catch(() => {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText('https://mocgoogle.com').then(() => {
+            const original = shareBtn.innerHTML;
+            shareBtn.innerHTML = '&#10003; MocGoogle.com Copied!';
+            setTimeout(() => { shareBtn.innerHTML = original; }, 2000);
+          }).catch(() => {});
+        }
+      };
+
+      dlBtn.onclick = function() {
+        const styles = Array.from(document.querySelectorAll('style'))
+          .filter(s => s.textContent.includes('.bp-'))
+          .map(s => s.outerHTML).join('\n');
+
+        const scripts = Array.from(document.querySelectorAll('script'))
+          .filter(s => s.textContent.includes('bp-canvas') || s.textContent.includes('bp-dl-btn'))
+          .map(s => s.outerHTML).join('\n');
+
+        const fullGameHTML = '<!DOCTYPE html>\n' +
+        '<html lang="en">\n' +
+        '<head>\n' +
+        '<meta charset="UTF-8">\n' +
+        '<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">\n' +
+        '<meta name="mobile-web-app-capable" content="yes">\n' +
+        '<meta name="theme-color" content="#070d1a">\n' +
+        '<title>Brainiac Pinball — Free from MocGoogle.com</title>\n' +
+        '<style>\n' +
+        '  body { background: #070d1a; margin: 0; padding: 12px; display: flex; justify-content: center; align-items: center; min-height: 100dvh; font-family: system-ui, sans-serif; }\n' +
+        '</style>\n' +
+        styles + '\n' +
+        '</head>\n' +
+        '<body>\n' +
+        cabinet.outerHTML + '\n' +
+        scripts + '\n' +
+        '</body>\n' +
+        '</html>';
+
+        const blob = new Blob([fullGameHTML], { type: 'text/html' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'MocGoogle-Brainiac-Pinball.html';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      };
+    })();
+    </script>
+
+    <!-- BRAINIAC PINBALL - 3-BALL ARCADE LIMIT & COMPACT WORD VAULT PATCH -->
+    <style>
+      .bp-bank-box {
+        align-items: center !important;
+        gap: 8px;
+      }
+      .bp-bank-words {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        text-align: right;
+      }
+      .bp-vault-btn {
+        background: #102347;
+        color: #fff3c4;
+        border: 1px solid #d4af37;
+        padding: 3px 8px;
+        border-radius: 6px;
+        font-size: 0.78rem;
+        font-weight: 900;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .bp-balls-tag {
+        background: #102347;
+        border: 1px solid #d4af37;
+        color: #fff3c4;
+        padding: 6px 8px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+      .bp-vault-panel {
+        background: #0b162c;
+        border: 1px solid #d4af37;
+        border-radius: 8px;
+        padding: 8px 10px;
+        font-size: 0.82rem;
+        line-height: 1.45;
+        color: #4ade80;
+        font-weight: 800;
+        word-break: break-word;
+        flex-shrink: 0;
+      }
+    </style>
+
+    <script>
+    (function() {
+      const topBar = document.querySelector('.bp-top-bar');
+      const bankBox = document.querySelector('.bp-bank-box');
+      const scoreEl = document.getElementById('bp-score');
+      const wordsEl = document.getElementById('bp-auto-words');
+      const launchBtn = document.getElementById('btn-launch');
+      if (!topBar || !bankBox || !scoreEl || !wordsEl) return;
+
+      // 1. Add 3-Ball Counter to Top Bar
+      let ballsLeft = 3;
+      let allWords = [];
+      let gameOver = false;
+      let vaultOpen = false;
+
+      const ballsTag = document.createElement('span');
+      ballsTag.className = 'bp-balls-tag';
+      ballsTag.textContent = '⚽⚽⚽';
+      topBar.insertBefore(ballsTag, scoreEl.nextSibling);
+
+      // 2. Add Compact Trophy Vault Button so long word lists never push the board down
+      const vaultBtn = document.createElement('button');
+      vaultBtn.className = 'bp-vault-btn';
+      vaultBtn.textContent = '🏆 0';
+      bankBox.appendChild(vaultBtn);
+
+      // Inline vault panel (replaces the blocked alert dialog in the app frame)
+      const vaultPanel = document.createElement('div');
+      vaultPanel.className = 'bp-vault-panel';
+      vaultPanel.style.display = 'none';
+      if (bankBox.parentNode) {
+        bankBox.parentNode.insertBefore(vaultPanel, bankBox.nextSibling);
+      }
+
+      function vaultText() {
+        return allWords.length
+          ? '🏆 SPELLED WORDS (' + allWords.length + '): ' + allWords.join(', ')
+          : 'No words spelled yet — launch a ball to start!';
+      }
+
+      vaultBtn.onclick = function() {
+        vaultOpen = !vaultOpen;
+        if (vaultOpen) {
+          vaultPanel.textContent = vaultText();
+          vaultPanel.style.display = 'block';
+        } else {
+          vaultPanel.style.display = 'none';
+        }
+      };
+
+      // 3. Watch for New Words & Drains to manage 1-line ticker + 3-Ball Reset
+      let lastScoreText = '';
+      setInterval(() => {
+        // Keep green words line compact (1 line only) & update Trophy Vault
+        const rawWords = wordsEl.textContent.replace(/^WORDS:\s*/i, '').trim();
+        if (rawWords && rawWords !== 'NONE' && !rawWords.startsWith('LATEST:')) {
+          allWords = rawWords.split(',').map(w => w.trim()).filter(Boolean);
+          const latest = allWords[allWords.length - 1];
+          wordsEl.textContent = 'LATEST: ' + latest;
+          vaultBtn.textContent = '🏆 ' + allWords.length;
+          if (vaultOpen) vaultPanel.textContent = vaultText();
+        }
+
+        // Detect Drain event from score bar
+        const curText = scoreEl.textContent;
+        if (curText.startsWith('DRAIN!') && curText !== lastScoreText) {
+          ballsLeft = Math.max(0, ballsLeft - 1);
+          ballsTag.textContent = ballsLeft > 0 ? '⚽'.repeat(ballsLeft) : 'OUT';
+          if (ballsLeft === 0) {
+            gameOver = true;
+            scoreEl.textContent = 'GAME OVER! ' + curText.replace('DRAIN! ', '');
+            launchBtn.textContent = '↻ NEW GAME';
+          }
+        }
+        lastScoreText = curText;
+      }, 200);
+
+      // 4. Reset everything cleanly when starting a New Game after 3 balls
+      launchBtn.addEventListener('click', () => {
+        if (gameOver) {
+          ballsLeft = 3;
+          allWords = [];
+          gameOver = false;
+          vaultOpen = false;
+          vaultPanel.style.display = 'none';
+          ballsTag.textContent = '⚽⚽⚽';
+          wordsEl.textContent = 'WORDS: NONE';
+          vaultBtn.textContent = '🏆 0';
+          launchBtn.textContent = '★ LAUNCH';
+          // Reload clean state for fresh 3-ball run
+          location.reload();
+        }
+      }, true);
+    })();
+    </script>
+
+  </body>
+</html>
