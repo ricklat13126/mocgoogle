@@ -21,6 +21,8 @@ Every piece of code behind this store, labeled and shelved, free to take and use
 8. **3D Depth Box** — `depth-box.html`
    The depth-approach endless square. Instead of scrolling up and down or turning a cube, each square comes out of the deep background straight toward you as you scroll or swipe forward, then glides past to reveal the next one, looping back to the start. Add as many rooms, books, or videos as you want to the FEED list.
 
+9. **Brainiac Circle Pinball** - `brainiac-circle-pinball.html`
+   A circle pinball game. Free to play, free to download. Live on the store as brainiac-circle-pinball.html.
 ## Notes
 
 - Everything here is Rick's code as he sent it, word for word, except the responsive wrap, where the under-600 media query was his direction in words and the exact angles live in the Flashy Wall prototype.
