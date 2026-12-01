@@ -121,6 +121,8 @@ body { margin:0; font-family: Georgia, 'Times New Roman', serif; background-colo
   inset: 0;
   width: 100%;
   height: 100%;
+  height: 100dvh;
+  overflow: hidden;
   background: #0b162c;
   border: 0;
   padding: 0;
@@ -403,6 +405,7 @@ document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var u=b.getAttribute('data-copy');if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){var o=b.textContent;b.textContent='Copied, pass it on';setTimeout(function(){b.textContent=o;},2200);});}});});
 </script>
 <!-- AUTO-STACKING Z-TUNNEL PLUG-IN (Drop right before </body> on front page) -->
+<!-- One screen per layer: every layer is exactly 100dvh with overflow hidden. Tall blocks are split across layers in order, never scrolled inside a layer. -->
 <style>
   html, body {
     width: 100dvw !important;
@@ -426,12 +429,15 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
   position: absolute;
   inset: 0;
   width: 100%;
-  height: 100%;
+  height: 100dvh;
   background: #0b162c;
   border: 3px solid #d4af37;
-  padding: 24px 20px 96px 20px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  padding: 20px 20px 96px 20px;
+  overflow: hidden;
+  overscroll-behavior: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   opacity: 0;
   pointer-events: none;
   transform: translateZ(-400px) scale(0.82);
@@ -449,6 +455,31 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
   pointer-events: none;
   transform: translateZ(250px) scale(1.2);
 }
+
+/* Fit each one-screen page: keep the gold frame, shrink tall blocks so they fit without scrolling */
+.auto-z-layer .wrap { padding: 0; margin: 0 auto; width: 100%; max-width: 34rem; }
+.auto-z-layer h1 { font-size: 2.2rem; margin: .2rem 0 .1rem; }
+.auto-z-layer .counter { margin: .1rem 0 .8rem; }
+.auto-z-layer .smallindex { margin: .2rem 0 .4rem; }
+.auto-z-layer .smallindex a { font-size: .9rem; padding: .3rem .75rem; margin: .15rem .2rem; }
+.auto-z-layer .smallindexnote { margin-top: .3rem; }
+.auto-z-layer .coverbox { width: min(230px, 68vw); margin: 0 auto .5rem; }
+.auto-z-layer .covercap { margin-bottom: .5rem; }
+.auto-z-layer .sharewrap { margin-bottom: .7rem; }
+.auto-z-layer .addrwrap { margin-bottom: .4rem; }
+.auto-z-layer a.door { padding: .55rem .2rem; }
+.auto-z-layer a.door .dname { font-size: 1.2rem; }
+.auto-z-layer a.door .ddesc { font-size: .92rem; }
+.auto-z-layer .mail { margin-top: .6rem; }
+.auto-z-layer .motto { margin-top: .9rem; }
+.auto-z-layer .credits { margin-top: .9rem !important; }
+.auto-z-layer section { margin: 0 auto !important; padding: 0 !important; max-width: 34rem; }
+.auto-z-layer section h1 { font-size: 1.55rem; line-height: 1.25; text-align: left; }
+.auto-z-layer section h2 { font-size: 1.2rem; margin: .7rem 0 .3rem; }
+.auto-z-layer section p { font-size: 1rem; line-height: 1.5; margin: .3rem 0; }
+.auto-z-layer section ul { margin: .3rem 0; padding-left: 1.2rem; }
+.auto-z-layer section li { font-size: .95rem; line-height: 1.45; }
+.auto-z-layer:has(#stackbox) { padding: 0; display: block; justify-content: flex-start; }
 
 /* Bottom-Right Controls (Small Round Arrows) */
 .auto-push-dock {
@@ -504,11 +535,72 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
   const stage = document.createElement('div');
   stage.className = 'auto-z-stage';
 
-  blocks.forEach((block, i) => {
+  let firstLayer = true;
+  function makeLayer() {
     const layer = document.createElement('div');
-    layer.className = 'auto-z-layer layer-content' + (i === 0 ? ' front' : '');
-    layer.appendChild(block);
+    layer.className = 'auto-z-layer layer-content' + (firstLayer ? ' front' : '');
+    firstLayer = false;
     stage.appendChild(layer);
+    return layer;
+  }
+  function wrapPage(els) {
+    const layer = makeLayer();
+    const w = document.createElement('div');
+    w.className = 'wrap';
+    els.forEach(function(el) { w.appendChild(el); });
+    layer.appendChild(w);
+  }
+  function wrapSectionPage(els, id) {
+    const layer = makeLayer();
+    const s = document.createElement('section');
+    if (id) s.id = id;
+    s.setAttribute('style', 'max-width: 800px; margin: 40px auto; padding: 20px; font-family: Arial, sans-serif; line-height: 1.6; color: #e8e4da;');
+    els.forEach(function(el) { s.appendChild(el); });
+    layer.appendChild(s);
+  }
+
+  // Split the tall .wrap into one-screen pages, in the original order:
+  // head/room buttons, cover, index doors 1-5, index doors 6-9, footer,
+  // welcome 1-3, about, contact. Nothing is removed or reordered.
+  blocks.forEach(function(block) {
+    if (block.id === 'stackbox') { const layer = makeLayer(); layer.appendChild(block); return; }
+    if (!block.classList.contains('wrap')) { const layer = makeLayer(); layer.appendChild(block); return; }
+    const kids = Array.from(block.children);
+    let doors = 0;
+    let page = [];
+    let pageKind = '';
+    function flush() {
+      if (!page.length) return;
+      wrapPage(page);
+      page = [];
+      pageKind = '';
+    }
+    kids.forEach(function(kid) {
+      if (kid.id === 'welcome-hub') {
+        flush();
+        const wKids = Array.from(kid.children);
+        wrapSectionPage(wKids.slice(0, 4), 'welcome-hub');
+        wrapSectionPage(wKids.slice(4, 8), null);
+        wrapSectionPage(wKids.slice(8), null);
+        return;
+      }
+      if (kid.id === 'about' || kid.id === 'contact') {
+        flush();
+        const layer = makeLayer();
+        layer.appendChild(kid);
+        return;
+      }
+      let kind;
+      if (kid.classList.contains('domain') || kid.tagName === 'H1' || kid.classList.contains('counter') || kid.classList.contains('smallindex')) kind = 'head';
+      else if (kid.classList.contains('coverbox') || kid.classList.contains('covercap') || kid.classList.contains('sharewrap') || kid.classList.contains('addrwrap')) kind = 'cover';
+      else if (kid.classList.contains('indexhead') || kid.classList.contains('door')) kind = (kid.classList.contains('door') && doors >= 5) ? 'index2' : 'index';
+      else kind = 'foot';
+      if (kid.classList.contains('door')) doors++;
+      if (pageKind && kind !== pageKind) flush();
+      pageKind = kind;
+      page.push(kid);
+    });
+    flush();
   });
 
   document.body.appendChild(stage);
@@ -532,7 +624,6 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
       l.classList.remove('front', 'passed');
       if (n === idx) {
         l.classList.add('front');
-        l.scrollTop = 0; // Reset inner scroll to top when entering layer
       } else if (n < idx) {
         l.classList.add('passed');
       }
@@ -543,15 +634,8 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
   window.__stepOuterLayer = stepAuto; document.getElementById('auto-prev').onclick = () => stepAuto(-1);
   document.getElementById('auto-next').onclick = () => stepAuto(1);
 
-  // Only step Z-layer on wheel if the active layer doesn't need inner scrolling
+  // No layer scrolls inside itself now: every wheel step moves one layer.
   window.addEventListener('wheel', (e) => { if (document.querySelector('.auto-z-layer.front #stackbox')) return;
-    const active = layers[idx];
-    const canScrollInside = active.scrollHeight > active.clientHeight;
-    if (canScrollInside) {
-      const atTop = active.scrollTop <= 0 && e.deltaY < 0;
-      const atBottom = active.scrollTop + active.clientHeight >= active.scrollHeight - 2 && e.deltaY > 0;
-      if (!atTop && !atBottom) return; // Let tall layers scroll inside themselves first
-    }
     if (lock) return;
     lock = true;
     stepAuto(e.deltaY > 0 ? 1 : -1);
