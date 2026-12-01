@@ -122,8 +122,8 @@ body { margin:0; font-family: Georgia, 'Times New Roman', serif; background-colo
   width: 100%;
   height: 100%;
   background: #0b162c;
-  border: 3px solid #d4af37;
-  padding: 28px 24px 96px 24px;
+  border: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -266,12 +266,12 @@ function renderZ() {
     if (idx === current) box.classList.add('front');
     else if (idx < current) box.classList.add('passed');
   });
-  // Loop wraps around, so both buttons stay live on every layer
+  // Both buttons stay live on every layer
 }
 
-// Steps loop around: past the last layer wraps back to Layer 1,
-// and back from Layer 1 wraps to the last layer
-function pushStep(dir) {
+// Steps through the stack first: past the last layer hands over to the outer layers,
+// and back from Layer 1 hands over to the previous outer layer
+function pushStep(dir) { if (dir > 0 && current === boxes.length - 1 && typeof window.__stepOuterLayer === 'function') { window.__stepOuterLayer(1); return; } if (dir < 0 && current === 0 && typeof window.__stepOuterLayer === 'function') { window.__stepOuterLayer(-1); return; }
   current = (current + dir + boxes.length) % boxes.length;
   renderZ();
 }
@@ -294,7 +294,7 @@ stackStage.addEventListener('mousedown', wakeDock);
 stackSection.addEventListener('keydown', wakeDock);
 stackStage.addEventListener('wheel', wakeDock, { passive: true });
 
-wakeDock();
+window.__resetInnerStack = function () { current = 0; renderZ(); }; wakeDock();
 
 // Mouse wheel or trackpad moves back-to-front instead of scrolling down
 stackStage.addEventListener('wheel', function (e) {
@@ -520,7 +520,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
 <button class="auto-btn back-btn" id="auto-prev" type="button" aria-label="Previous layer">&larr;</button>
 <button class="auto-btn" id="auto-next" type="button" aria-label="Next layer">&rarr;</button>
 `;
-  document.body.appendChild(dock); var autoDockIdle=null; function wakeAutoDock(){dock.classList.remove('hidden');if(autoDockIdle)clearTimeout(autoDockIdle);autoDockIdle=setTimeout(function(){dock.classList.add('hidden');},3000);} ['touchstart','mousemove','mousedown','keydown','wheel'].forEach(function(ev){document.addEventListener(ev,wakeAutoDock,{passive:true});}); wakeAutoDock();
+  document.body.appendChild(dock); var autoDockIdle=null; function wakeAutoDock(){if(document.querySelector('.auto-z-layer.front #stackbox')){dock.classList.add('hidden');return;}dock.classList.remove('hidden');if(autoDockIdle)clearTimeout(autoDockIdle);autoDockIdle=setTimeout(function(){dock.classList.add('hidden');},3000);} ['touchstart','mousemove','mousedown','keydown','wheel'].forEach(function(ev){document.addEventListener(ev,wakeAutoDock,{passive:true});}); wakeAutoDock();
 
   const layers = stage.querySelectorAll('.auto-z-layer');
   // No counter element in the round-arrow dock.
@@ -537,14 +537,14 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
         l.classList.add('passed');
       }
     });
-    // counter.textContent = (idx + 1) + ' / ' + layers.length;
+    if (idx === 0) { dock.classList.add('hidden'); if (typeof window.__resetInnerStack === 'function') window.__resetInnerStack(); } else { dock.classList.remove('hidden'); }
   }
 
-  document.getElementById('auto-prev').onclick = () => stepAuto(-1);
+  window.__stepOuterLayer = stepAuto; document.getElementById('auto-prev').onclick = () => stepAuto(-1);
   document.getElementById('auto-next').onclick = () => stepAuto(1);
 
   // Only step Z-layer on wheel if the active layer doesn't need inner scrolling
-  window.addEventListener('wheel', (e) => {
+  window.addEventListener('wheel', (e) => { if (document.querySelector('.auto-z-layer.front #stackbox')) return;
     const active = layers[idx];
     const canScrollInside = active.scrollHeight > active.clientHeight;
     if (canScrollInside) {
