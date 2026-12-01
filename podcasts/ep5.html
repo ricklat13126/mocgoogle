@@ -10,18 +10,37 @@
 <meta property="og:image" content="https://mocgoogle.com/card.png">
 <meta property="og:url" content="https://mocgoogle.com/podcasts/ep5.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="refresh" content="0; url=https://mocgoogle.com/podcasts.html#ep5">
+<link rel="stylesheet" href="season.css">
 <style>
-  body { margin:0; font-family: Georgia, 'Times New Roman', serif; background:#101418; color:#e8e4da; line-height:1.45; }
-  .wrap { max-width: 34rem; margin: 0 auto; padding: 2rem 1.25rem 2.5rem; text-align:center; }
-  a { color:#9fc7e8; }
+html, body { height: 100%; }
+body { margin: 0; font-family: Georgia, 'Times New Roman', serif; color: #f1f5f9; line-height: 1.45; overflow: hidden; }
+.screen { position: relative; z-index: 1; min-height: 100vh; min-height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 1rem 1.25rem 5rem; }
+.top { display: flex; flex-direction: column; align-items: center; gap: .55rem; }
+.mark { margin: 0; font-size: .95rem; letter-spacing: .12em; font-weight: bold; }
+.mark a { color: #9fc7e8; text-decoration: none; }
+h1 { margin: 0; font-size: 1.65rem; line-height: 1.2; color: #f5f1e6; max-width: 36rem; }
+.sub { margin: 0; font-style: italic; color: #d9b45b; }
+.card { display: block; width: auto; height: auto; max-width: min(92vw, 24rem); max-height: 30vh; max-height: 30dvh; border-radius: .75rem; box-shadow: 0 0 40px rgba(56, 189, 248, .25); }
+audio { width: min(92vw, 26rem); }
+.links, .room { margin: 0; font-size: .95rem; }
+a { color: #9fc7e8; }
+.next { position: absolute; left: 0; right: 0; bottom: 1rem; display: block; font-size: 2.1rem; line-height: 1; color: #9fc7e8; text-decoration: none; text-align: center; }
+.next span { display: block; font-size: .95rem; margin-top: .25rem; color: #d9b45b; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <p>Why Modern Blank Pages Are Never Empty — taking you to the episode on mocgoogle.com.</p>
-  <p>If you are not sent there, <a href="https://mocgoogle.com/podcasts.html#ep5">tap here for the episode</a>.</p>
-  <p><a href="https://mocgoogle.com">mocgoogle.com</a></p>
+<div class="snow" aria-hidden="true"></div>
+<main class="screen">
+<div class="top">
+<p class="mark"><a href="https://mocgoogle.com/">mocgoogle.com</a></p>
+<h1>Why Modern Blank Pages Are Never Empty</h1>
+<p class="sub">Blank pages are not blank. 17 minutes.</p>
+<img class="card" src="https://mocgoogle.com/card.png" alt="Birds">
+<audio controls preload="none" src="../audio/why-modern-blank-pages-are-never-empty-audio-overview-2026-10-27.m4a"></audio>
+<p class="links"><a href="../audio/why-modern-blank-pages-are-never-empty-audio-overview-2026-10-27.m4a" download>Download, carry it home</a></p>
+<p class="room"><a href="../podcasts.html">Back to Podcasts</a></p>
 </div>
+<a class="next" href="ep6.html" aria-label="Next episode: Black Holes and the Hourglass Universe">&#8595;<span>Next episode: Black Holes and the Hourglass Universe</span></a>
+</main>
 </body>
 </html>

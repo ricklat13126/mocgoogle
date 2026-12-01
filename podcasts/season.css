@@ -1,0 +1,42 @@
+/* Seasonal background for the episode pages (podcasts/ep1.html - ep20.html).
+   Winter is live now. To change the season, edit ONLY this file: replace
+   the winter look below (Deep Cosmic Glow + falling snow) with the next
+   season's look. The twenty episode pages link this file, so they need
+   no changes at all. */
+
+/* Deep Cosmic Glow - the same background as the front page (index.html). */
+body {
+  background-color:#070913; background-image: radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.16) 0%, transparent 45%), radial-gradient(circle at 80% 75%, rgba(168, 85, 247, 0.16) 0%, transparent 45%); background-attachment: fixed;
+}
+
+/* Softly falling snow: pure CSS, no images. Each episode page carries an
+   empty <div class="snow" aria-hidden="true"></div>; the flakes are the
+   box-shadows of that hook and its two layers, so the whole snowfall
+   lives in this one file. Each layer's shadow field is two copies of
+   the same pattern, one screen-height apart, and the fall animation
+   moves exactly one screen-height, so the snow loops seamlessly. */
+.snow {
+  position: fixed; top: 0; left: 0; width: 8px; height: 8px;
+  background: #fff; border-radius: 50%; pointer-events: none; z-index: 0;
+  box-shadow: 11vw 33vh rgba(255, 255, 255, 0.55), 11vw 133vh rgba(255, 255, 255, 0.55), 48vw 86vh rgba(255, 255, 255, 0.75), 48vw 186vh rgba(255, 255, 255, 0.75), 85vw 39vh rgba(255, 255, 255, 0.45), 85vw 139vh rgba(255, 255, 255, 0.45), 22vw 92vh rgba(255, 255, 255, 0.65), 22vw 192vh rgba(255, 255, 255, 0.65), 59vw 45vh rgba(255, 255, 255, 0.85), 59vw 145vh rgba(255, 255, 255, 0.85), 96vw 98vh rgba(255, 255, 255, 0.55), 96vw 198vh rgba(255, 255, 255, 0.55), 33vw 51vh rgba(255, 255, 255, 0.75), 33vw 151vh rgba(255, 255, 255, 0.75), 70vw 4vh rgba(255, 255, 255, 0.45), 70vw 104vh rgba(255, 255, 255, 0.45), 7vw 57vh rgba(255, 255, 255, 0.65), 7vw 157vh rgba(255, 255, 255, 0.65), 44vw 10vh rgba(255, 255, 255, 0.85), 44vw 110vh rgba(255, 255, 255, 0.85), 81vw 63vh rgba(255, 255, 255, 0.55), 81vw 163vh rgba(255, 255, 255, 0.55), 18vw 16vh rgba(255, 255, 255, 0.75), 18vw 116vh rgba(255, 255, 255, 0.75), 55vw 69vh rgba(255, 255, 255, 0.45), 55vw 169vh rgba(255, 255, 255, 0.45), 92vw 22vh rgba(255, 255, 255, 0.65), 92vw 122vh rgba(255, 255, 255, 0.65), 29vw 75vh rgba(255, 255, 255, 0.85), 29vw 175vh rgba(255, 255, 255, 0.85), 66vw 28vh rgba(255, 255, 255, 0.55), 66vw 128vh rgba(255, 255, 255, 0.55), 3vw 81vh rgba(255, 255, 255, 0.75), 3vw 181vh rgba(255, 255, 255, 0.75), 40vw 34vh rgba(255, 255, 255, 0.45), 40vw 134vh rgba(255, 255, 255, 0.45), 77vw 87vh rgba(255, 255, 255, 0.65), 77vw 187vh rgba(255, 255, 255, 0.65), 14vw 40vh rgba(255, 255, 255, 0.85), 14vw 140vh rgba(255, 255, 255, 0.85), 51vw 93vh rgba(255, 255, 255, 0.55), 51vw 193vh rgba(255, 255, 255, 0.55), 88vw 46vh rgba(255, 255, 255, 0.75), 88vw 146vh rgba(255, 255, 255, 0.75), 25vw 99vh rgba(255, 255, 255, 0.45), 25vw 199vh rgba(255, 255, 255, 0.45), 62vw 52vh rgba(255, 255, 255, 0.65), 62vw 152vh rgba(255, 255, 255, 0.65), 99vw 5vh rgba(255, 255, 255, 0.85), 99vw 105vh rgba(255, 255, 255, 0.85), 36vw 58vh rgba(255, 255, 255, 0.55), 36vw 158vh rgba(255, 255, 255, 0.55);
+  animation: snowfall 26s linear infinite;
+}
+.snow::before {
+  content: ""; position: absolute; top: 0; left: 0; width: 5px; height: 5px;
+  background: #fff; border-radius: 50%;
+  box-shadow: 47vw 41vh rgba(255, 255, 255, 0.65), 47vw 141vh rgba(255, 255, 255, 0.65), 84vw 94vh rgba(255, 255, 255, 0.85), 84vw 194vh rgba(255, 255, 255, 0.85), 21vw 47vh rgba(255, 255, 255, 0.55), 21vw 147vh rgba(255, 255, 255, 0.55), 58vw 0vh rgba(255, 255, 255, 0.75), 58vw 100vh rgba(255, 255, 255, 0.75), 95vw 53vh rgba(255, 255, 255, 0.45), 95vw 153vh rgba(255, 255, 255, 0.45), 32vw 6vh rgba(255, 255, 255, 0.65), 32vw 106vh rgba(255, 255, 255, 0.65), 69vw 59vh rgba(255, 255, 255, 0.85), 69vw 159vh rgba(255, 255, 255, 0.85), 6vw 12vh rgba(255, 255, 255, 0.55), 6vw 112vh rgba(255, 255, 255, 0.55), 43vw 65vh rgba(255, 255, 255, 0.75), 43vw 165vh rgba(255, 255, 255, 0.75), 80vw 18vh rgba(255, 255, 255, 0.45), 80vw 118vh rgba(255, 255, 255, 0.45), 17vw 71vh rgba(255, 255, 255, 0.65), 17vw 171vh rgba(255, 255, 255, 0.65), 54vw 24vh rgba(255, 255, 255, 0.85), 54vw 124vh rgba(255, 255, 255, 0.85), 91vw 77vh rgba(255, 255, 255, 0.55), 91vw 177vh rgba(255, 255, 255, 0.55), 28vw 30vh rgba(255, 255, 255, 0.75), 28vw 130vh rgba(255, 255, 255, 0.75), 65vw 83vh rgba(255, 255, 255, 0.45), 65vw 183vh rgba(255, 255, 255, 0.45), 2vw 36vh rgba(255, 255, 255, 0.65), 2vw 136vh rgba(255, 255, 255, 0.65), 39vw 89vh rgba(255, 255, 255, 0.85), 39vw 189vh rgba(255, 255, 255, 0.85), 76vw 42vh rgba(255, 255, 255, 0.55), 76vw 142vh rgba(255, 255, 255, 0.55), 13vw 95vh rgba(255, 255, 255, 0.75), 13vw 195vh rgba(255, 255, 255, 0.75), 50vw 48vh rgba(255, 255, 255, 0.45), 50vw 148vh rgba(255, 255, 255, 0.45);
+  animation: snowfall 18s linear infinite;
+}
+.snow::after {
+  content: ""; position: absolute; top: 0; left: 0; width: 3px; height: 3px;
+  background: #fff; border-radius: 50%;
+  box-shadow: 83vw 49vh rgba(255, 255, 255, 0.75), 83vw 149vh rgba(255, 255, 255, 0.75), 20vw 2vh rgba(255, 255, 255, 0.45), 20vw 102vh rgba(255, 255, 255, 0.45), 57vw 55vh rgba(255, 255, 255, 0.65), 57vw 155vh rgba(255, 255, 255, 0.65), 94vw 8vh rgba(255, 255, 255, 0.85), 94vw 108vh rgba(255, 255, 255, 0.85), 31vw 61vh rgba(255, 255, 255, 0.55), 31vw 161vh rgba(255, 255, 255, 0.55), 68vw 14vh rgba(255, 255, 255, 0.75), 68vw 114vh rgba(255, 255, 255, 0.75), 5vw 67vh rgba(255, 255, 255, 0.45), 5vw 167vh rgba(255, 255, 255, 0.45), 42vw 20vh rgba(255, 255, 255, 0.65), 42vw 120vh rgba(255, 255, 255, 0.65), 79vw 73vh rgba(255, 255, 255, 0.85), 79vw 173vh rgba(255, 255, 255, 0.85), 16vw 26vh rgba(255, 255, 255, 0.55), 16vw 126vh rgba(255, 255, 255, 0.55), 53vw 79vh rgba(255, 255, 255, 0.75), 53vw 179vh rgba(255, 255, 255, 0.75), 90vw 32vh rgba(255, 255, 255, 0.45), 90vw 132vh rgba(255, 255, 255, 0.45), 27vw 85vh rgba(255, 255, 255, 0.65), 27vw 185vh rgba(255, 255, 255, 0.65), 64vw 38vh rgba(255, 255, 255, 0.85), 64vw 138vh rgba(255, 255, 255, 0.85), 1vw 91vh rgba(255, 255, 255, 0.55), 1vw 191vh rgba(255, 255, 255, 0.55), 38vw 44vh rgba(255, 255, 255, 0.75), 38vw 144vh rgba(255, 255, 255, 0.75);
+  animation: snowfall 34s linear infinite;
+}
+@keyframes snowfall {
+  from { transform: translateY(-100vh); }
+  to { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow, .snow::before, .snow::after { animation: none; }
+}
