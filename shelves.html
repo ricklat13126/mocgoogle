@@ -46,6 +46,11 @@
   .shortgrid .copybtn { font-size:.82rem; padding:.22rem .8rem; margin-left:.4rem; }
 .vid{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid rgba(56,189,248,.45);box-shadow:0 0 24px rgba(56,189,248,.25);margin:18px 0 8px}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .ytfacade{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:#000;cursor:pointer;display:block}
+.vid .ytfacade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vid .ytfacade .ytplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:48px;border-radius:14px;background:rgba(255,0,0,.92);color:#fff;font-size:22px;line-height:48px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.55)}
+.vid .ytfacade:focus-visible{outline:3px solid #f5c518;outline-offset:-3px}
+
 .vid.short{aspect-ratio:9/16;max-width:360px;margin-left:auto;margin-right:auto}
 .vidbar{display:flex;gap:10px;margin:0 0 18px}
 .vidbar button{flex:1;padding:10px 12px;border-radius:10px;border:1px solid #d4a017;background:#1a2233;color:#f5c518;font-weight:700;font-size:15px;cursor:pointer}
@@ -287,7 +292,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/35Zv9qDSu4I?rel=0" title="October 23, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/35Zv9qDSu4I?rel=0&amp;autoplay=1" data-title="October 23, 2026, a Short by Rick Latimer" aria-label="Play October 23, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/35Zv9qDSu4I/hqdefault.jpg" alt="October 23, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=35Zv9qDSu4I">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=35Zv9qDSu4I">Copy Link</button></div>
         </div>
       </div>
@@ -298,7 +303,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/ZAFNMwRsL_8?rel=0" title="October 15, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/ZAFNMwRsL_8?rel=0&amp;autoplay=1" data-title="October 15, 2026, a Short by Rick Latimer" aria-label="Play October 15, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/ZAFNMwRsL_8/hqdefault.jpg" alt="October 15, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=ZAFNMwRsL_8">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=ZAFNMwRsL_8">Copy Link</button></div>
         </div>
       </div>
@@ -309,7 +314,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/FG9Es7Ve7R8?rel=0" title="October 15, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/FG9Es7Ve7R8?rel=0&amp;autoplay=1" data-title="October 15, 2026, a Short by Rick Latimer" aria-label="Play October 15, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/FG9Es7Ve7R8/hqdefault.jpg" alt="October 15, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=FG9Es7Ve7R8">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=FG9Es7Ve7R8">Copy Link</button></div>
         </div>
       </div>
@@ -320,7 +325,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/LlQgIrQqK_M?rel=0" title="October 15, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/LlQgIrQqK_M?rel=0&amp;autoplay=1" data-title="October 15, 2026, a Short by Rick Latimer" aria-label="Play October 15, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/LlQgIrQqK_M/hqdefault.jpg" alt="October 15, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=LlQgIrQqK_M">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=LlQgIrQqK_M">Copy Link</button></div>
         </div>
       </div>
@@ -331,7 +336,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/Wul4k6Y4FJk?rel=0" title="October 14, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/Wul4k6Y4FJk?rel=0&amp;autoplay=1" data-title="October 14, 2026, a Short by Rick Latimer" aria-label="Play October 14, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/Wul4k6Y4FJk/hqdefault.jpg" alt="October 14, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=Wul4k6Y4FJk">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=Wul4k6Y4FJk">Copy Link</button></div>
         </div>
       </div>
@@ -342,7 +347,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/UcikVUivMKE?rel=0" title="October 14, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/UcikVUivMKE?rel=0&amp;autoplay=1" data-title="October 14, 2026, a Short by Rick Latimer" aria-label="Play October 14, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/UcikVUivMKE/hqdefault.jpg" alt="October 14, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=UcikVUivMKE">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=UcikVUivMKE">Copy Link</button></div>
         </div>
       </div>
@@ -353,7 +358,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/Bnj_-cqDqwI?rel=0" title="October 14, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/Bnj_-cqDqwI?rel=0&amp;autoplay=1" data-title="October 14, 2026, a Short by Rick Latimer" aria-label="Play October 14, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/Bnj_-cqDqwI/hqdefault.jpg" alt="October 14, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=Bnj_-cqDqwI">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=Bnj_-cqDqwI">Copy Link</button></div>
         </div>
       </div>
@@ -364,7 +369,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/Ra587fXF2_s?rel=0" title="October 14, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/Ra587fXF2_s?rel=0&amp;autoplay=1" data-title="October 14, 2026, a Short by Rick Latimer" aria-label="Play October 14, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/Ra587fXF2_s/hqdefault.jpg" alt="October 14, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=Ra587fXF2_s">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=Ra587fXF2_s">Copy Link</button></div>
         </div>
       </div>
@@ -375,7 +380,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/w_inqo0HvNU?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/w_inqo0HvNU?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/w_inqo0HvNU/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=w_inqo0HvNU">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=w_inqo0HvNU">Copy Link</button></div>
         </div>
       </div>
@@ -386,7 +391,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/_W7Otdzb3EM?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/_W7Otdzb3EM?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/_W7Otdzb3EM/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=_W7Otdzb3EM">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=_W7Otdzb3EM">Copy Link</button></div>
         </div>
       </div>
@@ -397,7 +402,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/hJLmt1_G1lw?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/hJLmt1_G1lw?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/hJLmt1_G1lw/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=hJLmt1_G1lw">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=hJLmt1_G1lw">Copy Link</button></div>
         </div>
       </div>
@@ -408,7 +413,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/uctriqC3NwA?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/uctriqC3NwA?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/uctriqC3NwA/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=uctriqC3NwA">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=uctriqC3NwA">Copy Link</button></div>
         </div>
       </div>
@@ -419,7 +424,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/pleBdy-VaDc?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/pleBdy-VaDc?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/pleBdy-VaDc/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=pleBdy-VaDc">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=pleBdy-VaDc">Copy Link</button></div>
         </div>
       </div>
@@ -430,7 +435,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/HFoVNlLDLnI?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/HFoVNlLDLnI?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/HFoVNlLDLnI/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=HFoVNlLDLnI">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=HFoVNlLDLnI">Copy Link</button></div>
         </div>
       </div>
@@ -441,7 +446,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/dBiJ8TI9rpU?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/dBiJ8TI9rpU?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/dBiJ8TI9rpU/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=dBiJ8TI9rpU">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=dBiJ8TI9rpU">Copy Link</button></div>
         </div>
       </div>
@@ -452,7 +457,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/sbuucwpheI0?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/sbuucwpheI0?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/sbuucwpheI0/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=sbuucwpheI0">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=sbuucwpheI0">Copy Link</button></div>
         </div>
       </div>
@@ -463,7 +468,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/shh0QLLZd40?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/shh0QLLZd40?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/shh0QLLZd40/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=shh0QLLZd40">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=shh0QLLZd40">Copy Link</button></div>
         </div>
       </div>
@@ -474,7 +479,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/YF0b-PQl82w?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/YF0b-PQl82w?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/YF0b-PQl82w/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=YF0b-PQl82w">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=YF0b-PQl82w">Copy Link</button></div>
         </div>
       </div>
@@ -485,7 +490,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/Xgu9fq65s50?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/Xgu9fq65s50?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/Xgu9fq65s50/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=Xgu9fq65s50">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=Xgu9fq65s50">Copy Link</button></div>
         </div>
       </div>
@@ -496,7 +501,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/B-CFjUoLdHA?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/B-CFjUoLdHA?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/B-CFjUoLdHA/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=B-CFjUoLdHA">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=B-CFjUoLdHA">Copy Link</button></div>
         </div>
       </div>
@@ -507,7 +512,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/3aEkbmgShxI?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/3aEkbmgShxI?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/3aEkbmgShxI/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=3aEkbmgShxI">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=3aEkbmgShxI">Copy Link</button></div>
         </div>
       </div>
@@ -518,7 +523,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/AjLcrNEjTdQ?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/AjLcrNEjTdQ?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/AjLcrNEjTdQ/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=AjLcrNEjTdQ">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=AjLcrNEjTdQ">Copy Link</button></div>
         </div>
       </div>
@@ -529,7 +534,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/RjHa5Pw-doE?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/RjHa5Pw-doE?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/RjHa5Pw-doE/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=RjHa5Pw-doE">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=RjHa5Pw-doE">Copy Link</button></div>
         </div>
       </div>
@@ -540,7 +545,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/6i_IvcTuvHo?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/6i_IvcTuvHo?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/6i_IvcTuvHo/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=6i_IvcTuvHo">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=6i_IvcTuvHo">Copy Link</button></div>
         </div>
       </div>
@@ -551,7 +556,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/833S5wTAc_I?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/833S5wTAc_I?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/833S5wTAc_I/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=833S5wTAc_I">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=833S5wTAc_I">Copy Link</button></div>
         </div>
       </div>
@@ -562,7 +567,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/TaW7u8ttn4Q?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/TaW7u8ttn4Q?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/TaW7u8ttn4Q/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=TaW7u8ttn4Q">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=TaW7u8ttn4Q">Copy Link</button></div>
         </div>
       </div>
@@ -573,7 +578,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/Pe-zA9XPPLU?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/Pe-zA9XPPLU?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/Pe-zA9XPPLU/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=Pe-zA9XPPLU">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=Pe-zA9XPPLU">Copy Link</button></div>
         </div>
       </div>
@@ -584,7 +589,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/A8tWGNCYfcY?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/A8tWGNCYfcY?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/A8tWGNCYfcY/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=A8tWGNCYfcY">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=A8tWGNCYfcY">Copy Link</button></div>
         </div>
       </div>
@@ -595,7 +600,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/vk9NE6TMmps?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/vk9NE6TMmps?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/vk9NE6TMmps/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=vk9NE6TMmps">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=vk9NE6TMmps">Copy Link</button></div>
         </div>
       </div>
@@ -606,7 +611,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/xupfO1kG1Xk?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/xupfO1kG1Xk?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/xupfO1kG1Xk/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=xupfO1kG1Xk">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=xupfO1kG1Xk">Copy Link</button></div>
         </div>
       </div>
@@ -617,7 +622,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/NQQUGvnNFiY?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/NQQUGvnNFiY?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/NQQUGvnNFiY/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=NQQUGvnNFiY">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=NQQUGvnNFiY">Copy Link</button></div>
         </div>
       </div>
@@ -628,7 +633,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/Ob29LbeQ26s?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/Ob29LbeQ26s?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/Ob29LbeQ26s/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=Ob29LbeQ26s">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=Ob29LbeQ26s">Copy Link</button></div>
         </div>
       </div>
@@ -639,7 +644,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/FN67dXLbWaE?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/FN67dXLbWaE?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/FN67dXLbWaE/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=FN67dXLbWaE">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=FN67dXLbWaE">Copy Link</button></div>
         </div>
       </div>
@@ -650,7 +655,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/YZAO4jcmXmY?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/YZAO4jcmXmY?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/YZAO4jcmXmY/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=YZAO4jcmXmY">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=YZAO4jcmXmY">Copy Link</button></div>
         </div>
       </div>
@@ -661,7 +666,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/qz5nFRwnmhA?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/qz5nFRwnmhA?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/qz5nFRwnmhA/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=qz5nFRwnmhA">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=qz5nFRwnmhA">Copy Link</button></div>
         </div>
       </div>
@@ -672,7 +677,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/hkt1E3Uommw?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/hkt1E3Uommw?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/hkt1E3Uommw/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=hkt1E3Uommw">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=hkt1E3Uommw">Copy Link</button></div>
         </div>
       </div>
@@ -683,7 +688,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/25IGoYQ0OS8?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/25IGoYQ0OS8?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/25IGoYQ0OS8/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=25IGoYQ0OS8">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=25IGoYQ0OS8">Copy Link</button></div>
         </div>
       </div>
@@ -694,7 +699,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/KdyNDAEUKAk?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/KdyNDAEUKAk?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/KdyNDAEUKAk/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=KdyNDAEUKAk">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=KdyNDAEUKAk">Copy Link</button></div>
         </div>
       </div>
@@ -705,7 +710,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/DaFMMSMv2Mg?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/DaFMMSMv2Mg?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/DaFMMSMv2Mg/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=DaFMMSMv2Mg">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=DaFMMSMv2Mg">Copy Link</button></div>
         </div>
       </div>
@@ -716,7 +721,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/NAZK_A_--Cs?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/NAZK_A_--Cs?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/NAZK_A_--Cs/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=NAZK_A_--Cs">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=NAZK_A_--Cs">Copy Link</button></div>
         </div>
       </div>
@@ -727,7 +732,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/vT1ftOOAi2c?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/vT1ftOOAi2c?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/vT1ftOOAi2c/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=vT1ftOOAi2c">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=vT1ftOOAi2c">Copy Link</button></div>
         </div>
       </div>
@@ -738,7 +743,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/1P4WXKLCazo?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/1P4WXKLCazo?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/1P4WXKLCazo/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=1P4WXKLCazo">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=1P4WXKLCazo">Copy Link</button></div>
         </div>
       </div>
@@ -749,7 +754,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/f2L43iLh1e0?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/f2L43iLh1e0?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/f2L43iLh1e0/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=f2L43iLh1e0">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=f2L43iLh1e0">Copy Link</button></div>
         </div>
       </div>
@@ -760,7 +765,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/KMWJ4lrhmRE?rel=0" title="October 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/KMWJ4lrhmRE?rel=0&amp;autoplay=1" data-title="October 12, 2026, a Short by Rick Latimer" aria-label="Play October 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/KMWJ4lrhmRE/hqdefault.jpg" alt="October 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=KMWJ4lrhmRE">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=KMWJ4lrhmRE">Copy Link</button></div>
         </div>
       </div>
@@ -771,7 +776,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/85D5kM6gHoA?rel=0" title="October 10, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/85D5kM6gHoA?rel=0&amp;autoplay=1" data-title="October 10, 2026, a Short by Rick Latimer" aria-label="Play October 10, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/85D5kM6gHoA/hqdefault.jpg" alt="October 10, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=85D5kM6gHoA">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=85D5kM6gHoA">Copy Link</button></div>
         </div>
       </div>
@@ -782,7 +787,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/GLluvPVmRWA?rel=0" title="October 2, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/GLluvPVmRWA?rel=0&amp;autoplay=1" data-title="October 2, 2026, a Short by Rick Latimer" aria-label="Play October 2, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/GLluvPVmRWA/hqdefault.jpg" alt="October 2, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=GLluvPVmRWA">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=GLluvPVmRWA">Copy Link</button></div>
         </div>
       </div>
@@ -793,7 +798,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/OlMF_FGnkpI?rel=0" title="September 29, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/OlMF_FGnkpI?rel=0&amp;autoplay=1" data-title="September 29, 2026, a Short by Rick Latimer" aria-label="Play September 29, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/OlMF_FGnkpI/hqdefault.jpg" alt="September 29, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=OlMF_FGnkpI">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=OlMF_FGnkpI">Copy Link</button></div>
         </div>
       </div>
@@ -804,7 +809,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/a5iI__aMjk0?rel=0" title="September 19, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/a5iI__aMjk0?rel=0&amp;autoplay=1" data-title="September 19, 2026, a Short by Rick Latimer" aria-label="Play September 19, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/a5iI__aMjk0/hqdefault.jpg" alt="September 19, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=a5iI__aMjk0">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=a5iI__aMjk0">Copy Link</button></div>
         </div>
       </div>
@@ -815,7 +820,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/EDEvtlQdibA?rel=0" title="September 18, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/EDEvtlQdibA?rel=0&amp;autoplay=1" data-title="September 18, 2026, a Short by Rick Latimer" aria-label="Play September 18, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/EDEvtlQdibA/hqdefault.jpg" alt="September 18, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=EDEvtlQdibA">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=EDEvtlQdibA">Copy Link</button></div>
         </div>
       </div>
@@ -826,7 +831,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/6jUygUt-sC8?rel=0" title="September 18, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/6jUygUt-sC8?rel=0&amp;autoplay=1" data-title="September 18, 2026, a Short by Rick Latimer" aria-label="Play September 18, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/6jUygUt-sC8/hqdefault.jpg" alt="September 18, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=6jUygUt-sC8">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=6jUygUt-sC8">Copy Link</button></div>
         </div>
       </div>
@@ -837,7 +842,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/w0nCkkuPS1A?rel=0" title="August 21, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/w0nCkkuPS1A?rel=0&amp;autoplay=1" data-title="August 21, 2026, a Short by Rick Latimer" aria-label="Play August 21, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/w0nCkkuPS1A/hqdefault.jpg" alt="August 21, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=w0nCkkuPS1A">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=w0nCkkuPS1A">Copy Link</button></div>
         </div>
       </div>
@@ -848,7 +853,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/r54fPmAYh1o?rel=0" title="August 21, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/r54fPmAYh1o?rel=0&amp;autoplay=1" data-title="August 21, 2026, a Short by Rick Latimer" aria-label="Play August 21, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/r54fPmAYh1o/hqdefault.jpg" alt="August 21, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=r54fPmAYh1o">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=r54fPmAYh1o">Copy Link</button></div>
         </div>
       </div>
@@ -859,7 +864,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/--2qrTkQjOs?rel=0" title="August 21, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/--2qrTkQjOs?rel=0&amp;autoplay=1" data-title="August 21, 2026, a Short by Rick Latimer" aria-label="Play August 21, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/--2qrTkQjOs/hqdefault.jpg" alt="August 21, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=--2qrTkQjOs">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=--2qrTkQjOs">Copy Link</button></div>
         </div>
       </div>
@@ -870,7 +875,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/ZrYr43Oag4o?rel=0" title="April 21, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/ZrYr43Oag4o?rel=0&amp;autoplay=1" data-title="April 21, 2026, a Short by Rick Latimer" aria-label="Play April 21, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/ZrYr43Oag4o/hqdefault.jpg" alt="April 21, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=ZrYr43Oag4o">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=ZrYr43Oag4o">Copy Link</button></div>
         </div>
       </div>
@@ -881,7 +886,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/9svE2JgFJSI?rel=0" title="April 21, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/9svE2JgFJSI?rel=0&amp;autoplay=1" data-title="April 21, 2026, a Short by Rick Latimer" aria-label="Play April 21, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/9svE2JgFJSI/hqdefault.jpg" alt="April 21, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=9svE2JgFJSI">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=9svE2JgFJSI">Copy Link</button></div>
         </div>
       </div>
@@ -892,7 +897,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/QpUcrP5Znys?rel=0" title="April 21, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/QpUcrP5Znys?rel=0&amp;autoplay=1" data-title="April 21, 2026, a Short by Rick Latimer" aria-label="Play April 21, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/QpUcrP5Znys/hqdefault.jpg" alt="April 21, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=QpUcrP5Znys">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=QpUcrP5Znys">Copy Link</button></div>
         </div>
       </div>
@@ -903,7 +908,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/ffUs9Hp_ijA?rel=0" title="April 21, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/ffUs9Hp_ijA?rel=0&amp;autoplay=1" data-title="April 21, 2026, a Short by Rick Latimer" aria-label="Play April 21, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/ffUs9Hp_ijA/hqdefault.jpg" alt="April 21, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=ffUs9Hp_ijA">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=ffUs9Hp_ijA">Copy Link</button></div>
         </div>
       </div>
@@ -914,7 +919,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/fiRyA7x3Qig?rel=0" title="April 21, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/fiRyA7x3Qig?rel=0&amp;autoplay=1" data-title="April 21, 2026, a Short by Rick Latimer" aria-label="Play April 21, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/fiRyA7x3Qig/hqdefault.jpg" alt="April 21, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=fiRyA7x3Qig">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=fiRyA7x3Qig">Copy Link</button></div>
         </div>
       </div>
@@ -925,7 +930,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/3Ls5S3keRV0?rel=0" title="April 21, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/3Ls5S3keRV0?rel=0&amp;autoplay=1" data-title="April 21, 2026, a Short by Rick Latimer" aria-label="Play April 21, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/3Ls5S3keRV0/hqdefault.jpg" alt="April 21, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=3Ls5S3keRV0">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=3Ls5S3keRV0">Copy Link</button></div>
         </div>
       </div>
@@ -936,7 +941,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/p3Sx3UJvvGI?rel=0" title="April 20, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/p3Sx3UJvvGI?rel=0&amp;autoplay=1" data-title="April 20, 2026, a Short by Rick Latimer" aria-label="Play April 20, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/p3Sx3UJvvGI/hqdefault.jpg" alt="April 20, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=p3Sx3UJvvGI">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=p3Sx3UJvvGI">Copy Link</button></div>
         </div>
       </div>
@@ -947,7 +952,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/sxlKHvOm1-U?rel=0" title="April 20, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/sxlKHvOm1-U?rel=0&amp;autoplay=1" data-title="April 20, 2026, a Short by Rick Latimer" aria-label="Play April 20, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/sxlKHvOm1-U/hqdefault.jpg" alt="April 20, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=sxlKHvOm1-U">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=sxlKHvOm1-U">Copy Link</button></div>
         </div>
       </div>
@@ -958,7 +963,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/_wS5WxQaOeU?rel=0" title="April 19, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/_wS5WxQaOeU?rel=0&amp;autoplay=1" data-title="April 19, 2026, a Short by Rick Latimer" aria-label="Play April 19, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/_wS5WxQaOeU/hqdefault.jpg" alt="April 19, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=_wS5WxQaOeU">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=_wS5WxQaOeU">Copy Link</button></div>
         </div>
       </div>
@@ -969,7 +974,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/ZRMJxaMbnu8?rel=0" title="April 19, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/ZRMJxaMbnu8?rel=0&amp;autoplay=1" data-title="April 19, 2026, a Short by Rick Latimer" aria-label="Play April 19, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/ZRMJxaMbnu8/hqdefault.jpg" alt="April 19, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=ZRMJxaMbnu8">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=ZRMJxaMbnu8">Copy Link</button></div>
         </div>
       </div>
@@ -980,7 +985,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/-URemWIGAHI?rel=0" title="April 18, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/-URemWIGAHI?rel=0&amp;autoplay=1" data-title="April 18, 2026, a Short by Rick Latimer" aria-label="Play April 18, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/-URemWIGAHI/hqdefault.jpg" alt="April 18, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=-URemWIGAHI">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=-URemWIGAHI">Copy Link</button></div>
         </div>
       </div>
@@ -991,7 +996,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/ltbaZQ42ErA?rel=0" title="April 17, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/ltbaZQ42ErA?rel=0&amp;autoplay=1" data-title="April 17, 2026, a Short by Rick Latimer" aria-label="Play April 17, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/ltbaZQ42ErA/hqdefault.jpg" alt="April 17, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=ltbaZQ42ErA">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=ltbaZQ42ErA">Copy Link</button></div>
         </div>
       </div>
@@ -1002,7 +1007,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/JnASOWZtDi4?rel=0" title="April 17, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/JnASOWZtDi4?rel=0&amp;autoplay=1" data-title="April 17, 2026, a Short by Rick Latimer" aria-label="Play April 17, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/JnASOWZtDi4/hqdefault.jpg" alt="April 17, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=JnASOWZtDi4">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=JnASOWZtDi4">Copy Link</button></div>
         </div>
       </div>
@@ -1013,7 +1018,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/I8sDqTlKaDU?rel=0" title="April 17, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/I8sDqTlKaDU?rel=0&amp;autoplay=1" data-title="April 17, 2026, a Short by Rick Latimer" aria-label="Play April 17, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/I8sDqTlKaDU/hqdefault.jpg" alt="April 17, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=I8sDqTlKaDU">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=I8sDqTlKaDU">Copy Link</button></div>
         </div>
       </div>
@@ -1024,7 +1029,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/RPZvlapw7JA?rel=0" title="April 17, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/RPZvlapw7JA?rel=0&amp;autoplay=1" data-title="April 17, 2026, a Short by Rick Latimer" aria-label="Play April 17, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/RPZvlapw7JA/hqdefault.jpg" alt="April 17, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=RPZvlapw7JA">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=RPZvlapw7JA">Copy Link</button></div>
         </div>
       </div>
@@ -1035,7 +1040,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/T1AoraIukqM?rel=0" title="trick your mind, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/T1AoraIukqM?rel=0&amp;autoplay=1" data-title="trick your mind, a Short by Rick Latimer" aria-label="Play trick your mind, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/T1AoraIukqM/hqdefault.jpg" alt="trick your mind, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=T1AoraIukqM">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=T1AoraIukqM">Copy Link</button></div>
         </div>
       </div>
@@ -1046,7 +1051,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/5rtc6OWYM3k?rel=0" title="April 17, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/5rtc6OWYM3k?rel=0&amp;autoplay=1" data-title="April 17, 2026, a Short by Rick Latimer" aria-label="Play April 17, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/5rtc6OWYM3k/hqdefault.jpg" alt="April 17, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=5rtc6OWYM3k">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=5rtc6OWYM3k">Copy Link</button></div>
         </div>
       </div>
@@ -1057,7 +1062,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/Zn7tFY9E0_Y?rel=0" title="from 2d to 3d, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/Zn7tFY9E0_Y?rel=0&amp;autoplay=1" data-title="from 2d to 3d, a Short by Rick Latimer" aria-label="Play from 2d to 3d, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/Zn7tFY9E0_Y/hqdefault.jpg" alt="from 2d to 3d, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=Zn7tFY9E0_Y">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=Zn7tFY9E0_Y">Copy Link</button></div>
         </div>
       </div>
@@ -1068,7 +1073,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/GU7ep-bBUjo?rel=0" title="April 15, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/GU7ep-bBUjo?rel=0&amp;autoplay=1" data-title="April 15, 2026, a Short by Rick Latimer" aria-label="Play April 15, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/GU7ep-bBUjo/hqdefault.jpg" alt="April 15, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=GU7ep-bBUjo">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=GU7ep-bBUjo">Copy Link</button></div>
         </div>
       </div>
@@ -1079,7 +1084,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/Hp472lkujBU?rel=0" title="April 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/Hp472lkujBU?rel=0&amp;autoplay=1" data-title="April 12, 2026, a Short by Rick Latimer" aria-label="Play April 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/Hp472lkujBU/hqdefault.jpg" alt="April 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=Hp472lkujBU">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=Hp472lkujBU">Copy Link</button></div>
         </div>
       </div>
@@ -1090,7 +1095,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/iPQIcTSR5Aw?rel=0" title="April 12, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/iPQIcTSR5Aw?rel=0&amp;autoplay=1" data-title="April 12, 2026, a Short by Rick Latimer" aria-label="Play April 12, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/iPQIcTSR5Aw/hqdefault.jpg" alt="April 12, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=iPQIcTSR5Aw">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=iPQIcTSR5Aw">Copy Link</button></div>
         </div>
       </div>
@@ -1101,7 +1106,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/NFi3-Xednbs?rel=0" title="March 13, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/NFi3-Xednbs?rel=0&amp;autoplay=1" data-title="March 13, 2026, a Short by Rick Latimer" aria-label="Play March 13, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/NFi3-Xednbs/hqdefault.jpg" alt="March 13, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=NFi3-Xednbs">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=NFi3-Xednbs">Copy Link</button></div>
         </div>
       </div>
@@ -1112,7 +1117,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/dBSt46BlXk4?rel=0" title="March 11, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/dBSt46BlXk4?rel=0&amp;autoplay=1" data-title="March 11, 2026, a Short by Rick Latimer" aria-label="Play March 11, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/dBSt46BlXk4/hqdefault.jpg" alt="March 11, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=dBSt46BlXk4">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=dBSt46BlXk4">Copy Link</button></div>
         </div>
       </div>
@@ -1123,7 +1128,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/SwAJ4BWqjpg?rel=0" title="March 11, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/SwAJ4BWqjpg?rel=0&amp;autoplay=1" data-title="March 11, 2026, a Short by Rick Latimer" aria-label="Play March 11, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/SwAJ4BWqjpg/hqdefault.jpg" alt="March 11, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=SwAJ4BWqjpg">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=SwAJ4BWqjpg">Copy Link</button></div>
         </div>
       </div>
@@ -1134,7 +1139,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/FD0t7nRLreM?rel=0" title="March 11, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/FD0t7nRLreM?rel=0&amp;autoplay=1" data-title="March 11, 2026, a Short by Rick Latimer" aria-label="Play March 11, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/FD0t7nRLreM/hqdefault.jpg" alt="March 11, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=FD0t7nRLreM">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=FD0t7nRLreM">Copy Link</button></div>
         </div>
       </div>
@@ -1145,7 +1150,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/mUrBb3A7xLo?rel=0" title="March 11, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/mUrBb3A7xLo?rel=0&amp;autoplay=1" data-title="March 11, 2026, a Short by Rick Latimer" aria-label="Play March 11, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/mUrBb3A7xLo/hqdefault.jpg" alt="March 11, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=mUrBb3A7xLo">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=mUrBb3A7xLo">Copy Link</button></div>
         </div>
       </div>
@@ -1156,7 +1161,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/LzpAu5u07KM?rel=0" title="March 11, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/LzpAu5u07KM?rel=0&amp;autoplay=1" data-title="March 11, 2026, a Short by Rick Latimer" aria-label="Play March 11, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/LzpAu5u07KM/hqdefault.jpg" alt="March 11, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=LzpAu5u07KM">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=LzpAu5u07KM">Copy Link</button></div>
         </div>
       </div>
@@ -1167,7 +1172,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/FPAuTPgGa0U?rel=0" title="March 11, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/FPAuTPgGa0U?rel=0&amp;autoplay=1" data-title="March 11, 2026, a Short by Rick Latimer" aria-label="Play March 11, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/FPAuTPgGa0U/hqdefault.jpg" alt="March 11, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=FPAuTPgGa0U">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=FPAuTPgGa0U">Copy Link</button></div>
         </div>
       </div>
@@ -1178,7 +1183,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/UQHisjRtDKI?rel=0" title="our universe in a fabric of the kingverse, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/UQHisjRtDKI?rel=0&amp;autoplay=1" data-title="our universe in a fabric of the kingverse, a Short by Rick Latimer" aria-label="Play our universe in a fabric of the kingverse, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/UQHisjRtDKI/hqdefault.jpg" alt="our universe in a fabric of the kingverse, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=UQHisjRtDKI">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=UQHisjRtDKI">Copy Link</button></div>
         </div>
       </div>
@@ -1189,7 +1194,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/RYBasfobyuM?rel=0" title="March 11, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/RYBasfobyuM?rel=0&amp;autoplay=1" data-title="March 11, 2026, a Short by Rick Latimer" aria-label="Play March 11, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/RYBasfobyuM/hqdefault.jpg" alt="March 11, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=RYBasfobyuM">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=RYBasfobyuM">Copy Link</button></div>
         </div>
       </div>
@@ -1200,7 +1205,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/ju6aIMi5lP0?rel=0" title="March 11, 2026, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/ju6aIMi5lP0?rel=0&amp;autoplay=1" data-title="March 11, 2026, a Short by Rick Latimer" aria-label="Play March 11, 2026, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/ju6aIMi5lP0/hqdefault.jpg" alt="March 11, 2026, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=ju6aIMi5lP0">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=ju6aIMi5lP0">Copy Link</button></div>
         </div>
       </div>
@@ -1211,7 +1216,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/WDhQMCRjz5U?rel=0" title="December 5, 2025, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/WDhQMCRjz5U?rel=0&amp;autoplay=1" data-title="December 5, 2025, a Short by Rick Latimer" aria-label="Play December 5, 2025, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/WDhQMCRjz5U/hqdefault.jpg" alt="December 5, 2025, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=WDhQMCRjz5U">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=WDhQMCRjz5U">Copy Link</button></div>
         </div>
       </div>
@@ -1222,7 +1227,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/nZ6ML9Q1pxg?rel=0" title="December 5, 2025, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/nZ6ML9Q1pxg?rel=0&amp;autoplay=1" data-title="December 5, 2025, a Short by Rick Latimer" aria-label="Play December 5, 2025, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/nZ6ML9Q1pxg/hqdefault.jpg" alt="December 5, 2025, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=nZ6ML9Q1pxg">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=nZ6ML9Q1pxg">Copy Link</button></div>
         </div>
       </div>
@@ -1233,7 +1238,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/7s4Ehfh0g0E?rel=0" title="December 5, 2025, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/7s4Ehfh0g0E?rel=0&amp;autoplay=1" data-title="December 5, 2025, a Short by Rick Latimer" aria-label="Play December 5, 2025, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/7s4Ehfh0g0E/hqdefault.jpg" alt="December 5, 2025, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=7s4Ehfh0g0E">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=7s4Ehfh0g0E">Copy Link</button></div>
         </div>
       </div>
@@ -1244,7 +1249,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/AajcmlY1AmE?rel=0" title="December 5, 2025, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/AajcmlY1AmE?rel=0&amp;autoplay=1" data-title="December 5, 2025, a Short by Rick Latimer" aria-label="Play December 5, 2025, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/AajcmlY1AmE/hqdefault.jpg" alt="December 5, 2025, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=AajcmlY1AmE">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=AajcmlY1AmE">Copy Link</button></div>
         </div>
       </div>
@@ -1255,7 +1260,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/yB5uLrqhaw4?rel=0" title="November 9, 2025, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/yB5uLrqhaw4?rel=0&amp;autoplay=1" data-title="November 9, 2025, a Short by Rick Latimer" aria-label="Play November 9, 2025, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/yB5uLrqhaw4/hqdefault.jpg" alt="November 9, 2025, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=yB5uLrqhaw4">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=yB5uLrqhaw4">Copy Link</button></div>
         </div>
       </div>
@@ -1266,7 +1271,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/ITTHIXVtz50?rel=0" title="November 7, 2025, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/ITTHIXVtz50?rel=0&amp;autoplay=1" data-title="November 7, 2025, a Short by Rick Latimer" aria-label="Play November 7, 2025, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/ITTHIXVtz50/hqdefault.jpg" alt="November 7, 2025, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=ITTHIXVtz50">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=ITTHIXVtz50">Copy Link</button></div>
         </div>
       </div>
@@ -1277,7 +1282,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/6wzhfGWWbEw?rel=0" title="November 7, 2025, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/6wzhfGWWbEw?rel=0&amp;autoplay=1" data-title="November 7, 2025, a Short by Rick Latimer" aria-label="Play November 7, 2025, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/6wzhfGWWbEw/hqdefault.jpg" alt="November 7, 2025, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=6wzhfGWWbEw">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=6wzhfGWWbEw">Copy Link</button></div>
         </div>
       </div>
@@ -1288,7 +1293,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/lKHUUOuGmQc?rel=0" title="November 7, 2025, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/lKHUUOuGmQc?rel=0&amp;autoplay=1" data-title="November 7, 2025, a Short by Rick Latimer" aria-label="Play November 7, 2025, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/lKHUUOuGmQc/hqdefault.jpg" alt="November 7, 2025, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=lKHUUOuGmQc">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=lKHUUOuGmQc">Copy Link</button></div>
         </div>
       </div>
@@ -1299,7 +1304,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/F7QnogC4SNo?rel=0" title="November 7, 2025, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/F7QnogC4SNo?rel=0&amp;autoplay=1" data-title="November 7, 2025, a Short by Rick Latimer" aria-label="Play November 7, 2025, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/F7QnogC4SNo/hqdefault.jpg" alt="November 7, 2025, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=F7QnogC4SNo">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=F7QnogC4SNo">Copy Link</button></div>
         </div>
       </div>
@@ -1310,7 +1315,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/oAo4WujcAsE?rel=0" title="November 7, 2025, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/oAo4WujcAsE?rel=0&amp;autoplay=1" data-title="November 7, 2025, a Short by Rick Latimer" aria-label="Play November 7, 2025, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/oAo4WujcAsE/hqdefault.jpg" alt="November 7, 2025, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=oAo4WujcAsE">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=oAo4WujcAsE">Copy Link</button></div>
         </div>
       </div>
@@ -1321,7 +1326,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/tSyFHamtcCE?rel=0" title="November 7, 2025, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/tSyFHamtcCE?rel=0&amp;autoplay=1" data-title="November 7, 2025, a Short by Rick Latimer" aria-label="Play November 7, 2025, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/tSyFHamtcCE/hqdefault.jpg" alt="November 7, 2025, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=tSyFHamtcCE">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=tSyFHamtcCE">Copy Link</button></div>
         </div>
       </div>
@@ -1332,7 +1337,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/7ykDuF5kxgo?rel=0" title="November 7, 2025, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/7ykDuF5kxgo?rel=0&amp;autoplay=1" data-title="November 7, 2025, a Short by Rick Latimer" aria-label="Play November 7, 2025, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/7ykDuF5kxgo/hqdefault.jpg" alt="November 7, 2025, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=7ykDuF5kxgo">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=7ykDuF5kxgo">Copy Link</button></div>
         </div>
       </div>
@@ -1343,7 +1348,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/b3rZIw37XOA?rel=0" title="November 7, 2025, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/b3rZIw37XOA?rel=0&amp;autoplay=1" data-title="November 7, 2025, a Short by Rick Latimer" aria-label="Play November 7, 2025, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/b3rZIw37XOA/hqdefault.jpg" alt="November 7, 2025, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=b3rZIw37XOA">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=b3rZIw37XOA">Copy Link</button></div>
         </div>
       </div>
@@ -1354,7 +1359,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/Cm4iCwWoVLQ?rel=0" title="November 7, 2025, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/Cm4iCwWoVLQ?rel=0&amp;autoplay=1" data-title="November 7, 2025, a Short by Rick Latimer" aria-label="Play November 7, 2025, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/Cm4iCwWoVLQ/hqdefault.jpg" alt="November 7, 2025, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=Cm4iCwWoVLQ">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=Cm4iCwWoVLQ">Copy Link</button></div>
         </div>
       </div>
@@ -1365,7 +1370,7 @@
     <figure>
       <div class="frametall">
         <div class="vid short">
-          <iframe src="https://www.youtube-nocookie.com/embed/vfxN5WPXcC4?rel=0" title="November 7, 2025, a Short by Rick Latimer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/vfxN5WPXcC4?rel=0&amp;autoplay=1" data-title="November 7, 2025, a Short by Rick Latimer" aria-label="Play November 7, 2025, a Short by Rick Latimer"><img src="https://i.ytimg.com/vi/vfxN5WPXcC4/hqdefault.jpg" alt="November 7, 2025, a Short by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
           <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=vfxN5WPXcC4">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=vfxN5WPXcC4">Copy Link</button></div>
         </div>
       </div>
@@ -1533,6 +1538,11 @@ document.querySelectorAll('.vidbar button').forEach(function(b){b.addEventListen
     setTimeout(() => lock = false, 450);
   });
 })();
+</script>
+
+<script>
+// Tap-to-load: each picture swaps in its player only when tapped.
+document.querySelectorAll('.ytfacade').forEach(function(f){f.addEventListener('click',function(){var i=document.createElement('iframe');i.src=f.getAttribute('data-src');var t=f.getAttribute('data-title');if(t){i.title=t;}i.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');i.setAttribute('allowfullscreen','');f.replaceWith(i);});});
 </script>
 </body>
 </html>
