@@ -62,6 +62,8 @@
 
     .face {
       position: absolute;
+      text-decoration: none;
+      cursor: pointer;
       width: var(--box-size);
       height: var(--box-size);
       background: rgba(13, 18, 36, 0.96);
@@ -172,12 +174,12 @@
 <h2 class="cube-title">The Podcasts Cube</h2>
 <p class="cube-note">Six episodes, star first. Turn the cube and tap a face to jump to that episode.</p>
 <div class="scene" id="scene"><div class="cube" id="cube">
-<div class="face front"><div><span class="face-tag">Front Door</span><h2>The Pinball Physics of Rick&#x27;s Wordabet</h2><p>Wordabet as pinball. 21 minutes.</p></div><a href="#ep1" class="action-btn">Go to this episode</a></div>
-<div class="face right"><div><span class="face-tag">Right Side</span><h2>How Rick Turns Math into Physical Shapes</h2><p>Math into shapes. 23 minutes.</p></div><a href="#ep2" class="action-btn">Go to this episode</a></div>
-<div class="face back"><div><span class="face-tag">Back Wall</span><h2>The Wordabet Circle turns reading into geometric shapes</h2><p>Reading into circle shapes. 20 minutes.</p></div><a href="#ep3" class="action-btn">Go to this episode</a></div>
-<div class="face left"><div><span class="face-tag">Left Side</span><h2>The hidden architecture of digital documents</h2><p>Inside digital documents. 20 minutes.</p></div><a href="#ep4" class="action-btn">Go to this episode</a></div>
-<div class="face top"><div><span class="face-tag">Top Side</span><h2>Why Modern Blank Pages Are Never Empty</h2><p>Blank pages are not blank. 17 minutes.</p></div><a href="#ep5" class="action-btn">Go to this episode</a></div>
-<div class="face bottom"><div><span class="face-tag">Bottom Side</span><h2>Black Holes and the Hourglass Universe</h2><p>Black holes, hourglass universe. 21 minutes.</p></div><a href="#ep6" class="action-btn">Go to this episode</a></div>
+<a href="#ep1" class="face front"><div><span class="face-tag">Front Door</span><h2>The Pinball Physics of Rick&#x27;s Wordabet</h2><p>Wordabet as pinball. 21 minutes.</p></div></a>
+<a href="#ep2" class="face right"><div><span class="face-tag">Right Side</span><h2>How Rick Turns Math into Physical Shapes</h2><p>Math into shapes. 23 minutes.</p></div></a>
+<a href="#ep3" class="face back"><div><span class="face-tag">Back Wall</span><h2>The Wordabet Circle turns reading into geometric shapes</h2><p>Reading into circle shapes. 20 minutes.</p></div></a>
+<a href="#ep4" class="face left"><div><span class="face-tag">Left Side</span><h2>The hidden architecture of digital documents</h2><p>Inside digital documents. 20 minutes.</p></div></a>
+<a href="#ep5" class="face top"><div><span class="face-tag">Top Side</span><h2>Why Modern Blank Pages Are Never Empty</h2><p>Blank pages are not blank. 17 minutes.</p></div></a>
+<a href="#ep6" class="face bottom"><div><span class="face-tag">Bottom Side</span><h2>Black Holes and the Hourglass Universe</h2><p>Black holes, hourglass universe. 21 minutes.</p></div></a>
 </div></div>
 <div class="controls">
 <div class="turn-pad"><button class="turn-btn" onclick="turnHorizontal(1)">Left</button><button class="turn-btn" onclick="flipVertical('top')">Top</button><button class="turn-btn" onclick="resetFront()">Front</button><button class="turn-btn" onclick="flipVertical('bottom')">Bottom</button><button class="turn-btn" onclick="turnHorizontal(-1)">Right</button></div>
@@ -391,6 +393,41 @@ document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener
     });
     // counter.textContent = (idx + 1) + ' / ' + layers.length;
   }
+
+  // Deep links (#epN): step the stack to the layer holding the anchor
+  // and scroll that layer so the anchored episode is showing front.
+  // Runs on load and on every hash change, and for clicks on episode
+  // links (including the cube faces) even when the hash is already set.
+  function goToHash() {
+    var id = (location.hash || '').replace(/^#/, '');
+    if (!id) return;
+    var target = document.getElementById(id);
+    if (!target) return;
+    var targetLayer = null;
+    layers.forEach(function (l) { if (l.contains(target)) targetLayer = l; });
+    if (!targetLayer) return;
+    var targetIdx = Array.prototype.indexOf.call(layers, targetLayer);
+    if (targetIdx < 0) return;
+    idx = targetIdx;
+    layers.forEach(function (l, n) {
+      l.classList.remove('front', 'passed');
+      if (n === idx) l.classList.add('front');
+      else if (n < idx) l.classList.add('passed');
+    });
+    target.scrollIntoView({ block: 'start' });
+    if (targetLayer.scrollTop === 0) {
+      var top = 0, el = target;
+      while (el && el !== targetLayer) { top += el.offsetTop || 0; el = el.offsetParent; }
+      targetLayer.scrollTop = top;
+    }
+  }
+  window.addEventListener('hashchange', goToHash);
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#ep"]') : null;
+    if (!a) return;
+    setTimeout(goToHash, 0);
+  });
+  goToHash();
 
   document.getElementById('auto-prev').onclick = () => stepAuto(-1);
   document.getElementById('auto-next').onclick = () => stepAuto(1);
