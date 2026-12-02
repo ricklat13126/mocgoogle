@@ -96,7 +96,7 @@ body { margin:0; font-family: Georgia, 'Times New Roman', serif; background-colo
     overflow-x: hidden !important;
   }
 </style>
-<style>html,body{max-width:100vw;overflow-x:hidden;margin:0;padding:0}body.layer-locked{overflow:hidden;height:100vh}*{box-sizing:border-box;max-width:100%}.back-btn,#auto-prev{transform:none!important;scale:1!important;display:inline-flex;align-items:center;justify-content:center}.layer-content,.auto-z-layer{padding-bottom:110px}video::-webkit-media-controls{display:none!important}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is MocGoogle?", "acceptedAnswer": {"@type": "Answer", "text": "MocGoogle is a free creative hub made by Richard Latimer. It holds his free books, original science podcasts, moving pictures, dragons, and a free text-to-speech Sound App."}}, {"@type": "Question", "name": "Is everything really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Everything on this site is 100 percent free. There are no subscriptions, no paywalls, no hidden fees, and no toll at the door. Free to look, free to listen, and free to carry home."}}, {"@type": "Question", "name": "Do I need an account or a login?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is nothing to sign up for and no login required. Open a page, read a book, or push play on a podcast."}}, {"@type": "Question", "name": "Who made this site?", "acceptedAnswer": {"@type": "Answer", "text": "Richard Latimer of Oswego, New York, a journeyman plumber and former plant manager who writes about physics and the universe in his own words."}}, {"@type": "Question", "name": "Can I share the books, podcasts, and videos?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Everything here is free to carry home and pass along. Every video carries mocgoogle.com on it, so the store travels with the thing itself."}}]}</script>
+<style>html,body{max-width:100vw;overflow-x:hidden;margin:0;padding:0}body.layer-locked{overflow:hidden;height:100vh}*{box-sizing:border-box;max-width:100%}.back-btn,#auto-prev{transform:none!important;scale:1!important;display:inline-flex;align-items:center;justify-content:center}.layer-content,.auto-z-layer{padding-bottom:85px}video::-webkit-media-controls{display:none!important}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is MocGoogle?", "acceptedAnswer": {"@type": "Answer", "text": "MocGoogle is a free creative hub made by Richard Latimer. It holds his free books, original science podcasts, moving pictures, dragons, and a free text-to-speech Sound App."}}, {"@type": "Question", "name": "Is everything really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Everything on this site is 100 percent free. There are no subscriptions, no paywalls, no hidden fees, and no toll at the door. Free to look, free to listen, and free to carry home."}}, {"@type": "Question", "name": "Do I need an account or a login?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is nothing to sign up for and no login required. Open a page, read a book, or push play on a podcast."}}, {"@type": "Question", "name": "Who made this site?", "acceptedAnswer": {"@type": "Answer", "text": "Richard Latimer of Oswego, New York, a journeyman plumber and former plant manager who writes about physics and the universe in his own words."}}, {"@type": "Question", "name": "Can I share the books, podcasts, and videos?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Everything here is free to carry home and pass along. Every video carries mocgoogle.com on it, so the store travels with the thing itself."}}]}</script>
 </head>
 <body class="layer-locked">
 
@@ -206,7 +206,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
   height: 100dvh;
   background: #0b162c;
   border: 3px solid #d4af37;
-  padding: 16px 20px 84px 20px;
+  padding: 16px 20px 59px 20px;
   overflow: hidden;
   overscroll-behavior: none;
   display: flex;
@@ -218,7 +218,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
   transition: transform 0.45s ease, opacity 0.45s ease;
 }
 
-.auto-z-layer.front {
+.auto-z-layer.front { justify-content: flex-start;
   opacity: 1;
   pointer-events: auto;
   transform: translateZ(0) scale(1);
@@ -413,7 +413,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
     if (lock) return;
     lock = true;
     stepAuto(e.deltaY > 0 ? 1 : -1);
-    setTimeout(() => lock = false, 450);
+    setTimeout(() => lock = false, 450);if('scrollRestoration' in history)history.scrollRestoration='manual';function mocScrollTop(){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;}mocScrollTop();window.addEventListener('load',mocScrollTop);
   });
 })();
 </script>
