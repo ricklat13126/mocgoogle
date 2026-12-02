@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MocGoogle — Free Books, Science Podcasts &amp; Text-to-Speech Tools</title>
+<title>Mocgoogle — Free Books, Science Podcasts &amp; Text-to-Speech Tools</title>
   <meta name="description" content="Explore free books, original science podcasts, and easy text-to-speech tools on MocGoogle. Read online, stream audio episodes, and discover fresh perspectives on physics and science—100% free.">
   <meta name="keywords" content="free books, science podcasts, text-to-speech tools, free audiobooks, alternative physics, online reader">
 <link rel="icon" href="/favicon.png">
@@ -14,7 +14,7 @@
 <style>
 body { margin:0; font-family: Georgia, 'Times New Roman', serif; background-color:#070913; background-image: radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.16) 0%, transparent 45%), radial-gradient(circle at 80% 75%, rgba(168, 85, 247, 0.16) 0%, transparent 45%); background-attachment: fixed; color:#f1f5f9; line-height:1.6; }
   .wrap { max-width: 34rem; margin: 0 auto; padding: 2rem 1.25rem 2.5rem; }
-  .domain { text-align:center; letter-spacing:.12em; font-size:1.25rem; font-weight:bold; color:#9fc7e8; }
+  .domain { text-align:center; letter-spacing:.12em; font-size:1.25rem; font-weight:bold; color:#9fc7e8; }   .freestore { text-align:center; letter-spacing:.08em; font-size:1.45rem; font-weight:bold; color:#f4d06f; text-shadow:0 0 12px rgba(244,208,111,.75), 0 0 28px rgba(217,180,91,.45); margin:0 0 .05rem; }
   h1 { text-align:center; font-size:3rem; margin:.3rem 0 .1rem; color:#f5f1e6; }
   .counter { text-align:center; font-size:1.3rem; font-style:italic; color:#d9b45b; margin:.1rem 0 1.6rem; }
 
@@ -114,12 +114,12 @@ body { margin:0; font-family: Georgia, 'Times New Roman', serif; background-colo
     
     
             
-  <div class="domain">MocGooGLE.coM</div>
-  <h1>MocGoogle — Free Books, Science Podcasts &amp; Text-to-Speech Tools</h1>
+  <div class="freestore">Free Store</div>  <div class="domain">Mocgoogle.coM</div>
+  <h1>Mocgoogle — Free Books, Science Podcasts &amp; Text-to-Speech Tools</h1>
   
 
   <div class="smallindex">
-    <div class="smallindexhead">mocgoogle.com</div>
+    <div class="smallindexhead">Mocgoogle.coM</div>
     <a href="freedom.html"><span class="sname">Our Open Mission (100% Free Access)</span><span class="sdesc">All people own everything, all kings and all ants at the same time.</span></a>
     <a href="board.html"><span class="sname">Featured Books</span><span class="sdesc">The store's books, kept in the open.</span></a>
     <a href="watch.html"><span class="sname">Videos &amp; Shorts</span><span class="sdesc">Moving pictures: Sister, her web, the man himself.</span></a>
@@ -206,7 +206,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
   height: 100dvh;
   background: #0b162c;
   border: 3px solid #d4af37;
-  padding: 20px 20px 96px 20px;
+  padding: 16px 20px 84px 20px;
   overflow: hidden;
   overscroll-behavior: none;
   display: flex;
@@ -232,9 +232,9 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
 
 /* Fit each one-screen page: keep the gold frame, shrink tall blocks so they fit without scrolling */
 .auto-z-layer .wrap { padding: 0; margin: 0 auto; width: 100%; max-width: 34rem; }
-.auto-z-layer .domain { font-size: .9rem; } .auto-z-layer h1 { font-size: 1.12rem; line-height: 1.2; margin: .1rem 0 0; }
+.auto-z-layer .domain { font-size: .9rem; } .auto-z-layer .freestore { font-size: 1.05rem; line-height: 1.2; margin: 0 0 .05rem; } .auto-z-layer h1 { font-size: 1.08rem; line-height: 1.2; margin: .1rem 0 0; }
 .auto-z-layer .counter { font-size: 1.05rem; margin: .05rem 0 .5rem; }
-.auto-z-layer .smallindex { margin: .1rem 0 .2rem; } .auto-z-layer .smallindexhead { font-size: .78rem; margin-bottom: .2rem; }
+.auto-z-layer .smallindex { margin: .05rem 0 .15rem; } .auto-z-layer .smallindexhead { font-size: .78rem; margin-bottom: .15rem; }
 .auto-z-layer .smallindex a { display: block; font-size: .85rem; padding: .16rem .7rem .18rem; margin: .12rem 0; line-height: 1.2; text-align: center; } .auto-z-layer .smallindex a .sname { display: block; font-size: .85rem; } .auto-z-layer .smallindex a .sdesc { display: block; font-size: .64rem; line-height: 1.2; color: #e8e4da; }
  
 .auto-z-layer .coverbox { width: min(230px, 68vw); margin: 0 auto .5rem; }
@@ -365,7 +365,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
         return;
       }
       let kind;
-      if (kid.classList.contains('domain') || kid.tagName === 'H1' || kid.classList.contains('counter') || kid.classList.contains('smallindex')) kind = 'head';
+      if (kid.classList.contains('freestore') || kid.classList.contains('domain') || kid.tagName === 'H1' || kid.classList.contains('counter') || kid.classList.contains('smallindex')) kind = 'head';
       else if (kid.classList.contains('coverbox') || kid.classList.contains('covercap') || kid.classList.contains('sharewrap') || kid.classList.contains('addrwrap')) kind = 'cover';
       else if (kid.classList.contains('indexhead') || kid.classList.contains('door')) kind = 'index';
       else kind = 'foot';
