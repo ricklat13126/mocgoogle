@@ -24,10 +24,10 @@
   .credits { text-align:center; font-size:.9rem; color:#8a8578; margin-top:1.6rem; }
   .sharebtn { font-family:inherit; font-size:1.02rem; color:#d9b45b; background:#18202a; border:1px solid #d9b45b; border-radius:2rem; padding:.45rem 1.5rem; cursor:pointer; }
 </style>
-<style>html,body{max-width:100vw;overflow-x:hidden;margin:0;padding:0}body.layer-locked{overflow:hidden;height:100vh}*{box-sizing:border-box;max-width:100%}.back-btn{transform:none!important;scale:1!important;display:inline-flex;align-items:center;justify-content:center}#auto-prev{transform:none!important;scale:1!important}.layer-content,.auto-z-layer{padding-bottom:110px}video::-webkit-media-controls{display:none!important}</style></head>
+<style>html,body{max-width:100vw;overflow:hidden!important;margin:0;padding:0;height:100dvh}body.layer-locked{overflow:hidden;height:100dvh}*{box-sizing:border-box;max-width:100%}.back-btn{transform:none!important;scale:1!important;display:inline-flex;align-items:center;justify-content:center}#auto-prev{transform:none!important;scale:1!important}.layer-content,.auto-z-layer{padding-bottom:0}</style></head>
 <body class="layer-locked">
 <style>:root {
-      --box-size: clamp(290px, 80vw, 430px);
+      --box-size: min(232px, 56vw, 33dvh);
       --half-size: calc(var(--box-size) / 2);
     }
 
@@ -46,7 +46,7 @@
       width: var(--box-size);
       height: var(--box-size);
       perspective: 1100px;
-      margin: auto;
+      margin: 2px auto 8px;
     }
 
     .cube {
@@ -65,7 +65,7 @@
       border: 2px solid #38bdf8;
       border-radius: 18px;
       box-shadow: inset 0 0 25px rgba(56, 189, 248, 0.2), 0 0 20px rgba(56, 189, 248, 0.15);
-      padding: 22px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -81,21 +81,21 @@
     }
 
     .face h2 {
-      font-size: 1.45rem;
+      font-size: 1.08rem;
       color: #ffffff;
       margin: 8px 0;
     }
 
     .face p {
-      font-size: 0.95rem;
-      line-height: 1.5;
+      font-size: 0.84rem;
+      line-height: 1.4;
       color: #cbd5e1;
     }
 
     .action-btn {
       display: inline-block;
       margin-top: 12px;
-      padding: 10px 16px;
+      padding: 8px 14px;
       background: #38bdf8;
       color: #070913;
       font-weight: bold;
@@ -104,7 +104,7 @@
       text-align: center;
       border: none;
       cursor: pointer;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
     }
 
     /* 6 Cube Sides */
@@ -126,7 +126,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
       z-index: 10;
       width: 100%;
       max-width: 460px;
@@ -134,7 +134,7 @@
 
     .turn-pad {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       justify-content: center;
     }
@@ -143,9 +143,9 @@
       background: rgba(30, 41, 59, 0.9);
       color: #f8fafc;
       border: 1px solid #475569;
-      padding: 10px 14px;
+      padding: 8px 11px;
       border-radius: 10px;
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       font-weight: bold;
       cursor: pointer;
     }
@@ -160,10 +160,10 @@
       color: #64748b;
       text-align: center;
     }
-.cube-section { background:#070913; padding:2rem 1rem 1.5rem; margin:0; }
-.cube-section .cube-title { text-align:center; color:#38bdf8; font-size:1.6rem; margin:0 0 .5rem; }
-.cube-section .cube-note { text-align:center; color:#94a3b8; font-size:1rem; margin:0 0 1rem; }
-.cube-section .cube-back { text-align:center; margin-top:12px; }
+.cube-section { background:#070913; padding:.3rem .8rem .5rem; margin:0; }
+.cube-section .cube-title { text-align:center; color:#38bdf8; font-size:1.22rem; margin:0 0 .3rem; }
+.cube-section .cube-note { text-align:center; color:#94a3b8; font-size:.92rem; line-height:1.35; margin:0 0 .5rem; }
+.cube-section .cube-back { text-align:center; margin-top:6px; }
 </style>
 <section class="cube-section">
 <h2 class="cube-title">The Dragons Cube</h2>
@@ -185,7 +185,7 @@
 <script>const cube = document.getElementById('cube');
     let rotY = 0;
     let rotX = 0;
-    let isScrolling = false;
+
 
     function updateCube() {
       cube.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
@@ -209,18 +209,7 @@
       updateCube();
     }
 
-    // Mouse wheel spinning
-    window.addEventListener('wheel', (e) => {
-      if (isScrolling) return;
-      isScrolling = true;
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-        turnHorizontal(e.deltaY > 0 ? -1 : 1);
-      } else {
-        turnHorizontal(e.deltaX > 0 ? -1 : 1);
-      }
-      setTimeout(() => { isScrolling = false; }, 500);
-    });
-
+    // Wheel is reserved for layer stepping (instant cut); it must not turn the cube.
     // Touch swipe spinning for phones
     let startX = 0;
     let startY = 0;
@@ -269,7 +258,7 @@
   <div class="ep"><div class="etitle">What's Next</div><div class="elabel">The dark crystal being turns into a blue crystal dragon, and the cat rides it out of the cave into the sun.</div><video controls preload="metadata" src="video/whats-next-dragon-tagged.mp4"></video><div class="elinks"><a href="video/whats-next-dragon-tagged.mp4" download>Download, carry it home</a> · <button class="sharebtn" data-share="https://mocgoogle.com/dragons.html" data-title="What's Next">Share this</button> · <a href="https://mocgoogle.com">mocgoogle.com</a></div></div>
   <div class="ep"><div class="etitle">Protector</div><div class="elabel">The dragon lands by the river, and Tesorex catches silver fish for all six of them to eat.</div><video controls preload="metadata" src="video/riverside-catch-tagged.mp4"></video><div class="elinks"><a href="video/riverside-catch-tagged.mp4" download>Download, carry it home</a> · <button class="sharebtn" data-share="https://mocgoogle.com/dragons.html" data-title="Protector">Share this</button> · <a href="https://mocgoogle.com">mocgoogle.com</a></div></div>
   <div class="ep"><div class="etitle">Mother</div><div class="elabel">The big blue dragon carries the whole cast high over Wright's Landing, and never comes down.</div><video controls preload="metadata" src="video/mother-tagged.mp4"></video><div class="elinks"><a href="video/mother-tagged.mp4" download>Download, carry it home</a> · <button class="sharebtn" data-share="https://mocgoogle.com/dragons.html" data-title="Mother">Share this</button> · <a href="https://mocgoogle.com">mocgoogle.com</a></div></div>
-  <div class="ep"><div class="etitle">The Baby Dragon's Song</div><div class="elabel">The golden egg cracks open in space, and the baby dragon sings, watch the kingdom rise, see it in their eyes.</div><video controls preload="metadata" src="video/baby-dragon-kingdom-rise-tagged.mp4"></video>video><div class="elinks"><a href="video/baby-dragon-kingdom-rise-tagged.mp4" download>Download, carry it home</a> · <button class="sharebtn" data-share="https://mocgoogle.com/dragons.html" data-title="The Baby Dragon's Song">Share this</button> · <a href="https://mocgoogle.com">mocgoogle.com</a></div></div>
+  <div class="ep"><div class="etitle">The Baby Dragon's Song</div><div class="elabel">The golden egg cracks open in space, and the baby dragon sings, watch the kingdom rise, see it in their eyes.</div><video controls preload="metadata" src="video/baby-dragon-kingdom-rise-tagged.mp4"></video><div class="elinks"><a href="video/baby-dragon-kingdom-rise-tagged.mp4" download>Download, carry it home</a> · <button class="sharebtn" data-share="https://mocgoogle.com/dragons.html" data-title="The Baby Dragon's Song">Share this</button> · <a href="https://mocgoogle.com">mocgoogle.com</a></div></div>
   <div class="ep"><div class="etitle">The House on the Cliff</div><div class="elabel">Two dragons carry the whole cast to a house on a cliff, and land them on its stone terrace. The little blue creature is back in his bubble.</div><video controls preload="metadata" src="video/house-cliff-tagged.mp4"></video><div class="elinks"><a href="video/house-cliff-tagged.mp4" download>Download, carry it home</a> · <button class="sharebtn" data-share="https://mocgoogle.com/dragons.html" data-title="The House on the Cliff">Share this</button> · <a href="https://mocgoogle.com">mocgoogle.com</a></div></div>
   <div class="back"><a href="index.html">Back to the front</a></div>
   <div class="credits">This store stands on free shelves: <a href="https://mocgoogle.com">mocgoogle.com</a> gives the works away, GitHub holds the pages and keeps the door, YouTube holds the films, and Muse minds the counter.</div>
@@ -296,33 +285,38 @@ document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener
     height: 100dvh;
     perspective: 1000px;
     z-index: 10;
+    overflow: hidden;
   }
 
   .auto-z-layer {
     position: absolute;
     inset: 0;
     width: 100%;
-    height: 100%;
+    height: 100dvh;
     background: #0b162c;
     border: 3px solid #d4af37;
-    padding: 24px 20px 96px 20px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    padding: 12px 16px 72px 16px;
+    overflow: hidden;
+    overscroll-behavior: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
     opacity: 0;
     pointer-events: none;
-    transform: translateZ(-400px) scale(0.82);
-    transition: transform 0.45s ease, opacity 0.45s ease;
+    transform: none;
+    transition: none; /* FAST FLASH: instant cut, no slide, fade or zoom */
   }
 
   .auto-z-layer.front {
     opacity: 1;
     pointer-events: auto;
-    transform: translateZ(0) scale(1);
+    transform: none;
     z-index: 10;
   }
 
   .auto-z-layer.passed {
-    transform: translateZ(400px) scale(1.15);
+    transform: none;
     opacity: 0;
   }
 
@@ -356,6 +350,28 @@ document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener
   }
 
   .auto-push-dock .auto-btn:disabled{opacity: 0.35;cursor: default;} .auto-push-dock .auto-btn:focus-visible{outline: 3px solid #f4d06f;outline-offset: 2px;} .auto-push-dock .auto-btn:hover { background: #d4af37; color: #0b162c; }
+  .auto-z-layer .cube-section { padding: .2rem 0 0; }
+  .auto-z-layer .cube-title { font-size: 1.22rem; margin: 0 0 .3rem; }
+  .auto-z-layer .cube-note { font-size: .92rem; line-height: 1.35; margin: 0 0 .5rem; }
+  .auto-z-layer .scene { margin: 0 auto .55rem; }
+  .auto-z-layer .controls { gap: 6px; margin: 0 auto; }
+  .auto-z-layer .turn-pad { gap: 6px; }
+  .auto-z-layer .cube-back { margin-top: 6px; }
+  .auto-z-layer .wheel-credit { margin: 2px 0 0; }
+  .auto-z-layer .wrap { padding: 0; margin: 0 auto; width: 100%; max-width: 34rem; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+  .auto-z-layer h1 { font-size: 1.6rem; margin: .1rem 0 .2rem; }
+  .auto-z-layer .sub { font-size: 1rem; margin-bottom: .6rem; }
+  .auto-z-layer .birds { margin-bottom: .7rem; }
+  .auto-z-layer .birds img { width: 72px; height: 72px; }
+  .auto-z-layer .hint { margin-bottom: 0; font-size: .95rem; }
+  .auto-z-layer .ep { border-bottom: 0; padding: 0; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+  .auto-z-layer .etitle { font-size: 1.18rem; line-height: 1.25; margin-bottom: .15rem; }
+  .auto-z-layer .elabel { font-size: .95rem; line-height: 1.4; margin: .15rem 0 .55rem; }
+  .auto-z-layer video { width: 100%; max-width: 34rem; margin: 0 auto; max-height: 48dvh; object-fit: contain; background: #000; }
+  .auto-z-layer .elinks { font-size: .9rem; margin-top: .55rem; display: flex; flex-wrap: wrap; gap: .35rem .6rem; align-items: center; justify-content: center; text-align: center; }
+  .auto-z-layer .sharebtn { font-size: .9rem; padding: .35rem 1rem; }
+  .auto-z-layer .back { margin-top: .4rem; }
+  .auto-z-layer .credits { margin-top: .6rem; }
 </style>
 <script>
 (function() {
@@ -371,11 +387,47 @@ document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener
   const stage = document.createElement('div');
   stage.className = 'auto-z-stage';
 
-  blocks.forEach((block, i) => {
+  let firstLayer = true;
+  function makeLayer() {
     const layer = document.createElement('div');
-    layer.className = 'auto-z-layer layer-content' + (i === 0 ? ' front' : '');
-    layer.appendChild(block);
+    layer.className = 'auto-z-layer layer-content' + (firstLayer ? ' front' : '');
+    firstLayer = false;
     stage.appendChild(layer);
+    return layer;
+  }
+  blocks.forEach(function(block) {
+    if (block.classList.contains('cube-section')) { const layer = makeLayer(); layer.appendChild(block); return; }
+    if (!block.classList.contains('wrap')) { const layer = makeLayer(); layer.appendChild(block); return; }
+    const kids = Array.from(block.children);
+    let page = [];
+    let pendingSub = null;
+    let seenEp = false;
+    function flushPage() {
+      if (!page.length) return;
+      const layer = makeLayer();
+      const w = document.createElement('div');
+      w.className = 'wrap';
+      page.forEach(function(el) { w.appendChild(el); });
+      layer.appendChild(w);
+      page = [];
+    }
+    kids.forEach(function(kid) {
+      if (kid.classList.contains('ep')) {
+        flushPage();
+        const layer = makeLayer();
+        const w = document.createElement('div');
+        w.className = 'wrap';
+        if (pendingSub) { w.appendChild(pendingSub); pendingSub = null; }
+        w.appendChild(kid);
+        layer.appendChild(w);
+        seenEp = true;
+        return;
+      }
+      if (kid.classList.contains('sub') && seenEp) { pendingSub = kid; return; }
+      page.push(kid);
+    });
+    if (pendingSub) page.push(pendingSub);
+    flushPage();
   });
 
   document.body.appendChild(stage);
@@ -399,7 +451,7 @@ document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener
       l.classList.remove('front', 'passed');
       if (n === idx) {
         l.classList.add('front');
-        l.scrollTop = 0; // Reset inner scroll to top when entering layer
+
       } else if (n < idx) {
         l.classList.add('passed');
       }
@@ -407,22 +459,16 @@ document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener
     // counter.textContent = (idx + 1) + ' / ' + layers.length;
   }
 
+  window.__stepOuterLayer = stepAuto;
   document.getElementById('auto-prev').onclick = () => stepAuto(-1);
   document.getElementById('auto-next').onclick = () => stepAuto(1);
 
-  // Only step Z-layer on wheel if the active layer doesn't need inner scrolling
+  // FAST FLASH: every wheel step is an instant cut to the next layer; no layer scrolls inside itself.
   window.addEventListener('wheel', (e) => {
-    const active = layers[idx];
-    const canScrollInside = active.scrollHeight > active.clientHeight;
-    if (canScrollInside) {
-      const atTop = active.scrollTop <= 0 && e.deltaY < 0;
-      const atBottom = active.scrollTop + active.clientHeight >= active.scrollHeight - 2 && e.deltaY > 0;
-      if (!atTop && !atBottom) return; // Let tall layers scroll inside themselves first
-    }
     if (lock) return;
     lock = true;
     stepAuto(e.deltaY > 0 ? 1 : -1);
-    setTimeout(() => lock = false, 450);
+    setTimeout(() => lock = false, 400);
   });
 })();
 </script>
