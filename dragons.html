@@ -259,7 +259,7 @@ document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener
     flushPage();
   });
 
-  document.body.appendChild(stage);
+    document.body.appendChild(stage); /* Daily rotation: the lead dragon changes every day. Rotate the 22 video layers between the intro layer and the final layer by day-of-year % 22, so each day a different video is first after the intro and the rest follow in the room's existing order, wrapping around. This runs before the layers are listed below, so stepping and hash deep-links follow the rotated order. Without JavaScript the room keeps its order. */ (function rotateDailyDragons(){var all=Array.prototype.slice.call(stage.querySelectorAll('.auto-z-layer'));if(all.length<3)return;var videos=all.slice(1,-1);var now=new Date();var start=new Date(now.getFullYear(),0,0);var offset=Math.floor((now-start)/86400000)%videos.length;if(!offset)return;var finalLayer=all[all.length-1];videos.slice(offset).concat(videos.slice(0,offset)).forEach(function(layer){stage.insertBefore(layer,finalLayer);});})();
 
   // Create small round bottom-right arrow controls
   const dock = document.createElement('div');
