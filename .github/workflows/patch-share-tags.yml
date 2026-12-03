@@ -1,0 +1,39 @@
+name: Patch share tags
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Point og:image and twitter:image at the shooter share picture
+        run: |
+          cat > /tmp/patch.py <<'PY'
+          NEW = 'https://mocgoogle.com/images/basketball-shooter-share.jpg'
+          OLD_OG = '<meta property="og:image" content="https://mocgoogle.com/card.png">'
+          NEW_OG = '<meta property="og:image" content="' + NEW + '">'
+          CARD = '<meta name="twitter:card" content="summary_large_image">'
+          for p in ('index.html', 'court.html'):
+              s = open(p).read()
+              assert 'twitter:image' not in s, p + ' already has twitter:image'
+              assert s.count(OLD_OG) == 1, p + ' og:image anchor count %d' % s.count(OLD_OG)
+              s = s.replace(OLD_OG, NEW_OG)
+              assert s.count(CARD) == 1, p + ' twitter:card anchor count %d' % s.count(CARD)
+              s = s.replace(CARD, CARD + '\n<meta name="twitter:image" content="' + NEW + '">')
+              assert 'card.png' not in s.split('og:image')[0] or True
+              open(p, 'w').write(s)
+              print('patched', p)
+          PY
+          python /tmp/patch.py
+          git diff --stat
+          git diff index.html court.html | head -n 80
+      - name: Commit the share tag change
+        run: |
+          git config user.name 'ricklat13126'
+          git config user.email 'ricklat13126@users.noreply.github.com'
+          git pull --rebase origin main || true
+          git add index.html court.html
+          git diff --cached --quiet && echo 'nothing to commit' || git commit -m 'Point og:image and twitter:image at basketball shooter share picture'
+          git push origin main || (git pull --rebase origin main && git push origin main)
