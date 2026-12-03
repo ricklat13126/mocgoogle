@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lighthouse Ride — MocGoogle</title>
+<meta name="description" content="Rick rides the dragon past the lighthouse at dusk, with the ice coming in on the lake.">
+<meta property="og:title" content="The Lighthouse Ride — MocGoogle">
+<meta property="og:description" content="Rick rides the dragon past the lighthouse at dusk, with the ice coming in on the lake.">
+<meta property="og:image" content="https://mocgoogle.com/dragons/stills/lighthouse-ride.jpg">
+<meta property="og:url" content="https://mocgoogle.com/dragons/lighthouse-ride.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#0b0b0e;color:#f5eedd;font-family:Georgia,serif;overflow:hidden;height:100dvh}
+.screen{height:100dvh;width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:center;padding:12px 16px 14px;gap:10px}
+.top{text-align:center;flex:0 0 auto}
+.domain{letter-spacing:.35em;font-size:.8rem;color:#9fc7e8}
+h1{font-size:clamp(1.4rem,4vw,2rem);margin:.35rem 0 .25rem;color:#f5d76e;line-height:1.15}
+.desc{margin:0;color:#d8cbb0;font-size:1rem;line-height:1.4}
+.stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;width:100%}
+.player{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;background:#000;border:1px solid #333;border-radius:8px;overflow:hidden}
+.player video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.player video.full-theater{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;object-fit:contain;background:#000;z-index:99999}
+.big-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:2px solid #d9b45b;background:rgba(0,0,0,.55);color:#f5d76e;font-size:2rem;line-height:1;cursor:pointer;z-index:5;opacity:0;pointer-events:none;transition:opacity .3s ease;display:flex;align-items:center;justify-content:center}
+.player.show-play .big-play{opacity:1;pointer-events:auto}
+.player-controls{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:.6rem;padding:.7rem;background:linear-gradient(transparent,rgba(0,0,0,.8));opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:6}
+.player.controls-on .player-controls{opacity:1;pointer-events:auto}
+.seek{flex:1;accent-color:#d9b45b;cursor:pointer;min-width:0}
+.time{font-size:.9rem;color:#f5eedd;white-space:nowrap;font-variant-numeric:tabular-nums}
+.player.is-full .big-play{position:fixed;z-index:100000}
+.player.is-full .player-controls{position:fixed;left:0;right:0;bottom:0;z-index:100000}
+.buttons{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.btn{display:inline-block;padding:.55rem .8rem;border:1px solid #9fc7e8;border-radius:999px;color:#9fc7e8;text-decoration:none;background:transparent;font:inherit;cursor:pointer}
+.btn:hover{background:#123}
+</style>
+</head>
+<body>
+<main class="screen">
+<div class="top"><div class="domain">MOCGOOGLE.COM</div><h1>The Lighthouse Ride</h1><p class="desc">Rick rides the dragon past the lighthouse at dusk, with the ice coming in on the lake.</p></div>
+<div class="stage">
+<div class="player show-play" id="player">
+<video id="dragonVideo" playsinline preload="metadata" src="../video/lighthouse-ride-tagged.mp4" poster="../dragons/stills/lighthouse-ride.jpg"></video>
+<button class="big-play" id="bigPlay" type="button" aria-label="Play video">&#9654;</button>
+<div class="player-controls" id="playerControls"><input class="seek" id="seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Seek"><span class="time"><span id="curTime">0:00</span> / <span id="durTime">0:00</span></span></div>
+</div>
+</div>
+<nav class="buttons">
+<a class="btn" href="free-rides.html">&larr; Previous dragon</a>
+<a class="btn" href="underwater-ride.html">Next dragon &rarr;</a>
+<a class="btn" href="../dragons.html#lighthouse-ride">All the Dragons</a>
+<button class="btn" type="button" data-share="https://mocgoogle.com/dragons/lighthouse-ride.html" data-title="The Lighthouse Ride">Share this dragon</button>
+<a class="btn" href="../video/lighthouse-ride-tagged.mp4" download>Download, carry it home</a>
+</nav>
+</main>
+<script>
+var video=document.getElementById('dragonVideo');
+var player=document.getElementById('player');
+var bigPlay=document.getElementById('bigPlay');
+var seek=document.getElementById('seek');
+var cur=document.getElementById('curTime');
+var dur=document.getElementById('durTime');
+var hideTimer=null;
+function fmt(s){if(!isFinite(s))return '0:00';s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function showControls(){player.classList.add('show-play');player.classList.add('controls-on');bigPlay.textContent=video.paused?'▶':'❚❚';bigPlay.setAttribute('aria-label',video.paused?'Play video':'Pause video');if(!video.paused){clearTimeout(hideTimer);hideTimer=setTimeout(hideControls,3000);}}
+function hideControls(){if(video.paused)return;clearTimeout(hideTimer);player.classList.remove('show-play');player.classList.remove('controls-on');}
+bigPlay.addEventListener('click',function(e){e.stopPropagation();if(video.ended)video.currentTime=0;if(video.paused){video.play();}else{video.pause();}});
+video.addEventListener('click',function(){if(video.paused)return;if(player.classList.contains('controls-on')){hideControls();}else{showControls();}});
+video.addEventListener('play',function(){video.classList.add('full-theater');player.classList.add('is-full');player.classList.remove('show-play');player.classList.remove('controls-on');clearTimeout(hideTimer);});
+video.addEventListener('pause',function(){video.classList.remove('full-theater');player.classList.remove('is-full');showControls();});
+video.addEventListener('ended',function(){video.classList.remove('full-theater');player.classList.remove('is-full');showControls();});
+video.addEventListener('loadedmetadata',function(){dur.textContent=fmt(video.duration);seek.max=video.duration;});
+video.addEventListener('timeupdate',function(){if(document.activeElement!==seek)seek.value=video.currentTime;cur.textContent=fmt(video.currentTime);});
+seek.addEventListener('input',function(){video.currentTime=parseFloat(seek.value);cur.textContent=fmt(video.currentTime);if(!video.paused)showControls();});
+seek.addEventListener('click',function(e){e.stopPropagation();});
+document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener('click',function(){var u=b.getAttribute('data-share');var t=b.getAttribute('data-title');if(navigator.share){navigator.share({title:t,text:t,url:u});}else if(navigator.clipboard){navigator.clipboard.writeText(t+' — '+u).then(function(){b.textContent='Link copied, pass it on';setTimeout(function(){b.textContent='Share this dragon';},2200);});}});});
+</script>
+</body>
+</html>
