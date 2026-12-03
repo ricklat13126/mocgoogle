@@ -12,76 +12,60 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <style>
-*{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:#0b0b0e;color:#f5eedd;font-family:Georgia,serif;overflow:hidden;height:100dvh}
-.screen{height:100dvh;width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:center;padding:12px 16px 14px;gap:10px}
-.top{text-align:center;flex:0 0 auto}
-.domain{letter-spacing:.35em;font-size:.8rem;color:#9fc7e8}
-h1{font-size:clamp(1.4rem,4vw,2rem);margin:.35rem 0 .25rem;color:#f5d76e;line-height:1.15}
-.desc{margin:0;color:#d8cbb0;font-size:1rem;line-height:1.4}
-.stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;width:100%}
-.player{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;background:#000;border:1px solid #333;border-radius:8px;overflow:hidden}
-.player video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
-.player video.full-theater{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;object-fit:contain;background:#000;z-index:99999}
-.big-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:2px solid #d9b45b;background:rgba(0,0,0,.55);color:#f5d76e;font-size:2rem;line-height:1;cursor:pointer;z-index:5;opacity:0;pointer-events:none;transition:opacity .3s ease;display:flex;align-items:center;justify-content:center}
-.player.show-play .big-play{opacity:1;pointer-events:auto}
-.player-controls{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:.6rem;padding:.7rem;background:linear-gradient(transparent,rgba(0,0,0,.8));opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:6}
-.player.controls-on .player-controls{opacity:1;pointer-events:auto}
-.seek{flex:1;accent-color:#d9b45b;cursor:pointer;min-width:0}
-.time{font-size:.9rem;color:#f5eedd;white-space:nowrap;font-variant-numeric:tabular-nums}
-.player-controls .nav-btn{flex:0 0 auto;background:rgba(0,0,0,.35);border:1px solid #d9b45b;color:#f5eedd;border-radius:999px;padding:.3rem .6rem;font:inherit;font-size:.9rem;line-height:1;cursor:pointer;white-space:nowrap}
-.player-controls .nav-btn:hover{background:rgba(217,180,91,.3)}
-.player.is-full .big-play{position:fixed;z-index:100000}
-.player.is-full .player-controls{position:fixed;left:0;right:0;bottom:0;z-index:100000}
-.buttons{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
-.btn{display:inline-block;padding:.55rem .8rem;border:1px solid #9fc7e8;border-radius:999px;color:#9fc7e8;text-decoration:none;background:transparent;font:inherit;cursor:pointer}
-.btn:hover{background:#123}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#fff;font-family:system-ui,sans-serif;overflow:hidden}
+#vid{position:fixed;inset:0;width:100vw;height:100dvh;object-fit:contain;background:#000;z-index:1}
+.brand-pill{font-size:16px;font-weight:800;color:#ffffff;background:rgba(2,132,199,0.35);border:2px solid #7dd3fc;padding:6px 18px;border-radius:99px;text-shadow:0 0 8px #ffffff,0 0 18px #38bdf8,0 0 30px #0284c7;box-shadow:0 0 15px rgba(56,189,248,0.6)}
+#ui-layer{position:fixed;inset:0;z-index:10;background:linear-gradient(180deg,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.4) 50%,rgba(0,0,0,0.8) 100%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:28px 20px;transition:opacity 0.25s ease}
+#ui-layer.playing{opacity:0;pointer-events:none}
+.info-box{max-width:340px}
+.info-box h1{font-size:25px;line-height:1.25;margin:0 0 10px;text-shadow:0 2px 10px #000;color:#fff}
+.info-box p{font-size:15px;color:#fde047;line-height:1.4;text-shadow:0 2px 8px #000;margin:0}
+.bottom-actions{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.btn-row{display:flex;gap:12px}
+#ui-layer button{padding:13px 26px;font-size:17px;font-weight:700;border-radius:99px;border:2px solid #fff;background:#0284c7;color:#fff;cursor:pointer;font-family:inherit}
+#ui-layer button.sec{background:rgba(15,23,42,0.85)}
+.nav-links{display:flex;gap:18px;font-size:14px;flex-wrap:wrap;justify-content:center}
+.nav-links a{color:#93c5fd;text-decoration:underline}
+#ctl{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:.6rem;padding:.7rem .9rem calc(.7rem + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.85));opacity:0;pointer-events:none;transition:opacity .3s ease}
+#ctl.on{opacity:1;pointer-events:auto}
+#ctl button{flex:0 0 auto;background:rgba(0,0,0,.4);border:1px solid #d9b45b;color:#f5eedd;border-radius:999px;padding:.4rem .75rem;font-size:.95rem;line-height:1;cursor:pointer;font-family:inherit}
+#ctl input{flex:1;accent-color:#d9b45b;cursor:pointer;min-width:0}
+#ctl .time{font-size:.9rem;color:#f5eedd;white-space:nowrap;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
-<main class="screen">
-<div class="top"><div class="domain">MOCGOOGLE.COM</div><h1>The Cave Dragon</h1><p class="desc">A new dragon bursts through the waterfall in the cave, breathing fire, with the whole cast watching.</p></div>
-<div class="stage">
-<div class="player show-play" id="player">
-<video id="dragonVideo" playsinline preload="metadata" src="../video/cave-grotto-cast-tagged.mp4" poster="../dragons/stills/cave-grotto-cast.jpg"></video>
-<button class="big-play" id="bigPlay" type="button" aria-label="Play video">&#9654;</button>
-<div class="player-controls" id="playerControls"><button class="nav-btn prev-btn" type="button" aria-label="Previous video">← Prev</button><input class="seek" id="seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Seek"><span class="time"><span id="curTime">0:00</span> / <span id="durTime">0:00</span></span><button class="nav-btn next-btn" type="button" aria-label="Next video">Next →</button></div>
+<video id="vid" playsinline preload="metadata" src="../video/cave-grotto-cast-tagged.mp4" poster="../dragons/stills/cave-grotto-cast.jpg"></video>
+<div id="ui-layer">
+<div class="brand-pill">mocgoogle.com</div>
+<div class="info-box"><h1>The Cave Dragon</h1><p>A new dragon bursts through the waterfall in the cave, breathing fire, with the whole cast watching.</p></div>
+<div class="bottom-actions">
+<div class="btn-row"><button id="play-btn" type="button">&#9654; Play</button><button id="share-btn" class="sec" type="button">&#8599; Share</button></div>
+<div class="nav-links"><a href="merlin-part4-mommy.html">&#8592; Previous dragon</a><a href="dragon-ride-harbor.html">Next dragon &#8594;</a></div>
+<div class="nav-links"><a href="../dragons.html#cave-grotto-cast">All the Dragons</a><a href="../video/cave-grotto-cast-tagged.mp4" download>Download</a></div>
 </div>
 </div>
-<nav class="buttons">
-<a class="btn" href="merlin-part4-mommy.html">&larr; Previous dragon</a>
-<a class="btn" href="dragon-ride-harbor.html">Next dragon &rarr;</a>
-<a class="btn" href="../dragons.html#cave-grotto-cast">All the Dragons</a>
-<button class="btn" type="button" data-share="https://mocgoogle.com/dragons/cave-grotto-cast.html" data-title="The Cave Dragon">Share this dragon</button>
-<a class="btn" href="../video/cave-grotto-cast-tagged.mp4" download>Download, carry it home</a>
-</nav>
-</main>
+<div id="ctl"><button id="pp-btn" type="button" aria-label="Pause or play">&#10074;&#10074;</button><input id="seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Seek"><span class="time"><span id="cur">0:00</span> / <span id="tot">0:00</span></span><button id="prev-btn" type="button">&#8592; Prev</button><button id="next-btn" type="button">Next &#8594;</button></div>
 <script>
-var video=document.getElementById('dragonVideo');
-var player=document.getElementById('player');
-var bigPlay=document.getElementById('bigPlay');
-var seek=document.getElementById('seek');
-var cur=document.getElementById('curTime');
-var dur=document.getElementById('durTime');
-var hideTimer=null;
-function fmt(s){if(!isFinite(s))return '0:00';s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
-function showControls(){player.classList.add('show-play');player.classList.add('controls-on');bigPlay.textContent=video.paused?'▶':'❚❚';bigPlay.setAttribute('aria-label',video.paused?'Play video':'Pause video');if(!video.paused){clearTimeout(hideTimer);hideTimer=setTimeout(hideControls,3000);}}
-function hideControls(){if(video.paused)return;clearTimeout(hideTimer);player.classList.remove('show-play');player.classList.remove('controls-on');}
-bigPlay.addEventListener('click',function(e){e.stopPropagation();if(video.ended)video.currentTime=0;if(video.paused){video.play();}else{video.pause();}});
-video.addEventListener('click',function(){if(video.paused)return;if(player.classList.contains('controls-on')){hideControls();}else{showControls();}});
-video.addEventListener('play',function(){video.classList.add('full-theater');player.classList.add('is-full');player.classList.remove('show-play');player.classList.remove('controls-on');clearTimeout(hideTimer);});
-video.addEventListener('pause',function(){video.classList.remove('full-theater');player.classList.remove('is-full');showControls();});
-video.addEventListener('ended',function(){video.classList.remove('full-theater');player.classList.remove('is-full');showControls();});
-video.addEventListener('loadedmetadata',function(){dur.textContent=fmt(video.duration);seek.max=video.duration;});
-video.addEventListener('timeupdate',function(){if(document.activeElement!==seek)seek.value=video.currentTime;cur.textContent=fmt(video.currentTime);});
-seek.addEventListener('input',function(){video.currentTime=parseFloat(seek.value);cur.textContent=fmt(video.currentTime);if(!video.paused)showControls();});
-seek.addEventListener('click',function(e){e.stopPropagation();});
-var prevBtn=player.querySelector('.prev-btn'),nextBtn=player.querySelector('.next-btn');
-function navDragon(label){var found=null;document.querySelectorAll('a').forEach(function(a){if(a.textContent.indexOf(label)>-1)found=a;});return found;}
-if(prevBtn){prevBtn.addEventListener('click',function(e){e.stopPropagation();var a=navDragon('Previous dragon');if(a)location.href=a.href;});}
-if(nextBtn){nextBtn.addEventListener('click',function(e){e.stopPropagation();var a=navDragon('Next dragon');if(a)location.href=a.href;});}
-document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener('click',function(){var u=b.getAttribute('data-share');var t=b.getAttribute('data-title');if(navigator.share){navigator.share({title:t,text:t,url:u});}else if(navigator.clipboard){navigator.clipboard.writeText(t+' — '+u).then(function(){b.textContent='Link copied, pass it on';setTimeout(function(){b.textContent='Share this dragon';},2200);});}});});
+const vid=document.getElementById('vid'),ui=document.getElementById('ui-layer'),ctl=document.getElementById('ctl');
+const playBtn=document.getElementById('play-btn'),shareBtn=document.getElementById('share-btn'),ppBtn=document.getElementById('pp-btn');
+const seek=document.getElementById('seek'),cur=document.getElementById('cur'),tot=document.getElementById('tot');
+function fmt(s){if(!isFinite(s)||s<0)return '0:00';s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+let hideTimer=null;
+function showCtl(){ctl.classList.add('on');clearTimeout(hideTimer);hideTimer=setTimeout(()=>ctl.classList.remove('on'),3000);}
+playBtn.onclick=(e)=>{e.stopPropagation();if(vid.ended)vid.currentTime=0;vid.play();};
+vid.addEventListener('play',()=>{ui.classList.add('playing');ctl.classList.remove('on');});
+vid.addEventListener('pause',()=>{ui.classList.remove('playing');ctl.classList.remove('on');});
+vid.addEventListener('ended',()=>{ui.classList.remove('playing');ctl.classList.remove('on');});
+vid.onclick=()=>{if(vid.paused)return;if(ctl.classList.contains('on')){ctl.classList.remove('on');clearTimeout(hideTimer);}else{showCtl();}};
+ppBtn.onclick=(e)=>{e.stopPropagation();if(vid.paused){vid.play();}else{vid.pause();}};
+vid.addEventListener('loadedmetadata',()=>{tot.textContent=fmt(vid.duration);seek.max=vid.duration;});
+vid.addEventListener('timeupdate',()=>{if(document.activeElement!==seek)seek.value=vid.currentTime;cur.textContent=fmt(vid.currentTime);});
+seek.addEventListener('input',()=>{vid.currentTime=parseFloat(seek.value);cur.textContent=fmt(vid.currentTime);if(!vid.paused)showCtl();});
+seek.addEventListener('click',(e)=>e.stopPropagation());
+document.getElementById('prev-btn').onclick=(e)=>{e.stopPropagation();location.href='merlin-part4-mommy.html';};
+document.getElementById('next-btn').onclick=(e)=>{e.stopPropagation();location.href='dragon-ride-harbor.html';};
+shareBtn.onclick=async(e)=>{e.stopPropagation();if(navigator.share){try{await navigator.share({title:'The Cave Dragon',url:'https://mocgoogle.com/dragons/cave-grotto-cast.html'});}catch(err){}}else if(navigator.clipboard){await navigator.clipboard.writeText('https://mocgoogle.com/dragons/cave-grotto-cast.html');shareBtn.textContent='Copied!';setTimeout(()=>shareBtn.innerHTML='&#8599; Share',1500);}};
 </script>
 </body>
 </html>
