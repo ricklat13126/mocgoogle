@@ -1038,6 +1038,8 @@ document.querySelectorAll('.vidbar button').forEach(function(b){b.addEventListen
 /* Hidden-controls player, same pattern as dragons.html (dragons portrait sizing omitted: watch videos keep their own aspect). */
 .auto-z-layer video.full-theater { position:fixed; top:0; left:0; width:100vw; height:100dvh; max-width:none; max-height:none; background:#000; object-fit:contain; z-index:99999; }
 .auto-z-stage:has(video.full-theater) { z-index: 100000; }
+/* Watch only: the layer holding all 17 videos is a long scrollable box, so while a video is big, drop its transform (identity on the front layer) - otherwise a fixed video is positioned against the scrolled layer instead of the viewport. */
+.auto-z-stage:has(video.full-theater) .auto-z-layer{transform:none;}
 .player{position:relative;background:#000;border-radius:8px;overflow:hidden}
 .player .big-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:2px solid #d9b45b;background:rgba(0,0,0,.55);color:#f5d76e;font-size:2rem;line-height:1;cursor:pointer;z-index:5;opacity:0;pointer-events:none;transition:opacity .3s ease;display:flex;align-items:center;justify-content:center}
 .player.show-play .big-play{opacity:1;pointer-events:auto}
