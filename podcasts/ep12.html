@@ -7,7 +7,7 @@
 <link rel="icon" href="/favicon.png">
 <meta property="og:title" content="Podcast: Is the Universe Actually a Fractal — mocgoogle.com">
 <meta property="og:description" content="Universe as fractal? 21 minutes.">
-<meta property="og:image" content="https://mocgoogle.com/card.png">
+<meta property="og:image" content="https://mocgoogle.com/images/basketball-players-still.jpg">
 <meta property="og:url" content="https://mocgoogle.com/podcasts/ep12.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="season.css">
@@ -26,9 +26,15 @@ audio { width: min(92vw, 26rem); }
 a { color: #9fc7e8; }
 .next { position: absolute; left: 0; right: 0; bottom: 1rem; display: block; font-size: 2.1rem; line-height: 1; color: #9fc7e8; text-decoration: none; text-align: center; }
 .next span { display: block; font-size: .95rem; margin-top: .25rem; color: #d9b45b; }
+body{background-image:url("../images/basketball-players-still.jpg");background-size:cover;background-position:center center;background-attachment:fixed}
+.bg-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.bg-overlay{position:fixed;inset:0;background:rgba(4,10,26,.45);z-index:0}
 </style>
 </head>
 <body>
+<video class="bg-video" src="../video/basketball-podcast-loop.mp4" poster="../images/basketball-players-still.jpg" muted loop playsinline preload="metadata"></video>
+<div class="bg-overlay" aria-hidden="true"></div>
+
 <div class="snow" aria-hidden="true"></div>
 <main class="screen">
 <div class="top">
@@ -42,5 +48,8 @@ a { color: #9fc7e8; }
 </div>
 <a class="next" href="ep13.html" aria-label="Next episode: How Math Hid the Fractal Universe">&#8595;<span>Next episode: How Math Hid the Fractal Universe</span></a>
 </main>
+<script>
+(function(){var audio=document.querySelector('audio');var video=document.querySelector('.bg-video');if(!audio||!video)return;video.muted=true;audio.addEventListener('play',function(){video.muted=true;var p=video.play();if(p&&p.catch){p.catch(function(){});}});audio.addEventListener('pause',function(){video.pause();});audio.addEventListener('ended',function(){video.pause();});})();
+</script>
 </body>
 </html>
