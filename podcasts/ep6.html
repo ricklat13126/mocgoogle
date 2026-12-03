@@ -12,44 +12,59 @@
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="season.css">
 <style>
-html, body { height: 100%; }
-body { margin: 0; font-family: Georgia, 'Times New Roman', serif; color: #f1f5f9; line-height: 1.45; overflow: hidden; }
-.screen { position: relative; z-index: 1; min-height: 100vh; min-height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 1rem 1.25rem 5rem; }
-.top { display: flex; flex-direction: column; align-items: center; gap: .55rem; }
-.mark { margin: 0; font-size: .95rem; letter-spacing: .12em; font-weight: bold; }
-.mark a { color: #9fc7e8; text-decoration: none; }
-h1 { margin: 0; font-size: 1.65rem; line-height: 1.2; color: #f5f1e6; max-width: 36rem; }
-.sub { margin: 0; font-style: italic; color: #d9b45b; }
-.card { display: block; width: auto; height: auto; max-width: min(92vw, 24rem); max-height: 30vh; max-height: 30dvh; border-radius: .75rem; box-shadow: 0 0 40px rgba(56, 189, 248, .25); }
-audio { width: min(92vw, 26rem); }
-.links, .room { margin: 0; font-size: .95rem; }
-a { color: #9fc7e8; }
-.next { position: absolute; left: 0; right: 0; bottom: 4.75rem; display: block; font-size: 2.1rem; line-height: 1; color: #9fc7e8; text-decoration: none; text-align: center; }
-.next span { display: block; font-size: .95rem; margin-top: .25rem; color: #d9b45b; }
-body{background-image:url("../images/basketball-players-still.jpg");background-size:cover;background-position:center center;background-attachment:fixed}
-.bg-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.bg-overlay{position:fixed;inset:0;background:rgba(4,10,26,.45);z-index:0}
-.player-bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:.75rem;padding:.65rem 1rem calc(.65rem + env(safe-area-inset-bottom));background:rgba(0,0,0,.72);border-top:1px solid rgba(217,180,91,.55);color:#f5f1e6}.player-toggle{flex:0 0 auto;width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid #d9b45b;background:rgba(217,180,91,.18);color:#d9b45b;font-size:1.1rem;line-height:1;cursor:pointer}.player-toggle:hover{background:rgba(217,180,91,.35)}.player-seek{flex:1 1 auto;min-width:0;accent-color:#d9b45b;cursor:pointer}.player-time{flex:0 0 auto;font-variant-numeric:tabular-nums;white-space:nowrap;color:#d9b45b;font-size:.95rem}audio{display:none}</style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#fff;font-family:system-ui,sans-serif;overflow:hidden}
+.bg-video{position:fixed;inset:0;width:100vw;height:100dvh;object-fit:cover;z-index:1}
+.brand-pill{font-size:16px;font-weight:800;color:#ffffff;background:rgba(2,132,199,0.35);border:2px solid #7dd3fc;padding:6px 18px;border-radius:99px;text-shadow:0 0 8px #ffffff,0 0 18px #38bdf8,0 0 30px #0284c7;box-shadow:0 0 15px rgba(56,189,248,0.6)}
+#ui-layer{position:fixed;inset:0;z-index:10;background:linear-gradient(180deg,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.4) 50%,rgba(0,0,0,0.8) 100%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:28px 20px;transition:opacity 0.25s ease}
+#ui-layer.playing{opacity:0;pointer-events:none}
+.info-box{max-width:340px}
+.info-box h1{font-size:25px;line-height:1.25;margin:0 0 10px;text-shadow:0 2px 10px #000;color:#fff}
+.info-box p{font-size:15px;color:#fde047;line-height:1.4;text-shadow:0 2px 8px #000;margin:0}
+.bottom-actions{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.btn-row{display:flex;gap:12px}
+#ui-layer button{padding:13px 26px;font-size:17px;font-weight:700;border-radius:99px;border:2px solid #fff;background:#0284c7;color:#fff;cursor:pointer;font-family:inherit}
+#ui-layer button.sec{background:rgba(15,23,42,0.85)}
+.nav-links{display:flex;gap:18px;font-size:14px;flex-wrap:wrap;justify-content:center}
+.nav-links a{color:#93c5fd;text-decoration:underline}
+.seek-row{display:flex;align-items:center;gap:.6rem;width:min(92vw,26rem)}
+.seek-row input{flex:1;accent-color:#d9b45b;cursor:pointer;min-width:0}
+.seek-row .time{font-size:.9rem;color:#f5d76e;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 2px 8px #000}
+audio{display:none}
+</style>
 </head>
 <body>
 <video class="bg-video" src="../video/basketball-podcast-loop.mp4" poster="../images/basketball-players-still.jpg" muted loop playsinline preload="metadata"></video>
-<div class="bg-overlay" aria-hidden="true"></div>
-
 <div class="snow" aria-hidden="true"></div>
-<main class="screen">
-<div class="top">
-<p class="mark"><a href="https://mocgoogle.com/">mocgoogle.com</a></p>
-<h1>Black Holes and the Hourglass Universe</h1>
-<p class="sub">Black holes, hourglass universe. 21 minutes.</p>
-<audio preload="metadata" src="../audio/black-holes-and-the-hourglass-universe-audio-overview-2026-10-27.m4a"></audio>
-<p class="links"><a href="../audio/black-holes-and-the-hourglass-universe-audio-overview-2026-10-27.m4a" download>Download, carry it home</a></p>
-<p class="room"><a href="../podcasts.html">Back to Podcasts</a></p>
+<div id="ui-layer">
+<div class="brand-pill">mocgoogle.com</div>
+<div class="info-box"><h1>Black Holes and the Hourglass Universe</h1><p>Black holes, hourglass universe. 21 minutes.</p></div>
+<div class="bottom-actions">
+<div class="seek-row"><input id="seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Seek"><span class="time"><span id="cur">0:00</span> / <span id="tot">0:00</span></span></div>
+<div class="btn-row"><button id="play-btn" type="button">&#9654; Play</button><button id="share-btn" class="sec" type="button">&#8599; Share</button></div>
+<div class="nav-links"><a href="../audio/black-holes-and-the-hourglass-universe-audio-overview-2026-10-27.m4a" download>Download</a><a href="../podcasts.html">More Episodes</a></div>
+<div class="nav-links"><a href="ep7.html">Next episode: Why Galaxies and Neutrinos Share One Geometry</a></div>
 </div>
-<a class="next" href="ep7.html" aria-label="Next episode: Why Galaxies and Neutrinos Share One Geometry">&#8595;<span>Next episode: Why Galaxies and Neutrinos Share One Geometry</span></a>
-</main>
-<div class="player-bar" role="group" aria-label="Episode player"><button type="button" class="player-toggle" aria-label="Play episode">&#9654;</button><input type="range" class="player-seek" min="0" max="0" step="0.1" value="0" aria-label="Seek"><span class="player-time"><span class="player-current">0:00</span> / <span class="player-total">0:00</span></span></div>
+</div>
+<audio id="pod-audio" preload="metadata" src="../audio/black-holes-and-the-hourglass-universe-audio-overview-2026-10-27.m4a"></audio>
 <script>
-(function(){var audio=document.querySelector("audio");var video=document.querySelector(".bg-video");if(!audio||!video)return;video.muted=true;function playVideo(){video.muted=true;var p=video.play();if(p&&p.catch){p.catch(function(){});}}function fmt(s){if(!isFinite(s)||s<0){return "0:00";}s=Math.floor(s);return Math.floor(s/60)+":"+(("0"+(s%60)).slice(-2));}var toggle=document.querySelector(".player-toggle");var seek=document.querySelector(".player-seek");var current=document.querySelector(".player-current");var total=document.querySelector(".player-total");var lastRetry=0;var seeking=false;function showTotal(){if(total){total.textContent=fmt(audio.duration);}if(seek&&isFinite(audio.duration)){seek.max=audio.duration;}}function showTime(){if(current){current.textContent=fmt(audio.currentTime);}if(total){total.textContent=fmt(audio.duration);}if(seek&&!seeking&&isFinite(audio.duration)){seek.max=audio.duration;seek.value=audio.currentTime;}}function showToggle(){if(!toggle)return;if(audio.paused){toggle.textContent="\u25B6";toggle.setAttribute("aria-label","Play episode");}else{toggle.textContent="\u275A\u275A";toggle.setAttribute("aria-label","Pause episode");}}audio.addEventListener("play",function(){playVideo();showToggle();});audio.addEventListener("pause",function(){video.pause();showToggle();});audio.addEventListener("ended",function(){video.pause();showToggle();});audio.addEventListener("loadedmetadata",showTotal);audio.addEventListener("timeupdate",function(){showTime();if(!audio.paused&&video.paused){var now=Date.now();if(now-lastRetry>=2000){lastRetry=now;playVideo();}}});document.addEventListener("pointerdown",function(){if(!audio.paused&&video.paused){playVideo();}});if(toggle){toggle.addEventListener("click",function(){if(audio.paused){var a=audio.play();if(a&&a.catch){a.catch(function(){});}playVideo();}else{audio.pause();video.pause();}showToggle();});}if(seek){seek.addEventListener("pointerdown",function(){seeking=true;});seek.addEventListener("input",function(){audio.currentTime=parseFloat(seek.value)||0;if(current){current.textContent=fmt(audio.currentTime);}});seek.addEventListener("change",function(){seeking=false;audio.currentTime=parseFloat(seek.value)||0;showTime();});}showTotal();showTime();showToggle();})();
+const vid=document.querySelector('.bg-video'),aud=document.getElementById('pod-audio'),ui=document.getElementById('ui-layer');
+const playBtn=document.getElementById('play-btn'),shareBtn=document.getElementById('share-btn');
+const seek=document.getElementById('seek'),cur=document.getElementById('cur'),tot=document.getElementById('tot');
+function fmt(s){if(!isFinite(s)||s<0)return '0:00';s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function playVid(){vid.muted=true;const p=vid.play();if(p&&p.catch)p.catch(function(){});}
+let lastRetry=0,seeking=false;
+playBtn.onclick=(e)=>{e.stopPropagation();const a=aud.play();if(a&&a.catch)a.catch(function(){});playVid();ui.classList.add('playing');};
+vid.onclick=()=>{if(!aud.paused){aud.pause();vid.pause();ui.classList.remove('playing');}};
+aud.addEventListener('pause',()=>{vid.pause();ui.classList.remove('playing');});
+aud.addEventListener('ended',()=>{vid.pause();ui.classList.remove('playing');});
+aud.addEventListener('loadedmetadata',()=>{tot.textContent=fmt(aud.duration);if(isFinite(aud.duration))seek.max=aud.duration;});
+aud.addEventListener('timeupdate',()=>{cur.textContent=fmt(aud.currentTime);tot.textContent=fmt(aud.duration);if(!seeking&&isFinite(aud.duration)){seek.max=aud.duration;seek.value=aud.currentTime;}if(!aud.paused&&vid.paused){const n=Date.now();if(n-lastRetry>=2000){lastRetry=n;playVid();}}});
+document.addEventListener('pointerdown',()=>{if(!aud.paused&&vid.paused)playVid();});
+seek.addEventListener('pointerdown',()=>{seeking=true;});
+seek.addEventListener('input',()=>{aud.currentTime=parseFloat(seek.value)||0;cur.textContent=fmt(aud.currentTime);});
+seek.addEventListener('change',()=>{seeking=false;aud.currentTime=parseFloat(seek.value)||0;});
+shareBtn.onclick=async(e)=>{e.stopPropagation();if(navigator.share){try{await navigator.share({title:document.title,url:location.href});}catch(err){}}else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);shareBtn.textContent='Copied!';setTimeout(()=>shareBtn.innerHTML='&#8599; Share',1500);}};
 </script>
 </body>
 </html>
