@@ -1,0 +1,66 @@
+name: Patch court floor
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add wooden court floor to court.html animation box
+        run: |
+          cat > /tmp/patch.py <<'PY'
+          p = 'court.html'
+          s = open(p).read()
+          assert 'court-floor-band' not in s, 'floor already present'
+          css_anchor = '  .moc-bottom-court {\n    margin: 0 auto;\n  }\n'
+          assert s.count(css_anchor) == 1, 'css anchor not unique'
+          css = css_anchor + '''
+            /* Wooden court floor across the bottom of the animation box.
+               The shooter and the "Moc" / "google.coM" lettering stand on it:
+               the floor's painted top line sits at the base of the logo row. */
+            .moc-bottom-court { position: relative; overflow: hidden; }
+            .moc-big-logo { position: relative; z-index: 1; }
+            .court-floor-band {
+              position: absolute;
+              left: 0;
+              right: 0;
+              bottom: 0;
+              height: 30px;
+              z-index: 0;
+              border-top: 3px solid #f8fafc;
+              background-image:
+                repeating-linear-gradient(90deg, rgba(60, 35, 10, 0.35) 0 2px, transparent 2px 64px),
+                repeating-linear-gradient(0deg, rgba(60, 35, 10, 0.22) 0 2px, transparent 2px 15px),
+                linear-gradient(180deg, #d9a05b 0%, #b57a38 50%, #8a5a24 100%);
+            }
+            .court-floor-band::after {
+              content: "";
+              position: absolute;
+              left: 12%;
+              right: 12%;
+              top: 11px;
+              height: 2px;
+              background: rgba(255, 215, 0, 0.85);
+            }
+          '''
+          s = s.replace(css_anchor, css)
+          html_anchor = '      </div>\n    </div>\n  </main>\n'
+          assert s.count(html_anchor) == 1, 'html anchor not unique'
+          html_new = '      </div>\n      <div class="court-floor-band" aria-hidden="true"></div>\n    </div>\n  </main>\n'
+          s = s.replace(html_anchor, html_new)
+          open(p, 'w').write(s)
+          print('patched court.html')
+          PY
+          python /tmp/patch.py
+          git diff --stat
+          git diff court.html | head -n 120
+      - name: Commit the floor change
+        run: |
+          git config user.name 'ricklat13126'
+          git config user.email 'ricklat13126@users.noreply.github.com'
+          git pull --rebase origin main || true
+          git add court.html
+          git diff --cached --quiet && echo 'nothing to commit' || git commit -m 'Add wooden court floor to court animation box'
+          git push origin main || (git pull --rebase origin main && git push origin main)
