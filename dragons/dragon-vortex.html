@@ -30,6 +30,8 @@ h1{font-size:clamp(1.4rem,4vw,2rem);margin:.35rem 0 .25rem;color:#f5d76e;line-he
 .player.controls-on .player-controls{opacity:1;pointer-events:auto}
 .seek{flex:1;accent-color:#d9b45b;cursor:pointer;min-width:0}
 .time{font-size:.9rem;color:#f5eedd;white-space:nowrap;font-variant-numeric:tabular-nums}
+.player-controls .nav-btn{flex:0 0 auto;background:rgba(0,0,0,.35);border:1px solid #d9b45b;color:#f5eedd;border-radius:999px;padding:.3rem .6rem;font:inherit;font-size:.9rem;line-height:1;cursor:pointer;white-space:nowrap}
+.player-controls .nav-btn:hover{background:rgba(217,180,91,.3)}
 .player.is-full .big-play{position:fixed;z-index:100000}
 .player.is-full .player-controls{position:fixed;left:0;right:0;bottom:0;z-index:100000}
 .buttons{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
@@ -44,7 +46,7 @@ h1{font-size:clamp(1.4rem,4vw,2rem);margin:.35rem 0 .25rem;color:#f5d76e;line-he
 <div class="player show-play" id="player">
 <video id="dragonVideo" playsinline preload="metadata" src="../video/dragon-vortex-tagged.mp4" poster="../dragons/stills/dragon-vortex.jpg"></video>
 <button class="big-play" id="bigPlay" type="button" aria-label="Play video">&#9654;</button>
-<div class="player-controls" id="playerControls"><input class="seek" id="seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Seek"><span class="time"><span id="curTime">0:00</span> / <span id="durTime">0:00</span></span></div>
+<div class="player-controls" id="playerControls"><button class="nav-btn prev-btn" type="button" aria-label="Previous video">← Prev</button><input class="seek" id="seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Seek"><span class="time"><span id="curTime">0:00</span> / <span id="durTime">0:00</span></span><button class="nav-btn next-btn" type="button" aria-label="Next video">Next →</button></div>
 </div>
 </div>
 <nav class="buttons">
@@ -75,6 +77,10 @@ video.addEventListener('loadedmetadata',function(){dur.textContent=fmt(video.dur
 video.addEventListener('timeupdate',function(){if(document.activeElement!==seek)seek.value=video.currentTime;cur.textContent=fmt(video.currentTime);});
 seek.addEventListener('input',function(){video.currentTime=parseFloat(seek.value);cur.textContent=fmt(video.currentTime);if(!video.paused)showControls();});
 seek.addEventListener('click',function(e){e.stopPropagation();});
+var prevBtn=player.querySelector('.prev-btn'),nextBtn=player.querySelector('.next-btn');
+function navDragon(label){var found=null;document.querySelectorAll('a').forEach(function(a){if(a.textContent.indexOf(label)>-1)found=a;});return found;}
+if(prevBtn){prevBtn.addEventListener('click',function(e){e.stopPropagation();var a=navDragon('Previous dragon');if(a)location.href=a.href;});}
+if(nextBtn){nextBtn.addEventListener('click',function(e){e.stopPropagation();var a=navDragon('Next dragon');if(a)location.href=a.href;});}
 document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener('click',function(){var u=b.getAttribute('data-share');var t=b.getAttribute('data-title');if(navigator.share){navigator.share({title:t,text:t,url:u});}else if(navigator.clipboard){navigator.clipboard.writeText(t+' — '+u).then(function(){b.textContent='Link copied, pass it on';setTimeout(function(){b.textContent='Share this dragon';},2200);});}});});
 </script>
 </body>
