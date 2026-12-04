@@ -13,7 +13,8 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
   body { background: #000; color: #fff; font-family: system-ui, sans-serif; overflow: hidden; }
-  #loop-bg { position: fixed; inset: 0; width: 100vw; height: 100dvh; object-fit: cover; z-index: 1; }
+  #loop-bg { position: fixed; inset: 0; width: 100vw; height: 100dvh; object-fit: cover; z-index: 1; transition: opacity .45s ease; }
+  #loop-bg2 { position: fixed; inset: 0; width: 100vw; height: 100dvh; object-fit: cover; z-index: 2; opacity: 0; transition: opacity .45s ease; pointer-events: none; }
 
   #ui-layer {
     position: fixed; inset: 0; z-index: 10;
@@ -51,7 +52,8 @@
 </head>
 <body>
 
-<video id="loop-bg" poster="images/basketball-players-still.jpg" playsinline loop muted></video>
+<video id="loop-bg" poster="images/basketball-players-still.jpg" playsinline muted preload="auto"></video>
+<video id="loop-bg2" playsinline muted preload="auto"></video>
 <audio id="pod-audio"></audio>
 
 <div id="ui-layer">
@@ -207,7 +209,7 @@
   if (!episodes[epId]) epId = "1";
   const current = episodes[epId];
 
-  const vid = document.getElementById('loop-bg'), aud = document.getElementById('pod-audio');
+  const vid = document.getElementById('loop-bg'), vid2 = document.getElementById('loop-bg2'), aud = document.getElementById('pod-audio');
   const ui = document.getElementById('ui-layer');
   const playBtn = document.getElementById('play-btn'), shareBtn = document.getElementById('share-btn');
   const seek = document.getElementById('seek'), cur = document.getElementById('cur'), tot = document.getElementById('tot');
@@ -217,23 +219,47 @@
   document.getElementById('ep-title').textContent = current.title;
   document.getElementById('ep-desc').textContent = current.desc;
   document.getElementById('dl-link').href = current.audio;
-  vid.src = current.video;
+  vid.src = current.video; vid2.src = current.video;
   aud.src = current.audio;
 
   function fmt(s){ if(!isFinite(s)||s<0) return '0:00'; s=Math.floor(s); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
-  function playVid(){ vid.muted = true; const p = vid.play(); if(p&&p.catch) p.catch(function(){}); }
+  function playVid(){ active.muted = true; const p = active.play(); if(p&&p.catch) p.catch(function(){}); }
   let lastRetry = 0, seeking = false;
 
+  // The Jumper (Rick's name for it, 2026-12-04): two loop videos hand off to
+  // each other just before the end, so the picture never shows a restart.
+  let active = vid, standby = vid2, jumping = false;
+  function pauseBoth(){ vid.pause(); vid2.pause(); }
+  function armJump(v){
+    v.addEventListener('timeupdate', () => {
+      if (v !== active || jumping || v.paused) return;
+      if (isFinite(v.duration) && v.duration > 0) {
+        const left = v.duration - v.currentTime;
+        if (left <= 0.5 && left > 0) {
+          jumping = true;
+          const old = active, fresh = standby;
+          try { fresh.currentTime = 0; } catch(e) {}
+          fresh.muted = true;
+          const p = fresh.play(); if (p && p.catch) p.catch(function(){});
+          fresh.style.opacity = '1'; old.style.opacity = '0';
+          active = fresh; standby = old;
+          setTimeout(() => { old.pause(); try { old.currentTime = 0; } catch(e) {} jumping = false; }, 600);
+        }
+      }
+    });
+  }
+  armJump(vid); armJump(vid2);
+
   playBtn.onclick = (e) => { e.stopPropagation(); const a = aud.play(); if(a&&a.catch) a.catch(function(){}); playVid(); ui.classList.add('playing'); };
-  vid.onclick = () => { if (!aud.paused) { aud.pause(); vid.pause(); ui.classList.remove('playing'); } };
-  aud.addEventListener('pause', () => { vid.pause(); ui.classList.remove('playing'); });
+  vid.onclick = () => { if (!aud.paused) { aud.pause(); pauseBoth(); ui.classList.remove('playing'); } };
+  aud.addEventListener('pause', () => { pauseBoth(); ui.classList.remove('playing'); });
   aud.addEventListener('loadedmetadata', () => { tot.textContent = fmt(aud.duration); if(isFinite(aud.duration)) seek.max = aud.duration; });
   aud.addEventListener('timeupdate', () => {
     cur.textContent = fmt(aud.currentTime); tot.textContent = fmt(aud.duration);
     if(!seeking && isFinite(aud.duration)){ seek.max = aud.duration; seek.value = aud.currentTime; }
-    if(!aud.paused && vid.paused){ const n = Date.now(); if(n-lastRetry>=2000){ lastRetry = n; playVid(); } }
+    if(!aud.paused && active.paused){ const n = Date.now(); if(n-lastRetry>=2000){ lastRetry = n; playVid(); } }
   });
-  document.addEventListener('pointerdown', () => { if(!aud.paused && vid.paused) playVid(); });
+  document.addEventListener('pointerdown', () => { if(!aud.paused && active.paused) playVid(); });
   seek.addEventListener('pointerdown', () => { seeking = true; });
   seek.addEventListener('input', () => { aud.currentTime = parseFloat(seek.value)||0; cur.textContent = fmt(aud.currentTime); });
   seek.addEventListener('change', () => { seeking = false; aud.currentTime = parseFloat(seek.value)||0; });
@@ -243,7 +269,7 @@
     if (navigator.share) { try { await navigator.share({ title: current.title, url: shareUrl }); } catch(err) {} }
     else if (navigator.clipboard) { await navigator.clipboard.writeText(shareUrl); shareBtn.textContent = 'Copied!'; setTimeout(() => shareBtn.innerHTML = '&#8599; Share', 1500); }
   };
-  aud.onended = () => { vid.pause(); ui.classList.remove('playing'); };
+  aud.onended = () => { pauseBoth(); ui.classList.remove('playing'); };
 </script>
 </body>
 </html>
