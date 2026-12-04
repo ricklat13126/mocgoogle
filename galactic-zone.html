@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Galactic Zone - Free Arcade</title>
+  <meta property="og:title" content="Galactic Zone - Free Arcade Game">
+  <meta property="og:description" content="Master the dive patterns and clear the waves in this classic arcade space shooter.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mocgoogle.com/galactic-zone.html">
+  <meta property="og:image" content="https://mocgoogle.com/images/galactic-zone-share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Galactic Zone - Free Arcade Game">
+  <meta name="twitter:description" content="Master the dive patterns and clear the waves in this classic arcade space shooter.">
+  <meta name="twitter:image" content="https://mocgoogle.com/images/galactic-zone-share.jpg">
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    body { margin: 0; padding: 0; background-color: #05050a; color: #fff; font-family: 'Courier New', Courier, monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; overflow: hidden; touch-action: none; }
+    #hud { width: 100%; display: flex; justify-content: space-between; padding: 10px 16px; background: #0d0d1a; border-bottom: 2px solid #2563eb; font-size: 16px; font-weight: bold; }
+    .gold { color: #fbbf24; } .cyan { color: #38bdf8; } .red { color: #f87171; }
+    canvas { background: #000; width: 100%; flex: 1; display: block; }
+    #overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(5, 5, 12, 0.88); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; z-index: 10; }
+    #overlay h1 { font-size: 32px; color: #fbbf24; text-shadow: 0 0 12px rgba(251, 191, 36, 0.6); margin-bottom: 8px; }
+    #overlay p { color: #cbd5e1; max-width: 340px; line-height: 1.5; margin-bottom: 24px; font-size: 15px; }
+    .btn { background: #2563eb; color: #fff; border: 2px solid #60a5fa; padding: 14px 32px; font-size: 18px; font-weight: bold; border-radius: 8px; cursor: pointer; font-family: inherit; text-transform: uppercase; box-shadow: 0 0 15px rgba(37, 99, 235, 0.5); }
+    .btn:active { background: #1d4ed8; transform: scale(0.97); }
+  </style>
+</head>
+<body>
+
+  <div id="hud">
+    <div>SCORE: <span id="scoreVal" class="cyan">0</span></div>
+    <div>WAVE: <span id="waveVal" class="gold">1</span></div>
+    <div>SHIPS: <span id="livesVal" class="red">3</span></div>
+  </div>
+
+  <canvas id="gameCanvas"></canvas>
+
+  <div id="overlay">
+    <h1 id="titleText">GALACTIC ZONE</h1>
+    <p id="descText">Slide your finger on screen to move and fire.<br>Learn the swoop patterns and watch out for diving raiders!</p>
+    <p class="gold" id="bestText">HIGH SCORE: 0</p>
+    <button class="btn" id="startBtn">LAUNCH SHIP</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const overlay = document.getElementById('overlay');
+    const startBtn = document.getElementById('startBtn');
+    const scoreVal = document.getElementById('scoreVal');
+    const waveVal = document.getElementById('waveVal');
+    const livesVal = document.getElementById('livesVal');
+    const titleText = document.getElementById('titleText');
+    const descText = document.getElementById('descText');
+    const bestText = document.getElementById('bestText');
+
+    let width, height;
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      width = canvas.width = rect.width;
+      height = canvas.height = rect.height;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTone(freq, type, duration, vol = 0.08) {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    let highScore = localStorage.getItem('galacticZoneHigh') || 0;
+    bestText.textContent = 'HIGH SCORE: ' + highScore;
+
+    let gameRunning = false;
+    let score = 0;
+    let wave = 1;
+    let lives = 3;
+    let frameCount = 0;
+
+    const player = { x: width / 2, y: height - 55, w: 32, h: 32, speed: 6, cooldown: 0, invuln: 0 };
+
+    let bullets = [];
+    let enemyBullets = [];
+    let enemies = [];
+    let particles = [];
+    let stars = [];
+
+    for (let i = 0; i < 55; i++) {
+      stars.push({ x: Math.random() * width, y: Math.random() * height, speed: 0.5 + Math.random() * 2, size: Math.random() * 2 + 1 });
+    }
+
+    let keys = {};
+    let touching = false;
+    let touchX = null;
+
+    window.addEventListener('keydown', e => keys[e.code] = true);
+    window.addEventListener('keyup', e => keys[e.code] = false);
+
+    canvas.addEventListener('touchstart', e => { touching = true; touchX = e.touches[0].clientX - canvas.getBoundingClientRect().left; }, { passive: true });
+    canvas.addEventListener('touchmove', e => { if (touching) { touchX = e.touches[0].clientX - canvas.getBoundingClientRect().left; } }, { passive: true });
+    canvas.addEventListener('touchend', () => { touching = false; touchX = null; });
+    canvas.addEventListener('mousemove', e => { if (e.buttons === 1) { touching = true; touchX = e.clientX - canvas.getBoundingClientRect().left; } });
+    canvas.addEventListener('mouseup', () => { touching = false; });
+
+    function spawnWave() {
+      enemies = [];
+      const rows = Math.min(3 + Math.floor(wave / 2), 5);
+      const cols = 7;
+      const spacingX = Math.min(48, (width - 60) / cols);
+      const startX = (width - (cols - 1) * spacingX) / 2;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          enemies.push({ homeX: startX + c * spacingX, homeY: 65 + r * 38, x: startX + c * spacingX, y: -40 - r * 30, row: r, col: c, diving: false, diveAngle: 0, diveSpeed: 2.5 + wave * 0.25, hp: r === 0 ? 2 : 1, color: r === 0 ? '#fbbf24' : (r === 1 ? '#f87171' : '#a855f7'), points: r === 0 ? 150 : (r === 1 ? 100 : 50) });
+        }
+      }
+    }
+
+    function createExplosion(x, y, color) {
+      for (let i = 0; i < 14; i++) {
+        particles.push({ x, y, vx: (Math.random() - 0.5) * 6, vy: (Math.random() - 0.5) * 6, life: 25, color });
+      }
+    }
+
+    function resetGame() {
+      score = 0; wave = 1; lives = 3; bullets = []; enemyBullets = []; particles = [];
+      player.x = width / 2; player.y = height - 55; player.invuln = 60;
+      updateHud(); spawnWave(); gameRunning = true; overlay.style.display = 'none';
+      requestAnimationFrame(loop);
+    }
+
+    function updateHud() {
+      scoreVal.textContent = score; waveVal.textContent = wave; livesVal.textContent = lives;
+      if (score > highScore) { highScore = score; localStorage.setItem('galacticZoneHigh', highScore); }
+    }
+
+    function loop() {
+      if (!gameRunning) return;
+      frameCount++;
+      ctx.clearRect(0, 0, width, height);
+
+      ctx.fillStyle = '#ffffff';
+      stars.forEach(s => {
+        s.y += s.speed;
+        if (s.y > height) { s.y = 0; s.x = Math.random() * width; }
+        ctx.globalAlpha = 0.4 + (s.speed / 4);
+        ctx.fillRect(s.x, s.y, s.size, s.size);
+      });
+      ctx.globalAlpha = 1;
+
+      if (keys['ArrowLeft'] || keys['KeyA']) player.x -= player.speed;
+      if (keys['ArrowRight'] || keys['KeyD']) player.x += player.speed;
+      if (touching && touchX !== null) { const diff = touchX - player.x; player.x += diff * 0.22; }
+      player.x = Math.max(20, Math.min(width - 20, player.x));
+
+      if (player.cooldown > 0) player.cooldown--;
+      if ((touching || keys['Space'] || keys['ArrowUp']) && player.cooldown === 0) {
+        bullets.push({ x: player.x, y: player.y - 16, vy: -9 });
+        player.cooldown = 16;
+        playTone(680, 'square', 0.08, 0.05);
+      }
+
+      if (player.invuln > 0) player.invuln--;
+      if (player.invuln % 6 < 3) {
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.moveTo(player.x, player.y - 16);
+        ctx.lineTo(player.x - 15, player.y + 14);
+        ctx.lineTo(player.x, player.y + 8);
+        ctx.lineTo(player.x + 15, player.y + 14);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillRect(player.x - 3, player.y - 4, 6, 8);
+      }
+
+      ctx.fillStyle = '#38bdf8';
+      for (let i = bullets.length - 1; i >= 0; i--) {
+        let b = bullets[i];
+        b.y += b.vy;
+        ctx.fillRect(b.x - 2, b.y - 8, 4, 14);
+        if (b.y < -10) bullets.splice(i, 1);
+      }
+
+      // Enemy formation sway & dive triggers
+      const swayX = Math.sin(frameCount * 0.03) * 24;
+      const diveChance = Math.max(45, 130 - wave * 10);
+      if (frameCount % diveChance === 0 && enemies.length > 0) {
+        const candidates = enemies.filter(e => !e.diving && e.y >= e.homeY - 5);
+        if (candidates.length > 0) {
+          const diver = candidates[Math.floor(Math.random() * candidates.length)];
+          diver.diving = true;
+          diver.diveAngle = Math.atan2(player.y - diver.y, player.x - diver.x);
+          playTone(320, 'sawtooth', 0.25, 0.05);
+        }
+      }
+
+      for (let i = enemies.length - 1; i >= 0; i--) {
+        let e = enemies[i];
+        if (!e.diving) {
+          e.x += ((e.homeX + swayX) - e.x) * 0.1;
+          e.y += (e.homeY - e.y) * 0.08;
+        } else {
+          e.x += Math.cos(e.diveAngle) * e.diveSpeed + Math.sin(e.y * 0.03) * 2.2;
+          e.y += Math.sin(e.diveAngle) * e.diveSpeed;
+          if (Math.random() < 0.015 + wave * 0.003) enemyBullets.push({ x: e.x, y: e.y + 10, vy: 4 + wave * 0.3 });
+          if (e.y > height + 20) { e.y = -20; e.diving = false; }
+        }
+
+        ctx.fillStyle = e.color;
+        ctx.beginPath();
+        ctx.moveTo(e.x, e.y + 12); ctx.lineTo(e.x - 14, e.y - 8); ctx.lineTo(e.x - 5, e.y - 4);
+        ctx.lineTo(e.x, e.y - 12); ctx.lineTo(e.x + 5, e.y - 4); ctx.lineTo(e.x + 14, e.y - 8);
+        ctx.closePath(); ctx.fill();
+
+        for (let j = bullets.length - 1; j >= 0; j--) {
+          let b = bullets[j];
+          if (Math.abs(b.x - e.x) < 15 && Math.abs(b.y - e.y) < 14) {
+            bullets.splice(j, 1); e.hp--;
+            if (e.hp <= 0) {
+              score += e.diving ? e.points * 2 : e.points;
+              createExplosion(e.x, e.y, e.color); playTone(160, 'sawtooth', 0.15, 0.08);
+              enemies.splice(i, 1); updateHud();
+            } else { e.color = '#fb923c'; playTone(440, 'triangle', 0.08, 0.06); }
+            break;
+          }
+        }
+        if (player.invuln === 0 && Math.abs(player.x - e.x) < 22 && Math.abs(player.y - e.y) < 22) {
+          enemies.splice(i, 1); hitPlayer();
+        }
+      }
+
+      ctx.fillStyle = '#f87171';
+      for (let i = enemyBullets.length - 1; i >= 0; i--) {
+        let eb = enemyBullets[i]; eb.y += eb.vy;
+        ctx.fillRect(eb.x - 2, eb.y - 6, 4, 10);
+        if (player.invuln === 0 && Math.abs(eb.x - player.x) < 14 && Math.abs(eb.y - player.y) < 14) {
+          enemyBullets.splice(i, 1); hitPlayer();
+        } else if (eb.y > height + 10) { enemyBullets.splice(i, 1); }
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        let p = particles[i]; p.x += p.vx; p.y += p.vy; p.life--;
+        ctx.fillStyle = p.color; ctx.globalAlpha = p.life / 25;
+        ctx.fillRect(p.x, p.y, 3, 3);
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+      ctx.globalAlpha = 1;
+
+      if (enemies.length === 0) { wave++; updateHud(); playTone(520, 'sine', 0.3, 0.08); spawnWave(); }
+      requestAnimationFrame(loop);
+    }
+
+    function hitPlayer() {
+      createExplosion(player.x, player.y, '#38bdf8'); playTone(100, 'sawtooth', 0.4, 0.12);
+      lives--; updateHud();
+      if (lives <= 0) {
+        gameRunning = false; titleText.textContent = 'GAME OVER';
+        descText.textContent = 'Final Score: ' + score + ' (Wave ' + wave + ')';
+        bestText.textContent = 'HIGH SCORE: ' + highScore;
+        startBtn.textContent = 'PLAY AGAIN'; overlay.style.display = 'flex';
+      } else { player.invuln = 90; }
+    }
+
+    startBtn.addEventListener('click', resetGame);
+  </script>
+</body>
+</html>
