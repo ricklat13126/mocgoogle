@@ -440,6 +440,68 @@
       } catch (e) {}
     }
 
+
+    // --- BRAINIAC PINBALL SOUND ENGINE (Gemini via Rick, wired by Mouse 2026-12-04. No external files.) ---
+    const pinAudio = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playPinSound(type) {
+      if (pinAudio.state === 'suspended') pinAudio.resume();
+      const now = pinAudio.currentTime;
+      const osc = pinAudio.createOscillator();
+      const gain = pinAudio.createGain();
+      osc.connect(gain);
+      gain.connect(pinAudio.destination);
+
+      if (type === 'flipper') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(160, now);
+        osc.frequency.exponentialRampToValueAtTime(55, now + 0.08);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        osc.start(now); osc.stop(now + 0.08);
+      } else if (type === 'bumper') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.1);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        osc.start(now); osc.stop(now + 0.1);
+      } else if (type === 'letter') {
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(660, now);
+        osc.frequency.setValueAtTime(880, now + 0.05);
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.start(now); osc.stop(now + 0.12);
+      } else if (type === 'word') {
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((freq, idx) => {
+          const o = pinAudio.createOscillator();
+          const g = pinAudio.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(freq, now + idx * 0.08);
+          g.gain.setValueAtTime(0.12, now + idx * 0.08);
+          g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.18);
+          o.connect(g); g.connect(pinAudio.destination);
+          o.start(now + idx * 0.08); o.stop(now + idx * 0.08 + 0.18);
+        });
+      } else if (type === 'gate') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(300, now);
+        osc.frequency.exponentialRampToValueAtTime(950, now + 0.22);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.start(now); osc.stop(now + 0.22);
+      } else if (type === 'drain') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(65, now + 0.45);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+        osc.start(now); osc.stop(now + 0.45);
+      }
+    }
+
     function playWordFanfare() {
       playTone(523.25, 'triangle', 0.12, 0.18);
       setTimeout(() => playTone(659.25, 'triangle', 0.12, 0.18), 90);
@@ -589,7 +651,7 @@
         penaltySticks.splice(0, bestWord.length);
         wordsSpelled.push(bestWord);
         flashBanner = { text: `SPELLED: ${bestWord}! (+1 WORD)`, timer: 110, color: '#4ade80' };
-        playWordFanfare();
+        playPinSound('word');
         updateHUD();
       }
     }
@@ -604,7 +666,7 @@
         penaltySticks.push(node.angle);
       }
 
-      playTone(node.isStar ? 880 : 540, 'sine', 0.09, 0.14);
+      playPinSound('letter');
       checkAutoWords();
       updateHUD();
     }
@@ -616,10 +678,7 @@
           letterRack.shift();
         }
         flashBanner = { text: 'OUTER BOUNCE: PENALTY CLEARED!', timer: 65, color: '#38bdf8' };
-        playTone(680, 'triangle', 0.1, 0.14);
         updateHUD();
-      } else {
-        playTone(340, 'sine', 0.08, 0.1);
       }
     }
 
@@ -695,7 +754,6 @@
         if (f.pressed) {
           ball.vy = -12.5 - t * 3.5;
           ball.vx += (isLeft ? 1 : -1) * (2.5 + t * 3.5);
-          playTone(300, 'square', 0.07, 0.12);
         } else {
           const dot = ball.vx * nx + ball.vy * ny;
           ball.vx = (ball.vx - 2 * dot * nx) * 0.85;
@@ -707,6 +765,11 @@
     function stepPhysics() {
       if (flashBanner.timer > 0) flashBanner.timer--;
       if (ball.hitCooldown > 0) ball.hitCooldown--;
+
+      if (flippers.left.pressed && !stepPhysics._pl) playPinSound('flipper');
+      if (flippers.right.pressed && !stepPhysics._pr) playPinSound('flipper');
+      stepPhysics._pl = flippers.left.pressed;
+      stepPhysics._pr = flippers.right.pressed;
 
       const lTarget = flippers.left.pressed ? flippers.left.up : flippers.left.rest;
       flippers.left.angle += (lTarget - flippers.left.angle) * 0.35;
@@ -762,12 +825,12 @@
 
       for (let b of innerBumpers) {
         if (b.lit > 0) b.lit--;
-        if (collideCircle(b.x, b.y, b.r, 1.25, 7.2)) { b.lit = 14; playTone(420, 'triangle', 0.08, 0.14); }
+        if (collideCircle(b.x, b.y, b.r, 1.25, 7.2)) { b.lit = 14; playPinSound('bumper'); }
       }
 
       for (let ob of outerBumpers) {
         if (ob.lit > 0) ob.lit--;
-        if (collideCircle(ob.x, ob.y, ob.r, 1.22, 6.8)) { ob.lit = 16; clearOutsidePenalty(); }
+        if (collideCircle(ob.x, ob.y, ob.r, 1.22, 6.8)) { ob.lit = 16; playPinSound('gate'); clearOutsidePenalty(); }
       }
 
       collideFlipper(flippers.left, true);
@@ -775,7 +838,7 @@
 
       if (ball.y > 590) {
         ballsLeft--;
-        playTone(150, 'sawtooth', 0.35, 0.18);
+        playPinSound('drain');
         updateHUD();
         if (ballsLeft <= 0) { gameOver = true; openBoard(true); }
         else { resetBall(); }
