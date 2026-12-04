@@ -5,44 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Twitch - Free Arcade</title>
   <meta property="og:title" content="Twitch - Free Arcade Game">
-  <meta property="og:description" content="Master the dive patterns and clear the waves in this classic arcade space shooter.">
+  <meta property="og:description" content="Master the nervous, jerky dive patterns, clear bonus racks, and unlock triple wing cannons!">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mocgoogle.com/galactic-zone.html">
-  <meta property="og:image" content="https://mocgoogle.com/images/galactic-zone-share.jpg">
+  <meta property="og:image" content="https://mocgoogle.com/images/twitch-share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Twitch - Free Arcade Game">
-  <meta name="twitter:description" content="Master the dive patterns and clear the waves in this classic arcade space shooter.">
-  <meta name="twitter:image" content="https://mocgoogle.com/images/galactic-zone-share.jpg">
+  <meta name="twitter:description" content="Master the nervous, jerky dive patterns, clear bonus racks, and unlock triple wing cannons!">
+  <meta name="twitter:image" content="https://mocgoogle.com/images/twitch-share.jpg">
   <style>
     * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
-    body { margin: 0; padding: 0; background-color: #05050a; color: #fff; font-family: 'Courier New', Courier, monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; overflow: hidden; touch-action: none; }
-    #hud { width: 100%; display: flex; justify-content: space-between; padding: 10px 16px; background: #0d0d1a; border-bottom: 2px solid #2563eb; font-size: 16px; font-weight: bold; }
-    .gold { color: #fbbf24; } .cyan { color: #38bdf8; } .red { color: #f87171; }
+    body {
+      margin: 0; padding: 0; background-color: #05050a; color: #fff;
+      font-family: 'Courier New', Courier, monospace; display: flex;
+      flex-direction: column; align-items: center; justify-content: center;
+      height: 100vh; overflow: hidden; touch-action: none;
+    }
+    #hud {
+      width: 100%; display: flex; justify-content: space-between;
+      padding: 10px 14px; background: #0d0d1a; border-bottom: 2px solid #2563eb;
+      font-size: 14px; font-weight: bold;
+    }
+    .gold { color: #fbbf24; }
+    .cyan { color: #38bdf8; }
+    .red { color: #f87171; }
+    .green { color: #4ade80; }
     canvas { background: #000; width: 100%; flex: 1; display: block; }
-    #overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(5, 5, 12, 0.88); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; z-index: 10; }
-    #overlay h1 { font-size: 32px; color: #fbbf24; text-shadow: 0 0 12px rgba(251, 191, 36, 0.6); margin-bottom: 8px; }
-    #overlay p { color: #cbd5e1; max-width: 340px; line-height: 1.5; margin-bottom: 24px; font-size: 15px; }
-    .btn { background: #2563eb; color: #fff; border: 2px solid #60a5fa; padding: 14px 32px; font-size: 18px; font-weight: bold; border-radius: 8px; cursor: pointer; font-family: inherit; text-transform: uppercase; box-shadow: 0 0 15px rgba(37, 99, 235, 0.5); }
+    #overlay {
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(5, 5, 12, 0.9); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      padding: 20px; z-index: 10;
+    }
+    #overlay h1 { font-size: 36px; color: #fbbf24; text-shadow: 0 0 14px rgba(251, 191, 36, 0.7); margin-bottom: 8px; letter-spacing: 2px; }
+    #overlay p { color: #cbd5e1; max-width: 340px; line-height: 1.5; margin-bottom: 20px; font-size: 15px; }
+    .btn {
+      background: #2563eb; color: #fff; border: 2px solid #60a5fa;
+      padding: 14px 32px; font-size: 18px; font-weight: bold; border-radius: 8px;
+      cursor: pointer; font-family: inherit; text-transform: uppercase;
+      box-shadow: 0 0 15px rgba(37, 99, 235, 0.5);
+    }
     .btn:active { background: #1d4ed8; transform: scale(0.97); }
   </style>
 </head>
 <body>
-
   <div id="hud">
     <div>SCORE: <span id="scoreVal" class="cyan">0</span></div>
     <div>WAVE: <span id="waveVal" class="gold">1</span></div>
+    <div>GUNS: <span id="gunVal" class="green">1X</span></div>
     <div>SHIPS: <span id="livesVal" class="red">3</span></div>
   </div>
-
   <canvas id="gameCanvas"></canvas>
-
   <div id="overlay">
     <h1 id="titleText">TWITCH</h1>
-    <p id="descText">Slide your finger on screen to move and fire.<br>Learn the swoop patterns and watch out for diving raiders!</p>
+    <p id="descText">Slide your finger to steer and fire.<br>Read the nervous, jerky patterns, clear Bonus Racks every 3 waves, and upgrade to Twin & Triple Guns!</p>
     <p class="gold" id="bestText">HIGH SCORE: 0</p>
     <button class="btn" id="startBtn">LAUNCH SHIP</button>
   </div>
-
   <script>
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
@@ -50,6 +69,7 @@
     const startBtn = document.getElementById('startBtn');
     const scoreVal = document.getElementById('scoreVal');
     const waveVal = document.getElementById('waveVal');
+    const gunVal = document.getElementById('gunVal');
     const livesVal = document.getElementById('livesVal');
     const titleText = document.getElementById('titleText');
     const descText = document.getElementById('descText');
@@ -79,49 +99,67 @@
       osc.stop(audioCtx.currentTime + duration);
     }
 
-    let highScore = localStorage.getItem('galacticZoneHigh') || 0;
+    let highScore = localStorage.getItem('twitchArcadeHigh') || 0;
     bestText.textContent = 'HIGH SCORE: ' + highScore;
-
-    let gameRunning = false;
-    let score = 0;
-    let wave = 1;
-    let lives = 3;
-    let frameCount = 0;
-
-    const player = { x: width / 2, y: height - 55, w: 32, h: 32, speed: 6, cooldown: 0, invuln: 0 };
-
-    let bullets = [];
-    let enemyBullets = [];
-    let enemies = [];
-    let particles = [];
-    let stars = [];
+    let gameRunning = false, score = 0, wave = 1, lives = 3, frameCount = 0;
+    let isBonusWave = false, bonusBannerTimer = 0, bonusKills = 0, bonusTotal = 0;
+    const player = { x: width / 2, y: height - 55, speed: 6, cooldown: 0, invuln: 0, gunLevel: 1 };
+    let bullets = [], enemyBullets = [], enemies = [], powerups = [], particles = [], stars = [];
 
     for (let i = 0; i < 55; i++) {
       stars.push({ x: Math.random() * width, y: Math.random() * height, speed: 0.5 + Math.random() * 2, size: Math.random() * 2 + 1 });
     }
 
-    let keys = {};
-    let touching = false;
-    let touchX = null;
-
+    let keys = {}, touching = false, touchX = null;
     window.addEventListener('keydown', e => keys[e.code] = true);
     window.addEventListener('keyup', e => keys[e.code] = false);
-
     canvas.addEventListener('touchstart', e => { touching = true; touchX = e.touches[0].clientX - canvas.getBoundingClientRect().left; }, { passive: true });
-    canvas.addEventListener('touchmove', e => { if (touching) { touchX = e.touches[0].clientX - canvas.getBoundingClientRect().left; } }, { passive: true });
+    canvas.addEventListener('touchmove', e => { if (touching) touchX = e.touches[0].clientX - canvas.getBoundingClientRect().left; }, { passive: true });
     canvas.addEventListener('touchend', () => { touching = false; touchX = null; });
     canvas.addEventListener('mousemove', e => { if (e.buttons === 1) { touching = true; touchX = e.clientX - canvas.getBoundingClientRect().left; } });
     canvas.addEventListener('mouseup', () => { touching = false; });
 
     function spawnWave() {
       enemies = [];
+      enemyBullets = [];
+      isBonusWave = (wave % 3 === 0);
+      bonusBannerTimer = 110;
+      bonusKills = 0;
+
+      if (isBonusWave) {
+        bonusTotal = 14;
+        for (let i = 0; i < bonusTotal; i++) {
+          enemies.push({
+            homeX: width / 2, homeY: 100,
+            x: (i % 2 === 0) ? -30 - (i * 28) : width + 30 + (i * 28),
+            y: 70 + (i % 4) * 45,
+            row: 0, col: i, diving: true, bonusMode: true,
+            dir: (i % 2 === 0) ? 1 : -1,
+            stepTimer: i * 3,
+            diveSpeed: 3.2 + wave * 0.2,
+            hp: 1, color: '#4ade80', points: 250
+          });
+        }
+        playTone(620, 'triangle', 0.35, 0.09);
+        return;
+      }
+
       const rows = Math.min(3 + Math.floor(wave / 2), 5);
       const cols = 7;
       const spacingX = Math.min(48, (width - 60) / cols);
       const startX = (width - (cols - 1) * spacingX) / 2;
+
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
-          enemies.push({ homeX: startX + c * spacingX, homeY: 65 + r * 38, x: startX + c * spacingX, y: -40 - r * 30, row: r, col: c, diving: false, diveAngle: 0, diveSpeed: 2.5 + wave * 0.25, hp: r === 0 ? 2 : 1, color: r === 0 ? '#fbbf24' : (r === 1 ? '#f87171' : '#a855f7'), points: r === 0 ? 150 : (r === 1 ? 100 : 50) });
+          enemies.push({
+            homeX: startX + c * spacingX, homeY: 65 + r * 38,
+            x: startX + c * spacingX, y: -40 - r * 30,
+            row: r, col: c, diving: false, bonusMode: false,
+            diveAngle: 0, diveSpeed: 2.8 + wave * 0.25,
+            jitterX: 0, jitterY: 0,
+            hp: r === 0 ? 2 : 1, color: r === 0 ? '#fbbf24' : (r === 1 ? '#f87171' : '#a855f7'),
+            points: r === 0 ? 150 : (r === 1 ? 100 : 50)
+          });
         }
       }
     }
@@ -133,15 +171,33 @@
     }
 
     function resetGame() {
-      score = 0; wave = 1; lives = 3; bullets = []; enemyBullets = []; particles = [];
+      score = 0; wave = 1; lives = 3; player.gunLevel = 1;
+      bullets = []; enemyBullets = []; powerups = []; particles = [];
       player.x = width / 2; player.y = height - 55; player.invuln = 60;
       updateHud(); spawnWave(); gameRunning = true; overlay.style.display = 'none';
       requestAnimationFrame(loop);
     }
 
     function updateHud() {
-      scoreVal.textContent = score; waveVal.textContent = wave; livesVal.textContent = lives;
-      if (score > highScore) { highScore = score; localStorage.setItem('galacticZoneHigh', highScore); }
+      scoreVal.textContent = score;
+      waveVal.textContent = isBonusWave ? wave + ' (BONUS)' : wave;
+      gunVal.textContent = player.gunLevel + 'X';
+      livesVal.textContent = lives;
+      if (score > highScore) { highScore = score; localStorage.setItem('twitchArcadeHigh', highScore); }
+    }
+
+    function fireGuns() {
+      if (player.gunLevel === 1) {
+        bullets.push({ x: player.x, y: player.y - 16, vx: 0, vy: -9.5 });
+      } else if (player.gunLevel === 2) {
+        bullets.push({ x: player.x - 10, y: player.y - 12, vx: 0, vy: -9.5 });
+        bullets.push({ x: player.x + 10, y: player.y - 12, vx: 0, vy: -9.5 });
+      } else {
+        bullets.push({ x: player.x, y: player.y - 18, vx: 0, vy: -10 });
+        bullets.push({ x: player.x - 11, y: player.y - 10, vx: -1.4, vy: -9.5 });
+        bullets.push({ x: player.x + 11, y: player.y - 10, vx: 1.4, vy: -9.5 });
+      }
+      playTone(680 + player.gunLevel * 90, 'square', 0.08, 0.05);
     }
 
     function loop() {
@@ -151,69 +207,97 @@
 
       ctx.fillStyle = '#ffffff';
       stars.forEach(s => {
-        s.y += s.speed;
+        s.y += isBonusWave ? s.speed * 2.2 : s.speed;
         if (s.y > height) { s.y = 0; s.x = Math.random() * width; }
         ctx.globalAlpha = 0.4 + (s.speed / 4);
         ctx.fillRect(s.x, s.y, s.size, s.size);
       });
       ctx.globalAlpha = 1;
 
+      if (bonusBannerTimer > 0) {
+        bonusBannerTimer--;
+        ctx.fillStyle = isBonusWave ? '#4ade80' : '#fbbf24';
+        ctx.font = 'bold 20px Courier New';
+        ctx.textAlign = 'center';
+        ctx.fillText(isBonusWave ? 'BONUS RACK - NO ENEMY FIRE!' : 'WAVE ' + wave, width / 2, height / 2 - 20);
+      }
+
       if (keys['ArrowLeft'] || keys['KeyA']) player.x -= player.speed;
       if (keys['ArrowRight'] || keys['KeyD']) player.x += player.speed;
-      if (touching && touchX !== null) { const diff = touchX - player.x; player.x += diff * 0.22; }
+      if (touching && touchX !== null) player.x += (touchX - player.x) * 0.24;
       player.x = Math.max(20, Math.min(width - 20, player.x));
 
       if (player.cooldown > 0) player.cooldown--;
       if ((touching || keys['Space'] || keys['ArrowUp']) && player.cooldown === 0) {
-        bullets.push({ x: player.x, y: player.y - 16, vy: -9 });
-        player.cooldown = 16;
-        playTone(680, 'square', 0.08, 0.05);
+        fireGuns();
+        player.cooldown = 15;
       }
 
       if (player.invuln > 0) player.invuln--;
       if (player.invuln % 6 < 3) {
         ctx.fillStyle = '#38bdf8';
         ctx.beginPath();
-        ctx.moveTo(player.x, player.y - 16);
-        ctx.lineTo(player.x - 15, player.y + 14);
-        ctx.lineTo(player.x, player.y + 8);
-        ctx.lineTo(player.x + 15, player.y + 14);
-        ctx.closePath();
-        ctx.fill();
-        ctx.fillStyle = '#fbbf24';
-        ctx.fillRect(player.x - 3, player.y - 4, 6, 8);
+        ctx.moveTo(player.x, player.y - 16); ctx.lineTo(player.x - 16, player.y + 14);
+        ctx.lineTo(player.x, player.y + 8); ctx.lineTo(player.x + 16, player.y + 14);
+        ctx.closePath(); ctx.fill();
+        if (player.gunLevel >= 2) {
+          ctx.fillStyle = '#4ade80';
+          ctx.fillRect(player.x - 15, player.y - 2, 4, 10);
+          ctx.fillRect(player.x + 11, player.y - 2, 4, 10);
+        }
+        ctx.fillStyle = '#fbbf24'; ctx.fillRect(player.x - 3, player.y - 4, 6, 8);
       }
 
-      ctx.fillStyle = '#38bdf8';
+      ctx.fillStyle = player.gunLevel === 3 ? '#4ade80' : '#38bdf8';
       for (let i = bullets.length - 1; i >= 0; i--) {
-        let b = bullets[i];
-        b.y += b.vy;
+        let b = bullets[i]; b.x += b.vx; b.y += b.vy;
         ctx.fillRect(b.x - 2, b.y - 8, 4, 14);
-        if (b.y < -10) bullets.splice(i, 1);
+        if (b.y < -10 || b.x < -10 || b.x > width + 10) bullets.splice(i, 1);
       }
 
-      // Enemy formation sway & dive triggers
-      const swayX = Math.sin(frameCount * 0.03) * 24;
-      const diveChance = Math.max(45, 130 - wave * 10);
-      if (frameCount % diveChance === 0 && enemies.length > 0) {
+      // Nervous, jerky stepped formation sway (Devil Zone style)
+      const twitchTick = Math.floor(frameCount / 7);
+      const swayX = Math.sin(twitchTick * 0.65) * 26 + ((twitchTick % 2 === 0) ? 5 : -5);
+
+      const diveChance = Math.max(40, 120 - wave * 10);
+      if (!isBonusWave && frameCount % diveChance === 0 && enemies.length > 0) {
         const candidates = enemies.filter(e => !e.diving && e.y >= e.homeY - 5);
         if (candidates.length > 0) {
           const diver = candidates[Math.floor(Math.random() * candidates.length)];
           diver.diving = true;
           diver.diveAngle = Math.atan2(player.y - diver.y, player.x - diver.x);
-          playTone(320, 'sawtooth', 0.25, 0.05);
+          playTone(320, 'sawtooth', 0.22, 0.05);
         }
       }
 
       for (let i = enemies.length - 1; i >= 0; i--) {
         let e = enemies[i];
-        if (!e.diving) {
-          e.x += ((e.homeX + swayX) - e.x) * 0.1;
-          e.y += (e.homeY - e.y) * 0.08;
+
+        if (e.bonusMode) {
+          // Bonus rack: fast jerky zig-zag across screen without shooting
+          if (frameCount % 5 === 0) {
+            e.x += e.dir * (e.diveSpeed * 4.5);
+            e.y += Math.sin(frameCount * 0.25 + e.col) * 14;
+          }
+          if ((e.dir === 1 && e.x > width + 35) || (e.dir === -1 && e.x < -35)) {
+            enemies.splice(i, 1);
+            continue;
+          }
+        } else if (!e.diving) {
+          // Nervous twitch in formation
+          if (frameCount % 6 === 0) {
+            e.jitterX = (Math.random() - 0.5) * 8;
+            e.jitterY = (Math.random() - 0.5) * 5;
+          }
+          e.x += ((e.homeX + swayX + e.jitterX) - e.x) * 0.35;
+          e.y += ((e.homeY + e.jitterY) - e.y) * 0.35;
         } else {
-          e.x += Math.cos(e.diveAngle) * e.diveSpeed + Math.sin(e.y * 0.03) * 2.2;
-          e.y += Math.sin(e.diveAngle) * e.diveSpeed;
-          if (Math.random() < 0.015 + wave * 0.003) enemyBullets.push({ x: e.x, y: e.y + 10, vy: 4 + wave * 0.3 });
+          // Jerky snap-dive attack
+          const snapBurst = (frameCount % 8 < 4) ? 1.45 : 0.65;
+          const juke = (frameCount % 10 === 0) ? (Math.random() - 0.5) * 18 : 0;
+          e.x += Math.cos(e.diveAngle) * e.diveSpeed * snapBurst + juke;
+          e.y += Math.sin(e.diveAngle) * e.diveSpeed * snapBurst;
+          if (Math.random() < 0.015 + wave * 0.003) enemyBullets.push({ x: e.x, y: e.y + 10, vy: 4.2 + wave * 0.3 });
           if (e.y > height + 20) { e.y = -20; e.diving = false; }
         }
 
@@ -225,19 +309,37 @@
 
         for (let j = bullets.length - 1; j >= 0; j--) {
           let b = bullets[j];
-          if (Math.abs(b.x - e.x) < 15 && Math.abs(b.y - e.y) < 14) {
+          if (Math.abs(b.x - e.x) < 16 && Math.abs(b.y - e.y) < 15) {
             bullets.splice(j, 1); e.hp--;
             if (e.hp <= 0) {
               score += e.diving ? e.points * 2 : e.points;
+              if (e.bonusMode) bonusKills++;
+              if (!e.bonusMode && e.row === 0 && Math.random() < 0.25 && player.gunLevel < 3) {
+                powerups.push({ x: e.x, y: e.y, vy: 2.5 });
+              }
               createExplosion(e.x, e.y, e.color); playTone(160, 'sawtooth', 0.15, 0.08);
               enemies.splice(i, 1); updateHud();
             } else { e.color = '#fb923c'; playTone(440, 'triangle', 0.08, 0.06); }
             break;
           }
         }
-        if (player.invuln === 0 && Math.abs(player.x - e.x) < 22 && Math.abs(player.y - e.y) < 22) {
+        if (!e.bonusMode && player.invuln === 0 && Math.abs(player.x - e.x) < 22 && Math.abs(player.y - e.y) < 22) {
           enemies.splice(i, 1); hitPlayer();
         }
+      }
+
+      // Weapon upgrade capsules
+      for (let i = powerups.length - 1; i >= 0; i--) {
+        let p = powerups[i]; p.y += p.vy;
+        ctx.fillStyle = '#4ade80'; ctx.fillRect(p.x - 10, p.y - 10, 20, 20);
+        ctx.fillStyle = '#000'; ctx.font = 'bold 14px Courier New'; ctx.textAlign = 'center';
+        ctx.fillText('W', p.x, p.y + 5);
+        if (Math.abs(p.x - player.x) < 24 && Math.abs(p.y - player.y) < 24) {
+          player.gunLevel = Math.min(3, player.gunLevel + 1);
+          score += 300; updateHud();
+          playTone(880, 'sine', 0.25, 0.1);
+          powerups.splice(i, 1);
+        } else if (p.y > height + 20) { powerups.splice(i, 1); }
       }
 
       ctx.fillStyle = '#f87171';
@@ -257,12 +359,20 @@
       }
       ctx.globalAlpha = 1;
 
-      if (enemies.length === 0) { wave++; updateHud(); playTone(520, 'sine', 0.3, 0.08); spawnWave(); }
+      if (enemies.length === 0) {
+        if (isBonusWave && bonusKills >= Math.floor(bonusTotal * 0.7)) {
+          player.gunLevel = Math.min(3, player.gunLevel + 1);
+          score += 1000;
+          playTone(950, 'sine', 0.35, 0.1);
+        }
+        wave++; updateHud(); playTone(520, 'sine', 0.3, 0.08); spawnWave();
+      }
       requestAnimationFrame(loop);
     }
 
     function hitPlayer() {
       createExplosion(player.x, player.y, '#38bdf8'); playTone(100, 'sawtooth', 0.4, 0.12);
+      player.gunLevel = Math.max(1, player.gunLevel - 1);
       lives--; updateHud();
       if (lives <= 0) {
         gameRunning = false; titleText.textContent = 'GAME OVER';
