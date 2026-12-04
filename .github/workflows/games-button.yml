@@ -1,0 +1,36 @@
+name: games-button
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Point front button at games room
+        run: |
+          python3 - << 'PYEOF'
+          import io
+          p = 'index.html'
+          s = io.open(p, encoding='utf-8').read()
+          a = '<a href="brainiac-circle-pinball.html"><span class="sname">Learning Game</span><span class="sdesc">Play.</span></a>'
+          b = '<a href="games.html"><span class="sname">Free Games</span><span class="sdesc">All the games in one room.</span></a>'
+          assert s.count(a) == 1
+          s = s.replace(a, b)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          p2 = 'sitemap.xml'
+          t = io.open(p2, encoding='utf-8').read()
+          c = '<url><loc>https://mocgoogle.com/tools.html</loc><priority>0.8</priority></url>'
+          d = c + '\n  <url><loc>https://mocgoogle.com/games.html</loc><priority>0.8</priority></url>'
+          assert t.count(c) == 1
+          t = t.replace(c, d)
+          io.open(p2, 'w', encoding='utf-8').write(t)
+          print('button and sitemap ok')
+          PYEOF
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add index.html sitemap.xml
+          git commit -m "Front: Learning Game button becomes Free Games, sitemap gains games room"
+          git push
