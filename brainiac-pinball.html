@@ -306,6 +306,12 @@
       cursor: pointer;
       width: 100%;
     }
+
+    /* ONE-SCREEN FRAME FIX (Mouse, 2026-12-04): the whole table and its controls fit one phone screen, no scrolling. Game code untouched. */
+    body { height: 100dvh; overflow: hidden; }
+    .top-bar, .hud, .controls-row { flex: 0 0 auto; }
+    .canvas-wrap { flex: 1 1 auto; min-height: 0; align-items: center; }
+    canvas { height: 100%; width: auto; max-width: 100%; }
   </style>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Brainiac Pinball Word Machine | MocGoogle.com Free Game Room">
