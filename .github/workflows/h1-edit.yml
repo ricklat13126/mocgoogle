@@ -1,0 +1,33 @@
+name: h1-edit
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Edit H1
+        run: |
+          python3 - << 'PYEOF'
+          import io
+          p = 'index.html'
+          s = io.open(p, encoding='utf-8').read()
+          a = '<span class="h1-line1">Podcasts &amp; Books</span>'
+          b = '<span class="h1-line1">Podcasts &amp; Reading</span>'
+          assert s.count(a) == 1
+          s = s.replace(a, b)
+          c = '<span class="all-free">ALL FREE</span></span></h1>'
+          d = '<span class="all-free">ALL FREE</span></span><span class="h1-line1">Videos and Stuff</span></h1>'
+          assert s.count(c) == 1
+          s = s.replace(c, d)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          print('edited ok')
+          PYEOF
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add index.html
+          git commit -m "Front heading: Podcasts and Reading, plus Videos and Stuff line"
+          git push
