@@ -1,0 +1,29 @@
+name: court-bigger
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enlarge front court banner
+        run: |
+          python3 - << 'PYEOF'
+          import io
+          p = 'index.html'
+          s = io.open(p, encoding='utf-8').read()
+          a = '.auto-z-layer.front .moc-bottom-court { margin: 1px auto 0; padding: 3px 6px 2px; }'
+          b = '.auto-z-layer.front .moc-bottom-court { margin: 1px auto 0; padding: 10px 6px 8px; } .auto-z-layer.front .moc-big-logo { font-size: clamp(1.9rem, 9vw, 2.6rem); } .auto-z-layer.front .moc-big-stage { width: 118px; height: 95px; margin: 0 2px -4px 6px; }'
+          assert s.count(a) == 1
+          s = s.replace(a, b)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          print('court enlarged ok')
+          PYEOF
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add index.html
+          git commit -m "Front: bigger basketball court banner"
+          git push
