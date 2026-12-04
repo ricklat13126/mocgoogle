@@ -1,0 +1,32 @@
+name: featured-fix
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename featured button
+        run: |
+          python3 - << 'PYEOF'
+          import io
+          p = 'index.html'
+          s = io.open(p, encoding='utf-8').read()
+          pairs = [
+            ('<span class="sname">Featured Books</span>', '<span class="sname">Reading</span>'),
+            ("The store's books, kept in the open.", 'All the writings, kept in the open.'),
+          ]
+          for a, b in pairs:
+              assert s.count(a) == 1, a
+              s = s.replace(a, b)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          print('renamed ok')
+          PYEOF
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add index.html
+          git commit -m "Front: Featured Books button becomes Reading"
+          git push
