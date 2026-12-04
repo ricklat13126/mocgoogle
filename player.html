@@ -239,7 +239,7 @@
   seek.addEventListener('change', () => { seeking = false; aud.currentTime = parseFloat(seek.value)||0; });
   shareBtn.onclick = async (e) => {
     e.stopPropagation();
-    const shareUrl = window.location.origin + window.location.pathname + "?ep=" + epId;
+    const shareUrl = "https://mocgoogle.com/share/" + epId + ".html";
     if (navigator.share) { try { await navigator.share({ title: current.title, url: shareUrl }); } catch(err) {} }
     else if (navigator.clipboard) { await navigator.clipboard.writeText(shareUrl); shareBtn.textContent = 'Copied!'; setTimeout(() => shareBtn.innerHTML = '&#8599; Share', 1500); }
   };
