@@ -1,263 +1,307 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Plash!</title>
-<style>
-  * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
-  body {
-    margin: 0; padding: 0; background: #0f172a; color: #f8fafc;
-    font-family: system-ui, -apple-system, sans-serif;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    height: 100dvh; overflow: hidden; touch-action: none;
-  }
-  #hud {
-    width: 100%; max-width: 420px; display: flex; justify-content: space-between;
-    align-items: center; padding: 10px 16px; background: #1e293b;
-    border-bottom: 2px solid #334155; font-weight: 700;
-  }
-  .stat-box { display: flex; flex-direction: column; align-items: center; }
-  .stat-label { font-size: 11px; color: #94a3b8; text-transform: uppercase; }
-  .stat-val { font-size: 20px; color: #38bdf8; font-variant-numeric: tabular-nums; }
-  #game-wrap {
-    position: relative; width: 100%; max-width: 420px; flex: 1;
-    display: flex; align-items: center; justify-content: center; padding: 10px;
-  }
-  canvas {
-    background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 78%, #22c55e 78%, #15803d 100%);
-    border: 5px solid #475569; border-radius: 16px;
-    width: 100%; height: 100%; max-height: 620px; display: block;
-  }
-  #controls {
-    width: 100%; max-width: 420px; display: flex; gap: 10px;
-    padding: 10px 16px 16px; background: #1e293b; border-top: 2px solid #334155;
-  }
-  button {
-    flex: 1; padding: 12px; font-size: 15px; font-weight: 700; border: none;
-    border-radius: 10px; cursor: pointer; background: #334155; color: #f8fafc;
-  }
-  button:active { transform: scale(0.97); }
-  button.primary { background: #0284c7; }
-  #overlay {
-    position: absolute; inset: 10px; background: rgba(15, 23, 42, 0.9);
-    border-radius: 12px; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; text-align: center;
-    padding: 24px; z-index: 10;
-  }
-  #overlay h1 { margin: 0 0 8px; font-size: 32px; color: #38bdf8; }
-  #overlay p { margin: 0 0 20px; font-size: 15px; line-height: 1.4; color: #cbd5e1; max-width: 290px; }
-  #overlay .big-btn {
-    padding: 16px 32px; font-size: 18px; background: #0284c7;
-    color: white; border-radius: 12px; flex: none;
-  }
-</style>
-<meta property="og:type" content="website">
-<meta property="og:title" content="Plash!">
-<meta property="og:image" content="https://mocgoogle.com/images/card-safe.jpg">
-<meta property="og:url" content="https://mocgoogle.com/plash.html">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://mocgoogle.com/images/card-safe.jpg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Plash! - Free Arcade</title>
+  <meta property="og:title" content="Plash! - Free Arcade Game">
+  <meta property="og:description" content="Slide fast and catch every falling drop before it hits the ground in this classic arcade reflex game!">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mocgoogle.com/plash.html">
+  <meta property="og:image" content="https://mocgoogle.com/images/plash-share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Plash! - Free Arcade Game">
+  <meta name="twitter:description" content="Slide fast and catch every falling drop before it hits the ground in this classic arcade reflex game!">
+  <meta name="twitter:image" content="https://mocgoogle.com/images/plash-share.jpg">
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    body {
+      margin: 0; padding: 0; background-color: #050a14; color: #fff;
+      font-family: 'Courier New', Courier, monospace; display: flex;
+      flex-direction: column; align-items: center; justify-content: center;
+      height: 100vh; overflow: hidden; touch-action: none;
+    }
+    #hud {
+      width: 100%; display: flex; justify-content: space-between;
+      padding: 10px 16px; background: #0d172a; border-bottom: 2px solid #06b6d4;
+      font-size: 16px; font-weight: bold;
+    }
+    .gold { color: #fbbf24; }
+    .cyan { color: #38bdf8; }
+    .red { color: #f87171; }
+    canvas { background: linear-gradient(180deg, #071324 0%, #0b1f3a 100%); width: 100%; flex: 1; display: block; }
+    #overlay {
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(5, 10, 20, 0.9); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      padding: 20px; z-index: 10;
+    }
+    #overlay h1 { font-size: 38px; color: #38bdf8; text-shadow: 0 0 14px rgba(56, 189, 248, 0.7); margin-bottom: 8px; letter-spacing: 2px; }
+    #overlay p { color: #cbd5e1; max-width: 340px; line-height: 1.5; margin-bottom: 20px; font-size: 15px; }
+    .btn {
+      background: #0284c7; color: #fff; border: 2px solid #38bdf8;
+      padding: 14px 32px; font-size: 18px; font-weight: bold; border-radius: 8px;
+      cursor: pointer; font-family: inherit; text-transform: uppercase;
+      box-shadow: 0 0 15px rgba(2, 132, 199, 0.5);
+    }
+    .btn:active { background: #0369a1; transform: scale(0.97); }
+  </style>
 </head>
 <body>
-<div id="hud">
-  <div class="stat-box"><span class="stat-label">Score</span><span class="stat-val" id="score-display">0</span></div>
-  <div class="stat-box"><span class="stat-label">Best</span><span class="stat-val" id="best-display">0</span></div>
-  <div class="stat-box"><span class="stat-label">Control</span><span class="stat-val" id="mode-display" style="font-size:14px; color:#a7f3d0;">READY</span></div>
-</div>
-<div id="game-wrap">
-  <canvas id="board"></canvas>
-  <div id="overlay">
-    <h1 id="ov-title">Plash!</h1>
-    <p id="ov-desc">Tilt your phone side to side like a level to catch the falling water balloons before they pop!</p>
-    <button class="big-btn" id="start-btn">Tap to Start</button>
+  <div id="hud">
+    <div>SCORE: <span id="scoreVal" class="cyan">0</span></div>
+    <div>WAVE: <span id="waveVal" class="gold">1</span></div>
+    <div>BUCKETS: <span id="livesVal" class="red">3</span></div>
   </div>
-</div>
-<div id="controls">
-  <button id="zero-btn">Set Level (Zero)</button>
-  <button id="reset-btn" class="primary">Restart</button>
-</div>
-<script>
-const canvas = document.getElementById('board');
-const ctx = canvas.getContext('2d');
-const overlay = document.getElementById('overlay');
-const startBtn = document.getElementById('start-btn');
-const zeroBtn = document.getElementById('zero-btn');
-const resetBtn = document.getElementById('reset-btn');
-const scoreDisplay = document.getElementById('score-display');
-const bestDisplay = document.getElementById('best-display');
-const modeDisplay = document.getElementById('mode-display');
+  <canvas id="gameCanvas"></canvas>
+  <div id="overlay">
+    <h1 id="titleText">PLASH!</h1>
+    <p id="descText">Slide your finger across the screen to move your buckets.<br>Catch every falling splash before it hits the bottom!</p>
+    <p class="gold" id="bestText">HIGH SCORE: 0</p>
+    <button class="btn" id="startBtn">START CATCHING</button>
+  </div>
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const overlay = document.getElementById('overlay');
+    const startBtn = document.getElementById('startBtn');
+    const scoreVal = document.getElementById('scoreVal');
+    const waveVal = document.getElementById('waveVal');
+    const livesVal = document.getElementById('livesVal');
+    const titleText = document.getElementById('titleText');
+    const descText = document.getElementById('descText');
+    const bestText = document.getElementById('bestText');
 
-let width = 360, height = 560, running = false, score = 0, bestScore = 0, lives = 3;
-let wakeLock = null, splashTimer = 0, rawGamma = 0, zeroGamma = 0, tiltX = 0;
-let sensorActive = false, pointerActive = false, audioCtx = null;
-
-const catcher = { x: 180, y: 490, w: 68, h: 16 };
-const dropper = { x: 180, y: 52, dir: 1, speed: 2.2, dropCooldown: 55 };
-let balloons = [], droplets = [];
-const balloonColors = ['#ef4444', '#3b82f6', '#eab308', '#a855f7', '#ec4899'];
-function playSound(freq, endFreq, type, duration, vol) {
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(endFreq, audioCtx.currentTime + duration);
-    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-    osc.connect(gain); gain.connect(audioCtx.destination);
-    osc.start(); osc.stop(audioCtx.currentTime + duration);
-  } catch (e) {}
-}
-
-function resizeBoard() {
-  const rect = canvas.getBoundingClientRect();
-  canvas.width = rect.width * window.devicePixelRatio;
-  canvas.height = rect.height * window.devicePixelRatio;
-  ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
-  width = rect.width; height = rect.height;
-  catcher.y = height - 65;
-  if (!running) { catcher.x = width * 0.5; dropper.x = width * 0.5; }
-}
-
-function calibrateZero() {
-  zeroGamma = rawGamma;
-  playSound(520, 680, 'sine', 0.12, 0.15);
-}
-
-async function keepScreenAwake() {
-  try { if ('wakeLock' in navigator && !wakeLock) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
-}
-
-function handleOrientation(e) {
-  if (e.gamma !== null) { sensorActive = true; modeDisplay.textContent = 'TILT'; rawGamma = e.gamma; }
-}
-
-async function enableSensorsAndStart() {
-  if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {} }
-  if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-    try {
-      const res = await DeviceOrientationEvent.requestPermission();
-      if (res === 'granted') window.addEventListener('deviceorientation', handleOrientation);
-    } catch (err) {}
-  } else { window.addEventListener('deviceorientation', handleOrientation); }
-  keepScreenAwake();
-  startGame();
-}
-
-function startGame() {
-  resizeBoard(); score = 0; lives = 3; balloons = []; droplets = []; splashTimer = 0;
-  dropper.x = width * 0.5; dropper.speed = 2.2; dropper.dropCooldown = 50; catcher.x = width * 0.5;
-  scoreDisplay.textContent = '0'; calibrateZero(); overlay.style.display = 'none'; running = true;
-  if (!sensorActive) modeDisplay.textContent = 'SLIDE';
-  requestAnimationFrame(loop);
-}
-
-canvas.addEventListener('pointerdown', e => { pointerActive = true; moveCatcherToPointer(e); });
-canvas.addEventListener('pointermove', e => { if (pointerActive) moveCatcherToPointer(e); });
-window.addEventListener('pointerup', () => { pointerActive = false; });
-
-function moveCatcherToPointer(e) {
-  const rect = canvas.getBoundingClientRect();
-  catcher.x = Math.max(catcher.w * 0.5, Math.min(width - catcher.w * 0.5, e.clientX - rect.left));
-}
-
-function spawnSplash(x, y, color) {
-  for (let i = 0; i < 14; i++) {
-    const angle = (Math.PI * 2 * i) / 14 + Math.random() * 0.3, speed = 2 + Math.random() * 4;
-    droplets.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 2, r: 3 + Math.random() * 3, color, life: 28 });
-  }
-}
-
-function handleMiss() {
-  for (const b of balloons) spawnSplash(b.x, b.y, b.color);
-  balloons = []; lives--; splashTimer = 45;
-  playSound(180, 55, 'sawtooth', 0.35, 0.25);
-  if (lives <= 0) {
-    running = false;
-    setTimeout(() => {
-      document.getElementById('ov-title').textContent = 'Plash!';
-      document.getElementById('ov-desc').textContent = 'All nets soaked! Final Score: ' + score + ' balloons caught.';
-      startBtn.textContent = 'Play Again'; overlay.style.display = 'flex';
-    }, 600);
-  }
-}
-
-function update() {
-  if (sensorActive) {
-    tiltX = Math.max(-30, Math.min(30, rawGamma - zeroGamma));
-    catcher.x = Math.max(catcher.w * 0.5, Math.min(width - catcher.w * 0.5, catcher.x + tiltX * 0.48));
-  }
-  for (let i = droplets.length - 1; i >= 0; i--) {
-    const d = droplets[i]; d.x += d.vx; d.y += d.vy; d.vy += 0.25; d.life--;
-    if (d.life <= 0) droplets.splice(i, 1);
-  }
-  if (splashTimer > 0) { splashTimer--; return; }
-
-  const level = Math.floor(score / 10);
-  const currentSpeed = Math.min(6.5, 2.2 + level * 0.35);
-  const fallSpeed = Math.min(7.5, 3.2 + level * 0.35);
-
-  dropper.x += dropper.dir * currentSpeed;
-  if (dropper.x < 34) { dropper.x = 34; dropper.dir = 1; }
-  else if (dropper.x > width - 34) { dropper.x = width - 34; dropper.dir = -1; }
-  if (Math.random() < 0.025) dropper.dir *= -1;
-
-  dropper.dropCooldown--;
-  if (dropper.dropCooldown <= 0) {
-    balloons.push({ x: dropper.x, y: dropper.y + 18, vy: fallSpeed, r: 13, color: balloonColors[Math.floor(Math.random() * balloonColors.length)], wobble: Math.random() * Math.PI * 2 });
-    dropper.dropCooldown = Math.max(16, 48 - level * 3);
-  }
-
-  const topNetY = catcher.y - (lives - 1) * 22;
-  for (let i = balloons.length - 1; i >= 0; i--) {
-    const b = balloons[i]; b.y += b.vy; b.wobble += 0.2;
-    const hitY = Math.abs(b.y + b.r - topNetY) < 16 || (b.y > topNetY - 10 && b.y < catcher.y + 16);
-    const hitX = Math.abs(b.x - catcher.x) < (catcher.w * 0.5 + b.r * 0.7);
-    if (hitY && hitX) {
-      score++; scoreDisplay.textContent = score;
-      if (score > bestScore) { bestScore = score; bestDisplay.textContent = bestScore; }
-      playSound(380, 620, 'sine', 0.1, 0.2); balloons.splice(i, 1); continue;
+    let width, height;
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      width = canvas.width = rect.width;
+      height = canvas.height = rect.height;
     }
-    if (b.y + b.r >= height - 24) { handleMiss(); return; }
-  }
-}
+    window.addEventListener('resize', resize);
+    resize();
 
-function draw() {
-  ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = '#991b1b'; ctx.fillRect(0, 64, width, 16);
-  ctx.strokeStyle = '#fecaca'; ctx.lineWidth = 1; ctx.strokeRect(0, 64, width, 16);
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTone(freq, type, duration, vol = 0.08) {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
 
-  ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(dropper.x, dropper.y - 10, 14, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#fff'; ctx.fillRect(dropper.x - 6, dropper.y - 14, 4, 4); ctx.fillRect(dropper.x + 2, dropper.y - 14, 4, 4);
-  ctx.fillStyle = '#f97316'; ctx.fillRect(dropper.x - 14, dropper.y + 4, 28, 12);
+    let highScore = localStorage.getItem('plashArcadeHigh') || 0;
+    bestText.textContent = 'HIGH SCORE: ' + highScore;
+    let gameRunning = false, score = 0, wave = 1, buckets = 3, frameCount = 0;
+    let dropsRemaining = 0, dropTimer = 0, wavePause = 0;
 
-  for (let i = 0; i < lives; i++) {
-    const netY = catcher.y - i * 22;
-    ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.roundRect(catcher.x - catcher.w * 0.5, netY, catcher.w, 8, 4); ctx.fill();
-    ctx.fillStyle = '#0284c7'; ctx.beginPath(); ctx.roundRect(catcher.x - catcher.w * 0.44, netY + 6, catcher.w * 0.88, 10, 5); ctx.fill();
-  }
+    const catcher = { x: width / 2, w: 68, h: 14, speed: 9 };
+    const dropper = { x: width / 2, y: 42, dir: 1, speed: 3.2 };
+    let drops = [], splashes = [];
 
-  for (const b of balloons) {
-    const stretch = Math.sin(b.wobble) * 1.5;
-    ctx.fillStyle = b.color; ctx.beginPath(); ctx.ellipse(b.x, b.y, b.r - stretch * 0.5, b.r + 3 + stretch, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(b.x - 3, b.y - b.r - 3); ctx.lineTo(b.x + 3, b.y - b.r - 3); ctx.lineTo(b.x, b.y - b.r); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.beginPath(); ctx.ellipse(b.x - 4, b.y - 4, 3, 5, -0.3, 0, Math.PI * 2); ctx.fill();
-  }
+    let keys = {}, touching = false, touchX = null;
+    window.addEventListener('keydown', e => keys[e.code] = true);
+    window.addEventListener('keyup', e => keys[e.code] = false);
+    canvas.addEventListener('touchstart', e => { touching = true; touchX = e.touches[0].clientX - canvas.getBoundingClientRect().left; }, { passive: true });
+    canvas.addEventListener('touchmove', e => { if (touching) touchX = e.touches[0].clientX - canvas.getBoundingClientRect().left; }, { passive: true });
+    canvas.addEventListener('touchend', () => { touching = false; touchX = null; });
+    canvas.addEventListener('mousemove', e => { touchX = e.clientX - canvas.getBoundingClientRect().left; });
 
-  for (const d of droplets) {
-    ctx.fillStyle = d.color; ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
-  }
-}
+    function startWave() {
+      dropsRemaining = 10 + wave * 4;
+      dropper.speed = Math.min(8.5, 3.0 + wave * 0.45);
+      dropTimer = 30;
+    }
 
-function loop() { if (!running) return; update(); draw(); requestAnimationFrame(loop); }
+    function createSplash(x, y, color) {
+      for (let i = 0; i < 12; i++) {
+        splashes.push({
+          x, y,
+          vx: (Math.random() - 0.5) * 6,
+          vy: -Math.random() * 4 - 1,
+          life: 22,
+          color
+        });
+      }
+    }
 
-startBtn.addEventListener('click', enableSensorsAndStart);
-zeroBtn.addEventListener('click', calibrateZero);
-resetBtn.addEventListener('click', startGame);
-window.addEventListener('resize', resizeBoard);
-resizeBoard(); draw();
-</script>
+    function updateHud() {
+      scoreVal.textContent = score;
+      waveVal.textContent = wave;
+      livesVal.textContent = buckets;
+      if (score > highScore) {
+        highScore = score;
+        localStorage.setItem('plashArcadeHigh', highScore);
+      }
+    }
+
+    function resetGame() {
+      score = 0;
+      wave = 1;
+      buckets = 3;
+      drops = [];
+      splashes = [];
+      catcher.x = width / 2;
+      dropper.x = width / 2;
+      wavePause = 45;
+      updateHud();
+      startWave();
+      gameRunning = true;
+      overlay.style.display = 'none';
+      requestAnimationFrame(loop);
+    }
+
+    function loseBucket() {
+      buckets--;
+      drops = [];
+      playTone(110, 'sawtooth', 0.45, 0.14);
+      updateHud();
+      if (buckets <= 0) {
+        gameRunning = false;
+        titleText.textContent = 'GAME OVER';
+        descText.textContent = 'Final Score: ' + score + ' (Wave ' + wave + ')';
+        bestText.textContent = 'HIGH SCORE: ' + highScore;
+        startBtn.textContent = 'PLAY AGAIN';
+        overlay.style.display = 'flex';
+      } else {
+        wavePause = 65;
+        dropsRemaining += 4;
+      }
+    }
+
+    function loop() {
+      if (!gameRunning) return;
+      frameCount++;
+      ctx.clearRect(0, 0, width, height);
+
+      if (keys['ArrowLeft'] || keys['KeyA']) catcher.x -= catcher.speed;
+      if (keys['ArrowRight'] || keys['KeyD']) catcher.x += catcher.speed;
+      if (touchX !== null) {
+        catcher.x += (touchX - catcher.x) * 0.28;
+      }
+      catcher.x = Math.max(catcher.w / 2 + 6, Math.min(width - catcher.w / 2 - 6, catcher.x));
+
+      // Draw stacked catcher buckets (1 to 3 tiers)
+      for (let b = 0; b < buckets; b++) {
+        const by = height - 24 - b * 20;
+        ctx.fillStyle = b === 0 ? '#0284c7' : (b === 1 ? '#38bdf8' : '#7dd3fc');
+        ctx.fillRect(catcher.x - catcher.w / 2, by, catcher.w, catcher.h);
+        ctx.strokeStyle = '#e0f2fe';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(catcher.x - catcher.w / 2, by, catcher.w, catcher.h);
+      }
+
+      // Draw Mad Dropper at top
+      ctx.fillStyle = '#f87171';
+      ctx.beginPath();
+      ctx.arc(dropper.x, dropper.y, 16, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillRect(dropper.x - 10, dropper.y + 8, 20, 8);
+
+      if (wavePause > 0) {
+        wavePause--;
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = 'bold 20px Courier New';
+        ctx.textAlign = 'center';
+        ctx.fillText('GET READY - WAVE ' + wave, width / 2, height / 2);
+      } else {
+        // Dropper erratic movement
+        dropper.x += dropper.dir * dropper.speed;
+        if (dropper.x > width - 26) { dropper.x = width - 26; dropper.dir = -1; }
+        if (dropper.x < 26) { dropper.x = 26; dropper.dir = 1; }
+        if (Math.random() < 0.025 + wave * 0.004) {
+          dropper.dir *= -1;
+        }
+
+        // Release drops
+        dropTimer--;
+        if (dropTimer <= 0 && dropsRemaining > 0) {
+          const isGold = (Math.random() < 0.14);
+          drops.push({
+            x: dropper.x,
+            y: dropper.y + 16,
+            vy: Math.min(8.5, 3.4 + wave * 0.35),
+            gold: isGold
+          });
+          dropsRemaining--;
+          dropTimer = Math.max(14, 38 - wave * 2.5);
+          playTone(isGold ? 740 : 420, 'sine', 0.06, 0.04);
+        }
+      }
+
+      // Update & draw falling drops
+      const topBucketY = height - 24 - (buckets - 1) * 20;
+      const bottomBucketY = height - 24 + catcher.h;
+
+      for (let i = drops.length - 1; i >= 0; i--) {
+        let d = drops[i];
+        d.y += d.vy;
+
+        ctx.fillStyle = d.gold ? '#fbbf24' : '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.gold ? 9 : 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(d.x - 7, d.y);
+        ctx.lineTo(d.x, d.y - 13);
+        ctx.lineTo(d.x + 7, d.y);
+        ctx.fill();
+
+        // Check catch
+        if (d.y + 8 >= topBucketY && d.y - 8 <= bottomBucketY && Math.abs(d.x - catcher.x) <= catcher.w / 2 + 8) {
+          score += d.gold ? 250 : 50 * wave;
+          if (d.gold && buckets < 3) {
+            buckets++;
+            playTone(920, 'triangle', 0.25, 0.1);
+          } else {
+            playTone(d.gold ? 820 : 560, 'sine', 0.09, 0.07);
+          }
+          createSplash(d.x, topBucketY, d.gold ? '#fbbf24' : '#38bdf8');
+          drops.splice(i, 1);
+          updateHud();
+        } else if (d.y > height + 10) {
+          createSplash(d.x, height - 6, '#f87171');
+          drops.splice(i, 1);
+          loseBucket();
+          break;
+        }
+      }
+
+      // Splash particles
+      for (let i = splashes.length - 1; i >= 0; i--) {
+        let s = splashes[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vy += 0.25;
+        s.life--;
+        ctx.fillStyle = s.color;
+        ctx.globalAlpha = s.life / 22;
+        ctx.fillRect(s.x, s.y, 3, 3);
+        if (s.life <= 0) splashes.splice(i, 1);
+      }
+      ctx.globalAlpha = 1;
+
+      // Advance wave
+      if (wavePause === 0 && dropsRemaining === 0 && drops.length === 0) {
+        wave++;
+        score += 200 * wave;
+        updateHud();
+        playTone(660, 'triangle', 0.3, 0.09);
+        wavePause = 55;
+        startWave();
+      }
+
+      requestAnimationFrame(loop);
+    }
+
+    startBtn.addEventListener('click', resetGame);
+  </script>
 </body>
 </html>
