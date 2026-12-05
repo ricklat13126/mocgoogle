@@ -659,6 +659,60 @@
       }
     }
 
+// --- BRAINIAC PINBALL 1980s NEON VECTOR UPGRADE ---
+let ballTrail = [];
+let pinPulses = [];
+
+function recordBallTrail(bx, by) {
+  ballTrail.push({ x: bx, y: by });
+  if (ballTrail.length > 10) ballTrail.shift();
+}
+
+function triggerPinPulse(x, y, color = '#38bdf8') {
+  pinPulses.push({ x, y, r: 8, alpha: 1, color });
+}
+
+function drawNeonBallAndEffects(bx, by, radius) {
+  ctx.save();
+  // Fading neon comet tail
+  for (let i = 0; i < ballTrail.length; i++) {
+    const pt = ballTrail[i];
+    const ratio = (i + 1) / ballTrail.length;
+    ctx.fillStyle = `rgba(56, 189, 248, ${ratio * 0.35})`;
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, radius * ratio * 0.85, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Expanding bumper/letter shockwave rings
+  for (let i = pinPulses.length - 1; i >= 0; i--) {
+    let p = pinPulses[i];
+    p.r += 2.5; p.alpha -= 0.05;
+    if (p.alpha <= 0) { pinPulses.splice(i, 1); continue; }
+    ctx.strokeStyle = p.color;
+    ctx.globalAlpha = p.alpha;
+    ctx.lineWidth = 2;
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+
+  // Glowing electric-white vector ball
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = '#38bdf8';
+  ctx.lineWidth = 2.5;
+  ctx.shadowBlur = 15;
+  ctx.shadowColor = '#38bdf8';
+  ctx.beginPath();
+  ctx.arc(bx, by, radius, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+}
+
     function addLetterToRack(node) {
       if (letterRack.length >= 8) {
         letterRack.shift();
@@ -670,6 +724,7 @@
       }
 
       playPinSound('letter');
+      triggerPinPulse(node.x, node.y, '#4ade80');
       checkAutoWords();
       updateHUD();
     }
@@ -808,6 +863,7 @@
 
       ball.x += ball.vx;
       ball.y += ball.vy;
+      recordBallTrail(ball.x, ball.y);
 
       if (ball.x - ball.r < 12) { ball.x = 12 + ball.r; ball.vx = Math.abs(ball.vx) * 0.9; }
       if (ball.x + ball.r > 358) { ball.x = 358 - ball.r; ball.vx = -Math.abs(ball.vx) * 0.9; }
@@ -828,7 +884,7 @@
 
       for (let b of innerBumpers) {
         if (b.lit > 0) b.lit--;
-        if (collideCircle(b.x, b.y, b.r, 1.25, 7.2)) { b.lit = 14; playPinSound('bumper'); }
+        if (collideCircle(b.x, b.y, b.r, 1.25, 7.2)) { b.lit = 14; playPinSound('bumper'); triggerPinPulse(b.x, b.y, '#fbbf24'); }
       }
 
       for (let ob of outerBumpers) {
@@ -952,13 +1008,7 @@
       ctx.fillStyle = '#4ade80';
       ctx.fillRect(374, 520, 16, 40);
 
-      ctx.beginPath();
-      ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
-      const grad = ctx.createRadialGradient(ball.x - 3, ball.y - 3, 2, ball.x, ball.y, ball.r);
-      grad.addColorStop(0, '#ffffff');
-      grad.addColorStop(1, '#94a3b8');
-      ctx.fillStyle = grad;
-      ctx.fill();
+      drawNeonBallAndEffects(ball.x, ball.y, ball.r);
 
       if (flashBanner.timer > 0) {
         ctx.fillStyle = 'rgba(6, 8, 18, 0.85)';

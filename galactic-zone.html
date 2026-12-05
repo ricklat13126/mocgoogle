@@ -181,7 +181,102 @@
       }
     }
 
+// --- TWITCH 1980s NEON VECTOR GRAPHICS UPGRADE ---
+let shockwaves = [];
+
+function addShockwave(x, y, color) {
+  shockwaves.push({ x, y, radius: 4, maxRadius: 38, alpha: 1, color });
+}
+
+function drawVectorShip(x, y, gunLevel, frame) {
+  ctx.save();
+  ctx.translate(x, y);
+
+  // Flickering vector thruster flame
+  const flameLen = 12 + (frame % 4) * 4;
+  ctx.strokeStyle = frame % 2 === 0 ? '#38bdf8' : '#fbbf24';
+  ctx.lineWidth = 2.5;
+  ctx.shadowBlur = 12;
+  ctx.shadowColor = '#38bdf8';
+  ctx.beginPath();
+  ctx.moveTo(-5, 11);
+  ctx.lineTo(0, 11 + flameLen);
+  ctx.lineTo(5, 11);
+  ctx.stroke();
+
+  // Main neon cyan vector hull
+  ctx.strokeStyle = '#38bdf8';
+  ctx.fillStyle = 'rgba(56, 189, 248, 0.16)';
+  ctx.lineWidth = 2.2;
+  ctx.shadowBlur = 14;
+  ctx.shadowColor = '#38bdf8';
+  ctx.beginPath();
+  ctx.moveTo(0, -18);
+  ctx.lineTo(-17, 14);
+  ctx.lineTo(-6, 9);
+  ctx.lineTo(0, 13);
+  ctx.lineTo(6, 9);
+  ctx.lineTo(17, 14);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Inner cockpit diamond
+  ctx.strokeStyle = '#fbbf24';
+  ctx.shadowColor = '#fbbf24';
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.moveTo(0, -7);
+  ctx.lineTo(-4, 1);
+  ctx.lineTo(0, 6);
+  ctx.lineTo(4, 1);
+  ctx.closePath();
+  ctx.stroke();
+
+  // Wingtip neon cannons when upgraded (2X or 3X)
+  if (gunLevel >= 2) {
+    ctx.strokeStyle = '#4ade80';
+    ctx.shadowColor = '#4ade80';
+    ctx.beginPath();
+    ctx.moveTo(-14, 6); ctx.lineTo(-14, -6);
+    ctx.moveTo(14, 6); ctx.lineTo(14, -6);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawVectorEnemy(x, y, color, isBonus, frame) {
+  ctx.save();
+  ctx.translate(x, y);
+  const pulse = 1 + Math.sin(frame * 0.2) * 0.06;
+  ctx.scale(pulse, pulse);
+
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color + '26'; // Subtle translucent neon fill
+  ctx.lineWidth = 2;
+  ctx.shadowBlur = 12;
+  ctx.shadowColor = color;
+
+  // Sharp 1980s vector raider silhouette
+  ctx.beginPath();
+  ctx.moveTo(0, 14);
+  ctx.lineTo(-15, -6);
+  ctx.lineTo(-7, -2);
+  ctx.lineTo(0, -13);
+  ctx.lineTo(7, -2);
+  ctx.lineTo(15, -6);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Glowing inner core
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(-2, -3, 4, 4);
+  ctx.restore();
+}
+
     function createExplosion(x, y, color) {
+      addShockwave(x, y, color);
       for (let i = 0; i < 14; i++) {
         particles.push({ x, y, vx: (Math.random() - 0.5) * 6, vy: (Math.random() - 0.5) * 6, life: 25, color });
       }
@@ -252,25 +347,23 @@
 
       if (player.invuln > 0) player.invuln--;
       if (player.invuln % 6 < 3) {
-        ctx.fillStyle = '#38bdf8';
-        ctx.beginPath();
-        ctx.moveTo(player.x, player.y - 16); ctx.lineTo(player.x - 16, player.y + 14);
-        ctx.lineTo(player.x, player.y + 8); ctx.lineTo(player.x + 16, player.y + 14);
-        ctx.closePath(); ctx.fill();
-        if (player.gunLevel >= 2) {
-          ctx.fillStyle = '#4ade80';
-          ctx.fillRect(player.x - 15, player.y - 2, 4, 10);
-          ctx.fillRect(player.x + 11, player.y - 2, 4, 10);
-        }
-        ctx.fillStyle = '#fbbf24'; ctx.fillRect(player.x - 3, player.y - 4, 6, 8);
+        drawVectorShip(player.x, player.y, player.gunLevel, frameCount);
       }
 
-      ctx.fillStyle = player.gunLevel === 3 ? '#4ade80' : '#38bdf8';
+      ctx.save();
+      ctx.strokeStyle = player.gunLevel === 3 ? '#4ade80' : '#38bdf8';
+      ctx.shadowBlur = 10;
+      ctx.shadowColor = ctx.strokeStyle;
+      ctx.lineWidth = 3;
       for (let i = bullets.length - 1; i >= 0; i--) {
         let b = bullets[i]; b.x += b.vx; b.y += b.vy;
-        ctx.fillRect(b.x - 2, b.y - 8, 4, 14);
+        ctx.beginPath();
+        ctx.moveTo(b.x, b.y);
+        ctx.lineTo(b.x - b.vx * 1.5, b.y + 14);
+        ctx.stroke();
         if (b.y < -10 || b.x < -10 || b.x > width + 10) bullets.splice(i, 1);
       }
+      ctx.restore();
 
       // Nervous, jerky stepped formation sway (Devil Zone style)
       const twitchTick = Math.floor(frameCount / 7);
@@ -318,11 +411,7 @@
           if (e.y > height + 20) { e.y = -20; e.diving = false; }
         }
 
-        ctx.fillStyle = e.color;
-        ctx.beginPath();
-        ctx.moveTo(e.x, e.y + 12); ctx.lineTo(e.x - 14, e.y - 8); ctx.lineTo(e.x - 5, e.y - 4);
-        ctx.lineTo(e.x, e.y - 12); ctx.lineTo(e.x + 5, e.y - 4); ctx.lineTo(e.x + 14, e.y - 8);
-        ctx.closePath(); ctx.fill();
+        drawVectorEnemy(e.x, e.y, e.color, e.bonusMode, frameCount);
 
         for (let j = bullets.length - 1; j >= 0; j--) {
           let b = bullets[j];
@@ -375,6 +464,22 @@
         if (p.life <= 0) particles.splice(i, 1);
       }
       ctx.globalAlpha = 1;
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        let sw = shockwaves[i];
+        sw.radius += 2.4;
+        sw.alpha -= 0.045;
+        if (sw.alpha <= 0) { shockwaves.splice(i, 1); continue; }
+        ctx.save();
+        ctx.strokeStyle = sw.color;
+        ctx.globalAlpha = sw.alpha;
+        ctx.lineWidth = 2;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = sw.color;
+        ctx.beginPath();
+        ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
 
       if (enemies.length === 0) {
         if (isBonusWave && bonusKills >= Math.floor(bonusTotal * 0.7)) {

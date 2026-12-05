@@ -137,7 +137,73 @@
       dropTimer = 30;
     }
 
+// --- PLASH! 1980s NEON VECTOR GRAPHICS UPGRADE ---
+let plashWaves = [];
+
+function addPlashWave(x, y, color) {
+  plashWaves.push({ x, y, rx: 8, ry: 3, alpha: 1, color });
+}
+
+function drawVectorBuckets(cx, baseY, count, w, h, frame) {
+  ctx.save();
+  for (let b = 0; b < count; b++) {
+    const by = baseY - b * 22;
+    const color = b === 0 ? '#0284c7' : (b === 1 ? '#38bdf8' : '#7dd3fc');
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color + '22';
+    ctx.lineWidth = 2.2;
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = color;
+
+    // Angled neon vector bucket trough
+    ctx.beginPath();
+    ctx.moveTo(cx - w / 2 - 3, by);
+    ctx.lineTo(cx + w / 2 + 3, by);
+    ctx.lineTo(cx + w / 2 - 3, by + h);
+    ctx.lineTo(cx - w / 2 + 3, by + h);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Glowing liquid wave line inside top bucket
+    if (b === count - 1) {
+      const waveShift = Math.sin(frame * 0.2) * 3;
+      ctx.strokeStyle = '#e0f2fe';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(cx - w / 2 + 4, by + 5 + waveShift * 0.3);
+      ctx.lineTo(cx + w / 2 - 4, by + 5 - waveShift * 0.3);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+function drawVectorDropper(dx, dy, frame) {
+  ctx.save();
+  ctx.translate(dx, dy);
+  ctx.strokeStyle = '#f87171';
+  ctx.fillStyle = 'rgba(248, 113, 113, 0.2)';
+  ctx.lineWidth = 2.2;
+  ctx.shadowBlur = 14;
+  ctx.shadowColor = '#f87171';
+
+  // Glowing vector dome & nozzle
+  ctx.beginPath();
+  ctx.arc(0, 0, 16, Math.PI, 0);
+  ctx.lineTo(18, 6);
+  ctx.lineTo(-18, 6);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Pulsing gold emitter core
+  ctx.strokeRect(-8, 7, 16, 7);
+  ctx.restore();
+}
+
     function createSplash(x, y, color) {
+      addPlashWave(x, y, color);
       for (let i = 0; i < 12; i++) {
         splashes.push({
           x, y,
@@ -212,23 +278,11 @@
       }
       catcher.x = Math.max(catcher.w / 2 + 6, Math.min(width - catcher.w / 2 - 6, catcher.x));
 
-      // Draw stacked catcher buckets (1 to 3 tiers)
-      for (let b = 0; b < buckets; b++) {
-        const by = baseY - b * 20;
-        ctx.fillStyle = b === 0 ? '#0284c7' : (b === 1 ? '#38bdf8' : '#7dd3fc');
-        ctx.fillRect(catcher.x - catcher.w / 2, by, catcher.w, catcher.h);
-        ctx.strokeStyle = '#e0f2fe';
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(catcher.x - catcher.w / 2, by, catcher.w, catcher.h);
-      }
+      // Draw stacked catcher buckets (neon vector)
+      drawVectorBuckets(catcher.x, baseY, buckets, catcher.w, catcher.h, frameCount);
 
-      // Draw Mad Dropper at top
-      ctx.fillStyle = '#f87171';
-      ctx.beginPath();
-      ctx.arc(dropper.x, dropper.y, 16, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#fbbf24';
-      ctx.fillRect(dropper.x - 10, dropper.y + 8, 20, 8);
+      // Draw Mad Dropper at top (neon vector)
+      drawVectorDropper(dropper.x, dropper.y, frameCount);
 
       if (wavePause > 0) {
         wavePause--;
@@ -321,6 +375,15 @@
         playTone(660, 'triangle', 0.3, 0.09);
         wavePause = 55;
         startWave();
+      }
+
+      for (let i = plashWaves.length - 1; i >= 0; i--) {
+        let wv = plashWaves[i]; wv.rx += 2.6; wv.ry += 0.9; wv.alpha -= 0.045;
+        if (wv.alpha <= 0) { plashWaves.splice(i, 1); continue; }
+        ctx.save(); ctx.strokeStyle = wv.color; ctx.globalAlpha = wv.alpha;
+        ctx.shadowBlur = 10; ctx.shadowColor = wv.color; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(wv.x, wv.y, wv.rx, wv.ry, 0, 0, Math.PI * 2);
+        ctx.stroke(); ctx.restore();
       }
 
       requestAnimationFrame(loop);

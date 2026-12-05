@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Cosmic Bowling 3D - Free Arcade</title>
+  <meta property="og:title" content="Neon Cosmic Bowling 3D - Free Arcade">
+  <meta property="og:description" content="Spin your self-charging fiber-optic spiral ball down a 3D blacklight lane or bank shots off cosmic planets!">
+  <meta property="og:image" content="https://mocgoogle.com/images/bowling-share.jpg">
+  <meta property="og:url" content="https://mocgoogle.com/bowling.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Neon Cosmic Bowling 3D - Free Arcade">
+  <meta name="twitter:description" content="Spin your self-charging fiber-optic spiral ball down a 3D blacklight lane or bank shots off cosmic planets!">
+  <meta name="twitter:image" content="https://mocgoogle.com/images/bowling-share.jpg">
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    body {
+      margin: 0; padding: 0; background-color: #03030a; color: #fff;
+      font-family: 'Courier New', Courier, monospace; display: flex;
+      flex-direction: column; align-items: center; justify-content: center;
+      height: 100dvh; overflow: hidden; touch-action: none;
+    }
+    #hud {
+      width: 100%; display: flex; justify-content: space-between;
+      padding: 10px 14px; background: #0a0a1c; border-bottom: 2px solid #a855f7;
+      font-size: 14px; font-weight: bold;
+    }
+    .gold { color: #fbbf24; }
+    .cyan { color: #38bdf8; }
+    .pink { color: #f472b6; }
+    canvas { background: radial-gradient(circle at 50% 18%, #150b33 0%, #03030a 100%); width: 100%; flex: 1; display: block; }
+    #overlay {
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(3, 3, 10, 0.92); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      padding: 20px; z-index: 10;
+    }
+    #overlay h1 { font-size: 30px; color: #f472b6; text-shadow: 0 0 16px rgba(244, 114, 182, 0.8); margin-bottom: 6px; }
+    #overlay p { color: #cbd5e1; max-width: 340px; line-height: 1.45; margin-bottom: 16px; font-size: 14px; }
+    .mode-row { display: flex; gap: 10px; margin-bottom: 18px; }
+    .mode-btn {
+      background: #1e1b4b; color: #cbd5e1; border: 2px solid #6366f1;
+      padding: 10px 14px; font-size: 13px; font-weight: bold; border-radius: 8px;
+      cursor: pointer; font-family: inherit;
+    }
+    .mode-btn.active { background: #4f46e5; color: #fff; border-color: #38bdf8; box-shadow: 0 0 12px rgba(56, 189, 248, 0.6); }
+    .btn {
+      background: #9333ea; color: #fff; border: 2px solid #e879f9;
+      padding: 14px 32px; font-size: 18px; font-weight: bold; border-radius: 8px;
+      cursor: pointer; font-family: inherit; text-transform: uppercase;
+      box-shadow: 0 0 18px rgba(147, 51, 234, 0.6);
+    }
+    .btn:active { background: #7e22ce; transform: scale(0.97); }
+  </style>
+</head>
+<body>
+  <div id="hud">
+    <div>FRAME: <span id="frameVal" class="pink">1/10</span></div>
+    <div>BALL: <span id="rollVal" class="cyan">1</span></div>
+    <div>CHARGE: <span id="chargeVal" class="cyan">0%</span></div>
+    <div>SCORE: <span id="scoreVal" class="gold">0</span></div>
+  </div>
+  <canvas id="gameCanvas"></canvas>
+  <div id="overlay">
+    <h1 id="titleText">COSMIC BOWLING 3D</h1>
+    <p id="descText">Slide to aim. Flick forward & curve to spin the fiber-optic spiral ball and build Overcharge!</p>
+    <div class="mode-row">
+      <button class="mode-btn active" id="stdModeBtn">CLASSIC LANE</button>
+      <button class="mode-btn" id="cosmicModeBtn">PLANET BANK MODE</button>
+    </div>
+    <p class="gold" id="bestText">HIGH SCORE: 0</p>
+    <button class="btn" id="startBtn">ROLL BALL</button>
+  </div>
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const overlay = document.getElementById('overlay');
+    const startBtn = document.getElementById('startBtn');
+    const stdModeBtn = document.getElementById('stdModeBtn');
+    const cosmicModeBtn = document.getElementById('cosmicModeBtn');
+    const frameVal = document.getElementById('frameVal');
+    const rollVal = document.getElementById('rollVal');
+    const chargeVal = document.getElementById('chargeVal');
+    let ball = { x: width / 2, y: height * 0.82, vx: 0, vy: 0, spin: 0, angle: 0, charge: 0, rolling: false, r: 17 };
+    let dragStart = null;
+
+    function setupLaneObjects(resetPins = true) {
+      if (resetPins) {
+        pins = [];
+        const rows = new Array(4, 3, 2, 1);
+        const startY = height * 0.16;
+        const gapY = 23;
+        const gapX = 27;
+        rows.forEach((count, rIdx) => {
+          const rowY = startY + (3 - rIdx) * gapY;
+          const rowW = (count - 1) * gapX;
+          for (let i = 0; i < count; i++) {
+            pins.push({
+              x: width / 2 - rowW / 2 + i * gapX,
+              y: rowY,
+              vx: 0, vy: 0, rot: 0, vrot: 0,
+              standing: true
+            });
+          }
+        });
+      } else {
+        pins = pins.filter(p => p.standing);
+      }
+
+      planets = [];
+      if (cosmicPlanets) {
+        planets.push({ x: width * 0.36, y: height * 0.46, r: 16, color: '#fbbf24', pulse: 0 });
+        planets.push({ x: width * 0.64, y: height * 0.46, r: 16, color: '#38bdf8', pulse: 0 });
+        planets.push({ x: width * 0.50, y: height * 0.34, r: 14, color: '#f472b6', pulse: 0 });
+      }
+    }
+
+    function resetBall() {
+      ball.x = width / 2;
+      ball.y = height * 0.82;
+      ball.vx = 0;
+      ball.vy = 0;
+      ball.spin = 0;
+      ball.charge = 0;
+      ball.rolling = false;
+      trail = [];
+      chargeVal.textContent = '0%';
+    }
+
+    function resetGame() {
+      frame = 1; roll = 1; totalScore = 0;
+      shockwaves = []; bannerText = ''; bannerTimer = 0;
+      setupLaneObjects(true);
+      resetBall();
+      updateHud();
+      gameRunning = true;
+      overlay.style.display = 'none';
+      requestAnimationFrame(loop);
+    }
+
+    function updateHud() {
+      frameVal.textContent = frame + '/10';
+      rollVal.textContent = roll;
+      scoreVal.textContent = totalScore;
+      if (totalScore > highScore) {
+        highScore = totalScore;
+        localStorage.setItem('cosmicBowl3DHigh', highScore);
+      }
+    }
+
+    function triggerBanner(txt, color) {
+      bannerText = txt;
+      bannerTimer = 80;
+      shockwaves.push({ x: width / 2, y: height * 0.22, r: 10, alpha: 1, color });
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    canvas.addEventListener('touchstart', e => {
+      if (!gameRunning || ball.rolling) return;
+      const p = getPos(e);
+      dragStart = { x: p.x, y: p.y };
+      ball.x = Math.max(width * 0.22, Math.min(width * 0.78, p.x));
+    }, { passive: true });
+
+    canvas.addEventListener('touchmove', e => {
+      if (!dragStart || ball.rolling) return;
+      const p = getPos(e);
+      if (p.y > height * 0.72) {
+        ball.x = Math.max(width * 0.22, Math.min(width * 0.78, p.x));
+      }
+    }, { passive: true });
+
+    canvas.addEventListener('touchend', e => {
+      if (!dragStart || ball.rolling) return;
+      const rect = canvas.getBoundingClientRect();
+      launchBall(e.changedTouches[0].clientX - rect.left, e.changedTouches[0].clientY - rect.top);
+    });
+
+    canvas.addEventListener('mousedown', e => {
+      if (!gameRunning || ball.rolling) return;
+      const p = getPos(e);
+      dragStart = { x: p.x, y: p.y };
+      ball.x = Math.max(width * 0.22, Math.min(width * 0.78, p.x));
+    });
+
+    canvas.addEventListener('mouseup', e => {
+      if (!dragStart || ball.rolling) return;
+      const p = getPos(e);
+      launchBall(p.x, p.y);
+    });
+
+    function launchBall(endX, endY) {
+      const dy = dragStart.y - endY;
+      const dx = endX - dragStart.x;
+      dragStart = null;
+      if (dy < 25) return;
+      const speed = Math.min(13.5, Math.max(6.8, dy / 21));
+      ball.vy = -speed;
+      ball.vx = Math.max(-3.8, Math.min(3.8, dx / 42));
+      ball.spin = Math.max(-0.16, Math.min(0.16, dx / 820));
+      ball.rolling = true;
+      playTone(190, 'triangle', 0.25, 0.09);
+    }
+
+    function finishRoll() {
+      const knocked = pins.filter(p => !p.standing).length;
+      const prevStanding = pins.length;
+      const chargeBonus = ball.charge >= 100 ? 20 : 0;
+
+      if (roll === 1 && knocked === 10) {
+        totalScore += 30 + chargeBonus;
+        triggerBanner(chargeBonus ? 'OVERCHARGE STRIKE! +50' : 'COSMIC STRIKE! +30', '#fbbf24');
+        playTone(920, 'triangle', 0.4, 0.13);
+        advanceFrame();
+      } else if (roll === 2) {
+        if (knocked === prevStanding) {
+          totalScore += 15 + knocked + chargeBonus;
+          triggerBanner('COSMIC SPARE! +15', '#38bdf8');
+          playTone(680, 'sine', 0.28, 0.1);
+        } else {
+          totalScore += knocked;
+          triggerBanner(knocked + ' PINS', '#f472b6');
+        }
+        advanceFrame();
+      } else {
+        totalScore += knocked;
+        triggerBanner(knocked + ' PINS', '#38bdf8');
+        roll = 2;
+        setupLaneObjects(false);
+        resetBall();
+        updateHud();
+      }
+    }
+
+    function advanceFrame() {
+      if (frame >= 10) {
+        updateHud();
+        gameRunning = false;
+        titleText.textContent = '3D SERIES COMPLETE';
+        descText.textContent = 'Final Cosmic Score: ' + totalScore;
+        bestText.textContent = 'HIGH SCORE: ' + highScore;
+        startBtn.textContent = 'BOWL AGAIN';
+        overlay.style.display = 'flex';
+      } else {
+        frame++;
+        roll = 1;
+        setupLaneObjects(true);
+        resetBall();
+        updateHud();
+      }
+    }
+
+    function loop() {
+      if (!gameRunning) return;
+      frameCount++;
+      ctx.clearRect(0, 0, width, height);
+
+      if (canvas.width !== canvas.clientWidth || canvas.height !== canvas.clientHeight) {
+        width = canvas.width = canvas.clientWidth;
+        height = canvas.height = canvas.clientHeight;
+      }
+
+      const laneTopW = width * 0.35;
+      const laneBotW = width * 0.74;
+      const topY = height * 0.12;
+      const botY = height * 0.88;
+
+      // 3D Perspective Neon Lane & Scrolling Depth Grid
+      ctx.save();
+      ctx.strokeStyle = '#a855f7';
+      ctx.lineWidth = 2.5;
+      ctx.shadowBlur = 15;
+      ctx.shadowColor = '#a855f7';
+      ctx.beginPath();
+      ctx.moveTo(width / 2 - laneTopW / 2, topY);
+      ctx.lineTo(width / 2 - laneBotW / 2, botY);
+      ctx.moveTo(width / 2 + laneTopW / 2, topY);
+      ctx.lineTo(width / 2 + laneBotW / 2, botY);
+      ctx.stroke();
+
+      // Perspective board lines
+      ctx.strokeStyle = 'rgba(168, 85, 247, 0.22)';
+      ctx.lineWidth = 1;
+      for (let b = -3; b <= 3; b++) {
+        ctx.beginPath();
+        ctx.moveTo(width / 2 + b * (laneTopW / 8), topY);
+        ctx.lineTo(width / 2 + b * (laneBotW / 8), botY);
+        ctx.stroke();
+      }
+
+      // Horizontal 3D depth grid bars
+      for (let g = 0; g < 6; g++) {
+        const t = ((g / 6) + (frameCount * 0.004)) % 1;
+        const persp = t * t;
+        const gy = topY + persp * (botY - topY);
+        const gw = laneTopW + persp * (laneBotW - laneTopW);
+        ctx.beginPath();
+        ctx.moveTo(width / 2 - gw / 2, gy);
+        ctx.lineTo(width / 2 + gw / 2, gy);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Planetary Reflection Bumpers (if Cosmic Mode active)
+      planets.forEach(pl => {
+        if (pl.pulse > 0) pl.pulse--;
+        ctx.save();
+        ctx.strokeStyle = pl.color;
+        ctx.fillStyle = pl.color + '33';
+        ctx.lineWidth = 2.2;
+        ctx.shadowBlur = 14 + pl.pulse;
+        ctx.shadowColor = pl.color;
+        ctx.beginPath();
+        ctx.arc(pl.x, pl.y, pl.r + pl.pulse * 0.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Orbit ring
+        ctx.beginPath();
+        ctx.ellipse(pl.x, pl.y, pl.r + 7, 5, 0.3, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Ball physics, spin self-charging & planetary reflection
+      if (ball.rolling) {
+        ball.vx += ball.spin * 0.38;
+        ball.x += ball.vx;
+        ball.y += ball.vy;
+        ball.angle += (ball.vy * 0.09) + (ball.spin * 3.0);
+
+        // Self-charging fiber-optic energy from spin & speed
+        ball.charge = Math.min(100, Math.round(ball.charge + Math.abs(ball.spin) * 14 + 0.8));
+        chargeVal.textContent = ball.charge + '%';
+
+        // Planetary reflection bounce
+        planets.forEach(pl => {
+          const dist = Math.hypot(ball.x - pl.x, ball.y - pl.y);
+          if (dist < ball.r + pl.r) {
+            const nx = (ball.x - pl.x) / dist;
+            const ny = (ball.y - pl.y) / dist;
+            ball.vx = nx * 5.5;
+            ball.vy = Math.min(-6.5, ny * 8.5);
+            ball.charge = 100;
+            pl.pulse = 12;
+            totalScore += 10;
+            updateHud();
+            shockwaves.push({ x: pl.x, y: pl.y, r: pl.r, alpha: 1, color: pl.color });
+            playTone(760, 'sine', 0.14, 0.09);
+          }
+        });
+
+        // Gutter rails
+        const progress = Math.max(0, Math.min(1, (botY - ball.y) / (botY - topY)));
+        const currentHalfW = (laneBotW * (1 - progress) + laneTopW * progress) / 2;
+        if (Math.abs(ball.x - width / 2) > currentHalfW - 4) {
+          ball.vx = 0;
+          ball.spin = 0;
+          ball.x = width / 2 + Math.sign(ball.x - width / 2) * (currentHalfW + 6);
+        }
+
+        trail.push({ x: ball.x, y: ball.y, r: ball.r * (1 - progress * 0.38), overcharged: ball.charge >= 100 });
+        if (trail.length > 16) trail.shift();
+
+        // Pin collisions + Overcharge shockwave blast
+        pins.forEach(p => {
+          if (p.standing) {
+            const dist = Math.hypot(ball.x - p.x, ball.y - p.y);
+            const hitRadius = ball.charge >= 100 ? ball.r + 18 : ball.r + 10;
+            if (dist < hitRadius) {
+              p.standing = false;
+              p.vx = (p.x - ball.x) * 0.55 + ball.vx * 0.6;
+              p.vy = -5.5 - Math.random() * 3.5;
+              p.vrot = (Math.random() - 0.5) * 0.35;
+              playTone(540 + Math.random() * 260, 'square', 0.09, 0.07);
+            }
+          }
+        });
+
+        // Messenger pin chain-reaction physics
+        pins.forEach(p1 => {
+          if (!p1.standing) {
+            p1.x += p1.vx;
+            p1.y += p1.vy;
+            p1.rot += p1.vrot;
+            pins.forEach(p2 => {
+              if (p2.standing && Math.hypot(p1.x - p2.x, p1.y - p2.y) < 24) {
+                p2.standing = false;
+                p2.vx = (p2.x - p1.x) * 0.48;
+                p2.vy = -4.5 - Math.random() * 2.5;
+                p2.vrot = (Math.random() - 0.5) * 0.3;
+                playTone(620, 'square', 0.08, 0.06);
+              }
+            });
+          }
+        });
+
+        if (ball.y < topY - 28) {
+          setTimeout(finishRoll, 480);
+          ball.rolling = false;
+        }
+      }
+
+      // Draw glowing fiber-optic trail
+      for (let i = 0; i < trail.length; i++) {
+        const t = trail[i];
+        const alpha = (i + 1) / trail.length * 0.45;
+        ctx.fillStyle = t.overcharged ? `rgba(251, 191, 36, ${alpha})` : `rgba(56, 189, 248, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(t.x, t.y, t.r * 0.88, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Draw 3D-styled fluorescent 10-pin rack
+      pins.forEach(p => {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.strokeStyle = p.standing ? '#f472b6' : '#64748b';
+        ctx.fillStyle = p.standing ? 'rgba(244, 114, 182, 0.28)' : 'rgba(100, 116, 139, 0.18)';
+        ctx.lineWidth = 2;
+        ctx.shadowBlur = p.standing ? 14 : 0;
+        ctx.shadowColor = '#f472b6';
+        ctx.beginPath();
+        ctx.arc(0, 0, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        if (p.standing) {
+          ctx.fillStyle = '#fff';
+          ctx.beginPath();
+          ctx.arc(0, -2, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+
+      // Draw Self-Charging Fiber-Optic Ball with Spinning Black Spiral
+      const scale = ball.rolling ? Math.max(0.58, 1 - ((botY - ball.y) / (botY - topY)) * 0.42) : 1;
+      const drawR = ball.r * scale;
+      const isCharged = ball.charge >= 100;
+
+      ctx.save();
+      ctx.translate(ball.x, ball.y);
+      ctx.rotate(ball.angle);
+
+      ctx.fillStyle = isCharged ? '#fbbf24' : '#0ea5e9';
+      ctx.strokeStyle = isCharged ? '#fef08a' : '#7dd3fc';
+      ctx.lineWidth = 2.5;
+      ctx.shadowBlur = isCharged ? 22 : 16;
+      ctx.shadowColor = isCharged ? '#fbbf24' : '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(0, 0, drawR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Spinning Black Spiral design
+      ctx.strokeStyle = '#03030a';
+      ctx.lineWidth = 3.2 * scale;
+      ctx.shadowBlur = 0;
+      ctx.beginPath();
+      for (let a = 0; a < Math.PI * 3.4; a += 0.2) {
+        const sr = (a / (Math.PI * 3.4)) * (drawR * 0.88);
+        const sx = Math.cos(a) * sr;
+        const sy = Math.sin(a) * sr;
+        if (a === 0) ctx.moveTo(sx, sy);
+        else ctx.lineTo(sx, sy);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Shockwaves & Banner
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        let sw = shockwaves[i];
+        sw.r += 3.5; sw.alpha -= 0.04;
+        if (sw.alpha <= 0) { shockwaves.splice(i, 1); continue; }
+        ctx.save();
+        ctx.strokeStyle = sw.color; ctx.globalAlpha = sw.alpha;
+        ctx.lineWidth = 2.5; ctx.shadowBlur = 15; ctx.shadowColor = sw.color;
+        ctx.beginPath(); ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+
+      if (bannerTimer > 0) {
+        bannerTimer--;
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = 'bold 22px Courier New';
+        ctx.textAlign = 'center';
+        ctx.fillText(bannerText, width / 2, height * 0.44);
+      }
+
+      requestAnimationFrame(loop);
+    }
+
+    startBtn.addEventListener('click', resetGame);
+  </script>
+</body>
+</html>
