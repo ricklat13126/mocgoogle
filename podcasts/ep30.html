@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podcast: Fixing the massive bugs in the universe — mocgoogle.com</title>
+<link rel="icon" href="/favicon.png">
+<meta property="og:title" content="Podcast: Fixing the massive bugs in the universe — mocgoogle.com">
+<meta property="og:description" content="Fixing the massive bugs in the universe. 26 minutes.">
+<meta property="og:image" content="https://mocgoogle.com/images/share-ep30.jpg">
+<meta property="og:url" content="https://mocgoogle.com/podcasts/ep30.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="season.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#fff;font-family:system-ui,sans-serif;overflow:hidden}
+.bg-video{position:fixed;inset:0;width:100vw;height:100dvh;object-fit:cover;z-index:1}
+.brand-pill{font-size:16px;font-weight:800;color:#ffffff;background:rgba(2,132,199,0.35);border:2px solid #7dd3fc;padding:6px 18px;border-radius:99px;text-shadow:0 0 8px #ffffff,0 0 18px #38bdf8,0 0 30px #0284c7;box-shadow:0 0 15px rgba(56,189,248,0.6)}
+#ui-layer{position:fixed;inset:0;z-index:10;background:linear-gradient(180deg,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.4) 50%,rgba(0,0,0,0.8) 100%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:28px 20px;transition:opacity 0.25s ease}
+#ui-layer.playing{opacity:0;pointer-events:none}
+.info-box{max-width:340px}
+.info-box h1{font-size:25px;line-height:1.25;margin:0 0 10px;text-shadow:0 2px 10px #000;color:#fff}
+.info-box p{font-size:15px;color:#fde047;line-height:1.4;text-shadow:0 2px 8px #000;margin:0}
+.bottom-actions{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.btn-row{display:flex;gap:12px}
+#ui-layer button{padding:13px 26px;font-size:17px;font-weight:700;border-radius:99px;border:2px solid #fff;background:#0284c7;color:#fff;cursor:pointer;font-family:inherit}
+#ui-layer button.sec{background:rgba(15,23,42,0.85)}
+.nav-links{display:flex;gap:18px;font-size:14px;flex-wrap:wrap;justify-content:center}
+.nav-links a{color:#93c5fd;text-decoration:underline}
+.seek-row{display:flex;align-items:center;gap:.6rem;width:min(92vw,26rem)}
+.seek-row input{flex:1;accent-color:#d9b45b;cursor:pointer;min-width:0}
+.seek-row .time{font-size:.9rem;color:#f5d76e;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 2px 8px #000}
+audio{display:none}
+</style>
+</head>
+<body>
+<video class="bg-video" src="../video/basketball-podcast-loop.mp4" poster="../images/basketball-players-still.jpg" muted loop playsinline preload="metadata"></video>
+<div class="snow" aria-hidden="true"></div>
+<div id="ui-layer">
+<div class="brand-pill">mocgoogle.com</div>
+<div class="info-box"><h1>Fixing the massive bugs in the universe</h1><p>Fixing the massive bugs in the universe. 26 minutes.</p></div>
+<div class="bottom-actions">
+<div class="seek-row"><input id="seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Seek"><span class="time"><span id="cur">0:00</span> / <span id="tot">0:00</span></span></div>
+<div class="btn-row"><button id="play-btn" type="button">&#9654; Play</button><button id="share-btn" class="sec" type="button">&#8599; Share</button></div>
+<div class="nav-links"><a href="../audio/fixing-the-massive-bugs-in-the-universe-audio-overview-2026-10-27.m4a" download>Download</a><a href="../podcasts.html">More Episodes</a></div>
+<div class="nav-links"><a href="ep31.html">Next episode: How black holes twist space and evaporate</a></div>
+</div>
+</div>
+<audio id="pod-audio" preload="metadata" src="../audio/fixing-the-massive-bugs-in-the-universe-audio-overview-2026-10-27.m4a"></audio>
+<script>
+const vid=document.querySelector('.bg-video'),aud=document.getElementById('pod-audio'),ui=document.getElementById('ui-layer');
+const playBtn=document.getElementById('play-btn'),shareBtn=document.getElementById('share-btn');
+const seek=document.getElementById('seek'),cur=document.getElementById('cur'),tot=document.getElementById('tot');
+function fmt(s){if(!isFinite(s)||s<0)return '0:00';s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function playVid(){vid.muted=true;const p=vid.play();if(p&&p.catch)p.catch(function(){});}
+let lastRetry=0,seeking=false;
+playBtn.onclick=(e)=>{e.stopPropagation();const a=aud.play();if(a&&a.catch)a.catch(function(){});playVid();ui.classList.add('playing');};
+vid.onclick=()=>{if(!aud.paused){aud.pause();vid.pause();ui.classList.remove('playing');}};
+aud.addEventListener('pause',()=>{vid.pause();ui.classList.remove('playing');});
+aud.addEventListener('ended',()=>{vid.pause();ui.classList.remove('playing');});
+aud.addEventListener('loadedmetadata',()=>{tot.textContent=fmt(aud.duration);if(isFinite(aud.duration))seek.max=aud.duration;});
+aud.addEventListener('timeupdate',()=>{cur.textContent=fmt(aud.currentTime);tot.textContent=fmt(aud.duration);if(!seeking&&isFinite(aud.duration)){seek.max=aud.duration;seek.value=aud.currentTime;}if(!aud.paused&&vid.paused){const n=Date.now();if(n-lastRetry>=2000){lastRetry=n;playVid();}}});
+document.addEventListener('pointerdown',()=>{if(!aud.paused&&vid.paused)playVid();});
+seek.addEventListener('pointerdown',()=>{seeking=true;});
+seek.addEventListener('input',()=>{aud.currentTime=parseFloat(seek.value)||0;cur.textContent=fmt(aud.currentTime);});
+seek.addEventListener('change',()=>{seeking=false;aud.currentTime=parseFloat(seek.value)||0;});
+shareBtn.onclick=async(e)=>{e.stopPropagation();if(navigator.share){try{await navigator.share({title:document.title,url:location.href});}catch(err){}}else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);shareBtn.textContent='Copied!';setTimeout(()=>shareBtn.innerHTML='&#8599; Share',1500);}};
+</script>
+</body>
+</html>
