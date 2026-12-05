@@ -91,9 +91,9 @@ let pins = [];
 function resetRack() {
   pins = [];
   const rows = [1, 2, 3, 4];
-  const startZ = 0.74;
+  const startZ = 0.81;
   const rowDepth = 0.052;
-  const colSpace = 0.255;
+  const colSpace = 0.58;
   rows.forEach((count, rIdx) => {
     const z = startZ + rIdx * rowDepth;
     for (let i = 0; i < count; i++) {
