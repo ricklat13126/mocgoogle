@@ -180,6 +180,12 @@
       frameCount++;
       ctx.clearRect(0, 0, width, height);
 
+      if (canvas.width !== canvas.clientWidth || canvas.height !== canvas.clientHeight) {
+        width = canvas.width = canvas.clientWidth;
+        height = canvas.height = canvas.clientHeight;
+      }
+      const baseY = Math.floor(height * 0.85);
+
       if (keys['ArrowLeft'] || keys['KeyA']) catcher.x -= catcher.speed;
       if (keys['ArrowRight'] || keys['KeyD']) catcher.x += catcher.speed;
       if (touchX !== null) {
@@ -189,7 +195,7 @@
 
       // Draw stacked catcher buckets (1 to 3 tiers)
       for (let b = 0; b < buckets; b++) {
-        const by = height - 75 - b * 20;
+        const by = baseY - b * 20;
         ctx.fillStyle = b === 0 ? '#0284c7' : (b === 1 ? '#38bdf8' : '#7dd3fc');
         ctx.fillRect(catcher.x - catcher.w / 2, by, catcher.w, catcher.h);
         ctx.strokeStyle = '#e0f2fe';
@@ -237,8 +243,8 @@
       }
 
       // Update & draw falling drops
-      const topBucketY = height - 75 - (buckets - 1) * 20;
-      const bottomBucketY = height - 75 + catcher.h;
+      const topBucketY = baseY - (buckets - 1) * 20;
+      const bottomBucketY = baseY + catcher.h;
 
       for (let i = drops.length - 1; i >= 0; i--) {
         let d = drops[i];
