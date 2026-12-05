@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Storm Ship - MocGoogle</title>
+
+  <!-- VERIFIED DIGITAL ID TAGS (Stops the blank bird default picture) -->
+  <meta property="og:type" content="video.other">
+  <meta property="og:title" content="The Storm Ship">
+  <meta property="og:description" content="The scaled ship flying through the storm clouds, steam coming off its sides.">
+  <meta property="og:image" content="https://mocgoogle.com/media/funnel-ship-storm-tagged.jpg">
+  <meta property="og:url" content="https://mocgoogle.com/videos/funnel-ship-storm-tagged.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Storm Ship">
+  <meta name="twitter:description" content="The scaled ship flying through the storm clouds, steam coming off its sides.">
+  <meta name="twitter:image" content="https://mocgoogle.com/media/funnel-ship-storm-tagged.jpg">
+
+  <style>
+    body {
+      margin: 0; background: #0d0d0d; color: #fff; font-family: sans-serif;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      height: 100dvh; overflow: hidden; padding: 16px; box-sizing: border-box;
+    }
+    .card {
+      max-width: 500px; width: 100%; background: #1a1a1a; border-radius: 12px;
+      overflow: hidden; border: 1px solid #333; text-align: center;
+    }
+    video { width: 100%; display: block; background: #000; max-height: 58dvh; }
+    .info { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    h2 { margin: 0; font-size: 18px; }
+    button {
+      background: #2563eb; color: #fff; border: none; padding: 12px;
+      border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer;
+    }
+    .doors { display: flex; gap: 10px; justify-content: center; }
+    .doors a {
+      color: #d9b45b; border: 1px solid #d9b45b; border-radius: 8px; padding: 9px 14px;
+      font-size: 14px; font-weight: bold; text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <video src="https://mocgoogle.com/media/funnel-ship-storm-tagged.mp4" poster="https://mocgoogle.com/media/funnel-ship-storm-tagged.jpg" controls playsinline></video>
+    <div class="info">
+      <h2>The Storm Ship</h2>
+      <button onclick="shareVideo()">Share This Video</button>
+      <div class="doors">
+        <a href="../watch.html">Videos &amp; Shorts</a>
+        <a href="../index.html">Main Box</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    function shareVideo() {
+      if (navigator.share) {
+        navigator.share({ title: document.title, url: window.location.href }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        alert('Video link copied!');
+      }
+    }
+  </script>
+</body>
+</html>
