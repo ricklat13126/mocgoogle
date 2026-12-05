@@ -444,61 +444,60 @@ function update(dt) {
 function draw() {
   const baseIdx = Math.floor(posZ / SEG_LEN) % TOTAL_SEGS;
   const curSeg = track[baseIdx];
+  const horizonY = H * 0.40 + airY * 0.45;
 
-  // Synthwave Sky & Zone Horizon Glow
-  const skyGrad = ctx.createLinearGradient(0, 0, 0, H * 0.46);
-  skyGrad.addColorStop(0, '#050111');
-  skyGrad.addColorStop(1, curSeg.zone === 'GLACIER' ? '#132a4a' : (curSeg.zone === 'CANYON' ? '#3b1228' : '#16093b'));
+  // Sky gradient by terrain zone
+  const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+  skyGrad.addColorStop(0, '#04010f');
+  skyGrad.addColorStop(1, curSeg.zone === 'GLACIER' ? '#16385e' : (curSeg.zone === 'CANYON' ? '#421426' : '#0f1c4d'));
   ctx.fillStyle = skyGrad;
-  ctx.fillRect(0, 0, W, H * 0.46);
+  ctx.fillRect(0, 0, W, horizonY);
 
-  // Retro Neon Horizon Sun
-  const horizonY = H * 0.44 + airY * 0.45;
+  // Synthwave Sun & Mountain Silhouette
   ctx.fillStyle = curSeg.zone === 'CANYON' ? '#ffbe0b' : '#ff007f';
   ctx.beginPath();
-  ctx.arc(W * 0.5 - curSeg.curve * 600, horizonY - 12, 44, Math.PI, 0);
+  ctx.arc(W * 0.5 - curSeg.curve * 900, horizonY - 8, 42, Math.PI, 0);
   ctx.fill();
 
-  // Deep Ocean / Valley Base
-  ctx.fillStyle = curSeg.zone === 'GLACIER' ? '#091526' : (curSeg.zone === 'CANYON' ? '#170812' : '#050c24');
+  // Outer water/snow valley floor below horizon
+  ctx.fillStyle = curSeg.zone === 'GLACIER' ? '#0b1e36' : (curSeg.zone === 'CANYON' ? '#1c0a10' : '#030d24');
   ctx.fillRect(0, horizonY, W, H - horizonY);
 
-  // Project 65 segments from horizon down to camera
-  const DRAW_DIST = 65;
+  // Project 60 segments FORWARD: n=0 is right under camera (bottom), n=59 is horizon
+  const DRAW_DIST = 60;
   const proj = new Array(DRAW_DIST);
   let curveAccum = 0;
   let curveOffset = 0;
 
   for (let n = 0; n < DRAW_DIST; n++) {
     const s = track[(baseIdx + n) % TOTAL_SEGS];
-    curveAccum += s.curve;
-    curveOffset += curveAccum;
-
-    const depth = (n + 1) / DRAW_DIST;
-    const persp = Math.pow(depth, 1.45);
-    const screenY = horizonY + (H - horizonY) * persp - s.hill * persp * 0.55 + airY * persp * 0.6;
-    const halfW = W * (0.04 + 0.48 * persp);
-    const centerX = W * 0.5 + curveOffset * (1 - persp) * 140 - playerX * halfW * 0.65;
+    // True 3D perspective: 1.0 at bottom camera, shrinking toward 0 at horizon
+    const persp = 1 / (1 + n * 0.13);
+    const screenY = horizonY + (H - horizonY) * persp - s.hill * persp * 0.5 + airY * persp * 0.55;
+    const halfW = W * 0.72 * persp;
+    const centerX = W * 0.5 + curveOffset * persp * 260 - playerX * halfW * 0.75;
 
     proj[n] = { x: centerX, y: screenY, w: halfW, persp: persp, seg: s };
+
+    curveAccum += s.curve;
+    curveOffset += curveAccum;
   }
 
-  // Draw Track Ribbons Back-to-Front
+  // Draw Track Ribbons Back-to-Front (from horizon n=59 down to camera n=0)
   let postScreen = null;
   for (let n = DRAW_DIST - 1; n > 0; n--) {
-    const p1 = proj[n];
-    const p2 = proj[n - 1];
-    const s = p1.seg;
+    const far = proj[n];
+    const near = proj[n - 1];
+    const s = near.seg;
     const alt = s.idx % 2 === 0;
 
-    // Terrain Color Palette
-    let fillCol = alt ? '#072b4d' : '#0a3a66';
+    let fillCol = alt ? '#073b66' : '#0a4d82';
     let edgeCol = '#00f5d4';
     if (s.zone === 'GLACIER') {
-      fillCol = alt ? '#1d4e73' : '#296896';
-      edgeCol = '#90e0ef';
+      fillCol = alt ? '#2b6cb0' : '#3b82c4';
+      edgeCol = '#e0fbfc';
     } else if (s.zone === 'CANYON') {
-      fillCol = alt ? '#3d1c14' : '#52261b';
+      fillCol = alt ? '#4a2016' : '#632c1e';
       edgeCol = '#ffbe0b';
     }
     if (s.hasBoost) fillCol = '#00f5d4';
@@ -506,132 +505,169 @@ function draw() {
 
     ctx.fillStyle = fillCol;
     ctx.beginPath();
-    ctx.moveTo(p1.x - p1.w, p1.y);
-    ctx.lineTo(p1.x + p1.w, p1.y);
-    ctx.lineTo(p2.x + p2.w, p2.y);
-    ctx.lineTo(p2.x - p2.w, p2.y);
+    ctx.moveTo(far.x - far.w, far.y);
+    ctx.lineTo(far.x + far.w, far.y);
+    ctx.lineTo(near.x + near.w, near.y);
+    ctx.lineTo(near.x - near.w, near.y);
     ctx.closePath();
     ctx.fill();
 
-    // Glowing Neon Track Side Rails
+    // Glowing Course Boundary Lines
     ctx.strokeStyle = edgeCol;
-    ctx.lineWidth = Math.max(1.5, 3.5 * p1.persp);
+    ctx.lineWidth = Math.max(1.5, 4 * near.persp);
     ctx.beginPath();
-    ctx.moveTo(p1.x - p1.w, p1.y); ctx.lineTo(p2.x - p2.w, p2.y);
-    ctx.moveTo(p1.x + p1.w, p1.y); ctx.lineTo(p2.x + p2.w, p2.y);
+    ctx.moveTo(far.x - far.w, far.y); ctx.lineTo(near.x - near.w, near.y);
+    ctx.moveTo(far.x + far.w, far.y); ctx.lineTo(near.x + near.w, near.y);
     ctx.stroke();
 
-    // Glowing Grapple Post on Curve Apex
-    if (s.postSide !== 0 && s.idx % 6 === 0) {
-      const px = p1.x + s.postSide * (p1.w * 1.12);
-      const ph = 46 * p1.persp;
-      ctx.strokeStyle = '#ff007f';
-      ctx.lineWidth = Math.max(2, 4 * p1.persp);
+    // Floating Course Buoys every 4 segments
+    if (s.idx % 4 === 0) {
+      const br = Math.max(2, 9 * near.persp);
+      ctx.fillStyle = alt ? '#ff5400' : '#ffbe0b';
       ctx.beginPath();
-      ctx.moveTo(px, p1.y);
-      ctx.lineTo(px, p1.y - ph);
+      ctx.arc(near.x - near.w, near.y - br * 0.5, br, 0, Math.PI * 2);
+      ctx.arc(near.x + near.w, near.y - br * 0.5, br, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Grapple Hook Poles on Sharp Turns
+    if (s.postSide !== 0 && s.idx % 6 === 0) {
+      const px = near.x + s.postSide * (near.w * 1.12);
+      const ph = 65 * near.persp;
+      ctx.strokeStyle = '#ff007f';
+      ctx.lineWidth = Math.max(2, 5 * near.persp);
+      ctx.beginPath();
+      ctx.moveTo(px, near.y);
+      ctx.lineTo(px, near.y - ph);
       ctx.stroke();
 
-      ctx.fillStyle = '#ffbe0b';
+      ctx.fillStyle = '#00f5d4';
       ctx.beginPath();
-      ctx.arc(px, p1.y - ph, Math.max(2, 5 * p1.persp), 0, Math.PI * 2);
+      ctx.arc(px, near.y - ph, Math.max(3, 7 * near.persp), 0, Math.PI * 2);
       ctx.fill();
 
-      if (n >= 6 && n <= 22) {
-        postScreen = { x: px, y: p1.y - ph };
+      if (n >= 5 && n <= 24) {
+        postScreen = { x: px, y: near.y - ph };
       }
     }
 
-    // Floating Hazard Buoy
+    // Center Track Hazard Buoys
     if (s.buoyX !== null) {
-      const bx = p1.x + s.buoyX * p1.w;
-      const br = Math.max(3, 12 * p1.persp);
-      ctx.fillStyle = '#ff5400';
+      const bx = near.x + s.buoyX * near.w;
+      const br = Math.max(3, 14 * near.persp);
+      ctx.fillStyle = '#ff0055';
       ctx.beginPath();
-      ctx.arc(bx, p1.y - br * 0.6, br, 0, Math.PI * 2);
+      ctx.arc(bx, near.y - br * 0.6, br, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // Rival Hoverbikes on Track
+    // Rival Hoverbikes Ahead
     rivals.forEach(r => {
       const rSeg = Math.floor(r.z / SEG_LEN) % TOTAL_SEGS;
       if (rSeg === s.idx) {
-        const rx = p1.x + r.x * p1.w;
-        const rw = 24 * p1.persp;
+        const rx = near.x + r.x * near.w;
+        const rw = 34 * near.persp;
         ctx.strokeStyle = r.col;
-        ctx.lineWidth = 2.5;
-        ctx.strokeRect(rx - rw * 0.5, p1.y - rw * 0.7, rw, rw * 0.5);
+        ctx.lineWidth = Math.max(1.5, 3 * near.persp);
+        ctx.strokeRect(rx - rw * 0.5, near.y - rw * 0.65, rw, rw * 0.45);
       }
     });
   }
 
-  // Player Neon Hoverbike in Foreground
-  const bikeX = W * 0.5 + playerX * (W * 0.24);
-  const bikeY = H * 0.77 - airY * 1.6;
+  // Player 3D Chase-Cam Hoverbike & Rider at Bottom Center
+  const bikeX = W * 0.5 + playerX * (W * 0.22);
+  const bikeY = H * 0.74 - airY * 1.6;
 
-  // Draw Crackling Lightning Grapple Tether if active!
+  // Crackling Lightning Grapple Tether
   if (activePost && postScreen) {
     ctx.strokeStyle = '#00f5d4';
     ctx.shadowColor = '#00f5d4';
-    ctx.shadowBlur = 14;
-    ctx.lineWidth = 3;
+    ctx.shadowBlur = 16;
+    ctx.lineWidth = 3.5;
     ctx.beginPath();
-    ctx.moveTo(bikeX, bikeY - 12);
-    const midX = (bikeX + postScreen.x) * 0.5 + (Math.random() - 0.5) * 16;
-    const midY = (bikeY + postScreen.y) * 0.5 + (Math.random() - 0.5) * 16;
+    ctx.moveTo(bikeX, bikeY - 14);
+    const midX = (bikeX + postScreen.x) * 0.5 + (Math.random() - 0.5) * 18;
+    const midY = (bikeY + postScreen.y) * 0.5 + (Math.random() - 0.5) * 18;
     ctx.lineTo(midX, midY);
     ctx.lineTo(postScreen.x, postScreen.y);
     ctx.stroke();
     ctx.shadowBlur = 0;
   }
 
-  // Twin Water/Snow Spray Wakes
-  if (speed > 0.4 && airY <= 1) {
-    ctx.strokeStyle = curSeg.zone === 'CANYON' ? 'rgba(255, 190, 11, 0.45)' : 'rgba(0, 245, 212, 0.55)';
-    ctx.lineWidth = 3;
+  // Twin Rooster-Tail Water / Snow Spray Wakes
+  if (speed > 0.3 && airY <= 1) {
+    ctx.strokeStyle = curSeg.zone === 'CANYON' ? 'rgba(255, 190, 11, 0.55)' : 'rgba(0, 245, 212, 0.65)';
+    ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.moveTo(bikeX - 18, bikeY + 10);
-    ctx.lineTo(bikeX - 34 - lean * 12, bikeY + 34);
-    ctx.moveTo(bikeX + 18, bikeY + 10);
-    ctx.lineTo(bikeX + 34 - lean * 12, bikeY + 34);
+    ctx.moveTo(bikeX - 22, bikeY + 14);
+    ctx.lineTo(bikeX - 48 - lean * 18, bikeY + 46);
+    ctx.moveTo(bikeX + 22, bikeY + 14);
+    ctx.lineTo(bikeX + 48 - lean * 18, bikeY + 46);
     ctx.stroke();
   }
 
-  // Hoverbike Vector Hull & Rider
+  // 3D Behind-the-Back Hoverbike + Rider
   ctx.save();
   ctx.translate(bikeX, bikeY);
-  ctx.rotate(lean * 0.45);
+  ctx.rotate(lean * 0.42);
+
+  // Left & Right Hydro-Pontoons (Jet-Ski / Snowmobile Skis)
+  ctx.fillStyle = '#0c1633';
   ctx.strokeStyle = '#00f5d4';
   ctx.shadowColor = '#00f5d4';
-  ctx.shadowBlur = 14;
-  ctx.lineWidth = 2.6;
+  ctx.shadowBlur = 12;
+  ctx.lineWidth = 2.5;
 
-  // Twin Hover Pontoons + Sleek Nose
+  // Left pontoon
   ctx.beginPath();
-  ctx.moveTo(0, -24);
-  ctx.lineTo(18, 6);
-  ctx.lineTo(22, 16);
-  ctx.lineTo(8, 12);
-  ctx.lineTo(0, 18);
-  ctx.lineTo(-8, 12);
-  ctx.lineTo(-22, 16);
-  ctx.lineTo(-18, 6);
-  ctx.closePath();
-  ctx.stroke();
+  ctx.moveTo(-28, 18); ctx.lineTo(-14, 18); ctx.lineTo(-10, -8); ctx.lineTo(-22, -8);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
 
-  // Neon Rider Silhouette & Thruster Core
+  // Right pontoon
+  ctx.beginPath();
+  ctx.moveTo(14, 18); ctx.lineTo(28, 18); ctx.lineTo(22, -8); ctx.lineTo(10, -8);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  // Center Engine Cowling & Handlebars
+  ctx.fillStyle = '#1b0b2e';
   ctx.strokeStyle = '#ff007f';
   ctx.beginPath();
-  ctx.moveTo(0, -10);
-  ctx.lineTo(0, 6);
-  ctx.moveTo(-10, -2);
-  ctx.lineTo(10, -2);
+  ctx.moveTo(-12, 12); ctx.lineTo(12, 12); ctx.lineTo(8, -14); ctx.lineTo(-8, -14);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  // Handlebars
+  ctx.strokeStyle = '#ffbe0b';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(-20, -14); ctx.lineTo(20, -14);
   ctx.stroke();
 
+  // Rider Back, Shoulders & Helmet (leaning into turn!)
+  ctx.save();
+  ctx.translate(lean * 8, 0);
+  ctx.fillStyle = '#240046';
+  ctx.strokeStyle = '#72efdd';
+  ctx.lineWidth = 2;
+  // Rider torso
+  ctx.beginPath();
+  ctx.moveTo(-11, 4); ctx.lineTo(11, 4); ctx.lineTo(8, -16); ctx.lineTo(-8, -16);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  // Rider helmet
+  ctx.fillStyle = '#ff007f';
+  ctx.beginPath();
+  ctx.arc(0, -23, 8, 0, Math.PI * 2);
+  ctx.fill(); ctx.stroke();
+  ctx.restore();
+
+  // Twin Glowing Jet Thruster Exhausts
   if (gasHeld) {
     ctx.fillStyle = '#ffbe0b';
+    ctx.shadowColor = '#ffbe0b';
+    ctx.shadowBlur = 14;
+    const flame = 6 + Math.random() * 6;
     ctx.beginPath();
-    ctx.arc(0, 16, 6 + Math.random() * 4, 0, Math.PI * 2);
+    ctx.arc(-21, 20, flame * 0.7, 0, Math.PI * 2);
+    ctx.arc(21, 20, flame * 0.7, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.restore();
