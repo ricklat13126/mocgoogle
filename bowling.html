@@ -81,10 +81,55 @@
     const frameVal = document.getElementById('frameVal');
     const rollVal = document.getElementById('rollVal');
     const chargeVal = document.getElementById('chargeVal');
+    const scoreVal = document.getElementById('scoreVal');
+    const titleText = document.getElementById('titleText');
+    const descText = document.getElementById('descText');
+    const bestText = document.getElementById('bestText');
+
+    let width, height;
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      width = canvas.width = rect.width;
+      height = canvas.height = rect.height;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTone(freq, type, duration, vol = 0.08) {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    let cosmicPlanets = false;
+    stdModeBtn.addEventListener('click', () => {
+      cosmicPlanets = false;
+      stdModeBtn.classList.add('active');
+      cosmicModeBtn.classList.remove('active');
+    });
+    cosmicModeBtn.addEventListener('click', () => {
+      cosmicPlanets = true;
+      cosmicModeBtn.classList.add('active');
+      stdModeBtn.classList.remove('active');
+    });
+
+    let highScore = localStorage.getItem('cosmicBowl3DHigh') || 0;
+    bestText.textContent = 'HIGH SCORE: ' + highScore;
+    let gameRunning = false, frame = 1, roll = 1, totalScore = 0, frameCount = 0;
+    let pins = [], planets = [], trail = [], shockwaves = [], bannerText = '', bannerTimer = 0;
     let ball = { x: width / 2, y: height * 0.82, vx: 0, vy: 0, spin: 0, angle: 0, charge: 0, rolling: false, r: 17 };
     let dragStart = null;
 
-    function setupLaneObjects(resetPins = true) {
+function setupLaneObjects(resetPins = true) {
       if (resetPins) {
         pins = [];
         const rows = new Array(4, 3, 2, 1);
@@ -208,7 +253,7 @@
       playTone(190, 'triangle', 0.25, 0.09);
     }
 
-    function finishRoll() {
+function finishRoll() {
       const knocked = pins.filter(p => !p.standing).length;
       const prevStanding = pins.length;
       const chargeBonus = ball.charge >= 100 ? 20 : 0;
