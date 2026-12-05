@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Videos — mocgoogle.com, free</title>
+<style>
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif; background:#101418; color:#e8e4da; line-height:1.6; }
+  .wrap { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  .domain { text-align:center; letter-spacing:.12em; font-size:1.3rem; font-weight:bold; color:#9fc7e8; margin-bottom:.5rem; }
+  h1 { text-align:center; font-size:3rem; margin:.2rem 0 .1rem; color:#f5f1e6; }
+  .counter { text-align:center; font-size:1.35rem; font-style:italic; color:#d9b45b; margin:.2rem 0 2.2rem; }
+  h2 { color:#d9b45b; font-size:1.25rem; margin-top:2.4rem; border-bottom:1px solid #2c3644; padding-bottom:.3rem; }
+  p { font-size:1.08rem; }
+  .motto { text-align:center; font-size:1.2rem; font-style:italic; color:#f5f1e6; margin-top:3rem; }
+  .bring { text-align:center; font-size:1.5rem; color:#d9b45b; margin-top:.6rem; }
+  a { color:#9fc7e8; }
+  .mail { text-align:center; font-size:1.1rem; margin-top:1rem; }
+  .board { border:1px solid #2c3644; padding:1rem 1.25rem; margin-top:1rem; }
+  .board table { width:100%; border-collapse:collapse; font-size:1.08rem; }
+  .board td { padding:.35rem 0; }
+  .board td.num { text-align:right; color:#9fc7e8; }
+  .board .note { font-size:.95rem; font-style:italic; color:#b8b2a4; margin:.6rem 0 0; }
+  .show figure { margin:0 0 2rem; }
+  .show video { width:100%; height:auto; display:block; border:1px solid #2c3644; background:#000; }
+  .show figcaption { font-size:1rem; color:#b8b2a4; margin-top:.5rem; text-align:center; font-style:italic; }
+  .show .framebox { position:relative; padding-top:56.25%; border:1px solid #2c3644; background:#000; }
+  .show .framebox iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .show .frametall { position:relative; width:min(340px,100%); margin:0 auto; aspect-ratio:9/16; border:1px solid #2c3644; background:#000; }
+  .show .frametall iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .door { display:block; border:1px solid #2c3644; padding:1rem 1.25rem; margin-top:1rem; text-decoration:none; }
+  .door .dname { font-size:1.35rem; color:#d9b45b; }
+  .door .ddesc { font-size:1.02rem; color:#e8e4da; margin-top:.25rem; }
+  .back { text-align:center; margin-top:3rem; font-size:1.05rem; }
+  .roomhead { text-align:center; font-size:.95rem; letter-spacing:.12em; color:#9fc7e8; margin-bottom:.25rem; }
+  .sharewrap { text-align:center; margin-top:.7rem; }
+  .sharebtn { font-family:inherit; font-size:1.02rem; color:#d9b45b; background:#18202a; border:1px solid #d9b45b; border-radius:2rem; padding:.45rem 1.5rem; cursor:pointer; }
+  a.dlbtn { text-decoration:none; display:inline-block; margin-left:.6rem; }
+  .addrwrap { text-align:center; margin-top:.55rem; font-size:1.05rem; }
+  .addrlink { color:#9fc7e8; font-weight:bold; letter-spacing:.03em; }
+  .copybtn { font-family:inherit; font-size:.92rem; color:#e8e4da; background:none; border:1px solid #2c3644; border-radius:2rem; padding:.28rem .95rem; margin-left:.6rem; cursor:pointer; }
+.vid{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid rgba(56,189,248,.45);box-shadow:0 0 24px rgba(56,189,248,.25);margin:18px 0 8px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .ytfacade{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:#000;cursor:pointer;display:block}
+.vid .ytfacade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vid .ytfacade .ytplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:48px;border-radius:14px;background:rgba(255,0,0,.92);color:#fff;font-size:22px;line-height:48px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.55)}
+.vid .ytfacade:focus-visible{outline:3px solid #f5c518;outline-offset:-3px}
+
+.vid.short{aspect-ratio:9/16;max-width:360px;margin-left:auto;margin-right:auto}
+.vidbar{display:flex;gap:10px;margin:0 0 18px}
+.vidbar button{flex:1;padding:10px 12px;border-radius:10px;border:1px solid #d4a017;background:#1a2233;color:#f5c518;font-weight:700;font-size:15px;cursor:pointer}
+.vidbar button:active{transform:scale(.97)}
+</style>
+<script data-goatcounter="https://mocgoogle.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<style>html,body{max-width:100vw;overflow-x:hidden;margin:0;padding:0}body.layer-locked{overflow:hidden;height:100vh}*{box-sizing:border-box;max-width:100%}.back-btn{transform:none!important;scale:1!important;display:inline-flex;align-items:center;justify-content:center}#auto-prev{transform:none!important;scale:1!important}.layer-content,.auto-z-layer{padding-bottom:110px}video::-webkit-media-controls{display:none!important}</style><meta property="og:type" content="website">
+<meta property="og:title" content="YouTube Videos — mocgoogle.com, free">
+<meta property="og:image" content="https://mocgoogle.com/images/watch-share.jpg">
+<meta property="og:url" content="https://mocgoogle.com/youtube.html">
+<meta property="og:description" content="The Guest Doorway and the window videos, hung as windows at mocgoogle.com.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://mocgoogle.com/images/watch-share.jpg">
+</head>
+<body>
+<div class="counter" id="counter">Page 1 of 63</div>
+<main class="stack show">
+<section class="layer" id="p1">
+<div class="roomhead"><div class="brand">MocGooGLE.coM &middot; free</div>
+<h1>YouTube Videos</h1>
+<p>These films live on YouTube, so they play through YouTube's own window, a little smaller than our own player. The Guest Doorway comes first, then the windows. One video on every page. Tap the arrows at the bottom to change the channel, just like a TV.</p>
+<a href="index.html" class="back-btn">&#8592; Back to Main Box</a></div>
+</section>
+<section class="layer" id="p2">
+<h2>The Guest Doorway: Terry's bands</h2>
+  <p>My school friend Terry LeRoi sings for both of these bands, and his music is welcome in this room. Freak Flag hangs with the showcase pieces above; the rest of the doorway stands here, Granny 4 Barrel and Killington Pit, each playing through its own window on the band's own page. When Killington Pit's new album lands, its songs will hang here too.</p>
+</section>
+<section class="layer" id="p3">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/4WssY1PNrtY?rel=0&amp;autoplay=1" data-title="Granny 4 Barrel - Freak Flag (Official Music Video)" aria-label="Play Granny 4 Barrel - Freak Flag (Official Music Video)"><img src="https://i.ytimg.com/vi/4WssY1PNrtY/hqdefault.jpg" alt="Granny 4 Barrel - Freak Flag (Official Music Video)" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=4WssY1PNrtY">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=4WssY1PNrtY">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>First guest through the doorway: Freak Flag, by Granny 4 Barrel, my friend Terry LeRoy's other band. Let your freak flag fly. It plays through YouTube's own window, so every view lands on the band's own page.</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=4WssY1PNrtY" data-title="Granny 4 Barrel, Freak Flag">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p4">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/iXu5itlhhj8?rel=0&amp;autoplay=1" data-title="Granny 4 Barrel - The Art of Deception (Official Music Video)" aria-label="Play Granny 4 Barrel - The Art of Deception (Official Music Video)"><img src="https://i.ytimg.com/vi/iXu5itlhhj8/hqdefault.jpg" alt="Granny 4 Barrel - The Art of Deception (Official Music Video)" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=iXu5itlhhj8">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=iXu5itlhhj8">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>Guest through the doorway: The Art of Deception, by Granny 4 Barrel, my friend Terry LeRoi’s band. It plays through YouTube’s own window, so every view lands on the band’s own page.</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=iXu5itlhhj8" data-title="Granny 4 Barrel, The Art of Deception">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p5">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/WHWCwP_A2Bw?rel=0&amp;autoplay=1" data-title="Granny 4 Barrel - Nitro Sexy (Official Music Video)" aria-label="Play Granny 4 Barrel - Nitro Sexy (Official Music Video)"><img src="https://i.ytimg.com/vi/WHWCwP_A2Bw/hqdefault.jpg" alt="Granny 4 Barrel - Nitro Sexy (Official Music Video)" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=WHWCwP_A2Bw">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=WHWCwP_A2Bw">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>Guest through the doorway: Nitro Sexy, by Granny 4 Barrel. It plays through YouTube’s own window, so every view lands on the band’s own page.</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=WHWCwP_A2Bw" data-title="Granny 4 Barrel, Nitro Sexy">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p6">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/I4rm3Q-1X4k?rel=0&amp;autoplay=1" data-title="Granny 4 Barrel - She Likes Guns (Official Music Video)" aria-label="Play Granny 4 Barrel - She Likes Guns (Official Music Video)"><img src="https://i.ytimg.com/vi/I4rm3Q-1X4k/hqdefault.jpg" alt="Granny 4 Barrel - She Likes Guns (Official Music Video)" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=I4rm3Q-1X4k">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=I4rm3Q-1X4k">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>Guest through the doorway: She Likes Guns, by Granny 4 Barrel. It plays through YouTube’s own window, so every view lands on the band’s own page.</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=I4rm3Q-1X4k" data-title="Granny 4 Barrel, She Likes Guns">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p7">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/PY3zem7Fd5s?rel=0&amp;autoplay=1" data-title="Killington Pit - &quot;Balls To The Wall&quot; Official Music Video" aria-label="Play Killington Pit - &quot;Balls To The Wall&quot; Official Music Video"><img src="https://i.ytimg.com/vi/PY3zem7Fd5s/hqdefault.jpg" alt="Killington Pit - &quot;Balls To The Wall&quot; Official Music Video" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=PY3zem7Fd5s">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=PY3zem7Fd5s">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>Guest through the doorway: Balls To The Wall, by Killington Pit, fronted by my school friend Terry LeRoi. It plays through YouTube’s own window, so every view lands on the band’s own page.</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=PY3zem7Fd5s" data-title="Killington Pit, Balls To The Wall">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p8">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/-f6FYhPlIs4?rel=0&amp;autoplay=1" data-title="Killington Pit - &quot;Riding On The Wind&quot; Official Music Video" aria-label="Play Killington Pit - &quot;Riding On The Wind&quot; Official Music Video"><img src="https://i.ytimg.com/vi/-f6FYhPlIs4/hqdefault.jpg" alt="Killington Pit - &quot;Riding On The Wind&quot; Official Music Video" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=-f6FYhPlIs4">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=-f6FYhPlIs4">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>Guest through the doorway: Riding On The Wind, by Killington Pit. It plays through YouTube’s own window, so every view lands on the band’s own page.</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=-f6FYhPlIs4" data-title="Killington Pit, Riding On The Wind">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p9">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/r73zbu9sn64?rel=0&amp;autoplay=1" data-title="Killington Pit (feat. Stef Burns) - &quot;I’m Cryin’&quot; Official Music Video" aria-label="Play Killington Pit (feat. Stef Burns) - &quot;I’m Cryin’&quot; Official Music Video"><img src="https://i.ytimg.com/vi/r73zbu9sn64/hqdefault.jpg" alt="Killington Pit (feat. Stef Burns) - &quot;I’m Cryin’&quot; Official Music Video" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=r73zbu9sn64">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=r73zbu9sn64">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>Guest through the doorway: I’m Cryin’, by Killington Pit with Stef Burns. It plays through YouTube’s own window, so every view lands on the band’s own page.</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=r73zbu9sn64" data-title="Killington Pit, I’m Cryin’">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p10">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/CBoXreAoRek?rel=0&amp;autoplay=1" data-title="Killington Pit - &quot;Kill The King&quot; (Official Music Video)" aria-label="Play Killington Pit - &quot;Kill The King&quot; (Official Music Video)"><img src="https://i.ytimg.com/vi/CBoXreAoRek/hqdefault.jpg" alt="Killington Pit - &quot;Kill The King&quot; (Official Music Video)" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=CBoXreAoRek">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=CBoXreAoRek">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>Guest through the doorway: Kill The King, by Killington Pit. It plays through YouTube’s own window, so every view lands on the band’s own page.</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=CBoXreAoRek" data-title="Killington Pit, Kill The King">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p11">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/7u4J59yYEdQ?rel=0&amp;autoplay=1" data-title="Killington Pit - &quot;Monolithic&quot; Official Music Video" aria-label="Play Killington Pit - &quot;Monolithic&quot; Official Music Video"><img src="https://i.ytimg.com/vi/7u4J59yYEdQ/hqdefault.jpg" alt="Killington Pit - &quot;Monolithic&quot; Official Music Video" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=7u4J59yYEdQ">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=7u4J59yYEdQ">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>Guest through the doorway: Monolithic, by Killington Pit. It plays through YouTube’s own window, so every view lands on the band’s own page.</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=7u4J59yYEdQ" data-title="Killington Pit, Monolithic">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p12">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/1AWRRvMbHOw?rel=0&amp;autoplay=1" data-title="Killington Pit - Magic &amp; Dust" aria-label="Play Killington Pit - Magic &amp; Dust"><img src="https://i.ytimg.com/vi/1AWRRvMbHOw/hqdefault.jpg" alt="Killington Pit - Magic &amp; Dust" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=1AWRRvMbHOw">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=1AWRRvMbHOw">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>Guest through the doorway: Magic &amp; Dust, by Killington Pit, the one that rhymes with the Sun and the vacuum. It plays through YouTube’s own window, so every view lands on the band’s own page.</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=1AWRRvMbHOw" data-title="Killington Pit, Magic &amp; Dust">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p13">
+<h2>Every video, hung as a window</h2>
+  <p>All twenty-eight of my videos, newest at the top. Each one plays through YouTube's own window, so every view still lands on my own page there, and every frame wears the channel watermark with this store's name. The films still live in their house for now; the doorway, the frame, and the road home are ours.</p>
+</section>
+<section class="layer" id="p14">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/6XjeHJTlctk?rel=0&amp;autoplay=1" data-title="October 19, 2026, a video by Rick Latimer" aria-label="Play October 19, 2026, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/6XjeHJTlctk/hqdefault.jpg" alt="October 19, 2026, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=6XjeHJTlctk">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=6XjeHJTlctk">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>October 19, 2026</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=6XjeHJTlctk" data-title="October 19, 2026, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p15">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/GuXUs75YpOE?rel=0&amp;autoplay=1" data-title="October 17, 2026, a video by Rick Latimer" aria-label="Play October 17, 2026, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/GuXUs75YpOE/hqdefault.jpg" alt="October 17, 2026, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=GuXUs75YpOE">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=GuXUs75YpOE">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>October 17, 2026</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=GuXUs75YpOE" data-title="October 17, 2026, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p16">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/0O_AHVTCNGg?rel=0&amp;autoplay=1" data-title="October 12, 2026, a video by Rick Latimer" aria-label="Play October 12, 2026, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/0O_AHVTCNGg/hqdefault.jpg" alt="October 12, 2026, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=0O_AHVTCNGg">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=0O_AHVTCNGg">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>October 12, 2026</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=0O_AHVTCNGg" data-title="October 12, 2026, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p17">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/ko0LlhzErFA?rel=0&amp;autoplay=1" data-title="October 12, 2026, a video by Rick Latimer" aria-label="Play October 12, 2026, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/ko0LlhzErFA/hqdefault.jpg" alt="October 12, 2026, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=ko0LlhzErFA">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=ko0LlhzErFA">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>October 12, 2026</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=ko0LlhzErFA" data-title="October 12, 2026, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p18">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/TvkzRnTypZc?rel=0&amp;autoplay=1" data-title="October 12, 2026, a video by Rick Latimer" aria-label="Play October 12, 2026, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/TvkzRnTypZc/hqdefault.jpg" alt="October 12, 2026, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=TvkzRnTypZc">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=TvkzRnTypZc">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>October 12, 2026</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=TvkzRnTypZc" data-title="October 12, 2026, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p19">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/wXVBfGlkgVk?rel=0&amp;autoplay=1" data-title="October 12, 2026, a video by Rick Latimer" aria-label="Play October 12, 2026, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/wXVBfGlkgVk/hqdefault.jpg" alt="October 12, 2026, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=wXVBfGlkgVk">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=wXVBfGlkgVk">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>October 12, 2026</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=wXVBfGlkgVk" data-title="October 12, 2026, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p20">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/qnwxV2TpFYQ?rel=0&amp;autoplay=1" data-title="October 12, 2026, a video by Rick Latimer" aria-label="Play October 12, 2026, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/qnwxV2TpFYQ/hqdefault.jpg" alt="October 12, 2026, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=qnwxV2TpFYQ">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=qnwxV2TpFYQ">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>October 12, 2026</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=qnwxV2TpFYQ" data-title="October 12, 2026, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p21">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/28LTx_IFir4?rel=0&amp;autoplay=1" data-title="October 12, 2026, a video by Rick Latimer" aria-label="Play October 12, 2026, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/28LTx_IFir4/hqdefault.jpg" alt="October 12, 2026, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=28LTx_IFir4">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=28LTx_IFir4">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>October 12, 2026</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=28LTx_IFir4" data-title="October 12, 2026, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p22">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/cA3CR5-ikRk?rel=0&amp;autoplay=1" data-title="October 12, 2026, a video by Rick Latimer" aria-label="Play October 12, 2026, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/cA3CR5-ikRk/hqdefault.jpg" alt="October 12, 2026, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=cA3CR5-ikRk">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=cA3CR5-ikRk">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>October 12, 2026</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=cA3CR5-ikRk" data-title="October 12, 2026, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p23">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/IFxRc-y-jr0?rel=0&amp;autoplay=1" data-title="October 12, 2026, a video by Rick Latimer" aria-label="Play October 12, 2026, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/IFxRc-y-jr0/hqdefault.jpg" alt="October 12, 2026, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=IFxRc-y-jr0">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=IFxRc-y-jr0">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>October 12, 2026</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=IFxRc-y-jr0" data-title="October 12, 2026, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p24">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/tEWS5tYHmTY?rel=0&amp;autoplay=1" data-title="October 12, 2026, a video by Rick Latimer" aria-label="Play October 12, 2026, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/tEWS5tYHmTY/hqdefault.jpg" alt="October 12, 2026, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=tEWS5tYHmTY">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=tEWS5tYHmTY">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>October 12, 2026</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=tEWS5tYHmTY" data-title="October 12, 2026, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p25">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/aV9CEDl83YI?rel=0&amp;autoplay=1" data-title="October 12, 2026, a video by Rick Latimer" aria-label="Play October 12, 2026, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/aV9CEDl83YI/hqdefault.jpg" alt="October 12, 2026, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=aV9CEDl83YI">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=aV9CEDl83YI">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>October 12, 2026</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=aV9CEDl83YI" data-title="October 12, 2026, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p26">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/uklGHG7Dme0?rel=0&amp;autoplay=1" data-title="October 12, 2026, a video by Rick Latimer" aria-label="Play October 12, 2026, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/uklGHG7Dme0/hqdefault.jpg" alt="October 12, 2026, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=uklGHG7Dme0">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=uklGHG7Dme0">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>October 12, 2026</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=uklGHG7Dme0" data-title="October 12, 2026, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p27">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/Qha9jc8Jn7U?rel=0&amp;autoplay=1" data-title="October 12, 2026, a video by Rick Latimer" aria-label="Play October 12, 2026, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/Qha9jc8Jn7U/hqdefault.jpg" alt="October 12, 2026, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=Qha9jc8Jn7U">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=Qha9jc8Jn7U">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>October 12, 2026</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=Qha9jc8Jn7U" data-title="October 12, 2026, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p28">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/PjqMTd1968Y?rel=0&amp;autoplay=1" data-title="October 12, 2026, a video by Rick Latimer" aria-label="Play October 12, 2026, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/PjqMTd1968Y/hqdefault.jpg" alt="October 12, 2026, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=PjqMTd1968Y">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=PjqMTd1968Y">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>October 12, 2026</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=PjqMTd1968Y" data-title="October 12, 2026, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p29">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/508UOEjNbVU?rel=0&amp;autoplay=1" data-title="Actions looking for reactions , a video by Rick Latimer" aria-label="Play Actions looking for reactions , a video by Rick Latimer"><img src="https://i.ytimg.com/vi/508UOEjNbVU/hqdefault.jpg" alt="Actions looking for reactions , a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=508UOEjNbVU">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=508UOEjNbVU">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>Actions looking for reactions </figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=508UOEjNbVU" data-title="Actions looking for reactions , Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p30">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/0qVAead49ic?rel=0&amp;autoplay=1" data-title="March 6, 2026, a video by Rick Latimer" aria-label="Play March 6, 2026, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/0qVAead49ic/hqdefault.jpg" alt="March 6, 2026, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=0qVAead49ic">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=0qVAead49ic">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>March 6, 2026</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=0qVAead49ic" data-title="March 6, 2026, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p31">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/JQIWqsRLEaE?rel=0&amp;autoplay=1" data-title="April 22, 2026, a video by Rick Latimer" aria-label="Play April 22, 2026, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/JQIWqsRLEaE/hqdefault.jpg" alt="April 22, 2026, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=JQIWqsRLEaE">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=JQIWqsRLEaE">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>April 22, 2026</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=JQIWqsRLEaE" data-title="April 22, 2026, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p32">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/S8QfIqU0m2U?rel=0&amp;autoplay=1" data-title="Our solar system in an Ocean , a video by Rick Latimer" aria-label="Play Our solar system in an Ocean , a video by Rick Latimer"><img src="https://i.ytimg.com/vi/S8QfIqU0m2U/hqdefault.jpg" alt="Our solar system in an Ocean , a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=S8QfIqU0m2U">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=S8QfIqU0m2U">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>Our solar system in an Ocean </figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=S8QfIqU0m2U" data-title="Our solar system in an Ocean , Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p33">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/mjIBhYRSwzE?rel=0&amp;autoplay=1" data-title="Our solar system in an Ocean, a video by Rick Latimer" aria-label="Play Our solar system in an Ocean, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/mjIBhYRSwzE/hqdefault.jpg" alt="Our solar system in an Ocean, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=mjIBhYRSwzE">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=mjIBhYRSwzE">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>Our solar system in an Ocean</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=mjIBhYRSwzE" data-title="Our solar system in an Ocean, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p34">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/Nf5zILw55UQ?rel=0&amp;autoplay=1" data-title="April 21, 2026, a video by Rick Latimer" aria-label="Play April 21, 2026, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/Nf5zILw55UQ/hqdefault.jpg" alt="April 21, 2026, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=Nf5zILw55UQ">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=Nf5zILw55UQ">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>April 21, 2026</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=Nf5zILw55UQ" data-title="April 21, 2026, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p35">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/pUCm1obAe98?rel=0&amp;autoplay=1" data-title="April 21, 2026, a video by Rick Latimer" aria-label="Play April 21, 2026, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/pUCm1obAe98/hqdefault.jpg" alt="April 21, 2026, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=pUCm1obAe98">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=pUCm1obAe98">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>April 21, 2026</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=pUCm1obAe98" data-title="April 21, 2026, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p36">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/WdpgqbXH5zA?rel=0&amp;autoplay=1" data-title="April 21, 2026, a video by Rick Latimer" aria-label="Play April 21, 2026, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/WdpgqbXH5zA/hqdefault.jpg" alt="April 21, 2026, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=WdpgqbXH5zA">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=WdpgqbXH5zA">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>April 21, 2026</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=WdpgqbXH5zA" data-title="April 21, 2026, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p37">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/2nXLUkDkse0?rel=0&amp;autoplay=1" data-title="April 21, 2026, a video by Rick Latimer" aria-label="Play April 21, 2026, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/2nXLUkDkse0/hqdefault.jpg" alt="April 21, 2026, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=2nXLUkDkse0">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=2nXLUkDkse0">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>April 21, 2026</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=2nXLUkDkse0" data-title="April 21, 2026, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p38">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/gwrtAbbqzAU?rel=0&amp;autoplay=1" data-title="Oswego NY, a video by Rick Latimer" aria-label="Play Oswego NY, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/gwrtAbbqzAU/hqdefault.jpg" alt="Oswego NY, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=gwrtAbbqzAU">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=gwrtAbbqzAU">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>Oswego NY</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=gwrtAbbqzAU" data-title="Oswego NY, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p39">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/W6H2NbCxQa4?rel=0&amp;autoplay=1" data-title="December 5, 2025, a video by Rick Latimer" aria-label="Play December 5, 2025, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/W6H2NbCxQa4/hqdefault.jpg" alt="December 5, 2025, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=W6H2NbCxQa4">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=W6H2NbCxQa4">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>December 5, 2025</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=W6H2NbCxQa4" data-title="December 5, 2025, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p40">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/BjEGtG425aY?rel=0&amp;autoplay=1" data-title="December 5, 2025, a video by Rick Latimer" aria-label="Play December 5, 2025, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/BjEGtG425aY/hqdefault.jpg" alt="December 5, 2025, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=BjEGtG425aY">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=BjEGtG425aY">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>December 5, 2025</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=BjEGtG425aY" data-title="December 5, 2025, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p41">
+<figure>
+      <div class="framebox">
+        <div class="vid">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/GdWHpEDiLSg?rel=0&amp;autoplay=1" data-title="Artemis moon walking, a video by Rick Latimer" aria-label="Play Artemis moon walking, a video by Rick Latimer"><img src="https://i.ytimg.com/vi/GdWHpEDiLSg/hqdefault.jpg" alt="Artemis moon walking, a video by Rick Latimer" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=GdWHpEDiLSg">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=GdWHpEDiLSg">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>Artemis moon walking</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=GdWHpEDiLSg" data-title="Artemis moon walking, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p42">
+<figure>
+    <div class="framebox">
+      <div class="vid">
+        <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/umtauhrwvzc?rel=0&amp;autoplay=1" data-title="November 15, 2026, a mixture of songs" aria-label="Play November 15, 2026, a mixture of songs"><img src="https://i.ytimg.com/vi/umtauhrwvzc/hqdefault.jpg" alt="November 15, 2026, a mixture of songs" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+        <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=umtauhrwvzc">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=umtauhrwvzc">Copy Link</button></div>
+      </div>
+    </div>
+    <figcaption>November 15, 2026. A mixture of songs, the two faces floating around a glowing blue portal in space, opening with Mouse and the cat watching the tugboat go by. It plays through YouTube's own window, so every view lands on my own page.</figcaption>
+    <div class="sharewrap"><button class="sharebtn" data-share="https://www.youtube.com/watch?v=umtauhrwvzc" data-title="November 15, 2026, Rick Latimer">Share this</button></div>
+    <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+  </figure>
+</section>
+<section class="layer" id="p43">
+<figure>
+      <div class="frametall">
+        <iframe src="https://www.tiktok.com/embed/v2/7699820565581827359" title="Rick Latimer on TikTok" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <figcaption>The man himself, first word from the new store, October 23, 2026. It plays through TikTok's own window, so every view lands on his own page.</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://www.tiktok.com/@rick.latimer0/video/7699820565581827359" data-title="Rick Latimer on TikTok">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p44">
+<figure>
+      <div class="frametall">
+        <div class="vid short">
+          <button type="button" class="ytfacade" data-src="https://www.youtube-nocookie.com/embed/35Zv9qDSu4I?rel=0&amp;autoplay=1" data-title="Rick Latimer, the layered one, a YouTube Short" aria-label="Play Rick Latimer, the layered one, a YouTube Short"><img src="https://i.ytimg.com/vi/35Zv9qDSu4I/hqdefault.jpg" alt="Rick Latimer, the layered one, a YouTube Short" loading="lazy" decoding="async"><span class="ytplay" aria-hidden="true">▶</span></button>
+          <div class="vidbar"><button type="button" data-share="https://www.youtube.com/watch?v=35Zv9qDSu4I">Share</button><button type="button" data-copy="https://www.youtube.com/watch?v=35Zv9qDSu4I">Copy Link</button></div>
+        </div>
+      </div>
+      <figcaption>The layered one, October 23, 2026. Music stacked on top of music, layer on layer, until it stands closer to the original. It plays through YouTube's own window, so every view lands on his own page.</figcaption>
+      <div class="sharewrap"><button class="sharebtn" data-share="https://youtube.com/shorts/35Zv9qDSu4I" data-title="The layered one, Rick Latimer">Share this</button></div>
+      <div class="addrwrap"><a class="addrlink" href="https://mocgoogle.com">mocgoogle.com</a><button class="copybtn" data-copy="https://mocgoogle.com">Copy the address</button></div>
+    </figure>
+</section>
+<section class="layer" id="p45">
+<div class="back"><a href="index.html">Back through the doorway to the index</a>
+<div style="text-align:center; font-size:.92rem; color:#8a8578; margin:2rem 0 1rem;">This store stands on free shelves: <a href="https://mocgoogle.com">mocgoogle.com</a> gives the works away, <a href="https://github.com">GitHub</a> holds the pages and keeps the door, <a href="https://www.youtube.com/@ricklatimer1">YouTube</a> holds the films, and <a href="https://muse.ai">Muse</a> minds the counter.</div>
+</section>
+</main>
+<div class="nav"><button id="prev" type="button" aria-label="Previous page">&#8592;</button><button id="next" type="button" aria-label="Next page">&#8594;</button></div>
+<style>
+  html, body { height: 100dvh; overflow: hidden; }
+  .counter { position: fixed; top: .7rem; right: 1rem; color: #b8b2a4; font-size: .85rem; z-index: 60; font-family: Georgia, 'Times New Roman', serif; }
+  .stack { position: relative; z-index: 1; }
+  .layer { height: 100dvh; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 2.4rem 1rem 5.4rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow: hidden; }
+  .layer.active { display: flex; }
+  .layer figure { margin: 0; width: 100%; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .layer .player { flex: 1; min-height: 0; width: 100%; }
+  .layer video { width: 100%; height: 100%; max-width: 100%; max-height: none; object-fit: contain; display: block; border: 1px solid #2c3644; background: #000; }
+  .layer .framebox { position: static; padding-top: 0; border: 0; background: none; width: 100%; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .layer .vid { width: 100%; max-width: 110.2dvh; margin: 0 auto 8px; }
+  .layer .vid.short { width: min(360px, 100%); max-width: 32.6dvh; }
+  .layer .frametall { width: min(340px, 100%, 32.6dvh); }
+  .layer .vidbar { width: 100%; max-width: 110.2dvh; margin-left: auto; margin-right: auto; }
+  .layer figcaption { max-width: 38rem; }
+  .layer h2 { margin-top: 0; }
+  .nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: .6rem; padding: .8rem; z-index: 60; }
+  .nav button { font-size: 1.2rem; color: #d9b45b; background: #18202a; border: 1px solid #d9b45b; border-radius: 50%; width: 2.6rem; height: 2.6rem; cursor: pointer; font-family: Georgia, 'Times New Roman', serif; }
+  .layer video.full-theater { position: fixed; top: 0; left: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: #000; object-fit: contain; z-index: 99999; }
+  .player { position: relative; background: #000; border-radius: 8px; overflow: hidden; }
+  .player .big-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 84px; height: 84px; border-radius: 50%; border: 2px solid #d9b45b; background: rgba(0,0,0,.55); color: #f5d76e; font-size: 2rem; line-height: 1; cursor: pointer; z-index: 5; opacity: 0; pointer-events: none; transition: opacity .3s ease; display: flex; align-items: center; justify-content: center; }
+  .player.show-play .big-play { opacity: 1; pointer-events: auto; }
+  .player .player-controls { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: .6rem; padding: .7rem; background: linear-gradient(transparent, rgba(0,0,0,.8)); opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 6; }
+  .player.controls-on .player-controls { opacity: 1; pointer-events: auto; }
+  .player .seek { flex: 1; accent-color: #d9b45b; cursor: pointer; min-width: 0; }
+  .player .time { font-size: .9rem; color: #f5eedd; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .player-controls .nav-btn { flex: 0 0 auto; background: rgba(0,0,0,.35); border: 1px solid #d9b45b; color: #f5eedd; border-radius: 999px; padding: .3rem .6rem; font: inherit; font-size: .9rem; line-height: 1; cursor: pointer; white-space: nowrap; }
+  .player-controls .nav-btn:hover { background: rgba(217,180,91,.3); }
+  .player.is-full .big-play { position: fixed; z-index: 100000; }
+  .player.is-full .player-controls { position: fixed; left: 0; right: 0; bottom: 0; z-index: 100000; }
+</style>
+<script>
+document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener('click',function(){var u=b.getAttribute('data-share');var t=b.getAttribute('data-title')||'mocgoogle.com — free';if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){var o=b.textContent;b.textContent='Link copied, pass it on';setTimeout(function(){b.textContent=o;},2200);});}});});
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var u=b.getAttribute('data-copy');if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){var o=b.textContent;b.textContent='Copied, pass it on';setTimeout(function(){b.textContent=o;},2200);});}});});
+</script>
+<script>
+document.querySelectorAll('.vidbar button').forEach(function(b){b.addEventListener('click',function(){var url=b.getAttribute('data-share')||b.getAttribute('data-copy');if(b.hasAttribute('data-share')&&navigator.share){navigator.share({url:url}).catch(function(){});return;}function ok(){var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1500);}if(navigator.clipboard){navigator.clipboard.writeText(url).then(ok,ok);}else{var ta=document.createElement('textarea');ta.value=url;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);ok();}});});
+</script>
+<script>
+var layers=Array.prototype.slice.call(document.querySelectorAll('.layer'));
+var counter=document.getElementById('counter');
+var i=0;
+function bindFacade(f){ f.addEventListener('click',function(){ var fr=document.createElement('iframe'); fr.src=f.getAttribute('data-src'); var t=f.getAttribute('data-title'); if(t){ fr.title=t; } fr.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'); fr.setAttribute('allowfullscreen',''); f.replaceWith(fr); }); }
+document.querySelectorAll('.ytfacade').forEach(bindFacade);
+function resetFacade(fr){
+  var src=fr.getAttribute('src')||''; var m=src.match(/embed\/([\w-]+)/); if(!m) return;
+  var b=document.createElement('button'); b.type='button'; b.className='ytfacade';
+  b.setAttribute('data-src',src); var t=fr.getAttribute('title'); if(t){ b.setAttribute('data-title',t); b.setAttribute('aria-label','Play '+t); }
+  var img=document.createElement('img'); img.src='https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg'; img.alt=t||''; img.loading='lazy'; img.decoding='async';
+  var s=document.createElement('span'); s.className='ytplay'; s.setAttribute('aria-hidden','true'); s.textContent='\u25B6';
+  b.appendChild(img); b.appendChild(s); bindFacade(b); fr.replaceWith(b);
+}
+function show(n){
+  i=Math.max(0,Math.min(layers.length-1,n));
+  layers.forEach(function(l,k){
+    var on = k===i;
+    l.classList.toggle('active',on);
+    if(!on){
+      l.querySelectorAll('video').forEach(function(v){ if(!v.paused){ v.pause(); } });
+      l.querySelectorAll('.vid iframe').forEach(resetFacade);
+    }
+  });
+  counter.textContent='Page '+(i+1)+' of '+layers.length;
+  try{ history.replaceState(null,'','#'+layers[i].id); }catch(e){}
+}
+window.stackShow=show;
+document.getElementById('prev').addEventListener('click',function(){ show(i-1); });
+document.getElementById('next').addEventListener('click',function(){ show(i+1); });
+var startHash=(location.hash||'').replace('#','');
+if(startHash){ for(var k=0;k<layers.length;k++){ if(layers[k].id===startHash){ i=k; break; } } }
+show(i);
+</script>
+<script>
+  // Hidden-controls player: big play button only before play; while playing, tap the video to show the pause button, seek bar and times for 3 seconds; pause shrinks it back to its layer.
+document.querySelectorAll('.player').forEach(function(player){var video=player.querySelector('video');var bigPlay=player.querySelector('.big-play');var seek=player.querySelector('.seek');var cur=player.querySelector('.cur-time');var dur=player.querySelector('.dur-time');var hideTimer=null;function fmt(s){if(!isFinite(s))return '0:00';s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}function showControls(){player.classList.add('show-play');player.classList.add('controls-on');bigPlay.textContent=video.paused?'▶':'❚❚';bigPlay.setAttribute('aria-label',video.paused?'Play video':'Pause video');if(!video.paused){clearTimeout(hideTimer);hideTimer=setTimeout(hideControls,3000);}}function hideControls(){if(video.paused)return;clearTimeout(hideTimer);player.classList.remove('show-play');player.classList.remove('controls-on');}bigPlay.addEventListener('click',function(e){e.stopPropagation();if(video.ended)video.currentTime=0;if(video.paused){video.play();}else{video.pause();}});video.addEventListener('click',function(){if(video.paused)return;if(player.classList.contains('controls-on')){hideControls();}else{showControls();}});video.addEventListener('play',function(){video.classList.add('full-theater');player.classList.add('is-full');player.classList.remove('show-play');player.classList.remove('controls-on');clearTimeout(hideTimer);});video.addEventListener('pause',function(){video.classList.remove('full-theater');player.classList.remove('is-full');showControls();});video.addEventListener('ended',function(){video.classList.remove('full-theater');player.classList.remove('is-full');showControls();});video.addEventListener('loadedmetadata',function(){dur.textContent=fmt(video.duration);seek.max=video.duration;});video.addEventListener('timeupdate',function(){if(document.activeElement!==seek)seek.value=video.currentTime;cur.textContent=fmt(video.currentTime);});seek.addEventListener('input',function(){video.currentTime=parseFloat(seek.value);cur.textContent=fmt(video.currentTime);if(!video.paused)showControls();});seek.addEventListener('click',function(e){e.stopPropagation();});
+var prevBtn=player.querySelector('.prev-btn'),nextBtn=player.querySelector('.next-btn');
+function stepToHosted(dir){var players=Array.prototype.slice.call(document.querySelectorAll('.player'));var idx=players.indexOf(player);if(idx<0)return;var nextIdx=(idx+dir+players.length)%players.length;var nextPlayer=players[nextIdx];if(!nextPlayer)return;var nextVideo=nextPlayer.querySelector('video');if(!nextVideo)return;video.pause();var ls=document.querySelectorAll('.layer');for(var q=0;q<ls.length;q++){if(ls[q].contains(nextPlayer)){if(window.stackShow)window.stackShow(q);break;}}var p=nextVideo.play();if(p&&p.catch){p.catch(function(){nextPlayer.classList.add('show-play');nextPlayer.classList.add('controls-on');var nb=nextPlayer.querySelector('.big-play');if(nb){nb.textContent='▶';nb.setAttribute('aria-label','Play video');}});}}
+if(prevBtn){prevBtn.addEventListener('click',function(e){e.stopPropagation();stepToHosted(-1);});}
+if(nextBtn){nextBtn.addEventListener('click',function(e){e.stopPropagation();stepToHosted(1);});}});
+</script>
+</body>
+</html>
