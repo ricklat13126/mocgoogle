@@ -416,7 +416,7 @@ function finishRoll() {
         pins.forEach(p => {
           if (p.standing) {
             const dist = Math.hypot(ball.x - p.x, ball.y - p.y);
-            const hitRadius = ball.charge >= 100 ? ball.r + 18 : ball.r + 10;
+            const hitRadius = ball.charge >= 100 ? ball.r + 23 : ball.r + 14;
             if (dist < hitRadius) {
               p.standing = false;
               p.vx = (p.x - ball.x) * 0.55 + ball.vx * 0.6;
@@ -434,7 +434,7 @@ function finishRoll() {
             p1.y += p1.vy;
             p1.rot += p1.vrot;
             pins.forEach(p2 => {
-              if (p2.standing && Math.hypot(p1.x - p2.x, p1.y - p2.y) < 24) {
+              if (p2.standing && Math.hypot(p1.x - p2.x, p1.y - p2.y) < 30) {
                 p2.standing = false;
                 p2.vx = (p2.x - p1.x) * 0.48;
                 p2.vy = -4.5 - Math.random() * 2.5;
