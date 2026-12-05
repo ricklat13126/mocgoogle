@@ -231,7 +231,7 @@ function updatePhysics() {
         const dx = p.x - ball.x;
         const dz = (p.z - ball.z) * 1.45;
         const dist = Math.hypot(dx, dz);
-        if (dist < 0.115) {
+        if (dist < 0.145) {
           p.down = true;
           const angle = Math.atan2(dz, dx);
           const power = 0.026 + (charge / 100) * 0.018;
@@ -242,7 +242,7 @@ function updatePhysics() {
       });
     }
 
-    if (ball.z >= 1.02) {
+    if (ball.z >= 1.08) {
       state = 'settle';
       setTimeout(finishRoll, 950);
     }
@@ -259,7 +259,7 @@ function updatePhysics() {
     pins.forEach((other, oIdx) => {
       if (idx === oIdx || other.down) return;
       const dist = Math.hypot(other.x - p.x, (other.z - p.z) * 1.45);
-      if (dist < 0.105) {
+      if (dist < 0.135) {
         other.down = true;
         other.vx = p.vx * 0.75 + (other.x - p.x) * 0.15;
         other.vz = p.vz * 0.75 + 0.012;
