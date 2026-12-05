@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Vector Moto - Neon Hoverbike Racer</title>
+<meta property="og:title" content="Vector Moto - Free Arcade Racer">
+<meta property="og:description" content="A neon hoverbike racer. Tilt to steer, hold the gas, grapple the hairpins from water to glacier to canyon.">
+<meta property="og:image" content="https://mocgoogle.com/images/vector-moto-share.jpg">
+<meta property="og:url" content="https://mocgoogle.com/vector-moto.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vector Moto - Free Arcade Racer">
+<meta name="twitter:description" content="A neon hoverbike racer. Tilt to steer, hold the gas, grapple the hairpins from water to glacier to canyon.">
+<meta name="twitter:image" content="https://mocgoogle.com/images/vector-moto-share.jpg">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+  body {
+    background: #060212;
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100dvh;
+    overflow: hidden;
+    touch-action: none;
+  }
+  #hud {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 14px;
+    background: #0d0522;
+    border-bottom: 2px solid #00f5d4;
+    font-weight: bold;
+    z-index: 5;
+  }
+  .lbl { color: #90e0ef; font-size: 10px; display: block; }
+  .val { font-size: 16px; }
+  #spdVal { color: #ffbe0b; }
+  #zoneVal { color: #00f5d4; }
+  #timeVal { color: #ff007f; }
+  #scoreVal { color: #72efdd; }
+  #wrap {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    display: flex;
+  }
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  #startOverlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(6, 2, 18, 0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    z-index: 20;
+  }
+  #startOverlay h1 {
+    color: #00f5d4;
+    text-shadow: 0 0 16px #ff007f;
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+  #startOverlay p {
+    color: #b8c0ff;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+    max-width: 320px;
+  }
+  #startBtn {
+    background: #ff007f;
+    color: #fff;
+    border: 2px solid #00f5d4;
+    padding: 14px 28px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 10px;
+    box-shadow: 0 0 18px #ff007f;
+  }
+  .thumbPad {
+    position: absolute;
+    bottom: 16px;
+    width: 112px;
+    height: 86px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 15px;
+    letter-spacing: 1px;
+    z-index: 12;
+    opacity: 0.78;
+  }
+  #gasPad {
+    left: 14px;
+    background: rgba(0, 245, 212, 0.14);
+    border: 2px solid #00f5d4;
+    color: #00f5d4;
+    box-shadow: 0 0 12px rgba(0, 245, 212, 0.35);
+  }
+  #gasPad.active {
+    background: rgba(0, 245, 212, 0.38);
+    opacity: 1;
+  }
+  #grapplePad {
+    right: 14px;
+    background: rgba(255, 0, 127, 0.14);
+    border: 2px solid #ff007f;
+    color: #ff007f;
+    box-shadow: 0 0 12px rgba(255, 0, 127, 0.35);
+  }
+  #grapplePad.active {
+    background: rgba(255, 0, 127, 0.42);
+    opacity: 1;
+  }
+  .sub { font-size: 10px; opacity: 0.85; margin-top: 3px; }
+</style>
+</head>
+<body>
+<div id="hud">
+  <div><span class="lbl">MPH</span><span id="spdVal" class="val">0</span></div>
+  <div><span class="lbl">TERRAIN</span><span id="zoneVal" class="val">WATER</span></div>
+  <div><span class="lbl">TIME</span><span id="timeVal" class="val">45</span></div>
+  <div><span class="lbl">SCORE</span><span id="scoreVal" class="val">0</span></div>
+</div>
+<div id="wrap">
+  <canvas id="game"></canvas>
+  <div id="gasPad" class="thumbPad">GAS<span class="sub">LEFT THUMB</span></div>
+  <div id="grapplePad" class="thumbPad">GRAPPLE<span class="sub">RIGHT THUMB</span></div>
+  <div id="startOverlay">
+    <h1>VECTOR MOTO</h1>
+    <p>TILT PHONE TO STEER<br>LEFT THUMB: HOLD GAS<br>RIGHT THUMB: GRAPPLE TURNS</p>
+    <button id="startBtn">IGNITE THRUSTERS</button>
+  </div>
+</div>
+<script>
+
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+let W, H;
+
+function resize() {
+  W = canvas.width = canvas.clientWidth;
+  H = canvas.height = canvas.clientHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+let running = false;
+let gasHeld = false;
+let grappleHeld = false;
+let tiltSteer = 0;
+let dragSteer = 0;
+let baseGamma = null;
+
+// Bike & Race State
+let posZ = 0;
+let playerX = 0; // -1 to +1 lane width
+let speed = 0;
+let lean = 0;
+let airY = 0, airVy = 0;
+let timeLeft = 45;
+let score = 0;
+let timerAcc = 0;
+let activePost = null;
+
+// Web Audio Hover-Engine Hum
+let audioCtx = null, engineOsc = null, engineGain = null;
+function initAudio() {
+  try {
+    if (audioCtx) return;
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    engineOsc = audioCtx.createOscillator();
+    engineGain = audioCtx.createGain();
+    engineOsc.type = 'sawtooth';
+    engineOsc.frequency.value = 55;
+    engineGain.gain.value = 0.02;
+    engineOsc.connect(engineGain);
+    engineGain.connect(audioCtx.destination);
+    engineOsc.start();
+  } catch (e) {}
+}
+
+function playBeep(f1, f2, dur) {
+  try {
+    if (!audioCtx) return;
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(f1, audioCtx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(f2, audioCtx.currentTime + dur);
+    g.gain.setValueAtTime(0.12, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g);
+    g.connect(audioCtx.destination);
+    o.start();
+    o.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+
+// Build 600-segment looping Water -> Glacier Snow -> Canyon Dirt circuit
+const SEG_LEN = 12;
+const TOTAL_SEGS = 600;
+const track = new Array();
+
+for (let i = 0; i < TOTAL_SEGS; i++) {
+  let zone = 'WATER';
+  let curve = 0;
+  let hill = 0;
+  let postSide = 0; // -1 left post, +1 right post
+  let hasBoost = false;
+  let hasRamp = false;
+
+  if (i >= 200 && i < 400) zone = 'GLACIER';
+  else if (i >= 400) zone = 'CANYON';
+
+  // Curves & Grapple Hairpins
+  if (i > 40 && i < 110) { curve = 0.032; postSide = 1; }
+  else if (i > 135 && i < 190) { curve = -0.038; postSide = -1; }
+  else if (i > 230 && i < 310) { curve = 0.042; postSide = 1; }
+  else if (i > 340 && i < 395) { curve = -0.035; postSide = -1; }
+  else if (i > 430 && i < 510) { curve = 0.045; postSide = 1; }
+  else if (i > 530 && i < 585) { curve = -0.04; postSide = -1; }
+
+  // Rolling hills & jump ramps
+  hill = Math.sin(i * 0.08) * 18;
+  if (i === 120 || i === 320 || i === 518) hasRamp = true;
+  if (i % 45 === 15) hasBoost = true;
+
+  track.push({
+    idx: i,
+    zone: zone,
+    curve: curve,
+    hill: hill,
+    postSide: postSide,
+    hasBoost: hasBoost,
+    hasRamp: hasRamp,
+    buoyX: (i % 18 === 0 && i > 20) ? (Math.sin(i * 1.7) * 0.65) : null
+  });
+}
+
+// Rival Hoverbikes
+const rivals = new Array(
+  { z: 180, x: -0.35, spd: 1.55, col: '#ffbe0b' },
+  { z: 420, x: 0.35, spd: 1.65, col: '#ff007f' },
+  { z: 750, x: 0.0, spd: 1.75, col: '#72efdd' }
+);
+
+// Phone Tilt Orientation Listener
+function handleTilt(e) {
+  if (e.gamma === null) return;
+  if (baseGamma === null) baseGamma = e.gamma;
+  let diff = e.gamma - baseGamma;
+  // Clamp tilt sensitivity to +/- 28 degrees
+  tiltSteer = Math.max(-1, Math.min(1, diff / 26));
+}
+
+// Start Button (also requests iOS motion permission if needed)
+document.getElementById('startBtn').addEventListener('click', async () => {
+  initAudio();
+  if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+    try { await DeviceOrientationEvent.requestPermission(); } catch (err) {}
+  }
+  window.addEventListener('deviceorientation', handleTilt);
+  document.getElementById('startOverlay').style.display = 'none';
+  resetRace();
+});
+
+// Two-Thumb Pads
+const gasPad = document.getElementById('gasPad');
+const grapplePad = document.getElementById('grapplePad');
+
+gasPad.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  gasHeld = true;
+  gasPad.classList.add('active');
+});
+gasPad.addEventListener('pointerup', () => { gasHeld = false; gasPad.classList.remove('active'); });
+gasPad.addEventListener('pointercancel', () => { gasHeld = false; gasPad.classList.remove('active'); });
+
+grapplePad.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  grappleHeld = true;
+  grapplePad.classList.add('active');
+});
+grapplePad.addEventListener('pointerup', () => { grappleHeld = false; grapplePad.classList.remove('active'); });
+grapplePad.addEventListener('pointercancel', () => { grappleHeld = false; grapplePad.classList.remove('active'); });
+
+// Backup touch-slide steering on canvas (if playing without tilt)
+canvas.addEventListener('pointermove', e => {
+  if (!running) return;
+  const rect = canvas.getBoundingClientRect();
+  dragSteer = ((e.clientX - rect.left) / rect.width - 0.5) * 2.2;
+});
+canvas.addEventListener('pointerup', () => { dragSteer = 0; });
+
+
+function resetRace() {
+  posZ = 0;
+  playerX = 0;
+  speed = 0;
+  lean = 0;
+  airY = 0;
+  airVy = 0;
+  timeLeft = 45;
+  score = 0;
+  timerAcc = 0;
+  baseGamma = null;
+  running = true;
+}
+
+function update(dt) {
+  if (!running) return;
+
+  timerAcc += dt;
+  if (timerAcc >= 1) {
+    timerAcc -= 1;
+    timeLeft--;
+    if (timeLeft <= 0) {
+      timeLeft = 0;
+      running = false;
+      if (engineGain) engineGain.gain.value = 0.001;
+      const ov = document.getElementById('startOverlay');
+      ov.querySelector('h1').textContent = 'TIME UP!';
+      ov.querySelector('p').innerHTML = 'FINAL SCORE: ' + Math.floor(score) + '<br>TAP BELOW TO RACE AGAIN';
+      document.getElementById('startBtn').textContent = 'RACE AGAIN';
+      ov.style.display = 'flex';
+      return;
+    }
+  }
+
+  const baseIdx = Math.floor(posZ / SEG_LEN) % TOTAL_SEGS;
+  const seg = track[baseIdx];
+  const prevIdx = Math.floor((posZ - speed) / SEG_LEN);
+  const nowIdx = Math.floor(posZ / SEG_LEN);
+
+  // Checkpoint time bonus every 200 segments
+  if (Math.floor(nowIdx / 200) > Math.floor(prevIdx / 200)) {
+    timeLeft += 22;
+    score += 500;
+    playBeep(523, 1046, 0.4);
+  }
+
+  // Acceleration & Surface Top Speed
+  const topSpeed = seg.zone === 'GLACIER' ? 2.55 : (seg.zone === 'WATER' ? 2.35 : 2.20);
+  if (gasHeld) {
+    speed += (topSpeed - speed) * 0.035;
+  } else {
+    speed *= 0.975;
+  }
+
+  // Turbo Chevron Pads & Jump Ramps
+  if (seg.hasBoost && airY <= 1) {
+    speed = Math.min(3.1, speed + 0.14);
+    playBeep(660, 990, 0.12);
+  }
+  if (seg.hasRamp && airY <= 1 && speed > 1.2) {
+    airVy = 6.5 + speed * 1.8;
+    score += 150;
+    playBeep(320, 740, 0.25);
+  }
+
+  // Gravity & Air Jump
+  if (airY > 0 || airVy > 0) {
+    airY += airVy;
+    airVy -= 0.42;
+    if (airY <= 0) {
+      airY = 0;
+      airVy = 0;
+    }
+  }
+
+  // Combine phone tilt + backup slide steering
+  const steerInput = Math.abs(tiltSteer) > 0.05 ? tiltSteer : dragSteer;
+  lean += (steerInput - lean) * 0.18;
+
+  // Magnetic Grapple Hook Physics on Curves!
+  activePost = null;
+  if (grappleHeld && seg.postSide !== 0 && speed > 0.6) {
+    activePost = seg.postSide;
+    // Pull smoothly toward inside apex and neutralize centrifugal push
+    const targetApex = seg.postSide * 0.52;
+    playerX += (targetApex - playerX) * 0.075;
+    speed = Math.min(2.85, speed + 0.015);
+    score += 2;
+  } else {
+    // Normal steering + centrifugal drift on sharp curves
+    const grip = seg.zone === 'WATER' ? 0.036 : 0.044;
+    playerX += lean * grip * (speed / 1.8);
+    playerX -= seg.curve * speed * 0.42;
+  }
+
+  // Outer barrier bounce
+  if (Math.abs(playerX) > 0.96) {
+    playerX = playerX > 0 ? 0.96 : -0.96;
+    speed *= 0.92;
+  }
+
+  // Buoy hazard check (only when not jumping over it)
+  if (seg.buoyX !== null && airY < 14 && Math.abs(playerX - seg.buoyX) < 0.14) {
+    speed *= 0.72;
+    playBeep(180, 70, 0.18);
+  }
+
+  // Rival bikes update & pass bonus
+  rivals.forEach(r => {
+    r.z += r.spd;
+    const relZ = ((r.z - posZ) % (TOTAL_SEGS * SEG_LEN) + (TOTAL_SEGS * SEG_LEN)) % (TOTAL_SEGS * SEG_LEN);
+    if (relZ < 16 && airY < 12 && Math.abs(playerX - r.x) < 0.16) {
+      speed *= 0.85;
+      playBeep(210, 90, 0.15);
+    }
+  });
+
+  posZ += speed * 4.5;
+  score += speed * 0.4;
+
+  // Update engine sound pitch
+  if (engineOsc && engineGain) {
+    engineOsc.frequency.value = 48 + speed * 58 + (airY > 0 ? 25 : 0);
+    engineGain.gain.value = gasHeld ? 0.06 : 0.02;
+  }
+
+  document.getElementById('spdVal').textContent = Math.round(speed * 68);
+  document.getElementById('zoneVal').textContent = seg.zone;
+  document.getElementById('timeVal').textContent = timeLeft;
+  document.getElementById('scoreVal').textContent = Math.floor(score);
+}
+
+
+function draw() {
+  const baseIdx = Math.floor(posZ / SEG_LEN) % TOTAL_SEGS;
+  const curSeg = track[baseIdx];
+
+  // Synthwave Sky & Zone Horizon Glow
+  const skyGrad = ctx.createLinearGradient(0, 0, 0, H * 0.46);
+  skyGrad.addColorStop(0, '#050111');
+  skyGrad.addColorStop(1, curSeg.zone === 'GLACIER' ? '#132a4a' : (curSeg.zone === 'CANYON' ? '#3b1228' : '#16093b'));
+  ctx.fillStyle = skyGrad;
+  ctx.fillRect(0, 0, W, H * 0.46);
+
+  // Retro Neon Horizon Sun
+  const horizonY = H * 0.44 + airY * 0.45;
+  ctx.fillStyle = curSeg.zone === 'CANYON' ? '#ffbe0b' : '#ff007f';
+  ctx.beginPath();
+  ctx.arc(W * 0.5 - curSeg.curve * 600, horizonY - 12, 44, Math.PI, 0);
+  ctx.fill();
+
+  // Deep Ocean / Valley Base
+  ctx.fillStyle = curSeg.zone === 'GLACIER' ? '#091526' : (curSeg.zone === 'CANYON' ? '#170812' : '#050c24');
+  ctx.fillRect(0, horizonY, W, H - horizonY);
+
+  // Project 65 segments from horizon down to camera
+  const DRAW_DIST = 65;
+  const proj = new Array(DRAW_DIST);
+  let curveAccum = 0;
+  let curveOffset = 0;
+
+  for (let n = 0; n < DRAW_DIST; n++) {
+    const s = track[(baseIdx + n) % TOTAL_SEGS];
+    curveAccum += s.curve;
+    curveOffset += curveAccum;
+
+    const depth = (n + 1) / DRAW_DIST;
+    const persp = Math.pow(depth, 1.45);
+    const screenY = horizonY + (H - horizonY) * persp - s.hill * persp * 0.55 + airY * persp * 0.6;
+    const halfW = W * (0.04 + 0.48 * persp);
+    const centerX = W * 0.5 + curveOffset * (1 - persp) * 140 - playerX * halfW * 0.65;
+
+    proj[n] = { x: centerX, y: screenY, w: halfW, persp: persp, seg: s };
+  }
+
+  // Draw Track Ribbons Back-to-Front
+  let postScreen = null;
+  for (let n = DRAW_DIST - 1; n > 0; n--) {
+    const p1 = proj[n];
+    const p2 = proj[n - 1];
+    const s = p1.seg;
+    const alt = s.idx % 2 === 0;
+
+    // Terrain Color Palette
+    let fillCol = alt ? '#072b4d' : '#0a3a66';
+    let edgeCol = '#00f5d4';
+    if (s.zone === 'GLACIER') {
+      fillCol = alt ? '#1d4e73' : '#296896';
+      edgeCol = '#90e0ef';
+    } else if (s.zone === 'CANYON') {
+      fillCol = alt ? '#3d1c14' : '#52261b';
+      edgeCol = '#ffbe0b';
+    }
+    if (s.hasBoost) fillCol = '#00f5d4';
+    if (s.hasRamp) fillCol = '#ff007f';
+
+    ctx.fillStyle = fillCol;
+    ctx.beginPath();
+    ctx.moveTo(p1.x - p1.w, p1.y);
+    ctx.lineTo(p1.x + p1.w, p1.y);
+    ctx.lineTo(p2.x + p2.w, p2.y);
+    ctx.lineTo(p2.x - p2.w, p2.y);
+    ctx.closePath();
+    ctx.fill();
+
+    // Glowing Neon Track Side Rails
+    ctx.strokeStyle = edgeCol;
+    ctx.lineWidth = Math.max(1.5, 3.5 * p1.persp);
+    ctx.beginPath();
+    ctx.moveTo(p1.x - p1.w, p1.y); ctx.lineTo(p2.x - p2.w, p2.y);
+    ctx.moveTo(p1.x + p1.w, p1.y); ctx.lineTo(p2.x + p2.w, p2.y);
+    ctx.stroke();
+
+    // Glowing Grapple Post on Curve Apex
+    if (s.postSide !== 0 && s.idx % 6 === 0) {
+      const px = p1.x + s.postSide * (p1.w * 1.12);
+      const ph = 46 * p1.persp;
+      ctx.strokeStyle = '#ff007f';
+      ctx.lineWidth = Math.max(2, 4 * p1.persp);
+      ctx.beginPath();
+      ctx.moveTo(px, p1.y);
+      ctx.lineTo(px, p1.y - ph);
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffbe0b';
+      ctx.beginPath();
+      ctx.arc(px, p1.y - ph, Math.max(2, 5 * p1.persp), 0, Math.PI * 2);
+      ctx.fill();
+
+      if (n >= 6 && n <= 22) {
+        postScreen = { x: px, y: p1.y - ph };
+      }
+    }
+
+    // Floating Hazard Buoy
+    if (s.buoyX !== null) {
+      const bx = p1.x + s.buoyX * p1.w;
+      const br = Math.max(3, 12 * p1.persp);
+      ctx.fillStyle = '#ff5400';
+      ctx.beginPath();
+      ctx.arc(bx, p1.y - br * 0.6, br, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Rival Hoverbikes on Track
+    rivals.forEach(r => {
+      const rSeg = Math.floor(r.z / SEG_LEN) % TOTAL_SEGS;
+      if (rSeg === s.idx) {
+        const rx = p1.x + r.x * p1.w;
+        const rw = 24 * p1.persp;
+        ctx.strokeStyle = r.col;
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(rx - rw * 0.5, p1.y - rw * 0.7, rw, rw * 0.5);
+      }
+    });
+  }
+
+  // Player Neon Hoverbike in Foreground
+  const bikeX = W * 0.5 + playerX * (W * 0.24);
+  const bikeY = H * 0.77 - airY * 1.6;
+
+  // Draw Crackling Lightning Grapple Tether if active!
+  if (activePost && postScreen) {
+    ctx.strokeStyle = '#00f5d4';
+    ctx.shadowColor = '#00f5d4';
+    ctx.shadowBlur = 14;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(bikeX, bikeY - 12);
+    const midX = (bikeX + postScreen.x) * 0.5 + (Math.random() - 0.5) * 16;
+    const midY = (bikeY + postScreen.y) * 0.5 + (Math.random() - 0.5) * 16;
+    ctx.lineTo(midX, midY);
+    ctx.lineTo(postScreen.x, postScreen.y);
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+  }
+
+  // Twin Water/Snow Spray Wakes
+  if (speed > 0.4 && airY <= 1) {
+    ctx.strokeStyle = curSeg.zone === 'CANYON' ? 'rgba(255, 190, 11, 0.45)' : 'rgba(0, 245, 212, 0.55)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(bikeX - 18, bikeY + 10);
+    ctx.lineTo(bikeX - 34 - lean * 12, bikeY + 34);
+    ctx.moveTo(bikeX + 18, bikeY + 10);
+    ctx.lineTo(bikeX + 34 - lean * 12, bikeY + 34);
+    ctx.stroke();
+  }
+
+  // Hoverbike Vector Hull & Rider
+  ctx.save();
+  ctx.translate(bikeX, bikeY);
+  ctx.rotate(lean * 0.45);
+  ctx.strokeStyle = '#00f5d4';
+  ctx.shadowColor = '#00f5d4';
+  ctx.shadowBlur = 14;
+  ctx.lineWidth = 2.6;
+
+  // Twin Hover Pontoons + Sleek Nose
+  ctx.beginPath();
+  ctx.moveTo(0, -24);
+  ctx.lineTo(18, 6);
+  ctx.lineTo(22, 16);
+  ctx.lineTo(8, 12);
+  ctx.lineTo(0, 18);
+  ctx.lineTo(-8, 12);
+  ctx.lineTo(-22, 16);
+  ctx.lineTo(-18, 6);
+  ctx.closePath();
+  ctx.stroke();
+
+  // Neon Rider Silhouette & Thruster Core
+  ctx.strokeStyle = '#ff007f';
+  ctx.beginPath();
+  ctx.moveTo(0, -10);
+  ctx.lineTo(0, 6);
+  ctx.moveTo(-10, -2);
+  ctx.lineTo(10, -2);
+  ctx.stroke();
+
+  if (gasHeld) {
+    ctx.fillStyle = '#ffbe0b';
+    ctx.beginPath();
+    ctx.arc(0, 16, 6 + Math.random() * 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+let lastT = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastT) / 1000);
+  lastT = now;
+  update(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
