@@ -372,6 +372,9 @@
 
       <ul class="board-list" id="boardList"></ul>
 
+      <h3 style="color:#fbbf24; letter-spacing:2px; margin:14px 0 4px; font-size:0.95rem;">WORLD TOP 5</h3>
+      <ul class="board-list" id="worldBoardList"><li><span>Loading...</span></li></ul>
+
       <button class="primary-btn" style="background:#38bdf8; margin-top:6px;" id="playAgainBtn" onclick="closeBoard()">BACK TO TABLE</button>
     </div>
   </div>
@@ -1058,6 +1061,7 @@
       const closeBtn = document.getElementById('playAgainBtn');
 
       renderBoard();
+      lbShowWorld();
 
       if (isEndOfGame) {
         const count = wordsSpelled.length;
@@ -1073,6 +1077,7 @@
           entryBox.style.display = 'none';
         }
         closeBtn.textContent = 'PLAY AGAIN';
+        lbCheckQualify(count);
       } else {
         titleEl.textContent = 'TOP WORD SPELLERS';
         subEl.textContent = 'Ranked strictly by most words spelled!';
@@ -1081,6 +1086,86 @@
       }
 
       modal.classList.add('show');
+    }
+
+
+    // --- SHARED ARCADE LEADERBOARD (moc-arcade Firebase; the score is the words spelled, sent only by the game) ---
+    const LB_BASE = 'https://moc-arcade-default-rtdb.firebaseio.com/boards/pinball';
+    let lbQualifies = false;
+    let lbPendingWords = 0;
+
+    function lbStamp(name, score) {
+      const s = String(name).toUpperCase() + '|' + score + '|MOCARCADE';
+      let h = 0;
+      for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; }
+      return String(h % 100000).padStart(5, '0');
+    }
+
+    async function lbFetchAll() {
+      const r = await fetch(LB_BASE + '.json');
+      const data = await r.json();
+      if (!data) return [];
+      return Object.entries(data).map(([key, e]) => ({ key, name: e.name, score: e.score, text: e.text }));
+    }
+
+    function lbValid(e) {
+      return e && typeof e.name === 'string' && typeof e.score === 'number' && lbStamp(e.name, e.score) === e.text;
+    }
+
+    function lbTop(entries) {
+      return entries.filter(lbValid).sort((a, b) => b.score - a.score).slice(0, 5);
+    }
+
+    function lbRenderWorld(entries, highlightName, highlightScore) {
+      const listEl = document.getElementById('worldBoardList');
+      const top = lbTop(entries);
+      if (!top.length) { listEl.innerHTML = '<li><span>No world scores yet. Be the first!</span></li>'; return; }
+      listEl.innerHTML = top.map((e, idx) => `
+        <li class="${idx === 0 ? 'rank-1' : ''}">
+          <span>#${idx + 1} ${e.name}</span>
+          <span>${e.score} ${e.score === 1 ? 'WORD' : 'WORDS'}</span>
+        </li>
+      `).join('');
+    }
+
+    async function lbShowWorld(highlightName, highlightScore) {
+      try { lbRenderWorld(await lbFetchAll(), highlightName, highlightScore); }
+      catch (err) { document.getElementById('worldBoardList').innerHTML = '<li><span>World board unavailable right now.</span></li>'; }
+    }
+
+    async function lbCheckQualify(count) {
+      lbQualifies = false;
+      lbPendingWords = count;
+      try {
+        const entries = await lbFetchAll();
+        lbRenderWorld(entries);
+        const top = lbTop(entries);
+        if (count > 0 && (top.length < 5 || count >= top[top.length - 1].score)) {
+          lbQualifies = true;
+          const entryBox = document.getElementById('nameEntryBox');
+          if (entryBox.style.display === 'none') {
+            entryBox.style.display = 'block';
+            document.getElementById('modalSub').textContent = 'You made the World Top 5! Enter your name below:';
+          }
+        }
+      } catch (err) { /* world board offline: local board carries on */ }
+    }
+
+    async function lbSubmitWorld(playerName, words) {
+      const clean = (playerName || 'PLAYER').toUpperCase().replace(/[^A-Z0-9 ]/g, '').trim().slice(0, 14) || 'PLAYER';
+      try {
+        await fetch(LB_BASE + '.json', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: clean, score: words, text: lbStamp(clean, words) })
+        });
+        const entries = await lbFetchAll();
+        const keep = new Set(lbTop(entries).map(e => e.key));
+        for (const e of entries) {
+          if (!keep.has(e.key)) { try { await fetch(LB_BASE + '/' + e.key + '.json', { method: 'DELETE' }); } catch (err) {} }
+        }
+        lbRenderWorld(entries, clean, words);
+      } catch (err) { /* ignore: local save already done */ }
     }
 
     function savePlayerScore() {
@@ -1092,6 +1177,7 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(board.slice(0, 5)));
       document.getElementById('nameEntryBox').style.display = 'none';
       renderBoard();
+      if (lbQualifies) { lbSubmitWorld(playerName, lbPendingWords); lbQualifies = false; }
     }
 
     function closeBoard() {
