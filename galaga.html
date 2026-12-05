@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Neon Galaga - Vector Arcade</title>
+<meta property="og:title" content="Neon Galaga - Free Arcade Game">
+<meta property="og:description" content="Boss Galagas, the tractor beam capture, dual fighters, and the Challenging Stage, in neon vector lines.">
+<meta property="og:image" content="https://mocgoogle.com/images/galaga-share.jpg">
+<meta property="og:url" content="https://mocgoogle.com/galaga.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Neon Galaga - Free Arcade Game">
+<meta name="twitter:description" content="Boss Galagas, the tractor beam capture, dual fighters, and the Challenging Stage, in neon vector lines.">
+<meta name="twitter:image" content="https://mocgoogle.com/images/galaga-share.jpg">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body {
+    background: #04010c;
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100dvh;
+    overflow: hidden;
+    touch-action: none;
+  }
+  #hud {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: #0c0520;
+    border-bottom: 2px solid #ff007f;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+  .lbl { color: #b8c0ff; font-size: 11px; display: block; }
+  .val { font-size: 17px; }
+  #scoreVal { color: #ffbe0b; }
+  #highVal { color: #00f5d4; }
+  #stageVal { color: #ff007f; }
+  #livesVal { color: #ff5400; }
+  #banner {
+    position: absolute;
+    top: 44%;
+    width: 100%;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: #00f5d4;
+    text-shadow: 0 0 14px #ff007f;
+    pointer-events: none;
+    z-index: 10;
+    line-height: 1.4;
+  }
+  canvas {
+    width: 100%;
+    flex: 1;
+    display: block;
+  }
+</style>
+</head>
+<body>
+<div id="hud">
+  <div><span class="lbl">1UP</span><span id="scoreVal" class="val">0</span></div>
+  <div><span class="lbl">HIGH</span><span id="highVal" class="val">0</span></div>
+  <div><span class="lbl">STAGE</span><span id="stageVal" class="val">1</span></div>
+  <div><span class="lbl">FIGHTERS</span><span id="livesVal" class="val">3</span></div>
+</div>
+<div id="banner"></div>
+<canvas id="game"></canvas>
+<script>
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+let W, H;
+
+function resize() {
+  W = canvas.width = canvas.clientWidth;
+  H = canvas.height = canvas.clientHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+let audioCtx = null;
+function playTone(f1, f2, dur, type, vol) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type || 'square';
+    osc.frequency.setValueAtTime(f1, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(20, f2), audioCtx.currentTime + dur);
+    gain.gain.setValueAtTime(vol || 0.1, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+
+const stars = new Array();
+for (let i = 0; i < 65; i++) {
+  stars.push({
+    x: Math.random(),
+    y: Math.random(),
+    spd: 0.002 + Math.random() * 0.004,
+    col: i % 3 === 0 ? '#00f5d4' : (i % 3 === 1 ? '#ff007f' : '#ffbe0b')
+  });
+}
+let score = 0;
+let highScore = Number(localStorage.getItem('galaga_high') || 0);
+let stage = 1, lives = 3;
+let gameOver = false;
+let isBonusStage = false;
+let bonusHits = 0, bonusTotal = 24, bonusTimer = 0;
+let dualFighter = false;
+let capturedShip = null; // { bossId, x, y }
+let swarmX = 0, swarmDir = 1;
+let diveTimer = 0, fireCooldown = 0;
+
+const player = { x: 0.5, y: 0.90, invuln: 0, trapped: false };
+let enemies = new Array();
+let pBullets = new Array();
+let eBullets = new Array();
+let particles = new Array();
+let popups = new Array();
+
+function showBanner(txt, ms) {
+  const b = document.getElementById('banner');
+  b.innerHTML = txt;
+  if (ms) setTimeout(() => { if (b.innerHTML === txt) b.innerHTML = ''; }, ms);
+}
+
+function updateHUD() {
+  if (score > highScore) {
+    highScore = score;
+    localStorage.setItem('galaga_high', highScore);
+  }
+  document.getElementById('scoreVal').textContent = score;
+  document.getElementById('highVal').textContent = highScore;
+  document.getElementById('stageVal').textContent = stage;
+  document.getElementById('livesVal').textContent = Math.max(0, lives);
+}
+
+function startStage() {
+  enemies = new Array();
+  eBullets = new Array();
+  swarmX = 0;
+  swarmDir = 1;
+  player.trapped = false;
+
+  // Every 3rd stage is a Challenging Stage Bonus Round!
+  if (stage % 3 === 0) {
+    isBonusStage = true;
+    bonusHits = 0;
+    bonusTotal = 24;
+    bonusTimer = 0;
+    showBanner('CHALLENGING STAGE<br>NO ENEMY FIRE!', 1800);
+    for (let i = 0; i < bonusTotal; i++) {
+      const waveGroup = Math.floor(i / 6);
+      const idxInGroup = i % 6;
+      enemies.push({
+        id: 'b_' + i,
+        type: waveGroup % 2 === 0 ? 'butterfly' : 'bee',
+        hp: 1,
+        col: waveGroup % 2 === 0 ? '#ff007f' : '#ffbe0b',
+        accent: '#00f5d4',
+        pts: 100,
+        mode: 'bonus',
+        delay: waveGroup * 115 + idxInGroup * 14,
+        t: 0,
+        side: waveGroup % 2 === 0 ? 1 : -1,
+        x: -1, y: -1, angle: 0,
+        alive: true
+      });
+    }
+    updateHUD();
+    return;
+  }
+
+  isBonusStage = false;
+  showBanner('STAGE ' + stage + (dualFighter ? '<br>DUAL FIGHTER!' : ''), 1400);
+
+  // Classic Galaga Formation: 4 Green/Blue Boss Galagas (2 HP), Butterflies, Bees
+  const rows = new Array(
+    { type: 'boss',      count: 4, y: 0.11, hp: 2, pts: 150, col: '#00f5d4', accent: '#ffbe0b' },
+    { type: 'butterfly', count: 8, y: 0.17, hp: 1, pts: 80,  col: '#ff007f', accent: '#ffbe0b' },
+    { type: 'butterfly', count: 8, y: 0.23, hp: 1, pts: 80,  col: '#ff007f', accent: '#00f5d4' },
+    { type: 'bee',       count: 10, y: 0.29, hp: 1, pts: 50, col: '#ffbe0b', accent: '#3a86ff' },
+    { type: 'bee',       count: 10, y: 0.35, hp: 1, pts: 50, col: '#ffbe0b', accent: '#ff0055' }
+  );
+
+  rows.forEach((r, rIdx) => {
+    for (let i = 0; i < r.count; i++) {
+      const hx = 0.5 + (i - (r.count - 1) / 2) * 0.082;
+      enemies.push({
+        id: rIdx + '_' + i,
+        type: r.type,
+        hp: r.hp,
+        homeX: hx, homeY: r.y,
+        x: hx, y: r.y,
+        col: r.col, accent: r.accent,
+        pts: r.pts,
+        mode: 'grid', // grid, dive, beam, return
+        t: 0, beamTimer: 0,
+        startX: 0, startY: 0,
+        curveDir: 1, angle: 0,
+        hasCaptured: false,
+        alive: true
+      });
+    }
+  });
+  updateHUD();
+}
+
+function launchGalagaDive() {
+  if (isBonusStage) return;
+  const inGrid = enemies.filter(e => e.alive && e.mode === 'grid');
+  if (!inGrid.length) return;
+
+  // Boss Galaga Tractor Beam Attack if player isn't already Dual Fighter
+  const bosses = inGrid.filter(e => e.type === 'boss' && !e.hasCaptured);
+  if (bosses.length && !dualFighter && !capturedShip && Math.random() < 0.35) {
+    const b = bosses[Math.floor(Math.random() * bosses.length)];
+    b.mode = 'beam';
+    b.t = 0;
+    b.beamTimer = 0;
+    b.startX = b.x;
+    b.startY = b.y;
+    playTone(440, 220, 0.5, 'sawtooth', 0.11);
+    return;
+  }
+
+  const count = Math.min(inGrid.length, stage > 1 && Math.random() < 0.55 ? 2 : 1);
+  for (let i = 0; i < count; i++) {
+    const e = inGrid[Math.floor(Math.random() * inGrid.length)];
+    if (e.mode !== 'grid') continue;
+    e.mode = 'dive';
+    e.t = 0;
+    e.startX = e.x;
+    e.startY = e.y;
+    e.curveDir = e.x < 0.5 ? 1 : -1;
+  }
+  playTone(520, 180, 0.35, 'triangle', 0.09);
+}
+
+function spawnExplosion(nx, ny, col) {
+  for (let i = 0; i < 16; i++) {
+    const ang = (Math.PI * 2 * i) / 16 + Math.random() * 0.3;
+    const spd = 0.003 + Math.random() * 0.009;
+    particles.push({ x: nx, y: ny, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, col: col });
+  }
+}
+
+function addPopup(nx, ny, text, col) {
+  popups.push({ x: nx, y: ny, text: text, col: col || '#ffbe0b', life: 1 });
+}
+
+function update() {
+  stars.forEach(s => {
+    s.y += s.spd;
+    if (s.y > 1) { s.y = 0; s.x = Math.random(); }
+  });
+
+  if (gameOver) return;
+  if (player.invuln > 0) player.invuln--;
+  if (fireCooldown > 0) fireCooldown--;
+
+  swarmX += swarmDir * (0.0014 + stage * 0.00018);
+  if (swarmX > 0.10) swarmDir = -1;
+  if (swarmX < -0.10) swarmDir = 1;
+
+  if (!isBonusStage) {
+    diveTimer++;
+    if (diveTimer >= Math.max(55, 125 - stage * 10)) {
+      diveTimer = 0;
+      launchGalagaDive();
+    }
+  } else {
+    bonusTimer++;
+  }
+
+  pBullets.forEach(b => { b.y -= 0.024; });
+  pBullets = pBullets.filter(b => b.y > -0.05);
+
+  eBullets.forEach(b => { b.x += b.vx; b.y += b.vy; });
+  eBullets = eBullets.filter(b => b.y < 1.05 && b.x > -0.05 && b.x < 1.05);
+
+  enemies.forEach(e => {
+    if (!e.alive) return;
+
+    // CHALLENGING STAGE LOOP-DE-LOOP PATHS
+    if (e.mode === 'bonus') {
+      if (bonusTimer < e.delay) return;
+      e.t += 0.014;
+      const prevX = e.x, prevY = e.y;
+      const loopAngle = e.t * Math.PI * 2;
+      e.x = 0.5 + e.side * (0.38 * Math.cos(e.t * Math.PI) + 0.16 * Math.sin(loopAngle));
+      e.y = 0.15 + e.t * 0.65 - 0.12 * Math.sin(loopAngle);
+      if (prevX >= 0) e.angle = Math.atan2(e.y - prevY, e.x - prevX) - Math.PI / 2;
+      if (e.t >= 1.25) e.alive = false;
+    } else {
+      const targetX = e.homeX + swarmX;
+
+      if (e.mode === 'grid') {
+        e.x = targetX;
+        e.y = e.homeY;
+        e.angle = 0;
+      } else if (e.mode === 'beam') {
+        // Boss Galaga drops down to y=0.58 and fires Tractor Beam!
+        if (e.beamTimer === 0) {
+          e.y += 0.008;
+          e.x += (player.x - e.x) * 0.03;
+          if (e.y >= 0.58) e.beamTimer = 1;
+        } else {
+          e.beamTimer++;
+          if (e.beamTimer % 12 === 0) playTone(260 + (e.beamTimer % 40) * 6, 180, 0.12, 'sine', 0.08);
+          // Check if player fighter gets caught in the tractor beam!
+          if (!player.trapped && !dualFighter && !capturedShip && player.invuln === 0 && Math.abs(player.x - e.x) < 0.065) {
+            player.trapped = true;
+            e.hasCaptured = true;
+            capturedShip = { bossId: e.id, x: e.x, y: e.y - 0.045 };
+            showBanner('FIGHTER CAPTURED!<br>SHOOT BOSS TO RESCUE!', 2000);
+            playTone(600, 120, 0.6, 'sawtooth', 0.16);
+          }
+          if (e.beamTimer > 125) {
+            e.mode = 'return';
+            e.beamTimer = 0;
+            if (player.trapped) {
+              player.trapped = false;
+              lives--;
+              updateHUD();
+              if (lives <= 0) { gameOver = true; showBanner('GAME OVER - TAP TO PLAY'); }
+              else { player.invuln = 110; player.x = 0.5; }
+            }
+          }
+        }
+      } else if (e.mode === 'dive') {
+        e.t += 0.011 + stage * 0.001;
+        const prevX = e.x, prevY = e.y;
+        const loop = Math.sin(e.t * Math.PI * 2.4) * 0.21 * e.curveDir;
+        const track = (player.x - e.startX) * Math.min(1, e.t * 1.15);
+        e.x = Math.max(0.06, Math.min(0.94, e.startX + loop + track));
+        e.y = e.startY + e.t * (1.06 - e.startY);
+        e.angle = Math.atan2(e.y - prevY, e.x - prevX) - Math.PI / 2;
+
+        if (!isBonusStage && e.t > 0.24 && e.t < 0.72 && Math.random() < 0.016 + stage * 0.0025) {
+          const aim = Math.atan2(player.y - e.y, player.x - e.x);
+          const spd = 0.0095 + stage * 0.0007;
+          eBullets.push({
+            x: e.x, y: e.y + 0.02,
+            vx: Math.cos(aim) * spd * 0.55,
+            vy: Math.max(0.007, Math.sin(aim) * spd)
+          });
+        }
+
+        if (e.y > 1.03) {
+          e.mode = 'return';
+          e.y = -0.04;
+        }
+      } else if (e.mode === 'return') {
+        e.x += (targetX - e.x) * 0.12;
+        e.y += (e.homeY - e.y) * 0.12;
+        e.angle *= 0.8;
+        if (Math.hypot(targetX - e.x, e.homeY - e.y) < 0.012) {
+          e.mode = 'grid';
+          e.angle = 0;
+        }
+      }
+    }
+
+    // Keep captured red fighter riding right above its Boss Galaga
+    if (e.hasCaptured && capturedShip && capturedShip.bossId === e.id) {
+      capturedShip.x = e.x;
+      capturedShip.y = e.y - 0.048;
+    }
+
+    // Player laser hits
+    pBullets.forEach(b => {
+      if (b.used || !e.alive || e.y < 0) return;
+      if (Math.abs(b.x - e.x) < 0.038 && Math.abs(b.y - e.y) < 0.034) {
+        b.used = true;
+        e.hp--;
+        if (e.hp > 0) {
+          // Boss Galaga turns purple on first hit!
+          e.col = '#9d4edd';
+          playTone(420, 520, 0.1, 'square', 0.1);
+          return;
+        }
+        e.alive = false;
+        let pts = e.mode === 'grid' ? e.pts : e.pts * 2;
+        if (isBonusStage) {
+          bonusHits++;
+          pts = 100;
+        }
+        // Rescue captured fighter -> UNLOCK DUAL FIGHTER!
+        if (e.hasCaptured && capturedShip && capturedShip.bossId === e.id) {
+          capturedShip = null;
+          dualFighter = true;
+          pts += 1000;
+          showBanner('FIGHTER RESCUED!<br>DUAL FIREPOWER!', 1800);
+          playTone(523, 1046, 0.45, 'triangle', 0.15);
+        }
+        score += pts;
+        updateHUD();
+        spawnExplosion(e.x, e.y, e.col);
+        addPopup(e.x, e.y, '+' + pts, e.col);
+        playTone(340, 80, 0.2, 'square', 0.13);
+      }
+    });
+
+    // Enemy collision with player
+    if (e.alive && !isBonusStage && !player.trapped && player.invuln === 0 && Math.abs(e.x - player.x) < 0.042 && Math.abs(e.y - player.y) < 0.038) {
+      e.alive = false;
+      spawnExplosion(e.x, e.y, e.col);
+      hitPlayer();
+    }
+  });
+
+  pBullets = pBullets.filter(b => !b.used);
+
+  if (player.invuln === 0 && !player.trapped) {
+    eBullets.forEach(b => {
+      const hitW = dualFighter ? 0.045 : 0.028;
+      if (Math.abs(b.x - player.x) < hitW && Math.abs(b.y - player.y) < 0.028) {
+        b.y = 99;
+        hitPlayer();
+      }
+    });
+  }
+
+  particles.forEach(pt => { pt.x += pt.vx; pt.y += pt.vy; pt.life -= 0.035; });
+  particles = particles.filter(pt => pt.life > 0);
+  popups.forEach(pp => { pp.y -= 0.003; pp.life -= 0.025; });
+  popups = popups.filter(pp => pp.life > 0);
+
+  // Stage Clear Check
+  if (enemies.every(e => !e.alive)) {
+    if (isBonusStage) {
+      const bonusAward = bonusHits === bonusTotal ? 10000 : bonusHits * 100;
+      score += bonusAward;
+      updateHUD();
+      showBanner('HITS: ' + bonusHits + '/' + bonusTotal + '<br>BONUS +' + bonusAward, 2200);
+      playTone(523, 1046, 0.5, 'triangle', 0.15);
+    }
+    stage++;
+    startStage();
+  }
+}
+
+function hitPlayer() {
+  spawnExplosion(player.x, player.y, '#00f5d4');
+  playTone(170, 35, 0.5, 'sawtooth', 0.2);
+  if (dualFighter) {
+    dualFighter = false;
+    player.invuln = 90;
+    showBanner('DUAL FIGHTER LOST!', 1200);
+    return;
+  }
+  lives--;
+  updateHUD();
+  if (lives <= 0) {
+    gameOver = true;
+    showBanner('GAME OVER - TAP TO PLAY');
+  } else {
+    player.invuln = 110;
+    player.x = 0.5;
+  }
+}
+
+function fireLaser() {
+  if (gameOver || player.trapped || fireCooldown > 0) return;
+  const maxShots = dualFighter ? 4 : 2;
+  if (pBullets.length >= maxShots) return;
+  if (dualFighter) {
+    pBullets.push({ x: player.x - 0.032, y: player.y - 0.035, used: false });
+    pBullets.push({ x: player.x + 0.032, y: player.y - 0.035, used: false });
+  } else {
+    pBullets.push({ x: player.x, y: player.y - 0.035, used: false });
+  }
+  fireCooldown = 11;
+  playTone(960, 280, 0.1, 'square', 0.09);
+}
+
+function drawFighter(px, py, col, isCaptured) {
+  ctx.save();
+  ctx.translate(px, py);
+  if (isCaptured) ctx.rotate(Math.PI);
+  ctx.strokeStyle = col;
+  ctx.shadowColor = col;
+  ctx.shadowBlur = 12;
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.moveTo(0, -17);
+  ctx.lineTo(4, -5);
+  ctx.lineTo(15, 9);
+  ctx.lineTo(15, 15);
+  ctx.lineTo(5, 10);
+  ctx.lineTo(0, 15);
+  ctx.lineTo(-5, 10);
+  ctx.lineTo(-15, 15);
+  ctx.lineTo(-15, 9);
+  ctx.lineTo(-4, -5);
+  ctx.closePath();
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawAlien(px, py, col, accent, angle, scale) {
+  ctx.save();
+  ctx.translate(px, py);
+  ctx.rotate(angle || 0);
+  ctx.scale(scale || 1, scale || 1);
+  ctx.strokeStyle = col;
+  ctx.shadowColor = col;
+  ctx.shadowBlur = 10;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, 12);
+  ctx.lineTo(-13, 2);
+  ctx.lineTo(-10, -10);
+  ctx.lineTo(-3, -5);
+  ctx.lineTo(0, -12);
+  ctx.lineTo(3, -5);
+  ctx.lineTo(10, -10);
+  ctx.lineTo(13, 2);
+  ctx.closePath();
+  ctx.stroke();
+
+  ctx.strokeStyle = accent;
+  ctx.beginPath();
+  ctx.arc(0, 0, 4, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function draw() {
+  ctx.fillStyle = '#04010c';
+  ctx.fillRect(0, 0, W, H);
+
+  stars.forEach(s => {
+    ctx.fillStyle = s.col;
+    ctx.fillRect(s.x * W, s.y * H, 2, 2);
+  });
+
+  // Draw Tractor Beam if active
+  enemies.forEach(e => {
+    if (!e.alive || e.mode !== 'beam' || e.beamTimer === 0) return;
+    const ex = e.x * W, ey = e.y * H;
+    const grad = ctx.createLinearGradient(ex, ey, ex, H * 0.92);
+    grad.addColorStop(0, 'rgba(0, 245, 212, 0.45)');
+    grad.addColorStop(1, 'rgba(255, 0, 127, 0.15)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(ex - 8, ey + 10);
+    ctx.lineTo(ex + 8, ey + 10);
+    ctx.lineTo(ex + 34, H * 0.92);
+    ctx.lineTo(ex - 34, H * 0.92);
+    ctx.closePath();
+    ctx.fill();
+  });
+
+  enemies.forEach(e => {
+    if (!e.alive || e.y < 0) return;
+    drawAlien(e.x * W, e.y * H, e.col, e.accent, e.angle, e.type === 'boss' ? 1.18 : 0.95);
+  });
+
+  if (capturedShip) {
+    drawFighter(capturedShip.x * W, capturedShip.y * H, '#ff0055', true);
+  }
+
+  if (!gameOver && !player.trapped) {
+    if (!(player.invuln > 0 && Math.floor(player.invuln / 6) % 2 === 0)) {
+      if (dualFighter) {
+        drawFighter((player.x - 0.032) * W, player.y * H, '#00f5d4', false);
+        drawFighter((player.x + 0.032) * W, player.y * H, '#ffbe0b', false);
+      } else {
+        drawFighter(player.x * W, player.y * H, '#00f5d4', false);
+      }
+    }
+  }
+
+  ctx.strokeStyle = '#ffbe0b';
+  ctx.shadowColor = '#ffbe0b';
+  ctx.shadowBlur = 10;
+  ctx.lineWidth = 3;
+  pBullets.forEach(b => {
+    ctx.beginPath();
+    ctx.moveTo(b.x * W, b.y * H);
+    ctx.lineTo(b.x * W, b.y * H + 14);
+    ctx.stroke();
+  });
+
+  ctx.strokeStyle = '#ff0055';
+  ctx.shadowColor = '#ff0055';
+  eBullets.forEach(b => {
+    ctx.beginPath();
+    ctx.moveTo(b.x * W, b.y * H);
+    ctx.lineTo(b.x * W - b.vx * W * 1.5, b.y * H - 10);
+    ctx.stroke();
+  });
+  ctx.shadowBlur = 0;
+
+  particles.forEach(pt => {
+    ctx.fillStyle = pt.col;
+    ctx.globalAlpha = pt.life;
+    ctx.fillRect(pt.x * W - 2, pt.y * H - 2, 4, 4);
+  });
+  ctx.globalAlpha = 1;
+
+  ctx.font = 'bold 14px Courier New';
+  ctx.textAlign = 'center';
+  popups.forEach(pp => {
+    ctx.fillStyle = pp.col;
+    ctx.globalAlpha = pp.life;
+    ctx.fillText(pp.text, pp.x * W, pp.y * H);
+  });
+  ctx.globalAlpha = 1;
+}
+
+function loop() {
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+
+let touching = false;
+function moveShip(clientX) {
+  if (player.trapped) return;
+  const rect = canvas.getBoundingClientRect();
+  const margin = dualFighter ? 0.11 : 0.07;
+  const nx = (clientX - rect.left) / rect.width;
+  player.x = Math.max(margin, Math.min(1 - margin, nx));
+}
+
+canvas.addEventListener('pointerdown', e => {
+  if (gameOver) {
+    score = 0; stage = 1; lives = 3; gameOver = false; dualFighter = false; capturedShip = null;
+    pBullets = new Array(); eBullets = new Array();
+    showBanner('', 10);
+    startStage();
+    return;
+  }
+  touching = true;
+  moveShip(e.clientX);
+  fireLaser();
+});
+
+canvas.addEventListener('pointermove', e => {
+  if (touching && !gameOver) {
+    moveShip(e.clientX);
+    fireLaser();
+  }
+});
+
+canvas.addEventListener('pointerup', () => { touching = false; });
+
+startStage();
+loop();
+</script>
+</body>
+</html>
