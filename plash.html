@@ -45,6 +45,18 @@
       box-shadow: 0 0 15px rgba(2, 132, 199, 0.5);
     }
     .btn:active { background: #0369a1; transform: scale(0.97); }
+    #boardBox { margin-bottom: 18px; font-size: 14px; line-height: 1.7; color: #cbd5e1; min-width: 240px; }
+    #boardBox .board-title { color: #fbbf24; font-weight: bold; letter-spacing: 2px; margin-bottom: 4px; }
+    #boardBox .me { color: #fbbf24; }
+    #nameRow { display: none; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 18px; }
+    #nameRow .prompt { color: #fbbf24; font-size: 15px; font-weight: bold; letter-spacing: 1px; }
+    #nameInput {
+      background: #0d172a; border: 2px solid #fbbf24; color: #fff; border-radius: 8px;
+      padding: 10px 14px; font-size: 17px; font-family: inherit; text-align: center;
+      text-transform: uppercase; width: 230px; outline: none;
+    }
+    .btn-gold { background: #b45309; border-color: #fbbf24; box-shadow: 0 0 15px rgba(251, 191, 36, 0.45); }
+    .btn-gold:active { background: #92400e; }
   </style>
 </head>
 <body>
@@ -58,6 +70,12 @@
     <h1 id="titleText">PLASH!</h1>
     <p id="descText">Slide your finger across the screen to move your buckets.<br>Catch every falling splash before it hits the bottom!</p>
     <p class="gold" id="bestText">HIGH SCORE: 0</p>
+    <div id="boardBox"><div class="board-title">TOP 5</div><div id="boardList">Loading...</div></div>
+    <div id="nameRow">
+      <div class="prompt">YOU MADE THE TOP 5!</div>
+      <input id="nameInput" maxlength="14" placeholder="YOUR NAME" autocomplete="off">
+      <button class="btn btn-gold" id="saveScoreBtn">SAVE SCORE</button>
+    </div>
     <button class="btn" id="startBtn">START CATCHING</button>
   </div>
   <script>
@@ -169,6 +187,7 @@
         bestText.textContent = 'HIGH SCORE: ' + highScore;
         startBtn.textContent = 'PLAY AGAIN';
         overlay.style.display = 'flex';
+        lbHandleGameOver(score);
       } else {
         wavePause = 65;
         dropsRemaining += 4;
@@ -307,7 +326,89 @@
       requestAnimationFrame(loop);
     }
 
-    startBtn.addEventListener('click', resetGame);
+
+    // --- SHARED ARCADE LEADERBOARD (moc-arcade Firebase; scores come only from the game) ---
+    const LB_BASE = 'https://moc-arcade-default-rtdb.firebaseio.com/boards/plash';
+    const boardListEl = document.getElementById('boardList');
+    const nameRow = document.getElementById('nameRow');
+    const nameInput = document.getElementById('nameInput');
+    const saveScoreBtn = document.getElementById('saveScoreBtn');
+    let pendingScore = null;
+
+    function lbStamp(name, score) {
+      const s = String(name).toUpperCase() + '|' + score + '|MOCARCADE';
+      let h = 0;
+      for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; }
+      return String(h % 100000).padStart(5, '0');
+    }
+
+    async function lbFetchAll() {
+      const r = await fetch(LB_BASE + '.json');
+      const data = await r.json();
+      if (!data) return [];
+      return Object.entries(data).map(([key, e]) => ({ key, name: e.name, score: e.score, text: e.text }));
+    }
+
+    function lbValid(e) {
+      return e && typeof e.name === 'string' && typeof e.score === 'number' && lbStamp(e.name, e.score) === e.text;
+    }
+
+    function lbRender(entries, highlightName, highlightScore) {
+      const top = entries.filter(lbValid).sort((a, b) => b.score - a.score).slice(0, 5);
+      if (!top.length) { boardListEl.textContent = 'No scores yet. Be the first!'; return; }
+      boardListEl.innerHTML = top.map((e, i) => {
+        const me = (highlightName && e.name === highlightName && e.score === highlightScore) ? ' class="me"' : '';
+        return '<div' + me + '>' + (i + 1) + '. ' + e.name + ' - ' + e.score + '</div>';
+      }).join('');
+    }
+
+    async function lbShowBoard(highlightName, highlightScore) {
+      try { lbRender(await lbFetchAll(), highlightName, highlightScore); }
+      catch (err) { boardListEl.textContent = 'Board unavailable right now.'; }
+    }
+
+    async function lbHandleGameOver(finalScore) {
+      nameRow.style.display = 'none';
+      pendingScore = null;
+      try {
+        const entries = await lbFetchAll();
+        lbRender(entries);
+        const top = entries.filter(lbValid).sort((a, b) => b.score - a.score).slice(0, 5);
+        if (finalScore > 0 && (top.length < 5 || finalScore >= top[top.length - 1].score)) {
+          pendingScore = finalScore;
+          nameInput.value = localStorage.getItem('plashPlayerName') || '';
+          nameRow.style.display = 'flex';
+        }
+      } catch (err) { /* board offline: game continues without it */ }
+    }
+
+    saveScoreBtn.addEventListener('click', async () => {
+      if (pendingScore === null) return;
+      const clean = (nameInput.value || 'PLAYER').toUpperCase().replace(/[^A-Z0-9 ]/g, '').trim().slice(0, 14) || 'PLAYER';
+      localStorage.setItem('plashPlayerName', clean);
+      saveScoreBtn.disabled = true;
+      try {
+        await fetch(LB_BASE + '.json', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: clean, score: pendingScore, text: lbStamp(clean, pendingScore) })
+        });
+        const entries = await lbFetchAll();
+        const valid = entries.filter(lbValid).sort((a, b) => b.score - a.score);
+        const keep = new Set(valid.slice(0, 5).map(e => e.key));
+        for (const e of entries) {
+          if (!keep.has(e.key)) { try { await fetch(LB_BASE + '/' + e.key + '.json', { method: 'DELETE' }); } catch (err) {} }
+        }
+        lbRender(entries, clean, pendingScore);
+      } catch (err) { boardListEl.textContent = 'Could not save. The board may be offline.'; }
+      pendingScore = null;
+      nameRow.style.display = 'none';
+      saveScoreBtn.disabled = false;
+    });
+
+    lbShowBoard();
+
+    startBtn.addEventListener('click', () => { nameRow.style.display = 'none'; pendingScore = null; resetGame(); });
   </script>
 </body>
 </html>
