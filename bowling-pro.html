@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Cosmic Bowling 3D - Pro Lane</title>
+<meta property="og:title" content="Cosmic Bowling 3D - Pro Lane - Free Arcade">
+<meta property="og:description" content="A real wood lane under UV light. Pull back to charge, curve for spin, and hook it into the pocket.">
+<meta property="og:image" content="https://mocgoogle.com/images/bowling-pro-share.jpg">
+<meta property="og:url" content="https://mocgoogle.com/bowling-pro.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cosmic Bowling 3D - Pro Lane - Free Arcade">
+<meta name="twitter:description" content="A real wood lane under UV light. Pull back to charge, curve for spin, and hook it into the pocket.">
+<meta name="twitter:image" content="https://mocgoogle.com/images/bowling-pro-share.jpg">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body {
+    background: #090514;
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100dvh;
+    overflow: hidden;
+    touch-action: none;
+  }
+  #hud {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: #110926;
+    border-bottom: 2px solid #9d4edd;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+  .label { color: #b8c0ff; font-size: 11px; display: block; }
+  .val-frame { color: #ff70a6; font-size: 18px; }
+  .val-ball { color: #4cc9f0; font-size: 18px; }
+  .val-charge { color: #72efdd; font-size: 18px; }
+  .val-score { color: #ffbe0b; font-size: 18px; }
+  #msg {
+    position: absolute;
+    top: 75px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #ffbe0b;
+    text-shadow: 0 0 12px #ff007f;
+    pointer-events: none;
+    z-index: 10;
+  }
+  canvas {
+    width: 100%;
+    flex: 1;
+    display: block;
+  }
+</style>
+</head>
+<body>
+<div id="hud">
+  <div><span class="label">FRAME:</span><span id="frameVal" class="val-frame">1/10</span></div>
+  <div><span class="label">BALL:</span><span id="ballVal" class="val-ball">1</span></div>
+  <div><span class="label">CHARGE:</span><span id="chargeVal" class="val-charge">0%</span></div>
+  <div><span class="label">SCORE:</span><span id="scoreVal" class="val-score">0</span></div>
+</div>
+<div id="msg"></div>
+<canvas id="game"></canvas>
+<script>
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+let W, H;
+
+function resize() {
+  W = canvas.width = canvas.clientWidth;
+  H = canvas.height = canvas.clientHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+let frame = 1, ballNum = 1, score = 0, framePins = 0;
+let state = 'aim'; // aim, roll, settle, over
+let dragStart = null, dragNow = null;
+let charge = 0, spin = 0;
+
+const ball = { x: 0, z: 0, vx: 0, vz: 0, r: 0.042, rot: 0, inGutter: false };
+let pins = [];
+
+// 1-2-3-4 layout: 1 headpin up front (lowest z), expanding backward
+function resetRack() {
+  pins = [];
+  const rows = [1, 2, 3, 4];
+  const startZ = 0.76;
+  const rowDepth = 0.048;
+  const colSpace = 0.145;
+  rows.forEach((count, rIdx) => {
+    const z = startZ + rIdx * rowDepth;
+    for (let i = 0; i < count; i++) {
+      const x = (i - (count - 1) / 2) * colSpace;
+      pins.push({ x, z, vx: 0, vz: 0, down: false, wobble: 0 });
+    }
+  });
+}
+
+function resetBall() {
+  ball.x = 0;
+  ball.z = 0.04;
+  ball.vx = 0;
+  ball.vz = 0;
+  ball.inGutter = false;
+  charge = 0;
+  spin = 0;
+  updateHUD();
+}
+
+function project(lx, lz) {
+  const topY = H * 0.15;
+  const botY = H * 0.94;
+  const p = Math.pow(1 - lz, 1.35);
+  const y = topY + (botY - topY) * p;
+  const halfW = W * (0.17 + 0.25 * p);
+  const x = W * 0.5 + lx * halfW;
+  const scale = 0.42 + 0.58 * p;
+  return { x, y, scale, halfW };
+}
+
+function drawWoodLane() {
+  const topL = project(-1, 1), topR = project(1, 1);
+  const botL = project(-1, 0), botR = project(1, 0);
+
+  // Dark gutters outside the wood rails
+  ctx.fillStyle = '#070312';
+  ctx.beginPath();
+  ctx.moveTo(topL.x - 18, topL.y);
+  ctx.lineTo(topR.x + 18, topR.y);
+  ctx.lineTo(botR.x + 36, botR.y);
+  ctx.lineTo(botL.x - 36, botL.y);
+  ctx.closePath();
+  ctx.fill();
+
+  // Warm UV-lit maple wood base
+  const grad = ctx.createLinearGradient(0, topL.y, 0, botL.y);
+  grad.addColorStop(0, '#2a160c');
+  grad.addColorStop(0.5, '#542c16');
+  grad.addColorStop(1, '#7a411f');
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.moveTo(topL.x, topL.y);
+  ctx.lineTo(topR.x, topR.y);
+  ctx.lineTo(botR.x, botR.y);
+  ctx.lineTo(botL.x, botL.y);
+  ctx.closePath();
+  ctx.fill();
+
+  // 19 perspective wood planks & subtle oil slick sheen in center
+  for (let i = -9; i <= 9; i++) {
+    const nx = i / 9.5;
+    const pTop = project(nx, 1);
+    const pBot = project(nx, 0);
+    ctx.strokeStyle = Math.abs(nx) < 0.45 ? 'rgba(114, 239, 221, 0.12)' : 'rgba(255, 190, 11, 0.18)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(pTop.x, pTop.y);
+    ctx.lineTo(pBot.x, pBot.y);
+    ctx.stroke();
+  }
+
+  // Horizontal wood board seams
+  for (let z = 0.1; z < 1; z += 0.12) {
+    const l = project(-1, z), r = project(1, z);
+    ctx.strokeStyle = 'rgba(255, 180, 90, 0.14)';
+    ctx.beginPath();
+    ctx.moveTo(l.x, l.y);
+    ctx.lineTo(r.x, r.y);
+    ctx.stroke();
+  }
+
+  // Glowing targeting chevrons (arrows) at z = 0.28
+  for (let a = -3; a <= 3; a++) {
+    const ax = a * 0.24;
+    const tip = project(ax, 0.30);
+    const left = project(ax - 0.04, 0.26);
+    const right = project(ax + 0.04, 0.26);
+    ctx.strokeStyle = a === 0 ? '#ff007f' : '#ffbe0b';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(left.x, left.y);
+    ctx.lineTo(tip.x, tip.y);
+    ctx.lineTo(right.x, right.y);
+    ctx.stroke();
+  }
+
+  // Neon purple gutter rails
+  ctx.strokeStyle = '#b5179e';
+  ctx.shadowColor = '#f72585';
+  ctx.shadowBlur = 12;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(topL.x, topL.y); ctx.lineTo(botL.x, botL.y);
+  ctx.moveTo(topR.x, topR.y); ctx.lineTo(botR.x, botR.y);
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+}
+
+function updatePhysics() {
+  if (state === 'aim' && dragStart && dragNow) {
+    const dy = Math.max(0, dragNow.y - dragStart.y);
+    charge = Math.min(100, Math.round((dy / (H * 0.28)) * 100));
+    spin = Math.max(-1, Math.min(1, (dragNow.x - dragStart.x) / (W * 0.35)));
+    ball.rot += 0.05 + (charge / 100) * 0.25;
+    updateHUD();
+  }
+
+  if (state === 'roll') {
+    ball.z += ball.vz;
+    ball.x += ball.vx;
+    ball.rot += 0.18 + Math.abs(spin) * 0.2;
+
+    // Harder lane physics: center is slick oil, outside boards are dry & grab spin
+    if (!ball.inGutter) {
+      const distFromCenter = Math.abs(ball.x);
+      const dryGrip = distFromCenter > 0.38 ? 0.00055 : 0.00014;
+      const lateBackend = ball.z > 0.55 ? 1.45 : 0.85;
+      ball.vx += spin * dryGrip * lateBackend;
+
+      // Gutter drop-off if touching outer rail
+      if (Math.abs(ball.x) > 0.94) {
+        ball.inGutter = true;
+        ball.x = ball.x > 0 ? 1.06 : -1.06;
+        ball.vx = 0;
+        showMsg('GUTTER!');
+      }
+    }
+
+    // Pin collisions (tighter radius + deflection so pocket hits matter)
+    if (!ball.inGutter) {
+      pins.forEach(p => {
+        if (p.down) return;
+        const dx = p.x - ball.x;
+        const dz = (p.z - ball.z) * 1.45;
+        const dist = Math.hypot(dx, dz);
+        if (dist < 0.088) {
+          p.down = true;
+          const angle = Math.atan2(dz, dx);
+          const power = 0.026 + (charge / 100) * 0.018;
+          p.vx = Math.cos(angle) * power + ball.vx * 0.6;
+          p.vz = Math.sin(angle) * power;
+          // Heavy pin deflects the ball slightly
+          ball.vx -= Math.cos(angle) * 0.0038;
+        }
+      });
+    }
+
+    if (ball.z >= 1.02) {
+      state = 'settle';
+      setTimeout(finishRoll, 950);
+    }
+  }
+
+  // Flying messenger pins knocking other pins
+  pins.forEach((p, idx) => {
+    if (!p.down) return;
+    p.x += p.vx;
+    p.z += p.vz;
+    p.vx *= 0.94;
+    p.vz *= 0.94;
+    p.wobble += 0.25;
+
+    pins.forEach((other, oIdx) => {
+      if (idx === oIdx || other.down) return;
+      const dist = Math.hypot(other.x - p.x, (other.z - p.z) * 1.45);
+      if (dist < 0.082) {
+        other.down = true;
+        other.vx = p.vx * 0.75 + (other.x - p.x) * 0.15;
+        other.vz = p.vz * 0.75 + 0.012;
+      }
+    });
+  });
+}
+
+function finishRoll() {
+  const totalDown = pins.filter(p => p.down).length;
+  const knockedThisBall = totalDown - framePins;
+  framePins = totalDown;
+  score += knockedThisBall;
+
+  if (ballNum === 1 && totalDown === 10) {
+    score += 10; // Strike bonus
+    showMsg('STRIKE! +10');
+    nextFrame();
+  } else if (ballNum === 2) {
+    if (totalDown === 10) {
+      score += 5; // Spare bonus
+      showMsg('SPARE! +5');
+    }
+    nextFrame();
+  } else {
+    ballNum = 2;
+    state = 'aim';
+    resetBall();
+  }
+  updateHUD();
+}
+
+function nextFrame() {
+  if (frame >= 10) {
+    state = 'over';
+    showMsg('FINAL: ' + score + ' (TAP)');
+    return;
+  }
+  frame++;
+  ballNum = 1;
+  framePins = 0;
+  state = 'aim';
+  resetRack();
+  resetBall();
+}
+
+function showMsg(txt) {
+  const el = document.getElementById('msg');
+  el.textContent = txt;
+  setTimeout(() => { if (el.textContent === txt) el.textContent = ''; }, 1400);
+}
+
+function updateHUD() {
+  document.getElementById('frameVal').textContent = frame + '/10';
+  document.getElementById('ballVal').textContent = ballNum;
+  document.getElementById('chargeVal').textContent = charge + '%';
+  document.getElementById('scoreVal').textContent = score;
+}
+
+function drawPinsAndBall() {
+  // Draw back rows first for proper 3D overlap
+  const sorted = [...pins].sort((a, b) => b.z - a.z);
+  sorted.forEach(p => {
+    if (p.z > 1.18 || Math.abs(p.x) > 1.4) return;
+    const pos = project(p.x, p.z);
+    const r = 13 * pos.scale;
+    ctx.save();
+    ctx.translate(pos.x, pos.y);
+    if (p.down) ctx.rotate(p.wobble);
+    ctx.strokeStyle = p.down ? '#ff70a6' : '#ff007f';
+    ctx.fillStyle = '#1b0b2e';
+    ctx.shadowColor = '#ff007f';
+    ctx.shadowBlur = p.down ? 4 : 12;
+    ctx.lineWidth = 3 * pos.scale;
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.25, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  });
+
+  // Draw black-spiral cosmic ball + wood reflection streak
+  const bPos = project(ball.x, ball.z);
+  const br = 24 * bPos.scale;
+
+  if (!ball.inGutter) {
+    ctx.fillStyle = 'rgba(76, 201, 240, 0.18)';
+    ctx.beginPath();
+    ctx.ellipse(bPos.x, bPos.y + br * 0.6, br * 0.75, br * 1.4, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.save();
+  ctx.translate(bPos.x, bPos.y);
+  ctx.rotate(ball.rot);
+  ctx.fillStyle = '#3a86ff';
+  ctx.shadowColor = '#4cc9f0';
+  ctx.shadowBlur = 16;
+  ctx.beginPath();
+  ctx.arc(0, 0, br, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Black spiral to read hook spin
+  ctx.strokeStyle = '#090514';
+  ctx.lineWidth = 3.2 * bPos.scale;
+  ctx.beginPath();
+  for (let a = 0; a < Math.PI * 3.2; a += 0.2) {
+    const sr = (a / (Math.PI * 3.2)) * (br * 0.85);
+    const sx = Math.cos(a) * sr;
+    const sy = Math.sin(a) * sr;
+    if (a === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
+function loop() {
+  ctx.clearRect(0, 0, W, H);
+  drawWoodLane();
+  updatePhysics();
+  drawPinsAndBall();
+  requestAnimationFrame(loop);
+}
+
+// Touch & mouse sling controls
+function getPt(e) {
+  const t = e.touches ? e.touches[0] : e;
+  return { x: t.clientX, y: t.clientY };
+}
+
+canvas.addEventListener('pointerdown', e => {
+  if (state === 'over') {
+    frame = 1; ballNum = 1; score = 0; framePins = 0;
+    state = 'aim'; resetRack(); resetBall();
+    return;
+  }
+  if (state !== 'aim') return;
+  dragStart = getPt(e);
+  dragNow = dragStart;
+  // Slide starting position left/right before pulling back
+  const rect = canvas.getBoundingClientRect();
+  const relX = ((dragStart.x - rect.left) / rect.width - 0.5) * 2;
+  ball.x = Math.max(-0.75, Math.min(0.75, relX * 0.9));
+});
+
+canvas.addEventListener('pointermove', e => {
+  if (state === 'aim' && dragStart) dragNow = getPt(e);
+});
+
+canvas.addEventListener('pointerup', () => {
+  if (state !== 'aim' || !dragStart) return;
+  if (charge > 12) {
+    state = 'roll';
+    ball.vz = 0.014 + (charge / 100) * 0.016;
+    ball.vx = spin * 0.003;
+  } else {
+    charge = 0; spin = 0; updateHUD();
+  }
+  dragStart = null; dragNow = null;
+});
+
+resetRack();
+resetBall();
+loop();
+</script>
+</body>
+</html>
