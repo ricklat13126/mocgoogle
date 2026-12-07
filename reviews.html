@@ -99,5 +99,5 @@ addEventListener('touchstart',function(e){ ty=e.touches[0].clientY; },{passive:t
 addEventListener('touchend',function(e){ if(ty===null) return; var dy=ty-e.changedTouches[0].clientY; if(dy>40) show(i+1); else if(dy<-40) show(i-1); ty=null; },{passive:true});
 show(0);
 </script>
-</body>
+<script> fetch("https://moc-arcade-default-rtdb.firebaseio.com/counters.json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({"reviews":{".sv":{"increment":1}}})}).catch(function(){}); </script> </body>
 </html>
