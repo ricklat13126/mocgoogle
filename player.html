@@ -379,7 +379,7 @@
   const seek = document.getElementById('seek'), cur = document.getElementById('cur'), tot = document.getElementById('tot');
 
   // Load the chosen episode into the player
-  document.title = current.title + " | mocgoogle.com";
+  document.title = "Episode " + epId + " — " + current.title + " | mocgoogle.com";
   document.getElementById('ep-title').textContent = current.title;
   document.getElementById('ep-desc').textContent = current.desc;
   document.getElementById('dl-link').href = current.dlvideo || current.audio;
