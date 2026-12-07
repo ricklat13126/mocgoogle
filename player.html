@@ -97,7 +97,8 @@
         "title": "The Wordabet Circle turns reading into geometric shapes",
         "desc": "Reading into circle shapes. 20 minutes.",
         "video": "video/basketball-podcast-loop.mp4",
-        "audio": "audio/brainiacs-circle-turns-reading-into-geometric-shapes-audio-overview-2026-10-27.m4a"
+        "audio": "audio/brainiacs-circle-turns-reading-into-geometric-shapes-audio-overview-2026-10-27.m4a",
+        "dlvideo": "https://mocingoogle.com/episode-3-wordabet-circle-light.mp4"
     },
     "4": {
         "title": "The hidden architecture of digital documents",
@@ -145,7 +146,8 @@
         "title": "Why Space Is a Quantum Engine",
         "desc": "Space as quantum engine. 22 minutes.",
         "video": "video/basketball-podcast-loop.mp4",
-        "audio": "audio/why-space-is-a-quantum-engine-audio-overview-2026-10-27.m4a"
+        "audio": "audio/why-space-is-a-quantum-engine-audio-overview-2026-10-27.m4a",
+        "dlvideo": "https://mocingoogle.com/episode-11-why-space-is-a-quantum-engine-light.mp4"
     },
     "12": {
         "title": "Is the Universe Actually a Fractal",
@@ -368,7 +370,8 @@
   document.title = current.title + " | mocgoogle.com";
   document.getElementById('ep-title').textContent = current.title;
   document.getElementById('ep-desc').textContent = current.desc;
-  document.getElementById('dl-link').href = current.audio;
+  document.getElementById('dl-link').href = current.dlvideo || current.audio;
+  if (current.dlvideo) document.getElementById('dl-link').textContent = 'Download Video';
   vid.src = current.video; vid2.src = current.video;
   aud.src = current.audio;
 
