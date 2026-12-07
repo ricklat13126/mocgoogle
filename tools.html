@@ -180,5 +180,5 @@ var startHash=(location.hash||'').replace('#','');
 if(startHash){ for(var k=0;k<layers.length;k++){ if(layers[k].id===startHash){ show(k); break; } } }
 show(i);
 </script>
-</body>
+<script> fetch("https://moc-arcade-default-rtdb.firebaseio.com/counters.json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({"tools":{".sv":{"increment":1}}})}).catch(function(){}); </script> </body>
 </html>
