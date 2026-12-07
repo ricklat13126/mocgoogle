@@ -694,5 +694,5 @@ function stepToHosted(dir){var players=Array.prototype.slice.call(document.query
 if(prevBtn){prevBtn.addEventListener('click',function(e){e.stopPropagation();stepToHosted(-1);});}
 if(nextBtn){nextBtn.addEventListener('click',function(e){e.stopPropagation();stepToHosted(1);});}});
 </script>
-</body>
+<script> fetch("https://moc-arcade-default-rtdb.firebaseio.com/counters.json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({"youtube":{".sv":{"increment":1}}})}).catch(function(){}); </script> </body>
 </html>
