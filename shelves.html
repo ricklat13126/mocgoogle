@@ -1527,5 +1527,17 @@ var startHash=(location.hash||'').replace('#','');
 if(startHash){ for(var k=0;k<layers.length;k++){ if(layers[k].id===startHash){ i=k; break; } } }
 show(i);
 </script>
-<script> fetch("https://moc-arcade-default-rtdb.firebaseio.com/counters.json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({"shorts":{".sv":{"increment":1}}})}).catch(function(){}); </script> </body>
+<script> fetch("https://moc-arcade-default-rtdb.firebaseio.com/counters.json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({"shorts":{".sv":{"increment":1}}})}).catch(function(){}); </script> 
+<style>
+/* Open large: Shorts fill the page in the store player style (Rick, 2026-12-07) */
+.layer:has(> figure){padding:0;max-width:none}
+.layer figure{position:relative}
+.layer .frametall{position:absolute;inset:0;width:100%;max-width:none;height:100%;border:0;background:#101418}
+.layer .vid.short{position:absolute;inset:0;width:100%;max-width:none;height:100%;aspect-ratio:auto;margin:0;border:0;border-radius:0;box-shadow:none;background:#101418}
+.layer .vid .ytfacade .ytplay{width:84px;height:84px;border-radius:50%;background:rgba(0,0,0,.55);border:2px solid #d9b45b;color:#f5d76e;font-size:2rem;line-heigt:84px}
+.layer .vidbar{display:none}
+.layer figcaption{position:absolute;left:0;right:0;bottom:8.4rem;z-index:7;max-width:none;text-align:center;font-size:1.05rem;color:#f5f1e6;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 1rem;text-shadow:0 1px 8px rgba(0,0,0,.9);pointer-events:none}
+.layer .sharewrap{position:absolute;left:0;right:0;bottom:5.8rem;z-index:7;margin:0}
+.layer .addrwrap{display:none}
+</style></body>
 </html>
