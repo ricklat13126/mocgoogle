@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MocGoogle — Eye &amp; Ear Candy</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #050509; font-family: sans-serif; }
+    canvas#artCanvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    #header { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 10; text-align: center; width: 95%; pointer-events: none; }
+    #header h1 { color: #d4af37; font-size: 1.05rem; margin: 0 0 8px 0; letter-spacing: 1px; text-shadow: 0 2px 8px #000; }
+    #ui { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; pointer-events: auto; }
+    button { background: rgba(18,18,18,0.88); color: #d4af37; border: 1px solid #d4af37; padding: 8px 13px; border-radius: 20px; font-weight: bold; font-size: 0.83rem; cursor: pointer; }
+    button.on { background: #d4af37; color: #121212; }
+    button.rec-active { background: #d9381e; color: #ffffff; border-color: #ff6b52; }
+    #camPreview { position: fixed; bottom: 14px; right: 14px; width: 110px; height: 82px; border-radius: 8px; border: 1px solid #d4af37; transform: scaleX(-1); display: none; z-index: 10; opacity: 0.85; }
+  </style>
+</head>
+<body>
+<div id="header">
+  <h1>EYE &amp; EAR CANDY &mdash; MOCGOOGLE.COM</h1>
+  <div id="ui">
+    <button id="micBtn" onclick="enableMusicDance()">1. Music Dance: OFF</button>
+    <button id="camBtn" onclick="toggleAirHand()">2. Air-Hand: OFF</button>
+    <button id="recBtn" onclick="toggleRecording()">3. Record Video</button>
+    <button id="themeBtn" onclick="cycleTheme()">4. Theme: Cosmic Gold</button>
+  </div>
+</div>
+
+<video id="camPreview" autoplay playsinline muted></video>
+<canvas id="motionWork" width="64" height="48" style="display: none;"></canvas>
+<canvas id="artCanvas"></canvas>
+
+<script>
+const canvas = document.getElementById('artCanvas');
+const gl = canvas.getContext('webgl', { preserveDrawingBuffer: true });
+let pointer = [0.0, 0.0], targetPointer = [0.0, 0.0];
+let bass = 0.0, mid = 0.0, treble = 0.0;
+let analyser = null, dataArray = null, micStream = null;
+let camStream = null, camActive = false, prevFrame = null;
+let mediaRecorder = null, recordedChunks = [], isRecording = false;
+const unitSeed = (Math.random() * 6.2831) + (Date.now() % 1000) * 0.005;
+
+const themes = [
+  { name: 'Cosmic Gold', c1: [0.90, 0.72, 0.22], c2: [0.15, 0.75, 1.00], c3: [1.00, 0.25, 0.45] },
+  { name: 'Neon Fire',   c1: [1.00, 0.38, 0.08], c2: [1.00, 0.82, 0.15], c3: [0.95, 0.12, 0.55] },
+  { name: 'Ocean Pulse', c1: [0.10, 0.85, 0.95], c2: [0.25, 0.40, 1.00], c3: [0.65, 0.95, 1.00] },
+  { name: 'Emerald Hive',c1: [0.20, 0.95, 0.45], c2: [0.85, 0.75, 0.18], c3: [0.10, 0.65, 0.85] }
+];
+let themeIndex = 0;
+function cycleTheme() {
+  themeIndex = (themeIndex + 1) % themes.length;
+  document.getElementById('themeBtn').innerText = '4. Theme: ' + themes[themeIndex].name;
+}
+function resize() {
+  canvas.width = window.innerWidth * window.devicePixelRatio;
+  canvas.height = window.innerHeight * window.devicePixelRatio;
+  gl.viewport(0, 0, canvas.width, canvas.height);
+}
+window.addEventListener('resize', resize);
+resize();
+function updatePointer(x, y) {
+  targetPointer[0] = (x - window.innerWidth * 0.5) / window.innerHeight;
+  targetPointer[1] = -(y - window.innerHeight * 0.5) / window.innerHeight;
+}
+window.addEventListener('pointermove', e => { if (!camActive) updatePointer(e.clientX, e.clientY); });
+window.addEventListener('pointerdown', e => { if (!camActive) updatePointer(e.clientX, e.clientY); });
+
+async function enableMusicDance() {
+  const btn = document.getElementById('micBtn');
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = ctx.createMediaStreamSource(micStream);
+    analyser = ctx.createAnalyser();
+    analyser.fftSize = 128;
+    src.connect(analyser);
+    dataArray = new Uint8Array(analyser.frequencyBinCount);
+    btn.innerText = '1. Music Dance: ON';
+    btn.classList.add('on');
+  } catch (e) { alert('Microphone access lets the pixels dance to your music.'); }
+}
+
+async function toggleAirHand() {
+  const btn = document.getElementById('camBtn');
+  const vid = document.getElementById('camPreview');
+  if (!camActive) {
+    try {
+      camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+      vid.srcObject = camStream;
+      vid.style.display = 'block';
+      camActive = true;
+      btn.innerText = '2. Air-Hand: ON';
+      btn.classList.add('on');
+      trackAirHand();
+    } catch (e) { alert('Camera access lets you steer the dancing pixels.'); }
+  } else {
+    camActive = false;
+    if (camStream) camStream.getTracks().forEach(t => t.stop());
+    vid.style.display = 'none';
+    btn.innerText = '2. Air-Hand: OFF';
+    btn.classList.remove('on');
+    prevFrame = null;
+  }
+}
+
+function trackAirHand() {
+  if (!camActive) return;
+  const vid = document.getElementById('camPreview');
+  const work = document.getElementById('motionWork');
+  const ctx = work.getContext('2d', { willReadFrequently: true });
+  if (vid.readyState === vid.HAVE_ENOUGH_DATA) {
+    ctx.drawImage(vid, 0, 0, 64, 48);
+    const frame = ctx.getImageData(0, 0, 64, 48).data;
+    if (prevFrame) {
+      let sumX = 0, sumY = 0, weight = 0;
+      for (let y = 0; y < 48; y++) {
+        for (let x = 0; x < 64; x++) {
+          const i = (y * 64 + x) * 4;
+          const diff = Math.abs(frame[i] - prevFrame[i]) + Math.abs(frame[i+1] - prevFrame[i+1]);
+          if (diff > 85) { sumX += (63 - x) * diff; sumY += y * diff; weight += diff; }
+        }
+      }
+      if (weight > 2500) {
+        const aspect = window.innerWidth / window.innerHeight;
+        targetPointer[0] = ((sumX / weight) / 64.0 - 0.5) * aspect;
+        targetPointer[1] = -((sumY / weight) / 48.0 - 0.5);
+      }
+    }
+    prevFrame = new Uint8ClampedArray(frame);
+  }
+  requestAnimationFrame(trackAirHand);
+}
+
+function toggleRecording() {
+  const btn = document.getElementById('recBtn');
+  if (!isRecording) {
+    const videoStream = canvas.captureStream(30);
+    const tracks = [...videoStream.getVideoTracks()];
+    if (micStream) tracks.push(...micStream.getAudioTracks());
+    const combined = new MediaStream(tracks);
+    recordedChunks = [];
+    const mime = MediaRecorder.isTypeSupported('video/mp4') ? 'video/mp4' : 'video/webm';
+    mediaRecorder = new MediaRecorder(combined, { mimeType: mime });
+    mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+    mediaRecorder.onstop = () => {
+      const ext = mime.includes('mp4') ? 'mp4' : 'webm';
+      const blob = new Blob(recordedChunks, { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Eye-And-Ear-Candy-' + Date.now() + '.' + ext;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    };
+    mediaRecorder.start();
+    isRecording = true;
+    btn.innerText = 'Stop & Save Video';
+    btn.classList.add('rec-active');
+  } else {
+    mediaRecorder.stop();
+    isRecording = false;
+    btn.innerText = '3. Record Video';
+    btn.classList.remove('rec-active');
+  }
+}
+
+const vs = `attribute vec2 pos; void main() { gl_Position = vec4(pos, 0.0, 1.0); }`;
+const fs = `
+precision highp float;
+uniform vec2 u_res;
+uniform float u_time;
+uniform float u_seed;
+uniform vec2 u_ptr;
+uniform vec3 u_bands;
+uniform vec3 u_col1;
+uniform vec3 u_col2;
+uniform vec3 u_col3;
+void main() {
+  vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
+  vec2 diff = uv - u_ptr;
+  float dist = length(diff);
+  float angle = atan(diff.y, diff.x) + u_seed;
+  float bassWave = sin(dist * (22.0 + u_bands.x * 18.0) - u_time * 4.5 + u_seed);
+  float petals = cos(angle * 6.0 + u_time * 2.5 + u_bands.y * 5.0);
+  float spark = sin(dist * 55.0 - angle * 8.0 + u_time * 8.0) * u_bands.z;
+  float dance = abs(bassWave * petals) + spark * 0.5;
+  float coreGlow = (0.04 + u_bands.x * 0.12) / (dist + 0.05);
+  vec3 primary = u_col1 * dance * coreGlow;
+  vec3 secondary = u_col2 * smoothstep(0.45 + u_bands.x * 0.35, 0.0, dist) * (0.4 + u_bands.y);
+  vec3 accent = u_col3 * max(0.0, spark) * 0.6;
+  gl_FragColor = vec4(primary + secondary + accent, 1.0);
+}
+`;
+function compile(type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  return s;
+}
+const prog = gl.createProgram();
+gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+gl.linkProgram(prog);
+gl.useProgram(prog);
+const buf = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+const posLoc = gl.getAttribLocation(prog, 'pos');
+gl.enableVertexAttribArray(posLoc);
+gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+const resLoc = gl.getUniformLocation(prog, 'u_res');
+const timeLoc = gl.getUniformLocation(prog, 'u_time');
+const seedLoc = gl.getUniformLocation(prog, 'u_seed');
+const ptrLoc = gl.getUniformLocation(prog, 'u_ptr');
+const bandLoc = gl.getUniformLocation(prog, 'u_bands');
+const col1Loc = gl.getUniformLocation(prog, 'u_col1');
+const col2Loc = gl.getUniformLocation(prog, 'u_col2');
+const col3Loc = gl.getUniformLocation(prog, 'u_col3');
+
+function render(t) {
+  pointer[0] += (targetPointer[0] - pointer[0]) * 0.15;
+  pointer[1] += (targetPointer[1] - pointer[1]) * 0.15;
+  if (analyser && dataArray) {
+    analyser.getByteFrequencyData(dataArray);
+    let b = 0, m = 0, tr = 0;
+    for (let i = 0; i < 8; i++) b += dataArray[i];
+    for (let i = 8; i < 28; i++) m += dataArray[i];
+    for (let i = 28; i < 56; i++) tr += dataArray[i];
+    bass = (b / 8) / 255.0;
+    mid = (m / 20) / 255.0;
+    treble = (tr / 28) / 255.0;
+  }
+  const activeTheme = themes[themeIndex];
+  gl.uniform2f(resLoc, canvas.width, canvas.height);
+  gl.uniform1f(timeLoc, t * 0.001);
+  gl.uniform1f(seedLoc, unitSeed);
+  gl.uniform2f(ptrLoc, pointer[0], pointer[1]);
+  gl.uniform3f(bandLoc, bass, mid, treble);
+  gl.uniform3fv(col1Loc, activeTheme.c1);
+  gl.uniform3fv(col2Loc, activeTheme.c2);
+  gl.uniform3fv(col3Loc, activeTheme.c3);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  requestAnimationFrame(render);
+}
+requestAnimationFrame(render);
+</script>
+</body>
+</html>
