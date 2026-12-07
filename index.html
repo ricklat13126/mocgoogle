@@ -149,6 +149,7 @@ body { margin:0; font-family: Georgia, 'Times New Roman', serif; background-colo
             
   <div class="moc-bottom-court" onclick="location.href='https://mocgoogle.com/court'" onkeydown="if(event.key==='Enter'){location.href='https://mocgoogle.com/court'}" role="link" tabindex="0" title="Open the full-screen basketball court" style="cursor:pointer">   <div class="moc-big-logo" aria-label="Mocgoogle.coM">     <span>Moc</span>     <div class="moc-big-stage" aria-hidden="true">       <svg viewBox="0 0 132 106">         <defs>           <linearGradient id="courtGrad" x1="0%" y1="0%" x2="100%" y2="0%">             <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.2"/>             <stop offset="50%" stop-color="#ffd700" stop-opacity="0.95"/>             <stop offset="100%" stop-color="#ff6a00" stop-opacity="0.3"/>           </linearGradient>         </defs>         <line class="court-floor" x1="4" y1="100" x2="128" y2="100"/>         <line x1="130" y1="66" x2="130" y2="16" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>         <line x1="126" y1="14" x2="126" y2="38" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>         <line x1="98" y1="34" x2="126" y2="34" stroke="#ff5500" stroke-width="4.2" stroke-linecap="round"/>         <path class="big-net" d="M101,34 L105,54 L120,54 L124,34 M104,42 L121,46 M121,42 L104,46" fill="none" stroke="#ffd700" stroke-width="2"/>         <g class="swish-sparks" stroke-linecap="round">           <line x1="112" y1="38" x2="94" y2="24" stroke="#ffd700" stroke-width="2.5"/>           <line x1="112" y1="38" x2="90" y2="42" stroke="#38bdf8" stroke-width="2.5"/>           <line x1="112" y1="38" x2="98" y2="56" stroke="#ff6a00" stroke-width="2.5"/>           <line x1="112" y1="38" x2="112" y2="18" stroke="#fff3b0" stroke-width="2.5"/>           <line x1="112" y1="38" x2="126" y2="54" stroke="#38bdf8" stroke-width="2.5"/>           <circle cx="92" cy="22" r="2.2" fill="#ffd700"/>           <circle cx="88" cy="43" r="2.2" fill="#38bdf8"/>           <circle cx="96" cy="58" r="2.2" fill="#ffae00"/>           <circle cx="112" cy="15" r="2.2" fill="#ffffff"/>         </g>         <g class="big-player" style="filter:drop-shadow(0 0 6px rgba(255,140,0,0.55))"> <line x1="18" y1="48" x2="7" y2="64" stroke="#0f172a" stroke-width="9" stroke-linecap="round"/> <line x1="18" y1="48" x2="7" y2="64" stroke="#ff6a00" stroke-width="5" stroke-linecap="round"/> <path d="M22,66 L14,82 L10,94" fill="none" stroke="#0f172a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/> <path d="M22,66 L14,82 L10,94" fill="none" stroke="#16324f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M30,66 L40,80 L36,93" fill="none" stroke="#0f172a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/> <path d="M30,66 L40,80 L36,93" fill="none" stroke="#16324f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/> <ellipse cx="10" cy="96" rx="7" ry="4" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/> <ellipse cx="36" cy="95" rx="7" ry="4" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/> <path d="M13,44 Q26,34 39,44 L40,66 Q26,73 12,66 Z" fill="#ff6a00" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/> <line x1="15" y1="54" x2="37" y2="54" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.85"/> <circle cx="26" cy="28" r="10" fill="#ffcf9e" stroke="#0f172a" stroke-width="2"/> <path d="M16,27 Q17,17 26,17 Q35,17 36,27 Q31,21 26,21 Q21,21 16,27 Z" fill="#0f172a"/> <circle cx="22" cy="26" r="1.7" fill="#0f172a"/> <circle cx="30" cy="26" r="1.7" fill="#0f172a"/> <path d="M21,32 Q26,36 31,32" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/> <g class="big-arm" style="transform-origin:34px 48px"> <line x1="34" y1="48" x2="50" y2="27" stroke="#0f172a" stroke-width="9" stroke-linecap="round"/> <line x1="34" y1="48" x2="50" y2="27" stroke="#ff6a00" stroke-width="5" stroke-linecap="round"/> <circle cx="50" cy="26" r="3.2" fill="#ffcf9e" stroke="#0f172a" stroke-width="1.5"/> </g> </g>         <circle class="big-ball" cx="0" cy="0" r="7.5"/>       </svg>     </div>     <span>google.coM</span>   </div> </div>
 <div class="owner-line">Creator &amp; Published Author Rick Latimer</div>
+<div id="season-greeting" hidden></div>
 <h1><span class="h1-line1">Podcasts &amp; Reading</span><span class="h1-line2"><span class="h1-main">Text-to-Speech Tools</span></span><span class="h1-line1">Videos and Stuff</span></h1>
 <div class="owner-line allfree-line">ALL FREE</div>
 <div class="owner-line vegas-letter-lights">FREE FOR ALL</div>
@@ -457,5 +458,67 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
   });
 })();
 </script>
-<script> function paintCounts(){fetch("https://moc-arcade-default-rtdb.firebaseio.com/counters.json").then(function(r){return r.json();}).then(function(d){d=d||{};var s=document.querySelectorAll(".roomcount");for(var i=0;i<s.length;i++){var v=d[s[i].getAttribute("data-room")];s[i].textContent=" · "+(typeof v==="number"?v:0);}}).catch(function(){});} paintCounts();setInterval(paintCounts,30000); </script> </body>
+<script> function paintCounts(){fetch("https://moc-arcade-default-rtdb.firebaseio.com/counters.json").then(function(r){return r.json();}).then(function(d){d=d||{};var s=document.querySelectorAll(".roomcount");for(var i=0;i<s.length;i++){var v=d[s[i].getAttribute("data-room")];s[i].textContent=" · "+(typeof v==="number"?v:0);}}).catch(function(){});} paintCounts();setInterval(paintCounts,30000); </script>
+<canvas id="season-fx"></canvas>
+<button id="season-preview" type="button">Preview Season</button>
+<style>
+#season-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+#season-preview{position:fixed;right:8px;bottom:6px;z-index:95;font-family:Georgia,'Times New Roman',serif;font-size:.72rem;color:#d9b45b;background:rgba(24,32,42,.88);border:1px solid #d9b45b;border-radius:2rem;padding:.3rem .85rem;cursor:pointer}
+#season-greeting{text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:1.05rem;line-height:1.3;margin:.25rem 0 0}
+body.theme-christmas #season-greeting{color:#ffe9a8;text-shadow:0 0 10px rgba(255,180,0,.75),0 1px 2px rgba(0,0,0,.85)}
+body.theme-newyear #season-greeting{color:#ffd700;text-shadow:0 0 12px rgba(255,215,0,.95),0 1px 2px rgba(0,0,0,.85);animation:seasonTwinkle 1.6s ease-in-out infinite}
+@keyframes seasonTwinkle{0%,100%{opacity:1}50%{opacity:.7}}
+@keyframes seasonGlow{0%,100%{opacity:1}50%{opacity:.45}}
+.season-lights{position:absolute;top:-7px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none;z-index:5}
+.season-lights i{width:9px;height:9px;border-radius:50%;display:block;animation:seasonGlow 1.8s ease-in-out infinite}
+body.theme-christmas .moc-bottom-court,body.theme-newyear .moc-bottom-court,body.theme-winter .moc-bottom-court{position:relative}
+body.theme-christmas .moc-bottom-court{box-shadow:0 0 26px rgba(255,170,40,.35)}
+body.theme-newyear .moc-bottom-court{box-shadow:0 0 28px rgba(255,215,0,.55)}
+body.theme-winter .moc-bottom-court{box-shadow:0 0 26px rgba(140,210,255,.5);border-color:#9fd8ff}
+body.theme-christmas .moc-big-logo span,body.theme-newyear .moc-big-logo span{background-image:linear-gradient(180deg,rgba(255,255,255,.95) 0 16%,rgba(255,255,255,0) 34%),radial-gradient(circle,#ffffff 28%,#ffd700 55%,#b86b00 85%);background-size:100% 100%,14px 14px}
+body.theme-christmas .big-ball{fill:#e02424;stroke:#ffe3e3;filter:drop-shadow(0 0 9px rgba(255,60,60,.95))}
+body.theme-newyear .big-ball{fill:#ffd700;stroke:#fff6c9;filter:drop-shadow(0 0 10px rgba(255,215,0,1))}
+body.theme-winter .big-ball{fill:#eaf7ff;stroke:#ffffff;filter:drop-shadow(0 0 9px rgba(170,220,255,.95))}
+.season-hat{display:none}
+body.theme-christmas .season-hat{display:block}
+body.theme-christmas .smallindex a,body.theme-newyear .smallindex a{border-width:1.5px;margin:.07rem 0}
+body.theme-christmas .smallindex a{box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+body.theme-christmas .smallindex a:nth-child(3n+1){border-color:#ffd700}
+body.theme-christmas .smallindex a:nth-child(3n+2){border-color:#ff5252}
+body.theme-christmas .smallindex a:nth-child(3n){border-color:#35d07f}
+body.theme-newyear .smallindex a{box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+body.theme-newyear .smallindex a:nth-child(2n+1){border-color:#ffd700}
+body.theme-newyear .smallindex a:nth-child(2n){border-color:#e8e8e8}
+body.theme-winter .smallindex a{border-color:#9fd8ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+body.theme-spring .smallindex a{border-color:#f2a7c3}
+body.theme-fall .smallindex a{border-color:#e07b39}
+</style>
+<script>
+var THEMES=['christmas','newyear','winter','spring','summer','fall'];
+var GREET={christmas:'Merry Christmas & Happy Holidays from Rick!',newyear:'Happy New Year from Rick!'};
+var PMODE={christmas:'snow',newyear:'snow',winter:'snow',spring:'petals',summer:'fireflies',fall:'leaves'};
+function seasonFor(d){var m=d.getMonth()+1,day=d.getDate();if(m==12)return 'christmas';if(m==1)return day<=7?'newyear':'winter';if(m==2)return 'winter';if(m<=5)return 'spring';if(m<=8)return 'summer';return 'fall'}
+var cv=document.getElementById('season-fx'),ctx=cv.getContext('2d'),W=0,H=0,ps=[],pmode='snow',T=0;
+function rs(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight}
+window.addEventListener('resize',rs);rs();
+function init(m){pmode=m;ps=[];var n=(m=='fireflies')?42:64;for(var i=0;i<n;i++){ps.push({x:Math.random()*W,y:Math.random()*H,s:.6+Math.random()*.9,r:1+Math.random()*1.8,ph:Math.random()*6.28,rot:Math.random()*6.28,vr:(Math.random()-.5)*.02})}}
+function tick(){T+=.016;ctx.clearRect(0,0,W,H);for(var i=0;i<ps.length;i++){var p=ps[i];
+if(pmode=='snow'){p.y+=p.s*1.1;p.x+=Math.sin(T*1.3+p.ph)*.4;ctx.globalAlpha=.85;ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.29);ctx.fill()}
+else if(pmode=='petals'){p.y+=p.s*.8;p.x+=Math.sin(T*1.1+p.ph)*.9;p.rot+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=.8;ctx.fillStyle=(p.ph>3.14)?'#f7b6cf':'#f28bb4';ctx.beginPath();ctx.ellipse(0,0,4.6*p.s,2.8*p.s,0,0,6.29);ctx.fill();ctx.restore()}
+else if(pmode=='leaves'){p.y+=p.s*.9;p.x+=Math.sin(T+p.ph)*.8;p.rot+=p.vr*1.4;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=.85;ctx.fillStyle=['#e07b39','#c94f2e','#e8a13c'][i%3];ctx.beginPath();ctx.ellipse(0,0,5.4*p.s,3.2*p.s,0,0,6.29);ctx.fill();ctx.restore()}
+else{p.x+=Math.sin(T*.4+p.ph)*.3;p.y+=Math.cos(T*.3+p.ph)*.25;ctx.globalAlpha=.35+.65*Math.abs(Math.sin(T*1.4+p.ph));ctx.fillStyle='#ffd76a';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.29);ctx.fill()}
+if(p.y>H+12){p.y=-12;p.x=Math.random()*W}if(p.x<-12)p.x=W+12;if(p.x>W+12)p.x=-12;if(p.y<-14)p.y=H+10}
+ctx.globalAlpha=1;requestAnimationFrame(tick)}
+function buildLights(name){var court=document.querySelector('.moc-bottom-court');if(!court)return;var old=court.querySelector('.season-lights');if(old)old.remove();if(name!='christmas'&&name!='newyear')return;var d=document.createElement('div');d.className='season-lights';var cols=(name=='christmas')?['#fff3c4','#ff4747','#35d07f']:['#ffd700','#f2f2f2'];for(var i=0;i<14;i++){var s=document.createElement('i');var c=cols[i%cols.length];s.style.background=c;s.style.boxShadow='0 0 9px '+c;s.style.animationDelay=(i*.14)+'s';d.appendChild(s)}court.appendChild(d)}
+function ensureHat(){var svg=document.querySelector('.moc-big-stage svg');if(!svg||svg.querySelector('.season-hat'))return;svg.insertAdjacentHTML('beforeend','<g class="season-hat"><path d="M15.5,21 Q13,3 29,4 Q41,5 37.5,21 Q26,15.5 15.5,21 Z" fill="#d42426" stroke="#0f172a" stroke-width="1.6"/><rect x="13.5" y="19.5" width="25" height="5.4" rx="2.7" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/><circle cx="30" cy="4.6" r="3.6" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/></g>')}
+function applyTheme(name){var b=document.body;for(var i=0;i<THEMES.length;i++){b.classList.remove('theme-'+THEMES[i])}b.classList.add('theme-'+name);var g=document.getElementById('season-greeting');var txt=GREET[name]||'';g.textContent=txt;g.hidden=!txt;buildLights(name);ensureHat();init(PMODE[name])}
+var ORDER=['auto','christmas','newyear','winter','spring','summer','fall'];
+var NAMES={auto:'Auto',christmas:'Christmas',newyear:'New Year',winter:'Winter',spring:'Spring',summer:'Summer',fall:'Fall'};
+var cur='auto';
+var btn=document.getElementById('season-preview');
+btn.addEventListener('click',function(){var i=ORDER.indexOf(cur);cur=ORDER[(i+1)%ORDER.length];btn.textContent=(cur=='auto')?'Preview Season':'Preview: '+NAMES[cur]+' (tap for next)';if(cur=='auto'){applyTheme(seasonFor(new Date()))}else{applyTheme(cur)}});
+applyTheme(seasonFor(new Date()));
+tick();
+</script>
+</body>
 </html>
