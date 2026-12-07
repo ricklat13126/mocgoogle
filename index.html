@@ -155,18 +155,18 @@ body { margin:0; font-family: Georgia, 'Times New Roman', serif; background-colo
   
 
   <div class="smallindex">
-    <a href="dragons.html"><span class="sname">Dragon Videos</span></a>
-<a href="watch.html"><span class="sname">Videos &amp; Shorts</span></a>
-<a href="youtube.html"><span class="sname">YouTube Videos</span></a>
-<a href="shelves.html"><span class="sname">The Shorts Shelf</span></a>
-<a href="board.html"><span class="sname">Reading</span></a>
-<a href="podcasts.html"><span class="sname">Physics &amp; Science Audio</span></a>
-<a href="https://muse.ai/s/sound-app-xrz6xs56mwxvxqxt/_QtIj1mEgSojZsiM89f3J1_fBw4ol0camcM9iFyliC4"><span class="sname">Text-to-Speech Reader</span></a>
-<a href="games.html"><span class="sname">Free Games</span></a>
-<a href="beat-studio.html"><span class="sname">Music Maker</span></a>
-<a href="tools.html"><span class="sname">Free Tools &amp; Code</span></a>
-<a href="freedom.html"><span class="sname">Our Open Mission (100% Free Access)</span></a>
-<a href="reviews.html"><span class="sname">Reviews, Comments &amp; Q&amp;A</span></a>
+    <a href="dragons.html"><span class="sname">Dragon Videos<span class="roomcount" data-room="dragons"></span></span></a>
+<a href="watch.html"><span class="sname">Videos &amp; Shorts<span class="roomcount" data-room="videos"></span></span></a>
+<a href="youtube.html"><span class="sname">YouTube Videos<span class="roomcount" data-room="youtube"></span></span></a>
+<a href="shelves.html"><span class="sname">The Shorts Shelf<span class="roomcount" data-room="shorts"></span></span></a>
+<a href="board.html"><span class="sname">Reading<span class="roomcount" data-room="reading"></span></span></a>
+<a href="podcasts.html"><span class="sname">Physics &amp; Science Audio<span class="roomcount" data-room="podcasts"></span></span></a>
+<a href="https://muse.ai/s/sound-app-xrz6xs56mwxvxqxt/_QtIj1mEgSojZsiM89f3J1_fBw4ol0camcM9iFyliC4"><span class="sname">Text-to-Speech Reader<span class="roomcount" data-room="tts"></span></span></a>
+<a href="games.html"><span class="sname">Free Games<span class="roomcount" data-room="games"></span></span></a>
+<a href="beat-studio.html"><span class="sname">Music Maker<span class="roomcount" data-room="music"></span></span></a>
+<a href="tools.html"><span class="sname">Free Tools &amp; Code<span class="roomcount" data-room="tools"></span></span></a>
+<a href="freedom.html"><span class="sname">Our Open Mission (100% Free Access)<span class="roomcount" data-room="mission"></span></span></a>
+<a href="reviews.html"><span class="sname">Reviews, Comments &amp; Q&amp;A<span class="roomcount" data-room="reviews"></span></span></a>
          
   </div>
 
@@ -457,5 +457,5 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
   });
 })();
 </script>
-</body>
+<script> function paintCounts(){fetch("https://moc-arcade-default-rtdb.firebaseio.com/counters.json").then(function(r){return r.json();}).then(function(d){d=d||{};var s=document.querySelectorAll(".roomcount");for(var i=0;i<s.length;i++){var v=d[s[i].getAttribute("data-room")];s[i].textContent=" · "+(typeof v==="number"?v:0);}}).catch(function(){});} paintCounts();setInterval(paintCounts,30000); </script> </body>
 </html>
