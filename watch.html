@@ -694,9 +694,11 @@ if(nextBtn){nextBtn.addEventListener('click',function(e){e.stopPropagation();ste
 .layer figure{position:relative}
 .layer .player{position:absolute;inset:0;width:100%;height:100%;border-radius:0;background:#101418}
 .layer video{border:0;background:#101418}
-.layer figcaption{position:absolute;left:0;right:0;bottom:8.4rem;z-index:7;max-width:none;text-align:center;font-size:1.05rem;color:#f5f1e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 1rem;text-shadow:0 1px 8px rgba(0,0,0,.9);pointer-events:none}
+.layer figcaption{position:absolute;left:0;right:0;bottom:11.6rem;z-index:7;max-width:none;text-align:center;font-size:1.05rem;color:#f5f1e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 1rem;text-shadow:0 1px 8px rgba(0,0,0,.9);pointer-events:none}
 .layer .sharewrap{position:absolute;left:0;right:0;bottom:5.8rem;z-index:7;margin:0}
 .layer .addrwrap{display:none}
+.layer .player-controls .nav-btn{display:none}
+  .layer .player:not(.is-full) .player-controls{bottom:3.8rem}
 </style>
 </body>
 </html>
