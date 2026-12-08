@@ -694,5 +694,17 @@ function stepToHosted(dir){var players=Array.prototype.slice.call(document.query
 if(prevBtn){prevBtn.addEventListener('click',function(e){e.stopPropagation();stepToHosted(-1);});}
 if(nextBtn){nextBtn.addEventListener('click',function(e){e.stopPropagation();stepToHosted(1);});}});
 </script>
-<script> fetch("https://moc-arcade-default-rtdb.firebaseio.com/counters.json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({"youtube":{".sv":{"increment":1}}})}).catch(function(){}); </script> </body>
+<script> fetch("https://moc-arcade-default-rtdb.firebaseio.com/counters.json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({"youtube":{".sv":{"increment":1}}})}).catch(function(){}); </script> <style>
+/* Open large: Rick's own videos fill the page in the store style; the guests keep YouTube's window (Rick, 2026-12-07) */
+#p13 ~ .layer{padding:0;max-width:none}
+#p13 ~ .layer figure{position:absolute;inset:0}
+#p13 ~ .layer .vid{width:100%;max-width:177.78dvh;margin:0;border:0;border-radius:0;box-shadow:none}
+#p13 ~ .layer .vid.short{width:auto;height:100%;max-width:56.25dvh}
+#p13 ~ .layer .ytfacade .ytplay{width:84px;height:84px;border-radius:50%;background:rgba(7,13,32,.55);border:3px solid #ffd700;color:#ffd700;font-size:30px;line-height:78px;box-shadow:0 0 18px rgba(255,215,0,.35)}
+#p13 ~ .layer .vidbar{display:none}
+#p13 ~ .layer figcaption{position:absolute;left:0;right:0;bottom:8.4rem;margin:0;padding:0 1rem;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p13 ~ .layer .sharewrap{position:absolute;left:0;right:0;bottom:5.8rem;margin:0;text-align:center}
+#p13 ~ .layer .addrwrap{display:none}
+</style>
+</body>
 </html>
