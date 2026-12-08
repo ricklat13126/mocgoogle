@@ -324,5 +324,5 @@ function stepToLayer(dir){video.pause();if(window.__stepOuterLayer)window.__step
 if(prevBtn){prevBtn.addEventListener('click',function(e){e.stopPropagation();stepToLayer(-1);});}
 if(nextBtn){nextBtn.addEventListener('click',function(e){e.stopPropagation();stepToLayer(1);});}});
 </script>
-<script> fetch("https://moc-arcade-default-rtdb.firebaseio.com/counters.json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({"dragons":{".sv":{"increment":1}}})}).catch(function(){}); </script> </body>
+<script> fetch("https://moc-arcade-default-rtdb.firebaseio.com/counters.json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({"dragons":{".sv":{"increment":1}}})}).catch(function(){}); </script> <style>.layer .player-controls .nav-btn{display:none}.layer .player:not(.is-full) .player-controls{bottom:3.8rem}.layer figcaption{bottom:11.6rem}</style></body>
 </html>
