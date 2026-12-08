@@ -406,7 +406,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
         return;
       }
       let kind;
-      if (kid.classList.contains('freestore') || kid.classList.contains('domain') || kid.tagName === 'H1' || kid.classList.contains('counter') || kid.classList.contains('smallindex') || kid.classList.contains('moc-bottom-court') || kid.classList.contains('owner-line')) kind = 'head';
+      if (kid.classList.contains('freestore') || kid.classList.contains('domain') || kid.tagName === 'H1' || kid.classList.contains('counter') || kid.classList.contains('smallindex') || kid.classList.contains('moc-bottom-court') || kid.classList.contains('owner-line') || kid.id === 'season-greeting') kind = 'head';
       else if (kid.classList.contains('coverbox') || kid.classList.contains('covercap') || kid.classList.contains('sharewrap') || kid.classList.contains('addrwrap')) kind = 'cover';
       else if (kid.classList.contains('indexhead') || kid.classList.contains('door')) kind = 'index';
       else kind = 'foot';
