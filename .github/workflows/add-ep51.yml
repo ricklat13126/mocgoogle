@@ -30,7 +30,7 @@ jobs:
           body = md.group(1)
           m49 = re.search(r'"49":\s*\{[^}]*\}', body)
           assert m49, 'episode 49 entry not found in dict'
-          assert body.rstrip().endswith(m49.group(0)), 'episode 49 is not last in dict'
+          assert body[m49.end():].strip() in ('', ','), 'unexpected text after episode 49 in dict'
           lines49 = m49.group(0).split('\n')
           ind = lines49[1][:len(lines49[1]) - len(lines49[1].lstrip())] if len(lines49) > 1 else ''
           def reindent(entry):
@@ -47,7 +47,7 @@ jobs:
           entry51 = entry51.replace('the-universe-as-a-google-doc', 'how-empty-space-governs-physical-reality')
           entry51 = entry51.replace('episode-50-', 'episode-51-')
           entry51d = reindent(entry51)
-          body2 = body[:m49.end()] + ',\n' + entry50d + ',\n' + entry51d + body[m49.end():]
+          body2 = body[:m49.end()] + ',\n' + entry50d + ',\n' + entry51d
           t = t[:md.start()] + 'const episodes = {' + body2 + '\n};' + t[md.end():]
           assert t.count('"49":') == 1 and t.count('"50":') == 1 and t.count('"51":') == 1
           md = re.search(r'const episodes = \{(.*?)\n\};', t, re.S)
