@@ -25,7 +25,7 @@ jobs:
           if after.startswith('\n'):
               after = after[1:]
           t = t[:m50.start()] + after
-          assert '"50":' not in t
+          assert '"50":' not in t; NL = chr(10); old = NL + '},' + NL + 'armJump(vid);'; assert old in t, 'armJump stray comma not found'; t = t.replace(old, NL + '}' + NL + 'armJump(vid);', 1)
           md = re.search(r'const episodes = \{(.*?)\n\};', t, re.S)
           body = md.group(1); m48 = re.search(r'"48":\s*\{[^}]*\}', body); assert m48, 'episode 48 entry not found'; body = body[:m48.end()] + ',' + body[m48.end():] if body[m48.end():].lstrip() and not body[m48.end():].lstrip().startswith(',') else body
           m49 = re.search(r'"49":\s*\{[^}]*\}', body)
@@ -54,7 +54,7 @@ jobs:
           b = md.group(1)
           assert b.index('"49":') < b.index('"50":') < b.index('"51":')
           tail = t.split('armJump(vid);', 1)[1]
-          assert '"50":' not in tail and '"51":' not in tail
+          assert '"50":' not in t; NL = chr(10); old = NL + '},' + NL + 'armJump(vid);'; assert old in t, 'armJump stray comma not found'; t = t.replace(old, NL + '}' + NL + 'armJump(vid);', 1)ail and '"51":' not in tail
           p.write_text(t)
           print('player ok')
           PY
