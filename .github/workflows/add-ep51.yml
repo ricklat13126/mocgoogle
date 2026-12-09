@@ -146,6 +146,8 @@ jobs:
           p.write_text(html)
           print('episode page ok')
           PY
+      - name: Install Pillow
+        run: python3 -m pip install --quiet pillow
       - name: Build episode 51 share image
         run: |
           python3 - <<'PY'
