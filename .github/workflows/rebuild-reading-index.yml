@@ -1,0 +1,22 @@
+name: Rebuild reading index
+on:
+  workflow_dispatch:
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild reading index
+        run: python3 rebuild-reading-index.py
+      - name: Commit rebuilt index and remove one-off files
+        run: |
+          rm -f rebuild-reading-index.py .github/workflows/rebuild-reading-index.yml .github/workflows/unzip-reading-room.yml
+          git config user.name ricklat13126
+          git config user.email ricklat13126@users.noreply.github.com
+          git add -A
+          git status --short
+          git diff --cached --stat
+          if git diff --cached --quiet; then echo "Nothing to commit"; else git commit -m "Rebuild reading index with grouped doors"; fi
+          git push
