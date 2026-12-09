@@ -180,9 +180,11 @@ PER_PAGE = 13
 
 COUNTER_SNIPPET = '<script> fetch("https://moc-arcade-default-rtdb.firebaseio.com/counters.json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({"reading":{".sv":{"increment":1}}})}).catch(function(){}); </script>'
 
-HASH_JS = """  function goHash(){var h=(location.hash||'').replace('#','');for(var k=0;k<layers.length;k++){if(layers[k].id===h){i=k;show(k);return;}}}
-  window.addEventListener('hashchange',goHash);
-  goHash();"""
+# The built file already resolves the opening hash to a layer by id
+# (its startHash block); it only lacks a listener for hash taps while
+# already on the page. Insert that listener after the startHash line.
+HASH_LISTENER = ("  window.addEventListener('hashchange',function(){var h=(location.hash||'').replace('#','');"
+                 "for(var k=0;k<layers.length;k++){if(layers[k].id===h){i=k;show(k);return;}}});\n")
 
 DOOR_CSS = "  .door { text-align:center; font-size:1.35rem; margin:.7rem 0; width:100%; }\n"
 
@@ -304,13 +306,10 @@ def main():
         fail("no </style> in head")
     head = head.replace("</style>", DOOR_CSS + "</style>", 1)
 
-    old_pat = re.compile(
-        r"if\(location\.hash\)\{var n=parseInt\(location\.hash\.slice\(2\),10\); "
-        r"if\(!isNaN\(n\)\)show\(n-1\);\}"
-    )
-    tail2, n_sub = old_pat.subn(HASH_JS, tail, count=1)
+    hash_pat = re.compile(r"if\(startHash\)\{[^\n]*\n")
+    tail2, n_sub = hash_pat.subn(lambda m: m.group(0) + HASH_LISTENER, tail, count=1)
     if n_sub != 1:
-        fail("hash line not found in script")
+        fail("startHash line not found in script")
     tail = tail2
 
     if "counters.json" in tail:
