@@ -1,0 +1,58 @@
+name: Add Gang Lion to Dragon Videos
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Pillow
+        run: python3 -m pip install --quiet Pillow
+      - name: Crop still and update room
+        run: |
+          python3 - <<'PY'
+          import urllib.request, pathlib
+          from PIL import Image
+          url = "https://raw.githubusercontent.com/ricklat13126/mocingoogle/main/the-gang-rides-the-lion.jpg"
+          data = urllib.request.urlopen(url, timeout=60).read()
+          pathlib.Path("/tmp/twin.jpg").write_bytes(data)
+          im = Image.open("/tmp/twin.jpg").convert("RGB")
+          w, h = im.size
+          print("twin size", w, h)
+          tw, th = 1200, 630
+          tr = tw / th
+          r = w / h
+          if r > tr:
+              nw = int(h * tr)
+              x0 = (w - nw) // 2
+              box = (x0, 0, x0 + nw, h)
+          else:
+              nh = int(w / tr)
+              y0 = (h - nh) // 2
+              box = (0, y0, w, y0 + nh)
+          cropped = im.crop(box).resize((tw, th), Image.LANCZOS)
+          cropped.save("dragons/stills/the-gang-rides-the-lion.jpg", "JPEG", quality=90)
+          print("still saved", cropped.size)
+          p = pathlib.Path("dragons.html")
+          s = p.read_text()
+          assert "Twenty-nine dragon videos" in s
+          assert "the-gang-rides-the-lion" not in s
+          s = s.replace('content="Twenty-nine dragon videos', 'content="Thirty dragon videos', 1)
+          block = '  <!-- Episode: The Gang Rides the Lion -->\n  <div class="wrap" id="the-gang-rides-the-lion" data-lead="2026-12-09">\n    <video playsinline autoplay muted loop preload="auto" poster="https://mocingoogle.com/the-gang-rides-the-lion.jpg" src="https://mocingoogle.com/the-gang-rides-the-lion.mp4" controls></video>\n    <div class="cap"><div class="etitle">The Gang Rides the Lion</div><div class="elabel">Toothpaste, Shifty, and Alice, all aboard and coming straight at you.</div><div class="acts"><a class="dl" href="https://mocingoogle.com/the-gang-rides-the-lion.mp4" download>Download</a><button class="sh" data-share="https://mocgoogle.com/dragons/the-gang-rides-the-lion.html" data-title="The Gang Rides the Lion">Share</button></div></div>\n  </div>'
+          anchor = "  <!-- Episode: Mr. Toothpaste -->"
+          assert anchor in s
+          s = s.replace(anchor, block + "\n\n" + anchor, 1)
+          p.write_text(s)
+          print("dragons.html updated")
+          PY
+      - name: Commit and remove workflow
+        run: |
+          git config user.name "ricklat13126"
+          git config user.email "ricklat13126@users.noreply.github.com"
+          rm .github/workflows/add-gang-lion-dragon.yml
+          git add dragons.html dragons/stills/the-gang-rides-the-lion.jpg
+          git add -A .github/workflows/add-gang-lion-dragon.yml
+          git commit -m "Add The Gang Rides the Lion to Dragon Videos (30 pages)"
+          git push
