@@ -50,7 +50,7 @@ jobs:
           html = html.replace('Twenty-eight short dragon movies', 'Twenty-nine short dragon movies')
           assert html.count('<div class="ep" id=') == 29
           first = html.split('<div class="ep" id=')[1]
-          assert first.startswith('mr-toothpaste-big-day'), first[:80]
+          assert first.startswith('"mr-toothpaste-big-day"'), first[:80]
           room.write_text(html)
           tpl = pathlib.Path('dragons/mr-toothpaste-orb-splash-bucket.html').read_text()
           share = tpl.replace('mr-toothpaste-orb-splash-bucket', 'mr-toothpaste-big-day')
