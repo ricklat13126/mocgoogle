@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mocing Campaign, First Piece (starter) — mocgoogle.com, free</title>
+<style>
+  html, body { height: 100dvh; overflow: hidden; }
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif; background:#101418; color:#e8e4da; line-height:1.6; }
+  * { box-sizing: border-box; }
+  .counter { position: fixed; top: .7rem; right: 1rem; color: #b8b2a4; font-size: .85rem; font-style: italic; z-index: 60; }
+  .stack { position: relative; z-index: 1; }
+  .layer { height: 100dvh; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 2.4rem 1rem 5.4rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow: hidden; }
+  .layer.active { display: flex; }
+  .roomhead { text-align:center; font-size:.95rem; letter-spacing:.12em; color:#9fc7e8; margin-bottom:.25rem; }
+  h1 { text-align:center; font-size:2.6rem; margin:.2rem 0 .4rem; color:#f5f1e6; line-height:1.15; }
+  h1.rtitle { font-size:2rem; }
+  h2 { color:#d9b45b; font-size:1.3rem; margin:.4rem 0 .8rem; width:100%; }
+  h3 { color:#d9b45b; font-size:1.15rem; margin:.4rem 0 .8rem; width:100%; }
+  p { font-size:1.19rem; line-height:1.55; margin:0 0 1rem; width:100%; }
+  .dateline { text-align:center; color:#d9b45b; font-style:italic; font-size:1.05rem; margin-bottom:1.4rem; }
+  .roomline { text-align:center; font-size:1.19rem; line-height:1.55; max-width:36rem; }
+  a { color:#9fc7e8; }
+  .back { text-align:center; margin-top:2rem; font-size:1.05rem; }
+  .nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: .6rem; padding: .8rem; z-index: 60; }
+  .nav button { font-size: 1.2rem; color: #d9b45b; background: #18202a; border: 1px solid #d9b45b; border-radius: 50%; width: 2.6rem; height: 2.6rem; cursor: pointer; font-family: Georgia, 'Times New Roman', serif; }
+  .entry { display:flex; flex-wrap:wrap; gap:.1rem .8rem; align-items:baseline; width:100%; padding:.38rem 0; border-bottom:1px solid #232c3a; }
+  .entry a { font-size:1.19rem; flex:1 1 11rem; min-width:0; }
+  .entry .meta { margin-left:auto; text-align:right; color:#b8b2a4; font-size:.95rem; }
+</style>
+<script data-goatcounter="https://mocgoogle.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="counter" id="counter">Page 1 of 1</div>
+<main class="stack">
+<section class="layer" id="p1">
+<div class="roomhead">MocGooGLE.coM &middot; free</div>
+<h1 class="rtitle">Mocing Campaign, First Piece (starter)</h1>
+<div class="dateline">October 22, 2026</div>
+</section>
+<section class="layer" id="p2">
+<p>Mocing campaign, first piece starter, clerk&#x27;s preparation, October 22, 2026. Nothing posted, nothing recorded. Rick&#x27;s plan, stated October 21 for today October 22: make a song and some videos to go with it, talking about moving Google, mocing. His aim, stated October 22: the whole internet to vibrate, which means more audience, the audience being the second space his work strikes against.</p>
+</section>
+<section class="layer" id="p3">
+<p>THE SHAPE, FROM RICK&#x27;S OWN RULES Song first, because music crosses borders without translation, his words in chat on October 22. One clean piece only on its day, titled, standing alone, following the lesson of first-clean-post-test-2026-10-13.md: floods bury each other, originals standing alone with one plain title line do best. The piece lands on mocgoogle.com, the address he owns, so the attention stacks instead of scattering, which is why the page one draft (mocgoogle-page-one-draft-2026-10-22.md) is the ground this piece points at. His music video workflow, music-video-workflow-note-2026-10-21.md: a picture gets straightened and made attractive, small videos are seamed together, music is added, then it posts as a music video.</p>
+</section>
+<section class="layer" id="p4">
+<p>TITLE LINE, CLERK&#x27;S DRAFT FOR RICK&#x27;S YES OR NO Mocing Google, through the back door</p>
+<p>CHORUS HOOK, CLERK&#x27;S DRAFT, NOT RICK&#x27;S WORDS, WAITING FOR HIS VOICE We are not knocking on the front door anymore, we are mocing through the back, moc Google, mocing Google, moving the giant one name at a time.</p>
+<p>WHAT IS STILL RICK&#x27;S TO DECIDE The melody and the pictures are his eye candy work, no draft here invents them. Whether today&#x27;s first piece is the song alone, or the song over one seamed video, is his call. TikTok stays the manual last tap, per the clean post test sheet.</p>
+</section>
+<section class="layer" id="p5">
+<div class="back"><a href="../reading.html">Back to the Reading index</a></div>
+</section>
+</main>
+<div class="nav"><button id="prev" type="button" aria-label="Previous page">&#8592;</button><button id="next" type="button" aria-label="Next page">&#8594;</button></div>
+<script>
+var layers=Array.prototype.slice.call(document.querySelectorAll('.layer'));
+var counter=document.getElementById('counter');
+var i=0;
+function show(n){
+  i=Math.max(0,Math.min(layers.length-1,n));
+  layers.forEach(function(l,k){ l.classList.toggle('active',k===i); });
+  counter.textContent='Page '+(i+1)+' of '+layers.length;
+  try{ history.replaceState(null,'','#'+layers[i].id); }catch(e){}
+}
+document.getElementById('prev').addEventListener('click',function(){ show(i-1); });
+document.getElementById('next').addEventListener('click',function(){ show(i+1); });
+var startHash=(location.hash||'').replace('#','');
+if(startHash){ for(var k=0;k<layers.length;k++){ if(layers[k].id===startHash){ i=k; break; } } }
+show(i);
+</script>
+</body>
+</html>
