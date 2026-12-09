@@ -15,38 +15,44 @@ jobs:
           p = pathlib.Path('player.html')
           t = p.read_text()
           assert '"51":' not in t
-          stray50 = '''"50": {
-          "title": "The universe as a Google Doc",
-          "desc": "The universe as a Google Doc. 17 minutes.",
-          "video": "video/basketball-podcast-loop.mp4",
-          "audio": "audio/the-universe-as-a-google-doc-audio-overview-2026-10-27.m4a",
-          "dlvideo": "https://mocingoogle.com/episode-50-the-universe-as-a-google-doc.mp4"
-          }'''
-          assert t.count(stray50) == 1, 'stray episode 50 entry not found exactly once'
-          t = t.replace(stray50 + '\n', '', 1)
-          assert '"50":' not in t, 'stray 50 still present'
-          old49 = '''"49": {
-          "title": "Why space-time is a physical fluid",
-          "desc": "Why space-time is a physical fluid. 21 minutes.",
-          "video": "video/basketball-podcast-loop.mp4",
-          "audio": "audio/why-space-time-is-a-physical-fluid-audio-overview-2026-10-27.m4a",
-          "dlvideo": "https://mocingoogle.com/episode-49-why-space-time-is-a-physical-fluid.mp4"
-          }'''
-          assert t.count(old49) == 1, 'episode 49 entry not found exactly once'
-          ep51 = '''"51": {
-          "title": "How Empty Space Governs Physical Reality",
-          "desc": "How Empty Space Governs Physical Reality. 23 minutes.",
-          "video": "video/basketball-podcast-loop.mp4",
-          "audio": "audio/how-empty-space-governs-physical-reality-audio-overview-2026-10-27.m4a",
-          "dlvideo": "https://mocingoogle.com/episode-51-how-empty-space-governs-physical-reality.mp4"
-          }'''
-          t = t.replace(old49, old49 + ',\n' + stray50 + ',\n' + ep51, 1)
+          m50 = re.search(r'"50":\s*\{[^}]*\}', t)
+          assert m50, 'episode 50 entry not found'
+          entry50 = m50.group(0)
+          md = re.search(r'const episodes = \{(.*?)\n\};', t, re.S)
+          assert md, 'episodes dict not found'
+          assert m50.start() > md.end(), 'episode 50 is not after the dict'
+          after = t[m50.end():]
+          if after.startswith('\n'):
+              after = after[1:]
+          t = t[:m50.start()] + after
+          assert '"50":' not in t
+          md = re.search(r'const episodes = \{(.*?)\n\};', t, re.S)
+          body = md.group(1)
+          m49 = re.search(r'"49":\s*\{[^}]*\}', body)
+          assert m49, 'episode 49 entry not found in dict'
+          assert body.rstrip().endswith(m49.group(0)), 'episode 49 is not last in dict'
+          lines49 = m49.group(0).split('\n')
+          ind = lines49[1][:len(lines49[1]) - len(lines49[1].lstrip())] if len(lines49) > 1 else ''
+          def reindent(entry):
+              ls = entry.split('\n')
+              out = [ls[0]]
+              for ln in ls[1:-1]:
+                  out.append(ind + ln.lstrip())
+              out.append(ls[-1])
+              return '\n'.join(out)
+          entry50d = reindent(entry50)
+          entry51 = entry50.replace('"50"', '"51"')
+          entry51 = entry51.replace('The universe as a Google Doc', 'How Empty Space Governs Physical Reality')
+          entry51 = entry51.replace('17 minutes', '23 minutes')
+          entry51 = entry51.replace('the-universe-as-a-google-doc', 'how-empty-space-governs-physical-reality')
+          entry51 = entry51.replace('episode-50-', 'episode-51-')
+          entry51d = reindent(entry51)
+          body2 = body[:m49.end()] + ',\n' + entry50d + ',\n' + entry51d + body[m49.end():]
+          t = t[:md.start()] + 'const episodes = {' + body2 + '\n};' + t[md.end():]
           assert t.count('"49":') == 1 and t.count('"50":') == 1 and t.count('"51":') == 1
-          m = re.search(r'const episodes = \{(.*?)\n\};', t, re.S)
-          assert m, 'episodes dictionary not found'
-          body = m.group(1)
-          assert body.index('"49":') < body.index('"50":') < body.index('"51":')
-          assert 'armJump(vid);' in t
+          md = re.search(r'const episodes = \{(.*?)\n\};', t, re.S)
+          b = md.group(1)
+          assert b.index('"49":') < b.index('"50":') < b.index('"51":')
           tail = t.split('armJump(vid);', 1)[1]
           assert '"50":' not in tail and '"51":' not in tail
           p.write_text(t)
@@ -203,10 +209,10 @@ jobs:
           assert 'player.html?ep=50' in p17 and p17.count('ep-card') == 2
           p18 = secs[17][1]
           assert 'more-note' in p18 and 'ep-card' not in p18 and 'Main Box' in p18
-          old50 = '''<a href="player.html?ep=50" class="ep-card"><div><div class="ep-title">Episode 50 \u2014 The universe as a Google Doc</div><div class="ep-desc">Episode 50 \u2014 The universe as a Google Doc &bull; 17 min</div></div><span class="play-tag">&#9654; Open</span></a>'''
-          assert t.count(old50) == 1
-          new51 = '''<a href="player.html?ep=51" class="ep-card"><div><div class="ep-title">Episode 51 \u2014 How Empty Space Governs Physical Reality</div><div class="ep-desc">Episode 51 \u2014 How Empty Space Governs Physical Reality &bull; 23 min</div></div><span class="play-tag">&#9654; Open</span></a>'''
-          t = t.replace(old50, old50 + '\n' + new51, 1)
+          m50 = re.search(r'<a href="player\.html\?ep=50" class="ep-card">.*?</a>', t, re.S)
+          assert m50, 'episode 50 card not found'
+          card51 = '<a href="player.html?ep=51" class="ep-card"><div><div class="ep-title">Episode 51 \u2014 How Empty Space Governs Physical Reality</div><div class="ep-desc">Episode 51 \u2014 How Empty Space Governs Physical Reality &bull; 23 min</div></div><span class="play-tag">&#9654; Open</span></a>'
+          t = t[:m50.end()] + '\n' + card51 + t[m50.end():]
           assert t.count('player.html?ep=') == 51
           secs = re.findall(r'<section class="layer" id="p(\d+)">(.*?)</section>', t, re.S)
           assert len(secs) == 18
