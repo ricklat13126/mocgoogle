@@ -69,4 +69,5 @@ jobs:
           git add images/share-ep51.jpg
           git status --short
           git commit -m "Fix episode 51 share image: show the photo under a translucent dim"
+          git pull --rebase origin main
           git push
