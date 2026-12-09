@@ -37,14 +37,16 @@ jobs:
           print("still saved", cropped.size)
           p = pathlib.Path("dragons.html")
           s = p.read_text()
-          assert "Twenty-nine dragon videos" in s
+          print("ep count before", s.count('class="ep"'))
+          assert "Twenty-nine short dragon movies" in s
           assert "the-gang-rides-the-lion" not in s
-          s = s.replace('content="Twenty-nine dragon videos', 'content="Thirty dragon videos', 1)
-          block = '  <!-- Episode: The Gang Rides the Lion -->\n  <div class="wrap" id="the-gang-rides-the-lion" data-lead="2026-12-09">\n    <video playsinline autoplay muted loop preload="auto" poster="https://mocingoogle.com/the-gang-rides-the-lion.jpg" src="https://mocingoogle.com/the-gang-rides-the-lion.mp4" controls></video>\n    <div class="cap"><div class="etitle">The Gang Rides the Lion</div><div class="elabel">Toothpaste, Shifty, and Alice, all aboard and coming straight at you.</div><div class="acts"><a class="dl" href="https://mocingoogle.com/the-gang-rides-the-lion.mp4" download>Download</a><button class="sh" data-share="https://mocgoogle.com/dragons/the-gang-rides-the-lion.html" data-title="The Gang Rides the Lion">Share</button></div></div>\n  </div>'
-          anchor = "  <!-- Episode: Mr. Toothpaste -->"
+          s = s.replace('content="Twenty-nine short dragon movies', 'content="Thirty short dragon movies', 1)
+          block = '<div class="ep" id="the-gang-rides-the-lion" data-lead="2026-12-09"><div class="etitle">The Gang Rides the Lion</div><div class="elabel">Toothpaste, Shifty, and Alice, all aboard and coming straight at you.</div><div class="player show-play"><video poster="https://mocingoogle.com/the-gang-rides-the-lion.jpg" class="portrait" preload="metadata" playsinline src="https://mocingoogle.com/the-gang-rides-the-lion.mp4"></video><button class="big-play" type="button" aria-label="Play video">&#9654;</button><div class="player-controls"><button class="nav-btn prev-btn" type="button" aria-label="Previous video">← Prev</button><input class="seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Seek"><span class="time"><span class="cur-time">0:00</span> / <span class="dur-time">0:00</span></span><button class="nav-btn next-btn" type="button" aria-label="Next video">Next →</button></div></div><div class="elinks"><a href="https://mocingoogle.com/the-gang-rides-the-lion.mp4" download>Download, carry it home</a> · <button class="sharebtn" data-share="https://mocgoogle.com/dragons/the-gang-rides-the-lion.html" data-title="The Gang Rides the Lion">Share this</button> · <a href="https://mocgoogle.com/">mocgoogle.com</a></div></div>'
+          anchor = '<div class="ep" id="introducing-mr-toothpaste"'
           assert anchor in s
-          s = s.replace(anchor, block + "\n\n" + anchor, 1)
+          s = s.replace(anchor, block + "\n" + anchor, 1)
           p.write_text(s)
+          print("ep count after", s.count('class="ep"'))
           print("dragons.html updated")
           PY
       - name: Commit and remove workflow
