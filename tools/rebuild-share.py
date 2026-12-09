@@ -95,7 +95,7 @@ def from_banner(src, dst, label=False):
 
 def main():
     room = open("dragons.html", encoding="utf-8").read()
-    share_ids = re.findall(r'data-share="https://mocgoogle\.com/dragons(?:#|/)([A-Za-z0-9-]+)"', room)
+    share_ids = re.findall(r'data-share="https://mocgoogle\.com/dragons(?:#|/)([A-Za-z0-9-]+)(?:\.html)?"', room)
     if len(share_ids) != 24:
         raise SystemExit("expected 24 share links, found %d" % len(share_ids))
     starts = []
