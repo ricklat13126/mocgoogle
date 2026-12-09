@@ -4,128 +4,124 @@ on:
 permissions:
   contents: write
 jobs:
-  add-ep50:
+  add:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install Pillow
         run: pip install pillow
-      - name: Edit player, index, episode page, share card
+      - name: Add Episode 50 to player, index and episode page
         run: |
-          python - <<'PY'
+          python3 - <<'PY'
+          import re
           from pathlib import Path
           from PIL import Image, ImageDraw, ImageFont
-          import textwrap
-          # ---- player.html ----
           p = Path('player.html')
           t = p.read_text()
           assert '"50":' not in t
-          old49 = '''  "49": {
-    "title": "Why space-time is a physical fluid",
-    "desc": "Why space-time is a physical fluid. 21 minutes.",
-    "video": "video/basketball-podcast-loop.mp4",
-    "audio": "audio/why-space-time-is-a-physical-fluid-audio-overview-2026-10-27.m4a",
-    "dlvideo": "https://mocingoogle.com/episode-49-why-space-time-is-a-physical-fluid.mp4"
-  }'''
-          assert old49 in t, 'ep49 player entry not found'
-          new50 = '''  "50": {
-    "title": "The universe as a Google Doc",
-    "desc": "The universe as a Google Doc. 17 minutes.",
-    "video": "video/basketball-podcast-loop.mp4",
-    "audio": "audio/the-universe-as-a-google-doc-audio-overview-2026-10-27.m4a",
-    "dlvideo": "https://mocingoogle.com/episode-50-the-universe-as-a-google-doc.mp4"
-  }'''
-          t = t.replace(old49, old49 + ',\n' + new50, 1)
+          m = re.search(r'  "49": \{.*?\n  \}', t, re.S)
+          assert m, 'ep49 player entry not found'
+          e50 = '  "50": {\n    "title": "The universe as a Google Doc",\n    "desc": "The universe as a Google Doc. 17 minutes.",\n    "video": "video/basketball-podcast-loop.mp4",\n    "audio": "audio/the-universe-as-a-google-doc-audio-overview-2026-10-27.m4a",\n    "dlvideo": "https://mocingoogle.com/episode-50-the-universe-as-a-google-doc.mp4"\n  }'
+          t = t[:m.end()] + ',\n' + e50 + t[m.end():]
           assert '"50":' in t
           assert 'episode-50-the-universe-as-a-google-doc.mp4' in t
           assert 'Why space-time is a physical fluid. 21 minutes.' in t
           p.write_text(t)
-          # ---- podcasts/ep50.html ----
-          s = Path('podcasts/ep49.html').read_text()
-          s = s.replace('Episode 49', 'Episode 50')
-          s = s.replace('ep49.html', 'ep50.html')
-          s = s.replace('share-ep49.jpg', 'share-ep50.jpg')
-          s = s.replace('Why space-time is a physical fluid. 21 minutes.', 'The universe as a Google Doc. 17 minutes.')
-          s = s.replace('Why space-time is a physical fluid', 'The universe as a Google Doc')
-          s = s.replace('episode-49-why-space-time-is-a-physical-fluid.mp4', 'episode-50-the-universe-as-a-google-doc.mp4')
-          s = s.replace('why-space-time-is-a-physical-fluid-audio-overview-2026-10-27.m4a', 'the-universe-as-a-google-doc-audio-overview-2026-10-27.m4a')
-          assert 'Why space-time' not in s
-          assert 'episode-49' not in s
-          assert 'ep49' not in s
-          assert '21 minutes' not in s
-          assert 'Episode 50' in s
-          assert 'The universe as a Google Doc. 17 minutes.' in s
-          assert 'episode-50-the-universe-as-a-google-doc.mp4' in s
-          assert 'share-ep50.jpg' in s
-          assert 'ep50.html' in s
-          assert 'the-universe-as-a-google-doc-audio-overview-2026-10-27.m4a' in s
-          assert 'ep1.html' in s
-          Path('podcasts/ep50.html').write_text(s)
-          # ---- podcasts.html index ----
-          h = Path('podcasts.html').read_text()
-          assert h.count('player.html?ep=') == 49
-          assert h.count('class="page-layer"') == 18
-          start = h.index('id="p17"')
-          end = h.index('id="p18"', start)
-          p17 = h[start:end]
-          assert 'player.html?ep=49' in p17
-          assert 'player.html?ep=50' not in p17
-          assert p17.count('class="ep-card"') == 1
-          card50 = '<a href="player.html?ep=50" class="ep-card"><div><div class="ep-title">Episode 50 \u2014 The universe as a Google Doc</div><div class="ep-desc">Episode 50 \u2014 The universe as a Google Doc &bull; 17 min</div></div><span class="play-tag">&#9654; Open</span></a>'
-          idx49 = p17.index('player.html?ep=49')
-          close49 = p17.index('</a>', idx49) + len('</a>')
-          newp17 = p17[:close49] + '\n' + card50 + p17[close49:]
-          h = h[:start] + newp17 + h[end:]
-          assert h.count('player.html?ep=') == 50
-          assert h.count('class="page-layer"') == 18
-          assert h.count('more-note') == 1
-          start = h.index('id="p17"')
-          end = h.index('id="p18"', start)
-          p17 = h[start:end]
-          p18 = h[end:]
-          assert p17.count('class="ep-card"') == 2
-          assert 'player.html?ep=50' in p17
-          assert 'more-note' not in p17
-          assert 'more-note' in p18
-          assert 'Main Box' in p18
-          assert 'class="ep-card"' not in p18
-          Path('podcasts.html').write_text(h)
-          # ---- share card ----
+          print('player.html updated: Episode 50 entry added after Episode 49')
+          src = Path('podcasts/ep49.html').read_text()
+          out = src.replace('Episode 49', 'Episode 50')
+          out = out.replace('ep49.html', 'ep50.html')
+          out = out.replace('share-ep49.jpg', 'share-ep50.jpg')
+          out = out.replace('Why space-time is a physical fluid. 21 minutes.', 'The universe as a Google Doc. 17 minutes.')
+          out = out.replace('Why space-time is a physical fluid', 'The universe as a Google Doc')
+          out = out.replace('episode-49-why-space-time-is-a-physical-fluid.mp4', 'episode-50-the-universe-as-a-google-doc.mp4')
+          out = out.replace('why-space-time-is-a-physical-fluid-audio-overview-2026-10-27.m4a', 'the-universe-as-a-google-doc-audio-overview-2026-10-27.m4a')
+          assert 'Why space-time' not in out
+          assert 'episode-49' not in out
+          assert 'ep49' not in out
+          assert '21 minutes' not in out
+          assert 'Episode 50' in out
+          assert 'The universe as a Google Doc. 17 minutes.' in out
+          assert 'episode-50-the-universe-as-a-google-doc.mp4' in out
+          assert 'share-ep50.jpg' in out
+          assert 'ep50.html' in out
+          assert 'the-universe-as-a-google-doc-audio-overview-2026-10-27.m4a' in out
+          assert 'The Pinball Physics of Rick' in out
+          Path('podcasts/ep50.html').write_text(out)
+          print('podcasts/ep50.html created from podcasts/ep49.html')
+          q = Path('podcasts.html')
+          s = q.read_text()
+          assert 'player.html?ep=50' not in s
+          assert s.count('player.html?ep=') == 49
+          assert s.count('<section class="layer"') == 18
+          assert s.count('class="more-note"') == 1
+          sec_start = s.index('<section class="layer" id="p17">')
+          sec_end = s.index('<section class="layer" id="p18">', sec_start)
+          sec = s[sec_start:sec_end]
+          assert 'player.html?ep=49' in sec
+          assert sec.count('class="ep-card"') == 1
+          card = '<a href="player.html?ep=50" class="ep-card"><div><div class="ep-title">Episode 50 \u2014 The universe as a Google Doc</div><div class="ep-desc">Episode 50 \u2014 The universe as a Google Doc &bull; 17 min</div></div><span class="play-tag">&#9654; Open</span></a>'
+          a2 = sec.find('player.html?ep=49')
+          sec2_end = sec.find('</a>', a2) + len('</a>')
+          new_sec = sec[:sec2_end] + '\n' + card + sec[sec2_end:]
+          s = s[:sec_start] + new_sec + s[sec_end:]
+          assert s.count('player.html?ep=') == 50
+          assert s.count('<section class="layer"') == 18
+          assert s.count('class="more-note"') == 1
+          sec_start = s.index('<section class="layer" id="p17">')
+          sec_end = s.index('<section class="layer" id="p18">', sec_start)
+          sec = s[sec_start:sec_end]
+          assert sec.count('class="ep-card"') == 2
+          assert 'player.html?ep=50' in sec
+          assert 'class="more-note"' not in sec
+          sec2 = s[sec_end:]
+          assert 'class="more-note"' in sec2
+          assert 'Main Box' in sec2
+          assert 'class="ep-card"' not in sec2
+          q.write_text(s)
+          print('podcasts.html updated: Episode 50 added to page 17; note and Main Box alone on final page 18')
+          title = 'The universe as a Google Doc'
+          desc = 'The universe as a Google Doc. 17 minutes.'
+          header = 'MOCGOOGLE.COM PODCAST #50'
           base = Image.open('images/basketball-players-still.jpg').convert('RGB')
-          bw, bh = base.size
-          target = 1200 / 630
-          ratio = bw / bh
-          if ratio > target:
-              nw = int(bh * target)
-              x0 = (bw - nw) // 2
-              base = base.crop((x0, 0, x0 + nw, bh))
-          else:
-              nh = int(bw / target)
-              y0 = (bh - nh) // 2
-              base = base.crop((0, y0, bw, y0 + nh))
-          base = base.resize((1200, 630))
-          overlay = Image.new('RGBA', base.size, (0, 0, 0, 0))
-          d = ImageDraw.Draw(overlay)
-          d.rectangle([0, 300, 1200, 630], fill=(0, 0, 0, 170))
-          base = Image.alpha_composite(base.convert('RGBA'), overlay).convert('RGB')
-          d = ImageDraw.Draw(base)
-          f_big = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 72)
-          f_med = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 38)
-          f_small = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 30)
-          d.text((50, 330), 'MOCGOOGLE.COM PODCAST #50', font=f_med, fill=(255, 255, 255))
-          yy = 380
-          for line in textwrap.wrap('The universe as a Google Doc', width=32):
-              d.text((50, yy), line, font=f_big, fill=(255, 255, 255))
-              yy += 85
-          d.text((50, yy + 10), 'The universe as a Google Doc. 17 minutes.', font=f_small, fill=(255, 255, 255))
-          base.save('images/share-ep50.jpg', quality=90)
+          w, h = base.size
+          scale = max(1200 / w, 630 / h)
+          img = base.resize((int(w * scale) + 1, int(h * scale) + 1), Image.LANCZOS)
+          x = (img.width - 1200) // 2
+          y = (img.height - 630) // 2
+          img = img.crop((x, y, x + 1200, y + 630))
+          overlay = Image.new('RGBA', img.size, (0, 0, 0, 0))
+          ImageDraw.Draw(overlay).rectangle((0, 300, 1200, 630), fill=(0, 0, 0, 110))
+          img = Image.alpha_composite(img.convert('RGBA'), overlay).convert('RGB')
+          draw = ImageDraw.Draw(img)
+          f_head = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 38)
+          f_title = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 72)
+          f_desc = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 30)
+          draw.text((60, 40), header, fill=(255, 215, 0), font=f_head)
+          yy = 330
+          while True:
+              wrapped = []
+              for chunk in title.split(' '):
+                  if wrapped and draw.textlength(wrapped[-1] + ' ' + chunk, font=f_title) <= 1080:
+                      wrapped[-1] = wrapped[-1] + ' ' + chunk
+                  else:
+                      wrapped.append(chunk)
+              if all(draw.textlength(line, font=f_title) <= 1080 for line in wrapped):
+                  break
+              f_title = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', f_title.size - 4)
+          for line in wrapped:
+              draw.text((60, yy), line, fill=(255, 255, 255), font=f_title)
+              yy += f_title.size + 12
+          draw.text((60, yy + 10), desc, fill=(255, 255, 255), font=f_desc)
+          img.save('images/share-ep50.jpg', quality=90)
           assert Path('images/share-ep50.jpg').stat().st_size > 10000
-          print('share-ep50.jpg', Image.open('images/share-ep50.jpg').size)
+          print('images/share-ep50.jpg created')
           PY
-      - name: Commit changes
+      - name: Commit Episode 50 store changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
