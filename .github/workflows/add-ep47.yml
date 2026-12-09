@@ -67,8 +67,7 @@ jobs:
               print('podcasts.html updated: ep47 added to last page (%d cards before)' % count)
           else:
               assert note in section and home in section, 'last page lacks note/home to move'
-              s = s.replace('\n' + note, '', 1)
-              s = s.replace('\n' + home, '', 1)
+              s = s.replace('\n' + note + '\n' + home, '', 1)
               ids = re.findall(r'id="p(\d+)"', s)
               new_id = max(int(x) for x in ids) + 1
               sec_end2 = s.find('</section>', s.find('player.html?ep=46'))
@@ -80,7 +79,10 @@ jobs:
           assert 'player.html?ep=47' in s
           assert s.count('player.html?ep=') == 47
           assert s.count('<p class="more-note"') == 1
-          assert s.count('class="back-btn"') == 1
+          a2 = s.find('player.html?ep=47')
+          sec2 = s[s.rfind('<section class="layer"', 0, a2):s.find('</section>', a2)]
+          assert '<p class="more-note"' in sec2
+          assert home in sec2
           q.write_text(s)
           from PIL import Image, ImageDraw, ImageFont, ImageEnhance
           bg = Image.open('images/basketball-players-still.jpg').convert('RGB')
