@@ -93,9 +93,15 @@ def from_banner(src, dst):
 
 def main():
     room = open("dragons.html", encoding="utf-8").read()
-    starts = [(m.group(1), m.start()) for m in re.finditer(r'<div class="ep" id="([^"]+)">', room)]
-    if len(starts) != 24:
-        raise SystemExit("expected 24 videos, found %d" % len(starts))
+    share_ids = re.findall(r'data-share="https://mocgoogle\.com/dragons(?:#|/)([A-Za-z0-9-]+)"', room)
+    if len(share_ids) != 24:
+        raise SystemExit("expected 24 share links, found %d" % len(share_ids))
+    starts = []
+    for item_id in share_ids:
+        m = re.search(r'<div[^>]*\bid="' + re.escape(item_id) + r'"', room)
+        if not m:
+            raise SystemExit("no container div for " + item_id)
+        starts.append((item_id, m.start()))
     items = []
     for i, (item_id, start) in enumerate(starts):
         end = starts[i + 1][1] if i + 1 < len(starts) else len(room)
