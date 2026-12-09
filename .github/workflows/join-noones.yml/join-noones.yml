@@ -1,0 +1,36 @@
+name: join-noones
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join parts and verify
+        run: |
+          set -euo pipefail
+          test -f noones-part-aa
+          test -f noones-part-ab
+          test -f noones-part-ac
+          test -f noones-part-ad
+          mkdir -p media
+          cat noones-part-aa noones-part-ab noones-part-ac noones-part-ad > media/the-no-ones-atom-stamped.mp4
+          ACTUAL_SIZE=$(stat -c%s media/the-no-ones-atom-stamped.mp4)
+          echo "Joined size: $ACTUAL_SIZE bytes"
+          if [ "$ACTUAL_SIZE" != "78796649" ]; then echo "SIZE MISMATCH: expected 78796649 bytes, got $ACTUAL_SIZE bytes" >&2; exit 1; fi
+          echo "7e2abbcd6c92c63b7123913263823cbd60af3ff48eec128336767b52c548fcb4  media/the-no-ones-atom-stamped.mp4" | sha256sum -c -
+          echo "Verified: joined file is exactly 78796649 bytes with the expected sha256."
+      - name: Commit joined video
+        run: |
+          set -euo pipefail
+          git config user.name "ricklat13126"
+          git config user.email "ricklat13126@users.noreply.github.com"
+          git add media/the-no-ones-atom-stamped.mp4
+          git commit -m "Join No-Ones Atom parts into media/the-no-ones-atom-stamped.mp4 (verified 78796649 bytes)" || echo "Nothing new to commit."
+          git pull --rebase origin main || true
+          git push || (git pull --rebase origin main && git push)
