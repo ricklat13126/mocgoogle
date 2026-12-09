@@ -1,0 +1,35 @@
+name: Rebuild share cards (one-off)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild share cards full-bleed 1200x630
+        run: |
+          set -euxo pipefail
+          identify dragons/stills/free-rides.jpg images/player-basketball-share.jpg images/watch-share.jpg images/card-safe.jpg
+          # 1. Dragons: Free Rides portrait, centre crop to 1200:630, scale to 1200x630
+          convert dragons/stills/free-rides.jpg -crop 720x378+0+478 +repage -resize 1200x630! -quality 88 images/dragons-share.jpg
+          convert images/dragons-share.jpg -font DejaVu-Sans-Bold -pointsize 46 -fill white -stroke black -strokewidth 3 -gravity South -annotate +0+16 "mocgoogle.com" -quality 88 images/dragons-share.jpg
+          # 2. Basketball: dunk portrait inside the podcast player's share picture, top slice to 1200:630
+          convert images/player-basketball-share.jpg -crop 407x610+393+0 +repage -crop 407x214+0+0 +repage -resize 1200x630! -quality 88 images/basketball-shooter-share.jpg
+          convert images/basketball-shooter-share.jpg -font DejaVu-Sans-Bold -pointsize 46 -fill white -stroke black -strokewidth 3 -gravity South -annotate +0+16 "mocgoogle.com" -quality 88 images/basketball-shooter-share.jpg
+          # 3. Watch: trim the black bands, scale the banner to fill 1200x630, centre crop
+          convert images/watch-share.jpg -fuzz 8% -trim +repage -resize 1200x630^ -gravity center -extent 1200x630 -quality 88 images/watch-share.jpg
+          # 4. Shorts Shelf: same, trim the black bands, scale the banner to fill, centre crop
+          convert images/card-safe.jpg -fuzz 8% -trim +repage -resize 1200x630^ -gravity center -extent 1200x630 -quality 88 images/card-safe.jpg
+          identify images/dragons-share.jpg images/basketball-shooter-share.jpg images/watch-share.jpg images/card-safe.jpg
+      - name: Commit rebuilt cards
+        run: |
+          git config user.name "ricklat13126"
+          git config user.email "ricklat13126@users.noreply.github.com"
+          git add images/dragons-share.jpg images/basketball-shooter-share.jpg images/watch-share.jpg images/card-safe.jpg
+          git diff --cached --quiet && echo "No changes" || git commit -m "Rebuild share cards full-bleed 1200x630"
+          git push
