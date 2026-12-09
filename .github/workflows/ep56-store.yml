@@ -14,7 +14,7 @@ jobs:
         run: python3 -m pip install --quiet pillow
       - name: Apply Episode 56 edits and build share card
         run: |
-          which ffmpeg || { echo "ffmpeg missing"; exit 1; }
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           python3 - <<'PY'
           import re, subprocess, pathlib
           TITLE = "How Petawatt Lasers Transmute Matter"
