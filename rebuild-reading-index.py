@@ -240,7 +240,7 @@ def main():
     order = {s: i for i, (s, _, _, _) in enumerate(DATA)}
     for e in entries:
         fam, d, o = by_slug[e["slug"]]
-        fam_meta = e["meta"].split(" \u00b7 ")[0]
+        fam_meta = re.split(r"\s*(?:&middot;|\u00b7)\s*", e["meta"])[0]
         if META_FAMILY.get(fam_meta) != fam:
             fail("family mismatch for %s: meta %r vs manifest %s" % (e["slug"], fam_meta, fam))
         e["family"] = fam
