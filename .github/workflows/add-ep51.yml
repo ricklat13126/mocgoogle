@@ -54,7 +54,7 @@ jobs:
           b = md.group(1)
           assert b.index('"49":') < b.index('"50":') < b.index('"51":')
           tail = t.split('armJump(vid);', 1)[1]
-          assert '"50":' not in t; NL = chr(10); old = NL + '},' + NL + 'armJump(vid);'; assert '"50":' not in tail and '"51":' not in tail
+          assert '"50":' not in t; NL = chr(10); old = NL + '},' + NL + 'armJump(vid);'; print('TAILHITS', [tail[max(0, m.start()-100):m.start()+100] for m in re.finditer(r'"5[01]":', tail)]); assert '"50":' not in tail and '"51":' not in tail
           p.write_text(t)
           print('player ok')
           PY
