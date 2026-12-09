@@ -32,7 +32,7 @@
   .play-tag { background: #0284c7; color: #fff; font-weight: 800; font-size: 12px; padding: 6px 12px; border-radius: 99px; white-space: nowrap; }
   .more-note { text-align: center; color: #cbd5e1; font-size: 14px; line-height: 1.5; margin: 18px 0 14px; }
   .layer .back-btn:last-child { margin-top: 4px; }
-  .nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: .6rem; padding: .8rem; z-index: 5; }
+  .nav button.nav-back { width: 6rem; border-radius: 999px; padding: 0; font-size: 1rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; } .nav button.nav-next { width: 6rem; border-radius: 999px; padding: 0; font-size: 1rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; } .nav a.nav-home { color: #d9b45b; background: #18202a; border: 1px solid #d9b45b; border-radius: 999px; padding: 0; width: 6rem; height: 2.6rem; display: none; align-items: center; justify-content: center; font-size: 1rem; font-weight: 700; text-decoration: none; } .nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: .6rem; padding: .8rem; z-index: 5; }
   .nav button { font-size: 1.2rem; color: #d9b45b; background: #18202a; border: 1px solid #d9b45b; border-radius: 50%; width: 2.6rem; height: 2.6rem; cursor: pointer; }
 </style></head>
 <body>
@@ -199,12 +199,12 @@
 <a href="index.html" class="back-btn">&#8592; Main Box</a>
 </section>
 </main>
-<div class="nav"><button id="prev" type="button" aria-label="Previous page">&#9650;</button><button id="next" type="button" aria-label="Next page">&#9660;</button></div>
+<div class="nav"><button id="prev" class="nav-back" type="button" aria-label="Previous page">&#9650; Back</button><button id="next" class="nav-next" type="button" aria-label="Next page">Next &#9660;</button><a id="home" class="nav-home" href="index.html">Home</a></div>
 <script>
 var layers=Array.prototype.slice.call(document.querySelectorAll('.layer'));
 var counter=document.getElementById('counter');
 var i=0;
-function show(n){ i=Math.max(0,Math.min(layers.length-1,n)); layers.forEach(function(l,k){ l.classList.toggle('active',k===i); }); counter.textContent='Page '+(i+1)+' of '+layers.length; try{ history.replaceState(null,'','#'+layers[i].id); }catch(e){} }
+function show(n){ i=Math.max(0,Math.min(layers.length-1,n)); layers.forEach(function(l,k){ l.classList.toggle('active',k===i); }); var hb=document.getElementById('home');if(hb){hb.style.display='inline-flex';}counter.textContent='Page '+(i+1)+' of '+layers.length; try{ history.replaceState(null,'','#'+layers[i].id); }catch(e){} }
 document.getElementById('prev').addEventListener('click',function(){ show(i-1); });
 document.getElementById('next').addEventListener('click',function(){ show(i+1); });
 var startHash=(location.hash||'').replace('#','');
