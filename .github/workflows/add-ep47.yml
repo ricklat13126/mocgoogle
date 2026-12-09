@@ -79,7 +79,7 @@ jobs:
               print('podcasts.html updated: ep47 started new page p%d' % new_id)
           assert 'player.html?ep=47' in s
           assert s.count('player.html?ep=') == 47
-          assert s.count('more-note') == 1
+          assert s.count('<p class="more-note"') == 1
           assert s.count('class="back-btn"') == 1
           q.write_text(s)
           from PIL import Image, ImageDraw, ImageFont, ImageEnhance
