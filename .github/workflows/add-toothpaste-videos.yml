@@ -1,0 +1,160 @@
+name: Add Dragon Videos - Mr. Toothpaste
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Pillow
+        run: pip install pillow
+      - name: Build pages and stills
+        run: |
+          python - <<'PY'
+          import io, re, urllib.request
+          from PIL import Image
+
+          SHELF_RAW = "https://raw.githubusercontent.com/ricklat13126/mocingoogle/main/"
+          VIDEOS = [
+              {"slug": "introducing-mr-toothpaste", "name": "Mr. Toothpaste", "line": "A new face in the cave, wand lit, meeting Shifty and baby Alice.", "jpg_bytes": 168429},
+              {"slug": "mr-toothpaste-teaches-brushing", "name": "Mr. Toothpaste Teaches Brushing", "line": "Brush along with the whole cave, foam and all.", "jpg_bytes": 208523},
+              {"slug": "mr-toothpaste-orb-splash-bucket", "name": "Mr. Toothpaste's Trick", "line": "Orb, splash, bucket, a little show for the dragons.", "jpg_bytes": 127037},
+          ]
+
+          def cover1200x630(src_bytes, out_path):
+              im = Image.open(io.BytesIO(src_bytes)).convert("RGB")
+              w, h = im.size
+              print(out_path, "source", w, "x", h)
+              scale = max(1200 / w, 630 / h)
+              nw, nh = int(round(w * scale)), int(round(h * scale))
+              im = im.resize((nw, nh), Image.LANCZOS)
+              x = (nw - 1200) // 2
+              y = (nh - 630) // 2
+              im = im.crop((x, y, x + 1200, y + 630))
+              im.save(out_path, "JPEG", quality=85)
+              print(out_path, "saved", im.size)
+              assert im.size == (1200, 630)
+
+          for v in VIDEOS:
+              url = SHELF_RAW + v["slug"] + ".jpg"
+              data = urllib.request.urlopen(url, timeout=60).read()
+              assert len(data) == v["jpg_bytes"], (v["slug"], len(data))
+              cover1200x630(data, "dragons/stills/" + v["slug"] + ".jpg")
+
+          def ep_block(v):
+              s = v["slug"]
+              n = v["name"]
+              line = v["line"]
+              return (
+                  '  <div class="ep" id="' + s + '" data-lead="2026-12-09">'
+                  '<div class="etitle">' + n + '</div>'
+                  '<div class="elabel">' + line + '</div>'
+                  '<div class="player show-play">'
+                  '<video poster="https://mocingoogle.com/' + s + '.jpg" class="portrait" preload="metadata" playsinline src="https://mocingoogle.com/' + s + '.mp4"></video>'
+                  '<button class="big-play" type="button" aria-label="Play video">&#9654;</button>'
+                  '<div class="player-controls">'
+                  '<button class="nav-btn prev-btn" type="button" aria-label="Previous video">\u2190 Prev</button>'
+                  '<input class="seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Seek">'
+                  '<span class="time"><span class="cur-time">0:00</span> / <span class="dur-time">0:00</span></span>'
+                  '<button class="nav-btn next-btn" type="button" aria-label="Next video">Next \u2192</button>'
+                  '</div></div>'
+                  '<div class="elinks">'
+                  '<a href="https://mocingoogle.com/' + s + '.mp4" download>Download, carry it home</a> \u00b7 '
+                  '<button class="sharebtn" data-share="https://mocgoogle.com/dragons/' + s + '.html" data-title="' + n + '">Share this</button> \u00b7 '
+                  '<a href="https://mocgoogle.com/">mocgoogle.com</a>'
+                  '</div></div>'
+              )
+
+          path = "dragons.html"
+          html = open(path, encoding="utf-8").read()
+          assert html.count("Twenty-four short dragon movies") == 1
+          html = html.replace("Twenty-four short dragon movies", "Twenty-seven short dragon movies")
+          anchor = re.search(r'\n[ \t]*<div class="ep" id="free-rides"', html)
+          assert anchor is not None
+          blocks = "\n".join(ep_block(v) for v in VIDEOS)
+          html = html[:anchor.start()] + "\n" + blocks + html[anchor.start():]
+          open(path, "w", encoding="utf-8").write(html)
+
+          SHARE = """<!doctype html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width,initial-scale=1">
+          <title>__NAME__ \u2014 Dragon Videos \u2014 MocGoogle</title>
+          <meta name="description" content="__LINE__">
+          <meta property="og:type" content="video.other">
+          <meta property="og:site_name" content="MocGoogle">
+          <meta property="og:title" content="__NAME__">
+          <meta property="og:description" content="__LINE__">
+          <meta property="og:image" content="https://mocgoogle.com/dragons/stills/__SLUG__.jpg">
+          <meta property="og:url" content="https://mocgoogle.com/dragons/__SLUG__.html">
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:title" content="__NAME__">
+          <meta name="twitter:description" content="__LINE__">
+          <meta name="twitter:image" content="https://mocgoogle.com/dragons/stills/__SLUG__.jpg">
+          <link rel="canonical" href="https://mocgoogle.com/dragons/__SLUG__.html">
+          <link rel="icon" href="data:,">
+          <style>
+          body{margin:0;background:#101418;color:#e8e4da;font-family:Georgia,Times New Roman,serif;line-height:1.55;padding:2rem 1.25rem 3rem;text-align:center}
+          .eyebrow{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:#9bb4c8}
+          h1{font-size:1.9rem;line-height:1.25;margin:.5rem 0}
+          p{max-width:620px;margin:.5rem auto}
+          .art{max-width:760px;margin:1.5rem auto}
+          .art img{width:100%;height:auto;display:block;border-radius:8px}
+          .btn{display:inline-block;margin-top:1.25rem;padding:.7rem 1.4rem;border:1px solid #cfe3ff;border-radius:999px;color:#e8e4da;text-decoration:none}
+          .note{font-size:.9rem;color:#9aa3a8}
+          a{color:#cfe3ff}
+          </style>
+          </head>
+          <body>
+          <div class="eyebrow">Dragon Videos &middot; MocGoogle</div>
+          <div class="art"><img src="https://mocgoogle.com/dragons/stills/__SLUG__.jpg" alt="__NAME__"></div>
+          <h1>__NAME__</h1>
+          <p>__LINE__</p>
+          <p><a class="btn" href="https://mocgoogle.com/dragons.html#__SLUG__">Watch it free</a></p>
+          <p class="note">Taking you to the Dragon Videos room&hellip;</p>
+          <p class="note"><a href="https://mocgoogle.com/dragons.html">All the Dragons</a> &middot; <a href="https://mocgoogle.com">mocgoogle.com</a></p>
+          <script>
+          setTimeout(function(){location.replace("https://mocgoogle.com/dragons.html#__SLUG__");},4000);
+          </script>
+          </body>
+          </html>
+          """
+          for v in VIDEOS:
+              page = SHARE.replace("__NAME__", v["name"]).replace("__LINE__", v["line"]).replace("__SLUG__", v["slug"])
+              assert "http-equiv" not in page
+              assert "refresh" not in page.lower()
+              assert "location.replace" in page
+              open("dragons/" + v["slug"] + ".html", "w", encoding="utf-8").write(page)
+
+          html = open(path, encoding="utf-8").read()
+          assert html.count('<div class="ep"') == 27, html.count('<div class="ep"')
+          ids = [html.index('id="' + v["slug"] + '"') for v in VIDEOS]
+          ids.append(html.index('id="free-rides"'))
+          assert ids == sorted(ids), ids
+          for v in VIDEOS:
+              assert 'data-share="https://mocgoogle.com/dragons/' + v["slug"] + '.html"' in html
+              assert 'src="https://mocingoogle.com/' + v["slug"] + '.mp4"' in html
+              assert 'poster="https://mocingoogle.com/' + v["slug"] + '.jpg"' in html
+          print("OK: 27 episodes, new pages first in order, share pages written")
+          PY
+      - name: Commit and open PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.email "actions@github.com"
+          git config user.name "github-actions"
+          git checkout -b dragons-toothpaste
+          git add dragons.html dragons/introducing-mr-toothpaste.html dragons/mr-toothpaste-teaches-brushing.html dragons/mr-toothpaste-orb-splash-bucket.html dragons/stills/introducing-mr-toothpaste.jpg dragons/stills/mr-toothpaste-teaches-brushing.jpg dragons/stills/mr-toothpaste-orb-splash-bucket.jpg
+          git status --short
+          git commit -m "Add three Mr. Toothpaste videos to Dragon Videos (27 pages)"
+          git push -u origin dragons-toothpaste
+          gh pr create --title "Add three Mr. Toothpaste videos to Dragon Videos" --body "Adds Introducing Mr. Toothpaste, Mr. Toothpaste Teaches Brushing and Mr. Toothpaste's Trick as the first three pages of dragons.html (room becomes 27 pages), with their share pages and 1200x630 share stills." --base main --head dragons-toothpaste
