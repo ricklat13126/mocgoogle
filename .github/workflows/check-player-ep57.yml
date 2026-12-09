@@ -1,0 +1,22 @@
+name: Check player EP57
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax-check player scripts with node
+        run: |
+          python3 - <<'PY'
+          import re
+          h = open('player.html').read()
+          scripts = re.findall(r'<script>(.*?)</script>', h, re.S)
+          print('script blocks:', len(scripts))
+          for i, s in enumerate(scripts):
+              open(f'/tmp/script{i}.js', 'w').write(s)
+              print(i, 'chars:', len(s), 'lines:', s.count(chr(10)) + 1)
+          PY
+          for f in /tmp/script*.js; do echo "== $f"; node --check "$f" && echo OK || echo FAIL; done
