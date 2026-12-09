@@ -21,7 +21,7 @@ jobs:
               ('How Empty Space Governs Physical Reality', 'Shadow gravity and the breathing universe'),
               ('how-empty-space-governs-physical-reality', 'shadow-gravity-and-the-breathing-universe'),
               ('share-ep51.jpg', 'share-ep52.jpg'),
-              ('ep51.html', 'ep52.html'),
+              ('ep51.html', 'ep52.html'), ('episode-51-', 'episode-52-'),
               ('23 minutes', '22 minutes'),
           ]
           for a, b in reps:
