@@ -522,5 +522,41 @@ armJump(vid); armJump(vid2);
   };
   aud.onended = () => { pauseBoth(); ui.classList.remove('playing'); };
 </script>
-<script> fetch("https://moc-arcade-default-rtdb.firebaseio.com/counters.json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({"podcasts":{".sv":{"increment":1}}})}).catch(function(){}); </script> </body>
+<script> fetch("https://moc-arcade-default-rtdb.firebaseio.com/counters.json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({"podcasts":{".sv":{"increment":1}}})}).catch(function(){}); </script> 
+<script data-goatcounter="https://mocgoogle.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  var audio = document.getElementById('pod-audio');
+  if (!audio) return;
+  var sent = {};
+  function epNum() {
+    try { return new URLSearchParams(window.location.search).get('ep') || ''; } catch (e) { return ''; }
+  }
+  function send(suffix) {
+    var n = epNum();
+    if (!n) return;
+    var key = n + '/' + suffix;
+    if (sent[key]) return;
+    sent[key] = true;
+    try {
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: '/listen/ep' + n + '/' + suffix, event: true });
+      }
+    } catch (e) {}
+  }
+  function reset() { sent = {}; }
+  audio.addEventListener('play', function () { send('start'); });
+  audio.addEventListener('timeupdate', function () {
+    if (!audio.duration || !isFinite(audio.duration)) return;
+    var pct = (audio.currentTime / audio.duration) * 100;
+    if (pct >= 25) send('25');
+    if (pct >= 50) send('50');
+    if (pct >= 75) send('75');
+  });
+  audio.addEventListener('ended', function () { send('100'); });
+  audio.addEventListener('loadstart', reset);
+  audio.addEventListener('emptied', reset);
+})();
+</script>
+</body>
 </html>

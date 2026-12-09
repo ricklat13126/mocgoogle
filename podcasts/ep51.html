@@ -66,5 +66,32 @@ seek.addEventListener('input',()=>{aud.currentTime=parseFloat(seek.value)||0;cur
 seek.addEventListener('change',()=>{seeking=false;aud.currentTime=parseFloat(seek.value)||0;});
 shareBtn.onclick=async(e)=>{e.stopPropagation();if(navigator.share){try{await navigator.share({title:document.title,url:location.href});}catch(err){}}else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);shareBtn.textContent='Copied!';setTimeout(()=>{shareBtn.innerHTML='&#8599; Share';},1500);}};
 </script>
+
+<script data-goatcounter="https://mocgoogle.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  var audio = document.getElementById('pod-audio');
+  if (!audio) return;
+  var sent = {};
+  function send(suffix) {
+    if (sent[suffix]) return;
+    sent[suffix] = true;
+    try {
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: '/listen/ep51/' + suffix, event: true });
+      }
+    } catch (e) {}
+  }
+  audio.addEventListener('play', function () { send('start'); });
+  audio.addEventListener('timeupdate', function () {
+    if (!audio.duration || !isFinite(audio.duration)) return;
+    var pct = (audio.currentTime / audio.duration) * 100;
+    if (pct >= 25) send('25');
+    if (pct >= 50) send('50');
+    if (pct >= 75) send('75');
+  });
+  audio.addEventListener('ended', function () { send('100'); });
+})();
+</script>
 </body>
 </html>
