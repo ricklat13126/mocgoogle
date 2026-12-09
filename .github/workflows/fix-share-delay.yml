@@ -32,7 +32,7 @@ jobs:
           reps = [
               ('.auto-z-layer video{max-height:none;max-width:none}', '.auto-z-layer video{max-height:none;max-width:none;object-fit:cover}'),
               ('.auto-z-layer video.portrait{width:100%;height:100%;max-height:none;aspect-ratio:auto}', '.auto-z-layer video.portrait{width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover}'),
-              ('z-index:2147483647!important;object-fit:contain', 'z-index:2147483647!important;object-fit:cover'),
+              ('background:#000; object-fit:contain; z-index:99999;', 'background:#000; object-fit:cover; z-index:99999;'),
           ]
           for old, new in reps:
               if old not in t:
