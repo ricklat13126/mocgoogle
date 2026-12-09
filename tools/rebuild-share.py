@@ -75,7 +75,7 @@ def save(im, path):
     print(path, Image.open(path).size, flush=True)
 
 
-def from_banner(src, dst):
+def from_banner(src, dst, label=False):
     im = Image.open(src).convert("RGB")
     mask = im.convert("L").point(lambda p: 255 if p > 12 else 0)
     box = mask.getbbox()
@@ -88,6 +88,8 @@ def from_banner(src, dst):
     left = (im.width - TARGET_W) // 2
     top = (im.height - TARGET_H) // 2
     im = im.crop((left, top, left + TARGET_W, top + TARGET_H))
+    if label:
+        im = annotate(im)
     save(im, dst)
 
 
@@ -115,13 +117,13 @@ def main():
         raise SystemExit("duplicate item ids")
     # 1. Share cards, full-bleed 1200x630.
     im = Image.open("dragons/stills/free-rides.jpg").convert("RGB")
-    im = im.crop((0, 478, 720, 856)).resize((TARGET_W, TARGET_H), Image.LANCZOS)
+    im = im.crop((0, 448, 720, 826)).resize((TARGET_W, TARGET_H), Image.LANCZOS)
     save(annotate(im), "images/dragons-share.jpg")
     im = Image.open("images/player-basketball-share.jpg").convert("RGB")
-    portrait = im.crop((393, 0, 800, 610))
-    top = portrait.crop((0, 0, 407, 214)).resize((TARGET_W, TARGET_H), Image.LANCZOS)
+    portrait = im.crop((445, 0, 700, 585))
+    top = portrait.crop((0, 190, 255, 324)).resize((TARGET_W, TARGET_H), Image.LANCZOS)
     save(annotate(top), "images/basketball-shooter-share.jpg")
-    from_banner("images/watch-share.jpg", "images/watch-share.jpg")
+    from_banner("images/watch-share.jpg", "images/watch-share.jpg", label=True)
     from_banner("images/card-safe.jpg", "images/card-safe.jpg")
     # 2. One share page per video, from the room's own titles, captions and posters.
     for item_id, title, caption, image in items:
@@ -140,7 +142,12 @@ def main():
         print(path, title, image, flush=True)
     # 3. Point every Share button at its share page, nothing else in the room.
     new_room, n = re.subn(r'data-share="https://mocgoogle\.com/dragons(?:#|/)([A-Za-z0-9-]+)"', r'data-share="https://mocgoogle.com/dragons/\1.html"', room)
-    if n != 24:
+    if n == 0:
+        # Already converted by an earlier run; just verify the links are there.
+        if len(re.findall(r'data-share="https://mocgoogle\.com/dragons/[^"]*\.html"', room)) != 24:
+            raise SystemExit("share links are neither old nor converted")
+        new_room = room
+    elif n != 24:
         raise SystemExit("expected 24 share links updated, got %d" % n)
     assert 'images/dragons-share.jpg' in new_room, "room og:image changed"
     assert len(re.findall(r'data-share="https://mocgoogle\.com/dragons/[^"]*\.html"', new_room)) == 24
