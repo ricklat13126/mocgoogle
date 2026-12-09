@@ -55,16 +55,19 @@ def esc(s):
     return s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def annotate(im, text="mocgoogle.com"):
+def annotate(im, text="mocgoogle.com", pos="center", size=46):
     draw = ImageDraw.Draw(im)
     try:
-        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 46)
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", size)
     except OSError:
         font = ImageFont.load_default()
     bbox = draw.textbbox((0, 0), text, font=font, stroke_width=3)
     w = bbox[2] - bbox[0]
     h = bbox[3] - bbox[1]
-    x = (TARGET_W - w) // 2 - bbox[0]
+    if pos == "right":
+        x = TARGET_W - w - 24 - bbox[0]
+    else:
+        x = (TARGET_W - w) // 2 - bbox[0]
     y = TARGET_H - h - 18 - bbox[1]
     draw.text((x, y), text, font=font, fill="white", stroke_width=3, stroke_fill="black")
     return im
@@ -117,8 +120,8 @@ def main():
         raise SystemExit("duplicate item ids")
     # 1. Share cards, full-bleed 1200x630.
     im = Image.open("dragons/stills/free-rides.jpg").convert("RGB")
-    im = im.crop((0, 448, 720, 826)).resize((TARGET_W, TARGET_H), Image.LANCZOS)
-    save(annotate(im), "images/dragons-share.jpg")
+    im = im.crop((0, 465, 720, 843)).resize((TARGET_W, TARGET_H), Image.LANCZOS)
+    save(annotate(im, pos="right", size=40), "images/dragons-share.jpg")
     im = Image.open("images/player-basketball-share.jpg").convert("RGB")
     portrait = im.crop((445, 0, 700, 585))
     top = portrait.crop((0, 190, 255, 324)).resize((TARGET_W, TARGET_H), Image.LANCZOS)
