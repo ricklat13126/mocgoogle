@@ -93,15 +93,16 @@ def from_banner(src, dst):
 
 def main():
     room = open("dragons.html", encoding="utf-8").read()
-    sections = re.findall(r'<section class="video" id="([^"]+)">(.*?)</section>', room, re.S)
-    if len(sections) != 24:
-        raise SystemExit("expected 24 videos, found %d" % len(sections))
+    starts = [(m.group(1), m.start()) for m in re.finditer(r'<div class="ep" id="([^"]+)">', room)]
+    if len(starts) != 24:
+        raise SystemExit("expected 24 videos, found %d" % len(starts))
     items = []
-    for item_id, body in sections:
-        title = re.search(r"<h2>(.*?)</h2>", body, re.S).group(1).strip()
-        caption = re.search(r'<p class="sub">(.*?)</p>', body, re.S).group(1).strip()
-        m = re.search(r'<img src="([^"]+)"', body) or re.search(r'poster="([^"]+)"', body)
-        poster = m.group(1).strip()
+    for i, (item_id, start) in enumerate(starts):
+        end = starts[i + 1][1] if i + 1 < len(starts) else len(room)
+        body = room[start:end]
+        title = re.search(r'<div class="etitle">(.*?)</div>', body, re.S).group(1).strip()
+        caption = re.search(r'<div class="elabel">(.*?)</div>', body, re.S).group(1).strip()
+        poster = re.search(r'poster="([^"]+)"', body).group(1).strip()
         image = poster if poster.startswith("http") else "https://mocgoogle.com/" + poster.lstrip("/")
         items.append((item_id, title, caption, image))
     if len({i[0] for i in items}) != 24:
