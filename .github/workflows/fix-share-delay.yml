@@ -55,4 +55,5 @@ jobs:
           git add dragons/*.html dragons.html
           git diff --cached --stat
           git commit -m "Share links: forward in 150 ms; arriving dragon layer fills screen (object-fit: cover)"
+          git pull --rebase
           git push
