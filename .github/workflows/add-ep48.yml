@@ -1,0 +1,132 @@
+name: add-ep48
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  add-episode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add Episode 48
+        run: |
+          python3 -m pip install -q pillow
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          from PIL import Image, ImageDraw, ImageFont
+          from textwrap import wrap
+          # --- player.html ---
+          p = Path('player.html')
+          t = p.read_text()
+          assert '"48":' not in t
+          m = re.search(r'(?m)^ (?P<ind>[ \t]*)"47": \{', t)
+          assert m, 'player.html: Episode 47 entry not found'
+          ind = m.group('ind')
+          idx = t.find('episode-47-ancient-breath-and-alien-megastructures.mp4')
+          assert idx > 0
+          entry = (',\n' + ind + '"48": {\n' + ind + ' "title": "The Universe Is a Compressible Fluid",\n' + ind + ' "desc": "The Universe Is a Compressible Fluid. 19 minutes.",\n' + ind + ' "video": "video/basketball-podcast-loop.mp4",\n' + ind + ' "audio": "audio/the-universe-is-a-compressible-fluid-audio-overview-2026-10-27.m4a",\n' + ind + ' "dlvideo": "https://mocingoogle.com/episode-48-the-universe-is-a-compressible-fluid.mp4"\n' + ind + '}')
+          pos = t.find('\n};', idx)
+          assert pos > 0
+          t = t[:pos] + entry + t[pos:]
+          assert '"48":' in t
+          p.write_text(t)
+          print('player.html updated: Episode 48 entry added after Episode 47')
+          # --- podcasts/ep48.html (copy of ep47) ---
+          src = Path('podcasts/ep47.html').read_text()
+          out = src
+          out = out.replace('Episode 47', 'Episode 48')
+          out = out.replace('ep47.html', 'ep48.html')
+          out = out.replace('share-ep47.jpg', 'share-ep48.jpg')
+          out = out.replace('Ancient breath and alien megastructures. 23 minutes.', 'The universe is a compressible fluid. 19 minutes.')
+          out = out.replace('Ancient Breath and Alien Megastructures', 'The Universe Is a Compressible Fluid')
+          out = out.replace('episode-47-ancient-breath-and-alien-megastructures.mp4', 'episode-48-the-universe-is-a-compressible-fluid.mp4')
+          out = out.replace('ancient-breath-and-alien-megastructures-audio-overview-2026-10-27.m4a', 'the-universe-is-a-compressible-fluid-audio-overview-2026-10-27.m4a')
+          assert 'Ancient breath and alien megastructures' not in out
+          assert 'Ancient Breath and Alien Megastructures' not in out
+          assert 'episode-47' not in out
+          assert 'ep47' not in out
+          assert '23 minutes' not in out
+          Path('podcasts/ep48.html').write_text(out)
+          print('podcasts/ep48.html created from podcasts/ep47.html')
+          # --- podcasts.html index ---
+          q = Path('podcasts.html')
+          s = q.read_text()
+          assert 'player.html?ep=48' not in s
+          a = s.find('player.html?ep=47')
+          assert a > 0
+          sec_start = s.rfind('<section class="layer"', 0, a)
+          sec_end = s.find('</section>', a)
+          section = s[sec_start:sec_end]
+          count = section.count('player.html?ep=')
+          card = '\n<a href="player.html?ep=48" class="ep-card"><div><div class="ep-title">Episode 48 \u2014 The Universe Is a Compressible Fluid</div><div class="ep-desc">Episode 48 \u2014 The Universe Is a Compressible Fluid &bull; 19 min</div></div><span class="play-tag">&#9654; Open</span></a>'
+          note = '<p class="more-note">More episodes are on the way.<br>The shelf has room.</p>'
+          home = '<a href="index.html" class="back-btn">&#8592; Main Box</a>'
+          if count < 4:
+              end = s.find('</a>', a) + len('</a>')
+              s = s[:end] + card + s[end:]
+              print('podcasts.html updated: ep48 added to last page (%d cards before)' % count)
+          else:
+              assert note in section and home in section, 'last page lacks note/home to move'
+              s = s.replace('\n' + note + '\n' + home, '', 1)
+              ids = re.findall(r'id="p(\d+)"', s)
+              new_id = max(int(x) for x in ids) + 1
+              sec_end2 = s.find('</section>', s.find('player.html?ep=47'))
+              assert sec_end2 > 0
+              new_section = '\n<section class="layer" id="p%d">%s\n%s\n%s\n</section>' % (new_id, card, note, home)
+              ins = sec_end2 + len('</section>')
+              s = s[:ins] + new_section + s[ins:]
+              print('podcasts.html updated: ep48 started new page p%d' % new_id)
+          assert 'player.html?ep=48' in s
+          assert s.count('player.html?ep=') == 48
+          assert s.count('<p class="more-note">') == 1
+          a2 = s.find('player.html?ep=48')
+          sec2 = s[s.rfind('<section class="layer"', 0, a2):s.find('</section>', a2)]
+          assert '<p class="more-note">' in sec2
+          assert home in sec2
+          q.write_text(s)
+          print('podcasts.html updated: Episode 48 entry added after Episode 47')
+          # --- images/share-ep48.jpg ---
+          title = 'The Universe Is a Compressible Fluid'
+          desc = 'The universe is a compressible fluid. 19 minutes.'
+          base = Image.open('images/basketball-players-still.jpg').convert('RGB')
+          w, h = base.size
+          scale = max(1200 / w, 630 / h)
+          img = base.resize((int(w * scale) + 1, int(h * scale) + 1), Image.LANCZOS)
+          x = (img.width - 1200) // 2
+          y = (img.height - 630) // 2
+          img = img.crop((x, y, x + 1200, y + 630))
+          overlay = Image.new('RGBA', img.size, (0, 0, 0, 0))
+          ImageDraw.Draw(overlay).rectangle([0, 300, 1200, 630], fill=(0, 0, 0, 110))
+          img = Image.alpha_composite(img.convert('RGBA'), overlay).convert('RGB')
+          draw = ImageDraw.Draw(img)
+          f_head = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 38)
+          f_title = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 72)
+          f_desc = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 30)
+          draw.text((60, 40), 'MOCGOOGLE.COM PODCAST #48', fill=(255, 215, 0), font=f_head)
+          yy = 330
+          while True:
+              wrapped = []
+              for chunk in title.split(' '):
+                  cand = (wrapped[-1] + ' ' + chunk) if wrapped and (wrapped[-1] + ' ' + chunk) else chunk
+                  if wrapped and draw.textlength(wrapped[-1] + ' ' + chunk, font=f_title) <= 1080:
+                      wrapped[-1] = wrapped[-1] + ' ' + chunk
+                  else:
+                      wrapped.append(chunk)
+              if all(draw.textlength(line, font=f_title) <= 1080 for line in wrapped):
+                  break
+              f_title = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', f_title.size - 4)
+          for line in wrapped:
+              draw.text((60, yy), line, fill=(255, 255, 255), font=f_title)
+              yy += f_title.size + 12
+          draw.text((60, yy + 10), desc, fill=(255, 255, 255), font=f_desc)
+          img.save('images/share-ep48.jpg', quality=90)
+          print('images/share-ep48.jpg created')
+          PY
+      - name: Commit Episode 48 store changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add player.html podcasts/ep48.html podcasts.html images/share-ep48.jpg
+          git commit -m "Add episode 48"
+          git push
