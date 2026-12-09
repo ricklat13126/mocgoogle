@@ -1,0 +1,62 @@
+name: Make Share Image Episode 54
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Pillow
+        run: python3 -m pip install --quiet pillow
+      - name: Build share card
+        run: |
+          python3 - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          base = Image.open("images/basketball-players-still.jpg").convert("RGBA")
+          w, h = base.size
+          band = base.crop((0, 280, w, 1080))
+          card = band.resize((1200, 630), Image.LANCZOS)
+          overlay = Image.new("RGBA", card.size, (0, 0, 0, 140))
+          card = Image.alpha_composite(card, overlay)
+          draw = ImageDraw.Draw(card)
+          def font(sz):
+              try:
+                  return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", sz)
+              except OSError:
+                  return ImageFont.load_default()
+          gold = (255, 215, 0)
+          white = (255, 255, 255)
+          draw.text((56, 170), "MOCGOOGLE.COM PODCAST #54", font=font(42), fill=gold)
+          title = "Is Gravity Pushing Instead of Pulling"
+          tf = font(60)
+          lines = []
+          cur = ""
+          for wd in title.split():
+              trial = (cur + " " + wd).strip()
+              if draw.textlength(trial, font=tf) <= 1088:
+                  cur = trial
+              else:
+                  lines.append(cur)
+                  cur = wd
+          if cur:
+              lines.append(cur)
+          y = 235
+          for ln in lines:
+              draw.text((56, y), ln, font=tf, fill=white)
+              y += 70
+          sub = "Is Gravity Pushing Instead of Pulling. 14 minutes."
+          draw.text((56, 450), sub, font=font(32), fill=white)
+          card.convert("RGB").save("images/share-ep54.jpg", quality=90)
+          print("saved images/share-ep54.jpg", card.size)
+          PY
+      - name: Commit share image
+        run: |
+          set -euo pipefail
+          git config user.name "ricklat13126"
+          git config user.email "ricklat13126@users.noreply.github.com"
+          git add images/share-ep54.jpg
+          git commit -m "Add episode 54 share image"
+          git push
