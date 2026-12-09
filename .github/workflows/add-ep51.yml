@@ -1,0 +1,226 @@
+name: add-ep51
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  add-ep51:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Repair player episode 50 placement and add episode 51
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path('player.html')
+          t = p.read_text()
+          assert '"51":' not in t
+          stray50 = '''"50": {
+          "title": "The universe as a Google Doc",
+          "desc": "The universe as a Google Doc. 17 minutes.",
+          "video": "video/basketball-podcast-loop.mp4",
+          "audio": "audio/the-universe-as-a-google-doc-audio-overview-2026-10-27.m4a",
+          "dlvideo": "https://mocingoogle.com/episode-50-the-universe-as-a-google-doc.mp4"
+          }'''
+          assert t.count(stray50) == 1, 'stray episode 50 entry not found exactly once'
+          t = t.replace(stray50 + '\n', '', 1)
+          assert '"50":' not in t, 'stray 50 still present'
+          old49 = '''"49": {
+          "title": "Why space-time is a physical fluid",
+          "desc": "Why space-time is a physical fluid. 21 minutes.",
+          "video": "video/basketball-podcast-loop.mp4",
+          "audio": "audio/why-space-time-is-a-physical-fluid-audio-overview-2026-10-27.m4a",
+          "dlvideo": "https://mocingoogle.com/episode-49-why-space-time-is-a-physical-fluid.mp4"
+          }'''
+          assert t.count(old49) == 1, 'episode 49 entry not found exactly once'
+          ep51 = '''"51": {
+          "title": "How Empty Space Governs Physical Reality",
+          "desc": "How Empty Space Governs Physical Reality. 23 minutes.",
+          "video": "video/basketball-podcast-loop.mp4",
+          "audio": "audio/how-empty-space-governs-physical-reality-audio-overview-2026-10-27.m4a",
+          "dlvideo": "https://mocingoogle.com/episode-51-how-empty-space-governs-physical-reality.mp4"
+          }'''
+          t = t.replace(old49, old49 + ',\n' + stray50 + ',\n' + ep51, 1)
+          assert t.count('"49":') == 1 and t.count('"50":') == 1 and t.count('"51":') == 1
+          m = re.search(r'const episodes = \{(.*?)\n\};', t, re.S)
+          assert m, 'episodes dictionary not found'
+          body = m.group(1)
+          assert body.index('"49":') < body.index('"50":') < body.index('"51":')
+          assert 'armJump(vid);' in t
+          tail = t.split('armJump(vid);', 1)[1]
+          assert '"50":' not in tail and '"51":' not in tail
+          p.write_text(t)
+          print('player ok')
+          PY
+      - name: Check player script parses
+        run: |
+          python3 -c "import re,pathlib; s=re.findall(r'<script>(.*?)</script>', pathlib.Path('player.html').read_text(), re.S); pathlib.Path('/tmp/player-main.js').write_text(s[0])"
+          node --check /tmp/player-main.js
+      - name: Create episode 51 page
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          assert pathlib.Path('audio/how-empty-space-governs-physical-reality-audio-overview-2026-10-27.m4a').exists(), 'episode 51 audio missing'
+          p = pathlib.Path('podcasts/ep51.html')
+          assert not p.exists()
+          html = '''<!DOCTYPE html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Episode 51 \u2013 Podcast: How Empty Space Governs Physical Reality \u2014 mocgoogle.com</title>
+          <link rel="icon" href="/favicon.png">
+          <meta property="og:title" content="Podcast: How Empty Space Governs Physical Reality \u2014 mocgoogle.com">
+          <meta property="og:description" content="How Empty Space Governs Physical Reality. 23 minutes.">
+          <meta property="og:image" content="https://mocgoogle.com/images/share-ep51.jpg">
+          <meta property="og:url" content="https://mocgoogle.com/podcasts/ep51.html">
+          <meta name="twitter:card" content="summary">
+          <link rel="stylesheet" href="season.css">
+          <style>
+          *{box-sizing:border-box;margin:0;padding:0}
+          body{background:#000;color:#fff;font-family:system-ui,sans-serif;overflow:hidden}
+          .bg-video{position:fixed;inset:0;width:100vw;height:100dvh;object-fit:cover;z-index:1}
+          .brand-pill{font-size:16px;font-weight:800;color:#ffffff;background:rgba(2,132,199,0.35);border:2px solid #7dd3fc;padding:6px 18px;border-radius:99px;text-shadow:0 0 8px #ffffff,0 0 18px #38bdf8,0 0 30px #0284c7;box-shadow:0 0 15px rgba(56,189,248,0.6)}
+          #ui-layer{position:fixed;inset:0;z-index:10;background:linear-gradient(180deg,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.4) 50%,rgba(0,0,0,0.8) 100%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:28px 20px;transition:opacity 0.25s ease}
+          #ui-layer.playing{opacity:0;pointer-events:none}
+          .info-box{max-width:340px}
+          .info-box h1{font-size:25px;line-height:1.25;margin:0 0 10px;text-shadow:0 2px 10px #000;color:#fff}
+          .info-box p{font-size:15px;color:#fde047;line-height:1.4;text-shadow:0 2px 8px #000;margin:0}
+          .bottom-actions{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+          .btn-row{display:flex;gap:12px}
+          #ui-layer button{padding:13px 26px;font-size:17px;font-weight:700;border-radius:99px;border:2px solid #fff;background:#0284c7;color:#fff;cursor:pointer;font-family:inherit}
+          #ui-layer button.sec{background:rgba(15,23,42,0.85)}
+          .nav-links{display:flex;gap:18px;font-size:14px;flex-wrap:wrap;justify-content:center}
+          .nav-links a{color:#93c5fd;text-decoration:underline}
+          .seek-row{display:flex;align-items:center;gap:.6rem;width:min(92vw,26rem)}
+          .seek-row input{flex:1;accent-color:#d9b45b;cursor:pointer;min-width:0}
+          .seek-row .time{font-size:.9rem;color:#f5d76e;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 2px 8px #000}
+          audio{display:none}
+          </style>
+          </head>
+          <body>
+          <video class="bg-video" src="../video/basketball-podcast-loop.mp4" poster="../images/basketball-players-still.jpg" muted loop playsinline preload="metadata"></video>
+          <div class="snow" aria-hidden="true"></div>
+          <div id="ui-layer">
+          <div class="brand-pill">mocgoogle.com</div>
+          <div class="info-box"><h1>How Empty Space Governs Physical Reality</h1><p>How Empty Space Governs Physical Reality. 23 minutes.</p></div>
+          <div class="bottom-actions">
+          <div class="seek-row"><input id="seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Seek"><span class="time"><span id="cur">0:00</span> / <span id="tot">0:00</span></span></div>
+          <div class="btn-row"><button id="play-btn" type="button">&#9654; Play</button><button id="share-btn" class="sec" type="button">&#8599; Share</button></div>
+          <div class="nav-links"><a href="https://mocingoogle.com/episode-51-how-empty-space-governs-physical-reality.mp4" download>Download Video</a><a href="../podcasts.html">More Episodes</a></div>
+          <div class="nav-links"><a href="ep1.html">Next episode: The Pinball Physics of Rick&#x27;s Wordabet</a></div>
+          </div>
+          </div>
+          <audio id="pod-audio" preload="metadata" src="../audio/how-empty-space-governs-physical-reality-audio-overview-2026-10-27.m4a"></audio>
+          <script>
+          const vid=document.querySelector('.bg-video'),aud=document.getElementById('pod-audio'),ui=document.getElementById('ui-layer');
+          const playBtn=document.getElementById('play-btn'),shareBtn=document.getElementById('share-btn');
+          const seek=document.getElementById('seek'),cur=document.getElementById('cur'),tot=document.getElementById('tot');
+          function fmt(s){if(!isFinite(s)||s<0)return '0:00';s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+          function playVid(){vid.muted=true;const p=vid.play();if(p&&p.catch)p.catch(function(){});}
+          let lastRetry=0;seeking=false;
+          playBtn.onclick=(e)=>{e.stopPropagation();const a=aud.play();if(a&&a.catch)a.catch(function(){});ui.classList.add('playing');};
+          vid.onclick=()=>{if(!aud.paused){aud.pause();vid.pause();ui.classList.remove('playing');}};
+          aud.addEventListener('pause',()=>{vid.pause();ui.classList.remove('playing');});
+          aud.addEventListener('ended',()=>{vid.pause();ui.classList.remove('playing');});
+          aud.addEventListener('loadedmetadata',()=>{tot.textContent=fmt(aud.duration);if(isFinite(aud.duration))seek.max=aud.duration;});
+          aud.addEventListener('timeupdate',()=>{cur.textContent=fmt(aud.currentTime);tot.textContent=fmt(aud.duration);if(!seeking&&isFinite(aud.duration))seek.max=aud.duration;seek.value=aud.currentTime;if(aud.paused&&vid.paused){const n=Date.now();if(n-lastRetry>=2000){lastRetry=n;playVid();}}});
+          document.addEventListener('pointerdown',()=>{if(aud.paused&&vid.paused)playVid();});
+          seek.addEventListener('pointerdown',()=>{seeking=true;});
+          seek.addEventListener('input',()=>{aud.currentTime=parseFloat(seek.value)||0;cur.textContent=fmt(aud.currentTime);});
+          seek.addEventListener('change',()=>{seeking=false;aud.currentTime=parseFloat(seek.value)||0;});
+          shareBtn.onclick=async(e)=>{e.stopPropagation();if(navigator.share){try{await navigator.share({title:document.title,url:location.href});}catch(err){}}else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);shareBtn.textContent='Copied!';setTimeout(()=>{shareBtn.innerHTML='&#8599; Share';},1500);}};
+          </script>
+          </body>
+          </html>
+          '''
+          assert 'basketball-podcast-loop.mp4' in html and 'basketball-players-still.jpg' in html
+          assert 'episode-51-how-empty-space-governs-physical-reality.mp4' in html
+          assert 'how-empty-space-governs-physical-reality-audio-overview-2026-10-27.m4a' in html
+          p.write_text(html)
+          print('episode page ok')
+          PY
+      - name: Build episode 51 share image
+        run: |
+          python3 - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          import pathlib
+          bg = Image.open('images/basketball-players-still.jpg').convert('RGB')
+          img = bg.resize((1200, 630))
+          d = ImageDraw.Draw(img)
+          d.rectangle([0, 0, 1200, 630], fill=(0, 0, 0, 110))
+          def font(size):
+              for name in ['DejaVuSans-Bold.ttf', 'DejaVuSans.ttf']:
+                  for p in [f'/usr/share/fonts/truetype/dejavu/{name}', f'/usr/share/fonts/{name}']:
+                      if pathlib.Path(p).exists():
+                          return ImageFont.truetype(p, size)
+              return ImageFont.load_default()
+          header = 'MOCGOOGLE.COM PODCAST #51'
+          title = 'How Empty Space Governs Physical Reality'
+          sub = 'How Empty Space Governs Physical Reality. 23 minutes.'
+          fh = font(40)
+          d.text((60, 48), header, font=fh, fill=(250, 204, 21))
+          size = 74
+          while size > 28:
+              f = font(size)
+              w = d.textlength(title, font=f)
+              if w <= 1080:
+                  break
+              size -= 2
+          f = font(size)
+          words = title.split()
+          lines, cur = [], ''
+          for w in words:
+              t = (cur + ' ' + w).strip()
+              if len(t) <= 24 or not cur:
+                  cur = t
+              else:
+                  lines.append(cur); cur = w
+          if cur:
+              lines.append(cur)
+          if len(lines) == 1:
+              d.text((60, 205), lines[0], font=f, fill=(255, 255, 255))
+          else:
+              d.text((60, 160), lines[0], font=f, fill=(255, 255, 255))
+              d.text((60, 245), lines[1], font=f, fill=(255, 255, 255))
+          d.rectangle([0, 395, 1200, 560], fill=(0, 0, 0, 170))
+          d.text((60, 415), sub, font=font(34), fill=(255, 255, 255))
+          img.save('images/share-ep51.jpg', quality=90)
+          print('share image ok', Image.open('images/share-ep51.jpg').size)
+          PY
+      - name: Add episode 51 to the index
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path('podcasts.html')
+          t = p.read_text()
+          assert 'player.html?ep=51' not in t
+          assert t.count('player.html?ep=') == 50
+          secs = re.findall(r'<section class="layer" id="p(\d+)">(.*?)</section>', t, re.S)
+          assert len(secs) == 18, f'pages: {len(secs)}'
+          assert [int(n) for n, _ in secs] == list(range(1, 19))
+          p17 = secs[16][1]
+          assert 'player.html?ep=50' in p17 and p17.count('ep-card') == 2
+          p18 = secs[17][1]
+          assert 'more-note' in p18 and 'ep-card' not in p18 and 'Main Box' in p18
+          old50 = '''<a href="player.html?ep=50" class="ep-card"><div><div class="ep-title">Episode 50 \u2014 The universe as a Google Doc</div><div class="ep-desc">Episode 50 \u2014 The universe as a Google Doc &bull; 17 min</div></div><span class="play-tag">&#9654; Open</span></a>'''
+          assert t.count(old50) == 1
+          new51 = '''<a href="player.html?ep=51" class="ep-card"><div><div class="ep-title">Episode 51 \u2014 How Empty Space Governs Physical Reality</div><div class="ep-desc">Episode 51 \u2014 How Empty Space Governs Physical Reality &bull; 23 min</div></div><span class="play-tag">&#9654; Open</span></a>'''
+          t = t.replace(old50, old50 + '\n' + new51, 1)
+          assert t.count('player.html?ep=') == 51
+          secs = re.findall(r'<section class="layer" id="p(\d+)">(.*?)</section>', t, re.S)
+          assert len(secs) == 18
+          assert secs[16][1].count('ep-card') == 3
+          assert 'more-note' in secs[17][1] and 'ep-card' not in secs[17][1]
+          p.write_text(t)
+          print('index ok')
+          PY
+      - name: Commit episode 51
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add player.html podcasts/ep51.html images/share-ep51.jpg podcasts.html
+          git status --short
+          git commit -m "Add Episode 51: How Empty Space Governs Physical Reality"
+          git push
