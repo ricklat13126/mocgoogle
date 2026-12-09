@@ -13,10 +13,16 @@ jobs:
           python3 - <<'PY'
           import re
           h = open('player.html').read()
+          lines = h.splitlines()
+          start = next(i for i, l in enumerate(lines) if '<script>' in l)
+          print('script tag at HTML line', start + 1)
           scripts = re.findall(r'<script>(.*?)</script>', h, re.S)
           print('script blocks:', len(scripts))
           for i, s in enumerate(scripts):
               open(f'/tmp/script{i}.js', 'w').write(s)
               print(i, 'chars:', len(s), 'lines:', s.count(chr(10)) + 1)
+          s0 = scripts[0].splitlines()
+          for n in range(368, 384):
+              print('script line', n + 1, '-> HTML line', start + 1 + n + 1, ':', s0[n] if n < len(s0) else '')
           PY
           for f in /tmp/script*.js; do echo "== $f"; node --check "$f" && echo OK || echo FAIL; done
