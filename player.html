@@ -416,7 +416,7 @@
     "video": "video/basketball-podcast-loop.mp4",
     "audio": "audio/the-universe-is-a-compressible-fluid-audio-overview-2026-10-27.m4a",
     "dlvideo": "https://mocingoogle.com/episode-48-the-universe-is-a-compressible-fluid.mp4"
-   }
+   },
    "49": {
      "title": "Why space-time is a physical fluid",
      "desc": "Why space-time is a physical fluid. 21 minutes.",
@@ -424,6 +424,20 @@
      "audio": "audio/why-space-time-is-a-physical-fluid-audio-overview-2026-10-27.m4a",
      "dlvideo": "https://mocingoogle.com/episode-49-why-space-time-is-a-physical-fluid.mp4"
      },
+"50": {
+     "title": "The universe as a Google Doc",
+     "desc": "The universe as a Google Doc. 17 minutes.",
+     "video": "video/basketball-podcast-loop.mp4",
+     "audio": "audio/the-universe-as-a-google-doc-audio-overview-2026-10-27.m4a",
+     "dlvideo": "https://mocingoogle.com/episode-50-the-universe-as-a-google-doc.mp4"
+  },
+"51": {
+     "title": "How Empty Space Governs Physical Reality",
+     "desc": "How Empty Space Governs Physical Reality. 23 minutes.",
+     "video": "video/basketball-podcast-loop.mp4",
+     "audio": "audio/how-empty-space-governs-physical-reality-audio-overview-2026-10-27.m4a",
+     "dlvideo": "https://mocingoogle.com/episode-51-how-empty-space-governs-physical-reality.mp4"
+  }
 };
 
   // Read "?ep=" from the web link (defaults to "1" if none given or not a real episode)
@@ -471,15 +485,8 @@
         }
       }
     });
-  },
-  "50": {
-    "title": "The universe as a Google Doc",
-    "desc": "The universe as a Google Doc. 17 minutes.",
-    "video": "video/basketball-podcast-loop.mp4",
-    "audio": "audio/the-universe-as-a-google-doc-audio-overview-2026-10-27.m4a",
-    "dlvideo": "https://mocingoogle.com/episode-50-the-universe-as-a-google-doc.mp4"
   }
-  armJump(vid); armJump(vid2);
+armJump(vid); armJump(vid2);
 
   playBtn.onclick = (e) => { e.stopPropagation(); const a = aud.play(); if(a&&a.catch) a.catch(function(){}); playVid(); ui.classList.add('playing'); };
   vid.onclick = () => { if (!aud.paused) { aud.pause(); pauseBoth(); ui.classList.remove('playing'); } };
