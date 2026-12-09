@@ -24,17 +24,18 @@ jobs:
           note = '<p class="more-note">More episodes are on the way.<br>The shelf has room.</p>'
           home = '<a href="index.html" class="back-btn">&#8592; Main Box</a>'
           assert s.count(note) == 1
-          assert s.count(home) == 1
-          hm = re.search(r'<div class="room-header">.*?</p>\n</div>', s, re.S)
-          assert hm, 'room header not found'
-          header = hm.group(0)
-          assert 'Podcasts' in header and 'Listen with the light on' in header
+          assert s.count(home) == 2, s.count(home)
+          p1_open = s.find('<section class="layer" id="p1">')
+          first_card = s.find('<a href="player.html?ep=1"')
+          assert p1_open > 0 and p1_open < first_card
+          header = s[p1_open + len('<section class="layer" id="p1">'):first_card].rstrip()
+          assert 'Physics &amp; Science Audio' in header and 'Pick any episode' in header
           first = s.find('<section class="layer"')
           last = s.rfind('</section>')
           assert first > 0 and last > first
           prefix = s[:first]
           suffix = s[last + len('</section>'):]
-          assert '<nav class="bottom-nav">' in suffix
+          assert '</main>' in suffix and 'class="nav"' in suffix
           assert '<body>' in prefix
           chunks = [cards[i:i+3] for i in range(0, 48, 3)]
           assert len(chunks) == 16 and all(len(c) == 3 for c in chunks)
@@ -42,15 +43,14 @@ jobs:
           for i, chunk in enumerate(chunks, 1):
               body = ''
               if i == 1:
-                  body += '\n' + header
+                  body += header
               body += ''.join('\n' + c for c in chunk)
-              cls = ' active' if i == 1 else ''
-              parts.append('<section class="layer%s" id="p%d">%s\n</section>' % (cls, i, body))
+              parts.append('<section class="layer" id="p%d">%s\n</section>' % (i, body))
           parts.append('<section class="layer" id="p17">\n%s\n%s\n</section>' % (note, home))
           new = prefix + '\n'.join(parts) + suffix
           assert new.count('player.html?ep=') == 48
-          assert new.count('<section class="layer') == 17
-          assert new.count(note) == 1 and new.count(home) == 1
+          assert new.count('<section class="layer"') == 17
+          assert new.count(note) == 1 and new.count(home) == 2
           a48 = new.find('player.html?ep=48')
           sec48 = new[new.rfind('<section class="layer"', 0, a48):new.find('</section>', a48)]
           assert sec48.count('player.html?ep=') == 3
@@ -59,6 +59,8 @@ jobs:
           assert note in last_sec and home in last_sec
           assert 'player.html?ep=' not in last_sec
           assert 'id="p17"' in last_sec
+          p1_sec = new[new.find('<section class="layer" id="p1">'):new.find('</section>', new.find('<section class="layer" id="p1">'))]
+          assert header.strip() in p1_sec and p1_sec.count('player.html?ep=') == 3
           q.write_text(new)
           print('podcasts.html repaginated: 16 card pages x 3, plus p17 note/home page')
           PY
