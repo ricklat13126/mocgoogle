@@ -1,0 +1,127 @@
+name: add-ep49
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Add Episode 49 to player, index and episode page
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          from PIL import Image, ImageDraw, ImageFont
+          p = Path('player.html')
+          t = p.read_text()
+          assert '"49"' not in t
+          m = re.search(r'(?m)^( *?)"48": \{', t)
+          assert m, 'player.html: Episode 48 entry not found'
+          ind = m.group(1)
+          idx = t.find('episode-48-the-universe-is-a-compressible-fluid.mp4')
+          assert idx > 0
+          entry = ('\n' + ind + '"49": {\n' + ind + '  "title": "Why space-time is a physical fluid",\n' + ind + '  "desc": "Why space-time is a physical fluid. 21 minutes.",\n' + ind + '  "video": "video/basketball-podcast-loop.mp4",\n' + ind + '  "audio": "audio/why-space-time-is-a-physical-fluid-audio-overview-2026-10-27.m4a",\n' + ind + '  "dlvideo": "https://mocingoogle.com/episode-49-why-space-time-is-a-physical-fluid.mp4"\n' + ind + '  },')
+          pos = t.find('\n};', idx)
+          assert pos > 0
+          t = t[:pos] + entry + t[pos:]
+          assert '"49"' in t
+          p.write_text(t)
+          print('player.html updated: Episode 49 entry added after Episode 48')
+          src = Path('podcasts/ep48.html').read_text()
+          out = src
+          out = out.replace('Episode 48', 'Episode 49')
+          out = out.replace('ep48.html', 'ep49.html')
+          out = out.replace('share-ep48.jpg', 'share-ep49.jpg')
+          out = out.replace('The universe is a compressible fluid. 19 minutes.', 'Why space-time is a physical fluid. 21 minutes.')
+          out = out.replace('The Universe Is a Compressible Fluid', 'Why space-time is a physical fluid')
+          out = out.replace('episode-48-the-universe-is-a-compressible-fluid.mp4', 'episode-49-why-space-time-is-a-physical-fluid.mp4')
+          out = out.replace('the-universe-is-a-compressible-fluid-audio-overview-2026-10-27.m4a', 'why-space-time-is-a-physical-fluid-audio-overview-2026-10-27.m4a')
+          assert 'The Universe Is a Compressible Fluid' not in out
+          assert 'The universe is a compressible fluid' not in out
+          assert 'episode-48' not in out
+          assert 'ep48' not in out
+          assert '19 minutes' not in out
+          assert 'The Pinball Physics of Rick' in out
+          Path('podcasts/ep49.html').write_text(out)
+          print('podcasts/ep49.html created from podcasts/ep48.html')
+          q = Path('podcasts.html')
+          s = q.read_text()
+          assert 'player.html?ep=49' not in s
+          assert s.count('player.html?ep=') == 48
+          assert s.count('<p class="more-note">') == 1
+          note_pos = s.find('class="more-note"')
+          note_sec_start = s.rfind('<section class="layer" id="p17">', 0, note_pos)
+          assert note_sec_start > 0, 'podcasts.html: note page p17 not found'
+          card = '<a href="player.html?ep=49" class="ep-card">\n<div><div class="ep-title">Episode 49 \u2014 Why space-time is a physical fluid</div><div class="ep-desc">Episode 49 \u2014 Why space-time is a physical fluid &bull; 21 min</div><span class="play-tag">&#9654; Open</span></a>'
+          new_sec = '<section class="layer" id="p17">\n' + card + '\n</section>'
+          s = s[:note_sec_start] + new_sec + '\n' + s[note_sec_start:]
+          s = s.replace('<section class="layer" id="p17">\n<p class="more-note">', '<section class="layer" id="p18">\n<p class="more-note">', 1)
+          assert s.count('player.html?ep=') == 49
+          assert s.count('<section class="layer"') == 18
+          assert s.count('<p class="more-note">') == 1
+          a2 = s.find('player.html?ep=49')
+          sec2_start = s.rfind('<section class="layer"', 0, a2)
+          sec2 = s[sec2_start:s.find('</section>', a2)]
+          assert 'id="p17"' in s[sec2_start:sec2_start + 60]
+          assert '<p class="more-note">' not in sec2
+          assert 'Main Box' not in sec2
+          note_pos2 = s.find('class="more-note"')
+          note_sec2_start = s.rfind('<section class="layer"', 0, note_pos2)
+          assert 'id="p18"' in s[note_sec2_start:note_sec2_start + 60]
+          assert s.rfind('<section class="layer"') == note_sec2_start
+          assert 'Main Box' in s[note_sec2_start:s.find('</section>', note_pos2)]
+          assert 'player.html?ep=' not in s[note_sec2_start:s.find('</section>', note_pos2)]
+          p16_start = s.find('<section class="layer" id="p16">')
+          p16 = s[p16_start:s.find('</section>', p16_start)]
+          assert p16.count('player.html?ep=') == 3
+          q.write_text(s)
+          print('podcasts.html updated: Episode 49 added as first card of new page p17; note and Main Box alone on final page p18')
+          title = 'Why space-time is a physical fluid'
+          desc = 'Why space-time is a physical fluid. 21 minutes.'
+          header = 'MOCGOOGLE.COM PODCAST #49'
+          base = Image.open('images/basketball-players-still.jpg').convert('RGB')
+          w, h = base.size
+          scale = max(1200 / w, 630 / h)
+          img = base.resize((int(w * scale) + 1, int(h * scale) + 1), Image.LANCZOS)
+          x = (img.width - 1200) // 2
+          y = (img.height - 630) // 2
+          img = img.crop((x, y, x + 1200, y + 630))
+          overlay = Image.new('RGBA', img.size, (0, 0, 0, 0))
+          ImageDraw.Draw(overlay).rectangle((0, 300, 1200, 630), fill=(0, 0, 0, 110))
+          img = Image.alpha_composite(img.convert('RGBA'), overlay).convert('RGB')
+          draw = ImageDraw.Draw(img)
+          f_head = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 38)
+          f_title = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 72)
+          f_desc = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 30)
+          draw.text((60, 40), 'MOCGOOGLE.COM PODCAST #49', fill=(255, 215, 0), font=f_head)
+          yy = 330
+          while True:
+              wrapped = []
+              for chunk in title.split(' '):
+                  if wrapped and draw.textlength(wrapped[-1] + ' ' + chunk, font=f_title) <= 1080:
+                      wrapped[-1] = wrapped[-1] + ' ' + chunk
+                  else:
+                      wrapped.append(chunk)
+              if all(draw.textlength(line, font=f_title) <= 1080 for line in wrapped):
+                  break
+              f_title = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', f_title.size - 4)
+          for line in wrapped:
+              draw.text((60, yy), line, fill=(255, 255, 255), font=f_title)
+              yy += f_title.size + 12
+          draw.text((60, yy + 10), desc, fill=(255, 255, 255), font=f_desc)
+          img.save('images/share-ep49.jpg', quality=90)
+          print('images/share-ep49.jpg created')
+          PY
+      - name: Commit Episode 49 store changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add player.html podcasts/ep49.html podcasts.html images/share-ep49.jpg
+          git commit -m "Add episode 49"
+          git push
