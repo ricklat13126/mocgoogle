@@ -61,7 +61,7 @@ jobs:
       - name: Check player script parses
         run: |
           python3 -c "import re,pathlib; s=re.findall(r'<script>(.*?)</script>', pathlib.Path('player.html').read_text(), re.S); pathlib.Path('/tmp/player-main.js').write_text(s[0])"
-          node --check /tmp/player-main.js
+          node --check /tmp/player-main.js || (sed -n '325,355p' /tmp/player-main.js; exit 1)
       - name: Create episode 51 page
         run: |
           python3 - <<'PY'
