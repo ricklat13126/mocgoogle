@@ -8,6 +8,9 @@
 //   14 lines, breaking only between whole lines, keeping every word
 //   in order. Verifies word-for-word, then commits to main with the
 //   exact message and removes this tool and its workflow.
+// v2: a page counts as changed when any block moves to another page or
+//   any paragraph is split (a split plus a merge can leave the page
+//   count unchanged, so count alone must not decide whether to write).
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
@@ -80,8 +83,8 @@ function paginateInPage(LINES) {
   if (!isFinite(bodyLine) || bodyLine <= 0) bodyLine = csP ? parseFloat(csP.fontSize) * 1.55 : 29.5;
   const last = layers[layers.length - 1];
   const blocks = [];
-  for (let i = 1; i < layers.length - 1; i++) for (const k of [...layers[i].children]) blocks.push(k);
-  const textBefore = blocks.map((b) => b.textContent).join(' ');
+  for (let i = 1; i < layers.length - 1; i++) for (const k of [...layers[i].children]) blocks.push({ el: k, orig: i - 1 });
+  const textBefore = blocks.map((b) => b.el.textContent).join(' ');
   const wordsBefore = norm(textBefore) ? norm(textBefore).split(' ').length : 0;
   const meas = document.createElement('section');
   meas.className = 'layer active';
@@ -148,28 +151,31 @@ function paginateInPage(LINES) {
   }
   const warnings = [];
   const pages = [];
+  let moved = false;
   let cur = document.createElement('section'); cur.className = 'layer'; let curCost = 0;
   function flush() { if (cur.children.length) { pages.push(cur); cur = document.createElement('section'); cur.className = 'layer'; curCost = 0; } }
-  for (const block of blocks) {
+  for (const { el: block, orig } of blocks) {
     if (block.tagName === 'P') {
       let remaining = block;
       while (remaining) {
         const room = LINES - curCost;
         if (room < 2) { flush(); continue; }
         const rc = costOf(remaining);
-        if (rc.cost <= room) { cur.appendChild(remaining); curCost += rc.cost; remaining = null; }
+        if (rc.cost <= room) { if (pages.length !== orig) moved = true; cur.appendChild(remaining); curCost += rc.cost; remaining = null; }
         else {
           const res = takeChunk(remaining, room);
           if (!res) { warnings.push('empty paragraph skipped'); remaining = null; break; }
+          moved = true;
+          if (pages.length !== orig) moved = true;
           cur.appendChild(res.chunk); curCost += costOf(res.chunk).cost;
           remaining = res.remaining; flush();
         }
       }
     } else {
       const c = costOf(block);
-      if (c.cost > LINES) { warnings.push(block.tagName + ' alone over limit, cost ' + c.cost); if (curCost > 0) flush(); cur.appendChild(block); curCost = c.cost; flush(); }
-      else if (c.cost > LINES - curCost && curCost > 0) { flush(); cur.appendChild(block); curCost = c.cost; }
-      else { cur.appendChild(block); curCost += c.cost; }
+      if (c.cost > LINES) { warnings.push(block.tagName + ' alone over limit, cost ' + c.cost); if (curCost > 0) flush(); if (pages.length !== orig) moved = true; cur.appendChild(block); curCost = c.cost; flush(); }
+      else if (c.cost > LINES - curCost && curCost > 0) { flush(); if (pages.length !== orig) moved = true; cur.appendChild(block); curCost = c.cost; }
+      else { if (pages.length !== orig) moved = true; cur.appendChild(block); curCost += c.cost; }
     }
   }
   flush();
@@ -196,7 +202,7 @@ function paginateInPage(LINES) {
     if (cost > maxCost) maxCost = cost;
   });
   allLayers.forEach((l) => l.classList.remove('active')); if (allLayers[0]) allLayers[0].classList.add('active');
-  return { changed: pages.length !== (layers.length - 2), beforePages: layers.length, afterPages: allLayers.length, wordsBefore, wordsAfter, textEqual: norm(textBefore) === norm(textAfter), maxCost, pageCosts, warnings, newMainHTML: main.outerHTML };
+  return { changed: moved || pages.length !== (layers.length - 2), beforePages: layers.length, afterPages: allLayers.length, wordsBefore, wordsAfter, textEqual: norm(textBefore) === norm(textAfter), maxCost, pageCosts, warnings, newMainHTML: main.outerHTML };
 }
 
 function paginateIndexInPage(LINES) {
@@ -238,9 +244,9 @@ function paginateIndexInPage(LINES) {
       splits++;
     }
   }
+  meas.remove();
   const after = [...document.querySelectorAll('.layer')];
   let maxCost = 0; const costs = after.map((l) => { const v = layerCost(l); if (v > maxCost) maxCost = v; return { id: l.id, cost: v }; });
-  meas.remove();
   return { changed: splits > 0, before: layers.length, after: after.length, maxCost, costs, warnings, newMainHTML: main.outerHTML };
 }
 
@@ -298,8 +304,8 @@ async function fixAll(page) {
   let text = fs.readFileSync(indexPath, 'utf8');
   const metaMatches = text.match(/<span class="meta">[^<]*<\/span>/g) || [];
   text = text.replace(/<span class="meta">[^<]*<\/span>/g, '');
-  const metaCssMatches = text.match(/\.entry \.meta\{[^}]*\}/g) || [];
-  text = text.replace(/\.entry \.meta\{[^}]*\}/g, '');
+  const metaCssMatches = text.match(/[^{}]*\.meta\s*\{[^}]*\}/g) || [];
+  text = text.replace(/[^{}]*\.meta\s*\{[^}]*\}/g, '');
   const overflowBefore = (text.match(/overflow-y:\s*auto/g) || []).length;
   text = text.replace(/overflow-y:\s*auto/g, 'overflow-y: hidden');
   fs.writeFileSync(indexPath, text);
@@ -326,6 +332,7 @@ async function fixAll(page) {
     const a0 = await page.evaluate(auditInPage);
     originals.set(f, { words: a0.words, pages: a0.layers.length, paddingBottom: a0.css.paddingBottom, overflowY: a0.css.overflowY });
     const pag = await page.evaluate(paginateInPage, LINES_PER_PAGE);
+    if (pag.maxCost > LINES_PER_PAGE || (pag.warnings && pag.warnings.length)) console.log('PAGINATE OVER ' + f + ' maxCost=' + pag.maxCost + ' warnings=' + JSON.stringify(pag.warnings) + ' overPages=' + JSON.stringify(pag.pageCosts.filter((p) => p.cost > LINES_PER_PAGE)));
     if (pag.changed) {
       const cur = fs.readFileSync(fp, 'utf8');
       const updated = cur.replace(/<main class="stack">[\s\S]*?<\/main>/, () => pag.newMainHTML);
