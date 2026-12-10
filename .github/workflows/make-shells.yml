@@ -114,4 +114,6 @@ jobs:
           git config user.email "ricklat13126@users.noreply.github.com"
           git add v*.html SHELL-REGISTRY.md
           git diff --cached --quiet && echo "No changes to commit" || git commit -m "Add SHELL AND BOSS share shells"
+          git fetch origin main
+          git rebase origin/main
           git push
