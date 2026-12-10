@@ -18,6 +18,10 @@
 //   wraps a shade tighter than Georgia on Rick's phone (Arc page 2
 //   measured 13.1 here yet was reported over there). Verification
 //   still uses the 14-line ceiling. Index cost reporting fixed.
+// v5: the 13-line limit is passed in as paginateInPage's LINES
+//   argument; a page function cannot see Node-side constants, so
+//   the limit must travel as an argument (v4 referenced
+//   PAGINATE_LIMIT inside the serialized function and threw).
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
@@ -166,7 +170,7 @@ function paginateInPage(LINES) {
     if (block.tagName === 'P') {
       let remaining = block;
       while (remaining) {
-        const room = PAGINATE_LIMIT - curCost;
+        const room = LINES - curCost;
         if (room < 2) { flush(); continue; }
         const rc = costOf(remaining);
         if (rc.cost <= room) { if (pages.length !== orig) moved = true; cur.appendChild(remaining); curCost += rc.cost; remaining = null; }
@@ -181,8 +185,8 @@ function paginateInPage(LINES) {
       }
     } else {
       const c = costOf(block);
-      if (c.cost > PAGINATE_LIMIT) { warnings.push(block.tagName + ' alone over limit, cost ' + c.cost); if (curCost > 0) flush(); if (pages.length !== orig) moved = true; cur.appendChild(block); curCost = c.cost; flush(); }
-      else if (c.cost > PAGINATE_LIMIT - curCost && curCost > 0) { flush(); if (pages.length !== orig) moved = true; cur.appendChild(block); curCost = c.cost; }
+      if (c.cost > LINES) { warnings.push(block.tagName + ' alone over limit, cost ' + c.cost); if (curCost > 0) flush(); if (pages.length !== orig) moved = true; cur.appendChild(block); curCost = c.cost; flush(); }
+      else if (c.cost > LINES - curCost && curCost > 0) { flush(); if (pages.length !== orig) moved = true; cur.appendChild(block); curCost = c.cost; }
       else { if (pages.length !== orig) moved = true; cur.appendChild(block); curCost += c.cost; }
     }
   }
@@ -339,7 +343,7 @@ async function fixAll(page) {
     await page.goto('file://' + fp);
     const a0 = await page.evaluate(auditInPage);
     originals.set(f, { words: a0.words, pages: a0.layers.length, paddingBottom: a0.css.paddingBottom, overflowY: a0.css.overflowY });
-    const pag = await page.evaluate(paginateInPage, LINES_PER_PAGE);
+    const pag = await page.evaluate(paginateInPage, PAGINATE_LIMIT);
     if (pag.maxCost > LINES_PER_PAGE || (pag.warnings && pag.warnings.length)) console.log('PAGINATE OVER ' + f + ' maxCost=' + pag.maxCost + ' warnings=' + JSON.stringify(pag.warnings) + ' overPages=' + JSON.stringify(pag.pageCosts.filter((p) => p.cost > LINES_PER_PAGE)));
     if (pag.changed) {
       const cur = fs.readFileSync(fp, 'utf8');
