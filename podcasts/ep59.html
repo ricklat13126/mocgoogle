@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Episode 59 - Podcast: From Carbon Flywheels to Quantum Diamonds - mocgoogle.com</title>
+<meta name="description" content="Episode 59 of the mocgoogle.com podcast: From Carbon Flywheels to Quantum Diamonds. 23 minutes.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Podcast: From Carbon Flywheels to Quantum Diamonds - mocgoogle.com">
+<meta property="og:description" content="Episode 59 of the mocgoogle.com podcast: From Carbon Flywheels to Quantum Diamonds. 23 minutes.">
+<meta property="og:image" content="https://mocgoogle.com/images/share-ep59.jpg">
+<meta property="og:url" content="https://mocgoogle.com/podcasts/ep59.html">
+<link rel="icon" href="../favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="page">
+<main class="content">
+<h1>From Carbon Flywheels to Quantum Diamonds</h1>
+<p>From Carbon Flywheels to Quantum Diamonds. 23 minutes.</p>
+<p><a href="https://mocingoogle.com/episode-59-from-carbon-flywheels-to-quantum-diamonds.mp4">Download Video</a></p>
+<div class="nav-links">
+<a href="../podcasts.html">More Episodes</a>
+<a href="ep1.html">Next episode: The Pinball Physics of Rick's Wordabet</a>
+</div>
+</main>
+</div>
+<audio id="pod-audio" controls preload="metadata" src="../audio/from-carbon-flywheels-to-quantum-diamonds-audio-overview-2026-11-15.m4a"></audio>
+<script data-goatcounter="https://mocgoogle.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  var audio = document.getElementById('pod-audio');
+  if (!audio) return;
+  var sent = {};
+  function send(suffix) {
+    if (sent[suffix]) return;
+    sent[suffix] = true;
+    try {
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: '/listen/ep59' + suffix, event: true });
+      }
+    } catch (e) {}
+  }
+  audio.addEventListener('play', function () { send('start'); });
+  audio.addEventListener('timeupdate', function () {
+    if (!audio.duration || !isFinite(audio.duration)) return;
+    var pct = (audio.currentTime / audio.duration) * 100;
+    if (pct >= 25) send('25');
+    if (pct >= 50) send('50');
+    if (pct >= 75) send('75');
+  });
+  audio.addEventListener('ended', function () { send('100'); });
+})();
+</script>
+</body>
+</html>
