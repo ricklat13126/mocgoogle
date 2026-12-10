@@ -10,7 +10,7 @@
   * { box-sizing: border-box; }
   .counter { position: fixed; top: .7rem; right: 1rem; color: #b8b2a4; font-size: .85rem; font-style: italic; z-index: 60; }
   .stack { position: relative; z-index: 1; }
-  .layer { height: 100dvh; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 2.4rem 1rem 5.4rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow: hidden; }
+  .layer { height: 100dvh; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 2.4rem 1rem 8.5rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow: hidden; }
   .layer.active { display: flex; }
   .roomhead { text-align:center; font-size:.95rem; letter-spacing:.12em; color:#9fc7e8; margin-bottom:.25rem; }
   h1 { text-align:center; font-size:2.6rem; margin:.2rem 0 .4rem; color:#f5f1e6; line-height:1.15; }
@@ -34,18 +34,14 @@
 <body>
 <div class="counter" id="counter">Page 1 of 1</div>
 <main class="stack">
-<section class="layer" id="p1">
-<div class="roomhead">MocGooGLE.coM &middot; free</div>
+<section class="layer active" id="p1">
+<div class="roomhead">MocGooGLE.coM · free</div>
 <h1 class="rtitle">Brainiac Alphabet, Degrees and Directions</h1>
 <div class="dateline">October 25, 2026</div>
 </section>
-<section class="layer" id="p2">
-<p>Rule used: North equals A at 0 degrees, each pair sits opposite each other, 180 degrees apart, axes step 12 degrees around the circle, 13 axes for 26 letters.</p>
-</section>
-<section class="layer" id="p3">
-<p>A = 0 degrees North B = 180 degrees South C = 12 degrees North-northeast D = 192 degrees South-southwest E = 24 degrees North-northeast F = 204 degrees South-southwest G = 36 degrees Northeast H = 216 degrees Southwest I = 48 degrees Northeast J = 228 degrees Southwest K = 60 degrees East-northeast L = 240 degrees West-southwest M = 72 degrees East-northeast N = 252 degrees West-southwest O = 84 degrees East P = 264 degrees West Q = 96 degrees East R = 276 degrees West S = 108 degrees East-southeast T = 288 degrees West-northwest U = 120 degrees East-southeast V = 300 degrees West-northwest W = 132 degrees Southeast X = 312 degrees Northwest Y = 144 degrees Southeast Z = 324 degrees Northwest</p>
-</section>
-<section class="layer" id="p4">
+
+
+<section class="layer" id="p2"><p>Rule used: North equals A at 0 degrees, each pair sits opposite each other, 180 degrees apart, axes step 12 degrees around the circle, 13 axes for 26 letters.</p><p>A = 0 degrees North B = 180 degrees South C = 12 degrees North-northeast D = 192 degrees South-southwest E = 24 degrees North-northeast F = 204 degrees South-southwest G = 36 degrees Northeast H = 216 degrees Southwest I = 48 degrees Northeast J = 228 degrees Southwest K = 60 degrees East-northeast L = 240 degrees West-southwest M</p></section><section class="layer" id="p3"><p> = 72 degrees East-northeast N = 252 degrees West-southwest O = 84 degrees East P = 264 degrees West Q = 96 degrees East R = 276 degrees West S = 108 degrees East-southeast T = 288 degrees West-northwest U = 120 degrees East-southeast V = 300 degrees West-northwest W = 132 degrees Southeast X = 312 degrees Northwest Y = 144 degrees Southeast Z = 324 degrees Northwest</p></section><section class="layer" id="p4">
 <div class="back"><a href="../reading.html">Back to the Reading index</a></div>
 </section>
 </main>

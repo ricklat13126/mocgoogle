@@ -10,7 +10,7 @@
   * { box-sizing: border-box; }
   .counter { position: fixed; top: .7rem; right: 1rem; color: #b8b2a4; font-size: .85rem; font-style: italic; z-index: 60; }
   .stack { position: relative; z-index: 1; }
-  .layer { height: 100dvh; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 2.4rem 1rem 5.4rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow: hidden; }
+  .layer { height: 100dvh; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 2.4rem 1rem 8.5rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow: hidden; }
   .layer.active { display: flex; }
   .roomhead { text-align:center; font-size:.95rem; letter-spacing:.12em; color:#9fc7e8; margin-bottom:.25rem; }
   h1 { text-align:center; font-size:2.6rem; margin:.2rem 0 .4rem; color:#f5f1e6; line-height:1.15; }
@@ -34,146 +34,21 @@
 <body>
 <div class="counter" id="counter">Page 1 of 1</div>
 <main class="stack">
-<section class="layer" id="p1">
-<div class="roomhead">MocGooGLE.coM &middot; free</div>
+<section class="layer active" id="p1">
+<div class="roomhead">MocGooGLE.coM · free</div>
 <h1 class="rtitle">Unified Pulse Architecture (original spec)</h1>
 <div class="dateline">September 30, 2026</div>
 </section>
-<section class="layer" id="p2">
-<p>UNIFIED PULSE ARCHITECTURE, ORIGINAL SPEC OF SEPTEMBER 30, 2026 Copied from Rick&#x27;s Google Doc titled &#x27;Richard Latimer- 09-30-2026&#x27; on October 16, 2026, exactly as it stands there. The Google Doc remains his lead copy; this is the shelf copy.</p>
-<p>Richard Latimer: 09/30/2026</p>
-<h2>Objective</h2>
-<p>Deploy a scalable, provenance-enabled pulsed power delivery system with per-destination templates, time-slot scheduling, and a hardware-backed safe shutdown path for SI. Provide concrete values you can copy into a design-spec document and tailor later.</p>
-<h2>Safety and Objectives Boundaries</h2>
-<p>Success Metrics</p>
-<p>Reliability: target &lt;0.5% pulse loss or collision events per 10,000 slots.</p>
-<p>Latency: slot enforcement and verification within 1 µs (slot granularity) to 10 µs in practice.</p>
-</section>
-<section class="layer" id="p3">
-<p>Safety: auditable shutdown events with deterministic rollback; no unsafe states reached.</p>
-<p>Security: provenance verified with no personal data leakage; no per-pulse personal identifiers.</p>
-<p>Mandatory Safeguards</p>
-<p>Independent hardware-enforced shutdown path for SI and for the power path if needed.</p>
-<p>Tamper-evident logging at all load-cluster boundaries.</p>
-<p>Separate, authenticated control channel with replay protection.</p>
-<p>No single point of failure in safety-critical paths.</p>
-<h2>High-Level Architecture</h2>
-<p>Power Delivery Layer</p>
-<p>Unified Pulse Architecture (UPA) with per-destination provenance tagging and strict time-slot discipline.</p>
-<p>Local DC reservoirs and fast-acting protective blocks (interlocks, fast fuses, overcurrent/overvoltage protection).</p>
-<p>Computing Layer</p>
-<p>SI integrated with provenance-aware control plane; safe operating envelope monitoring and anomaly detection.</p>
-<p>Safety/Shutdown Layer</p>
-</section>
-<section class="layer" id="p4">
-<p>Hardware-enforced shutdown path for SI; optional power-path shutdown; auditable shutdown logs.</p>
-<p>Control Plane</p>
-<p>Lightweight, low-latency channel separate from the power path.</p>
-<p>Slot scheduling, nonce rotation, destination/template updates, health signals.</p>
-<p>Verification Layer</p>
-<p>Verifiers near each load cluster performing real-time checks on pulses, provenance tags, and slot conformance.</p>
-<h2>Core Components (Concrete)</h2>
-<p>Hardware</p>
-<p>Pulse-generation units with:</p>
-<p>Time-slot control (1 µs default slot, tunable 0.5–10 µs)</p>
-<p>Provenance tagging hardware (PUF/secure enclave)</p>
-<p>Local energy reservoirs and fast-acting protection</p>
-<p>Verifier modules at load clusters (4 clusters in pilot; expandable)</p>
-<p>Hardware-backed shutdown transceivers (SI and power path)</p>
-<p>Firmware &amp; Software</p>
-<p>Control-plane firmware: deterministic slot scheduler, nonce management (per-slot nonce), template updates</p>
-</section>
-<section class="layer" id="p5">
-<p>Anomaly detection: lightweight model (thresholds, moving averages, simple rule-based)</p>
-<p>Safe Shutdown Controller: independent microcontroller path with auditable logs</p>
-<p>Telemetry and logs: tamper-evident storage and secure export</p>
-<p>Communications</p>
-<p>Control channel: authenticated encryption, 256-bit session keys, nonce per-slot (replay protection)</p>
-<p>Health telemetry: integrity-protected stream separate from power path</p>
-<h2>Data Structures and Protocols (Concrete)</h2>
-<p>Destination Pulse Ticket</p>
-<p>Fields (packed): destination_id (32-bit), slot_id (32-bit), on_time_us (16-bit), off_time_us (16-bit), amplitude_mV (16-bit), validity_window_ms (16-bit), provenance_tag (128-bit)</p>
-<p>Example: destination_id=0x0000A1B2, slot_id=0x00000010, on_time_us=400, off_time_us=600, amplitude_mV=1200, validity_window_ms=1000, provenance_tag=0xABCD...EF01</p>
-<p>Pulse Envelope</p>
-<p>Fields: destination_id, slot_id, duration_us, fingerprint_tag (96-bit)</p>
-<p>Example: dest=0x0000A1B2, slot=0x00000010, duration_us=1000, finger=0x112233445566778899AABB</p>
-<p>Provenance Tag</p>
-<p>128-bit hardware-root-derived value (PUF/secure enclave measurement)</p>
-<p>Control Plane Messages</p>
-<p>UpdateDestinationTemplate(destination_id, new_template, nonce, signature)</p>
-<p>RotateNonce(cluster_id, old_nonce, new_nonce, signature)</p>
-</section>
-<section class="layer" id="p6">
-<p>HealthSignal(cluster_id, status, timestamp, signature)</p>
-<p>ShutdownCommand(target, reason, signature)</p>
-<p>Verifier Checks (per pulse)</p>
-<p>Confirm pulse envelope matches the current template for destination_id</p>
-<p>Validate provenance_tag against hardware-root measurement</p>
-<p>Verify slot_id corresponds to the scheduled time window</p>
-<p>Log outcome (accept/reject) with tamper-evident record</p>
-<h2>Pilot Plan (Phased, Concrete)</h2>
-<h3>Phase 0 — Safety Foundations (2–3 weeks)</h3>
-<p>Deploy independent hardware shutdown path for SI with auditable logs.</p>
-<p>Define fail-safe thresholds: e.g., if provenance_tag mismatch &gt;3 consecutive slots, trigger safe shutdown.</p>
-<p>Deliverables: documented shutdown protocol and baseline log schema.</p>
-<h3>Phase 1 — Safe Power Pulse with Provenance (4–6 weeks)</h3>
-<p>Bench setup: one pulse generator, one destination cluster, 1 µs slots, provenance tagging.</p>
-</section>
-<section class="layer" id="p7">
-<p>Validate end-to-end verification with a single verifier.</p>
-<p>Deliverables: pilot results, sample logs, functioning control-channel prototype.</p>
-<h3>Phase 2 — SI Integration and Anomaly Detection (6–8 weeks)</h3>
-<p>Integrate a lightweight SI module with provenance-aware control plane.</p>
-<p>Run stress tests and anomaly simulations; measure detection rates and false alarms.</p>
-<p>Deliverables: anomaly metrics, incident-response playbook, SI integration guide.</p>
-<h3>Phase 3 — Automatic Shutdown Validation (4–6 weeks)</h3>
-<p>Inject controlled faults (pulse anomalies, provenance tampering attempts).</p>
-<p>Validate automatic shutdown triggers; verify safe restoration paths and audit trails.</p>
-<p>Deliverables: fault-injection report, restoration time targets, rollback procedures.</p>
-<h3>Phase 4 — Scaled Multi-Cluster Pilot (8–12 weeks)</h3>
-<p>Expand to 3–4 destination clusters; implement cross-cluster coordination.</p>
-</section>
-<section class="layer" id="p8">
-<p>Test cross-cluster health signals, shared metadata, and recovery procedures.</p>
-<p>Deliverables: multi-cluster performance report, safety assurance case.</p>
-<h2>Governance, Risk, and Compliance</h2>
-<p>Failure Modes: false positives/negatives; tune thresholds; layered validation.</p>
-<p>Access Control: strict control-plane authentication; role separation.</p>
-<p>Incident Response: runbooks for shutdown, containment, restoration.</p>
-<p>Data Handling: non-revealing provenance data; auditable, non-repudiable logs.</p>
-<h2>Metrics and Testing</h2>
-<p>Latency: slot boundary to verification decision time</p>
-<p>Verification accuracy: true/false accept/reject rates</p>
-<p>Shutdown latency: time from anomaly detection to hardware-cut</p>
-<p>Reliability: uptime, MTBF</p>
-<p>Security: replay protection efficacy, tamper-evident integrity</p>
-<p>Overhead: energy and latency from provenance tagging and verification</p>
-<h2>Implementation Checklist (Copy-Paste Ready)</h2>
-<p>[x] Define objectives, safety boundaries, success metrics</p>
-</section>
-<section class="layer" id="p9">
-<p>[x] Specify hardware roots: PUF/secure enclave selection and integration tests</p>
-<p>[x] Design pulse-generation hardware with time-slot control and provenance tagging</p>
-<p>[x] Implement verifiers near load clusters with tamper-evident storage</p>
-<p>[x] Develop control-plane protocol for slots, nonces, keys, health signals</p>
-<p>[x] Build a minimal control-plane software stack (scheduling, updates, health monitoring)</p>
-<p>[x] Create safe-shutdown controller with independent path and auditable logs</p>
-<p>[x] Establish a pilot plan with Phases 0–4 and success criteria</p>
-<p>[x] Define performance and safety metrics for each phase</p>
-<p>[x] Prepare incident response and restoration procedures</p>
-<p>[x] Draft documentation pack: architecture diagrams, data formats, runbooks</p>
-<h2>Next Steps</h2>
-<p>Confirm focus: (A) Time-slot scheduling with destination tickets and per-destination templates.</p>
-</section>
-<section class="layer" id="p10">
-<p>If you want, I’ll generate a tailored, fully filled-in spec for a specific target:</p>
-<p>Target: 1,000 destinations in Phase 1, scaling to 4 clusters in Phase 4</p>
-<p>Slot granularity: 1 µs with 0.2 µs guard bands</p>
-<p>Proportion of destinations per cluster: 250 per cluster in Phase 1</p>
-<p>Provenance tag size: 128 bits; fingerprint_tag: 96 bits</p>
-<p>Control-channel latency budget: &lt;1 µs one-way</p>
-</section>
-<section class="layer" id="p11">
+
+
+
+
+
+
+
+
+
+<section class="layer" id="p2"><p>UNIFIED PULSE ARCHITECTURE, ORIGINAL SPEC OF SEPTEMBER 30, 2026 Copied from Rick's Google Doc titled 'Richard Latimer- 09-30-2026' on October 16, 2026, exactly as it stands there. The Google Doc remains his lead copy; this is the shelf copy.</p><p>Richard Latimer: 09/30/2026</p><h2>Objective</h2><p>Deploy a scalable, provenance-enabled pulsed power delivery system with per-destination templates, time-slot scheduling, and a</p></section><section class="layer" id="p3"><p> hardware-backed safe shutdown path for SI. Provide concrete values you can copy into a design-spec document and tailor later.</p><h2>Safety and Objectives Boundaries</h2><p>Success Metrics</p><p>Reliability: target &lt;0.5% pulse loss or collision events per 10,000 slots.</p><p>Latency: slot enforcement and verification within 1 µs (slot granularity) to 10 µs in practice.</p></section><section class="layer" id="p4"><p>Safety: auditable shutdown events with deterministic rollback; no unsafe states reached.</p><p>Security: provenance verified with no personal data leakage; no per-pulse personal identifiers.</p><p>Mandatory Safeguards</p><p>Independent hardware-enforced shutdown path for SI and for the power path if needed.</p><p>Tamper-evident logging at all load-cluster boundaries.</p></section><section class="layer" id="p5"><p>Separate, authenticated control channel with replay protection.</p><p>No single point of failure in safety-critical paths.</p><h2>High-Level Architecture</h2><p>Power Delivery Layer</p><p>Unified Pulse Architecture (UPA) with per-destination provenance tagging and strict time-slot discipline.</p><p>Local DC reservoirs and fast-acting protective</p></section><section class="layer" id="p6"><p> blocks (interlocks, fast fuses, overcurrent/overvoltage protection).</p><p>Computing Layer</p><p>SI integrated with provenance-aware control plane; safe operating envelope monitoring and anomaly detection.</p><p>Safety/Shutdown Layer</p><p>Hardware-enforced shutdown path for SI; optional power-path shutdown; auditable shutdown logs.</p></section><section class="layer" id="p7"><p>Control Plane</p><p>Lightweight, low-latency channel separate from the power path.</p><p>Slot scheduling, nonce rotation, destination/template updates, health signals.</p><p>Verification Layer</p><p>Verifiers near each load cluster performing real-time checks on pulses, provenance tags, and slot conformance.</p><h2>Core Components (Concrete)</h2></section><section class="layer" id="p8"><p>Hardware</p><p>Pulse-generation units with:</p><p>Time-slot control (1 µs default slot, tunable 0.5–10 µs)</p><p>Provenance tagging hardware (PUF/secure enclave)</p><p>Local energy reservoirs and fast-acting protection</p><p>Verifier modules at load clusters (4 clusters in pilot; expandable)</p></section><section class="layer" id="p9"><p>Hardware-backed shutdown transceivers (SI and power path)</p><p>Firmware &amp; Software</p><p>Control-plane firmware: deterministic slot scheduler, nonce management (per-slot nonce), template updates</p><p>Anomaly detection: lightweight model (thresholds, moving averages, simple rule-based)</p><p>Safe Shutdown Controller: independent microcontroller path with auditable logs</p></section><section class="layer" id="p10"><p>Telemetry and logs: tamper-evident storage and secure export</p><p>Communications</p><p>Control channel: authenticated encryption, 256-bit session keys, nonce per-slot (replay protection)</p><p>Health telemetry: integrity-protected stream separate from power path</p><h2>Data Structures and Protocols (Concrete)</h2></section><section class="layer" id="p11"><p>Destination Pulse Ticket</p><p>Fields (packed): destination_id (32-bit), slot_id (32-bit), on_time_us (16-bit), off_time_us (16-bit), amplitude_mV (16-bit), validity_window_ms (16-bit), provenance_tag (128-bit)</p><p>Example: destination_id=0x0000A1B2, slot_id=0x00000010, on_time_us=400, off_time_us=600, amplitude_mV=1200, validity_window_ms=1000, provenance_tag=0xABCD...EF01</p></section><section class="layer" id="p12"><p>Pulse Envelope</p><p>Fields: destination_id, slot_id, duration_us, fingerprint_tag (96-bit)</p><p>Example: dest=0x0000A1B2, slot=0x00000010, duration_us=1000, finger=0x112233445566778899AABB</p><p>Provenance Tag</p><p>128-bit hardware-root-derived value (PUF/secure enclave measurement)</p><p>Control Plane Messages</p></section><section class="layer" id="p13"><p>UpdateDestinationTemplate(destination_id, new_template, nonce, signature)</p><p>RotateNonce(cluster_id, old_nonce, new_nonce, signature)</p><p>HealthSignal(cluster_id, status, timestamp, signature)</p><p>ShutdownCommand(target, reason, signature)</p><p>Verifier Checks (per pulse)</p><p>Confirm pulse envelope matches the current template for destination_id</p></section><section class="layer" id="p14"><p>Validate provenance_tag against hardware-root measurement</p><p>Verify slot_id corresponds to the scheduled time window</p><p>Log outcome (accept/reject) with tamper-evident record</p><h2>Pilot Plan (Phased, Concrete)</h2><h3>Phase 0 — Safety Foundations (2–3 weeks)</h3><p>Deploy independent hardware shutdown path for SI with auditable logs.</p></section><section class="layer" id="p15"><p>Define fail-safe thresholds: e.g., if provenance_tag mismatch &gt;3 consecutive slots, trigger safe shutdown.</p><p>Deliverables: documented shutdown protocol and baseline log schema.</p><h3>Phase 1 — Safe Power Pulse with Provenance (4–6 weeks)</h3><p>Bench setup: one pulse generator, one destination cluster, 1 µs slots, provenance tagging.</p></section><section class="layer" id="p16"><p>Validate end-to-end verification with a single verifier.</p><p>Deliverables: pilot results, sample logs, functioning control-channel prototype.</p><h3>Phase 2 — SI Integration and Anomaly Detection (6–8 weeks)</h3><p>Integrate a lightweight SI module with provenance-aware control plane.</p><p>Run stress tests and anomaly simulations; measure detection rates and false alarms.</p></section><section class="layer" id="p17"><p>Deliverables: anomaly metrics, incident-response playbook, SI integration guide.</p><h3>Phase 3 — Automatic Shutdown Validation (4–6 weeks)</h3><p>Inject controlled faults (pulse anomalies, provenance tampering attempts).</p><p>Validate automatic shutdown triggers; verify safe restoration paths and audit trails.</p><p>Deliverables: fault-injection report, restoration time targets, rollback procedures.</p></section><section class="layer" id="p18"><h3>Phase 4 — Scaled Multi-Cluster Pilot (8–12 weeks)</h3><p>Expand to 3–4 destination clusters; implement cross-cluster coordination.</p><p>Test cross-cluster health signals, shared metadata, and recovery procedures.</p><p>Deliverables: multi-cluster performance report, safety assurance case.</p><h2>Governance, Risk, and Compliance</h2><p>Failure Modes: false positives/negatives; tune</p></section><section class="layer" id="p19"><p> thresholds; layered validation.</p><p>Access Control: strict control-plane authentication; role separation.</p><p>Incident Response: runbooks for shutdown, containment, restoration.</p><p>Data Handling: non-revealing provenance data; auditable, non-repudiable logs.</p><h2>Metrics and Testing</h2><p>Latency: slot boundary to verification decision time</p></section><section class="layer" id="p20"><p>Verification accuracy: true/false accept/reject rates</p><p>Shutdown latency: time from anomaly detection to hardware-cut</p><p>Reliability: uptime, MTBF</p><p>Security: replay protection efficacy, tamper-evident integrity</p><p>Overhead: energy and latency from provenance tagging and verification</p></section><section class="layer" id="p21"><h2>Implementation Checklist (Copy-Paste Ready)</h2><p>[x] Define objectives, safety boundaries, success metrics</p><p>[x] Specify hardware roots: PUF/secure enclave selection and integration tests</p><p>[x] Design pulse-generation hardware with time-slot control and provenance tagging</p><p>[x] Implement verifiers near load clusters with tamper-evident storage</p></section><section class="layer" id="p22"><p>[x] Develop control-plane protocol for slots, nonces, keys, health signals</p><p>[x] Build a minimal control-plane software stack (scheduling, updates, health monitoring)</p><p>[x] Create safe-shutdown controller with independent path and auditable logs</p><p>[x] Establish a pilot plan with Phases 0–4 and success criteria</p><p>[x] Define performance and safety metrics for each phase</p></section><section class="layer" id="p23"><p>[x] Prepare incident response and restoration procedures</p><p>[x] Draft documentation pack: architecture diagrams, data formats, runbooks</p><h2>Next Steps</h2><p>Confirm focus: (A) Time-slot scheduling with destination tickets and per-destination templates.</p><p>If you want, I’ll generate a tailored, fully filled-in spec for a specific target:</p></section><section class="layer" id="p24"><p>Target: 1,000 destinations in Phase 1, scaling to 4 clusters in Phase 4</p><p>Slot granularity: 1 µs with 0.2 µs guard bands</p><p>Proportion of destinations per cluster: 250 per cluster in Phase 1</p><p>Provenance tag size: 128 bits; fingerprint_tag: 96 bits</p><p>Control-channel latency budget: &lt;1 µs one-way</p></section><section class="layer" id="p25">
 <div class="back"><a href="../reading.html">Back to the Reading index</a></div>
 </section>
 </main>

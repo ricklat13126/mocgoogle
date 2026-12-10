@@ -10,7 +10,7 @@
   * { box-sizing: border-box; }
   .counter { position: fixed; top: .7rem; right: 1rem; color: #b8b2a4; font-size: .85rem; font-style: italic; z-index: 60; }
   .stack { position: relative; z-index: 1; }
-  .layer { height: 100dvh; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 2.4rem 1rem 5.4rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow: hidden; }
+  .layer { height: 100dvh; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 2.4rem 1rem 8.5rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow: hidden; }
   .layer.active { display: flex; }
   .roomhead { text-align:center; font-size:.95rem; letter-spacing:.12em; color:#9fc7e8; margin-bottom:.25rem; }
   h1 { text-align:center; font-size:2.6rem; margin:.2rem 0 .4rem; color:#f5f1e6; line-height:1.15; }
@@ -34,58 +34,27 @@
 <body>
 <div class="counter" id="counter">Page 1 of 1</div>
 <main class="stack">
-<section class="layer" id="p1">
-<div class="roomhead">MocGooGLE.coM &middot; free</div>
-<h1 class="rtitle">How Lines and Colors Separate the Words in Brainiac&#x27;s Circle</h1>
+<section class="layer active" id="p1">
+<div class="roomhead">MocGooGLE.coM · free</div>
+<h1 class="rtitle">How Lines and Colors Separate the Words in Brainiac's Circle</h1>
 <div class="dateline">October 25, 2026</div>
 </section>
-<section class="layer" id="p2">
-<p>How lines and colors separate the words in Brainiac&#x27;s Circle, worked out October 25, 2026</p>
-<p>This detail uses the seating Rick leaned to that afternoon, not the paired table from earlier the same day. The letters sit in order around the circle with the same step every time, and with 40 characters the step is 9 degrees.</p>
-</section>
-<section class="layer" id="p3">
-<p>A sits at 0 degrees at the north, B at 9, C at 18, D at 27, E at 36, F at 45, G at 54, H at 63, I at 72, J at 81, K at 90 at the east, L at 99, M at 108, N at 117, O at 126, P at 135, Q at 144, R at 153, S at 162, T at 171, U at 180 at the south, V at 189, W at 198, X at 207, Y at 216, and Z at 225, and the 14 ticks left after Z, from 234 to 351, are still open, because Rick has not yet settled what those other characters are.</p>
-</section>
-<section class="layer" id="p4">
-<p>A word is a line, and the line makes a shape. You start at the point for the first letter, draw a straight line to the point for the next letter, keep going letter by letter, and then close the shape by drawing back to the first letter, so the shape itself is the word.</p>
-</section>
-<section class="layer" id="p5">
-<p>A three letter word makes a triangle, a four letter word makes a four sided shape, and a five letter word makes a five sided shape, and the brain learns the shape at a glance instead of spelling the word out letter by letter, which is the whole point, because the shape carries the meaning first and the spelling is still there in the path if you need to check it.</p>
-</section>
-<section class="layer" id="p6">
-<p>A color is the order, and the color is what keeps one word from running into the next. The first word in a sentence is always the first color, the second word is always the next color, and so on in the same fixed order every time, so color is a number in itself, an RGB number, and the brain follows the color like following a thread.</p>
-</section>
-<section class="layer" id="p7">
-<p>In the picture that goes with this detail, AND is red and THE is orange, and that is the order, red first, orange second, and no word needs a fresh place on the circle to be a fresh word, because its color makes it fresh even when it lands on points another word has already used.</p>
-</section>
-<section class="layer" id="p8">
-<p>A comma is the stop, and the stop is what lifts the pen. After every word there is one comma, so the line ends, the shape closes, and the brain knows that word is done before the next color starts. Where a sentence already has a real comma, there are two commas together, one for the word stop and one for the real pause, so the count itself carries the meaning, one comma means word break, two commas mean word break plus a real pause, and nothing has to be guessed from spacing.</p>
-</section>
-<section class="layer" id="p9">
-<p>Crossing is allowed, and color is what makes a crossing readable. In ordinary writing every A gets a fresh spot on the page, but on the circle A is always the same point, so the next word that needs A has to go back to that point, and the shapes share points and cross each other.</p>
-</section>
-<section class="layer" id="p10">
-<p>Color does not uncross the lines on the paper, it lets the eye follow one color through the crossing and ignore the other colors, the way you follow one road through a junction, and that is why the line and the color have to work together, because the line alone would tangle and the color alone would be a pile of dots with no path.</p>
-</section>
-<section class="layer" id="p11">
-<p>Take AND THE as the worked example, in the order the colors run. AND is red, and it runs from A at 0 degrees to N at 117 degrees to D at 27 degrees and back to A, and then it stops with a comma. THE is orange, and it runs from T at 171 degrees to H at 63 degrees to E at 36 degrees and back to T, and then it stops with a comma.</p>
-</section>
-<section class="layer" id="p12">
-<p>The two triangles cross each other in the picture, but the red triangle is still one word and the orange triangle is still the next word, because the eye can stay on red until its comma and then change to orange. If the sentence were AND AND, the second AND would be the same red triangle drawn again in orange, the same shape in a new color, and the color would be the only thing telling you it is a second word, which is exactly the job color was brought in to do.</p>
-</section>
-<section class="layer" id="p13">
-<p>A sentence fits in one circle, and a paragraph becomes a row of circles. A paragraph of about 500 characters, at about 100 characters a sentence, becomes about five circles, the same information packed into a much smaller space, with more detail in each spot, because one circle carries letters, degrees, directions, word shapes, commas, and order all at once. The color order restarts at every sentence, because a sentence is its own circle, so a paragraph can run as long as it needs to with as many circles as it needs, and no sentence has to carry the colors of the sentence before it.</p>
-</section>
-<section class="layer" id="p14">
-<p>Color alone has a limit, and the limit breaks cleanly. A person can tell about 12 to 20 colors apart at a glance, not 100, so a very long sentence would run out of fresh colors. When the colors run out, the pattern starts again, but the line itself changes so the second time through is not mistaken for the first, solid lines for the first run through the colors and dashed lines for the second run, or the second run steps inward to a smaller ring at the same angles.</p>
-</section>
-<section class="layer" id="p15">
-<p>Those two breaks were offered in chat and are not yet settled as the one rule, and neither is the question of whether the spiral inward is used on its own, the color is used on its own, or both are used together, but color was called one of the important principles of learning the language, so color stays in the detail either way.</p>
-</section>
-<section class="layer" id="p16">
-<p>To read a circle, then, you do three things in one look. You see the shape and know the word, you follow its color and know where it sits in the sentence, and you watch for its comma and know where it ends. The line gives you the spelling path, the color gives you the order, and the comma gives you the stop, and together they let a whole sentence sit in one circle without the words melting into each other.</p>
-</section>
-<section class="layer" id="p17">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="layer" id="p2"><p>How lines and colors separate the words in Brainiac's Circle, worked out October 25, 2026</p><p>This detail uses the seating Rick leaned to that afternoon, not the paired table from earlier the same day. The letters sit in order around the circle with the same step every time, and with 40 characters the step is 9 degrees.</p><p>A sits at 0 degrees at the north, B at 9, C at 18, D at 27, E at 36, F at 45, G at 54, H at 63, I at 72, J at 81, K at 90 at the east, L at 99, M at 108, N at 117, O at 126, P at 135, Q at 144, R</p></section><section class="layer" id="p3"><p> at 153, S at 162, T at 171, U at 180 at the south, V at 189, W at 198, X at 207, Y at 216, and Z at 225, and the 14 ticks left after Z, from 234 to 351, are still open, because Rick has not yet settled what those other characters are.</p><p>A word is a line, and the line makes a shape. You start at the point for the first letter, draw a straight line to the point for the next letter, keep going letter by letter, and then close the shape by drawing back to the first letter, so the shape itself is the word.</p></section><section class="layer" id="p4"><p>A three letter word makes a triangle, a four letter word makes a four sided shape, and a five letter word makes a five sided shape, and the brain learns the shape at a glance instead of spelling the word out letter by letter, which is the whole point, because the shape carries the meaning first and the spelling is still there in the path if you need to check it.</p><p>A color is the order, and the color is what keeps one word from running into the next. The first word in a sentence is always the first color, the second word is always the next</p></section><section class="layer" id="p5"><p> color, and so on in the same fixed order every time, so color is a number in itself, an RGB number, and the brain follows the color like following a thread.</p><p>In the picture that goes with this detail, AND is red and THE is orange, and that is the order, red first, orange second, and no word needs a fresh place on the circle to be a fresh word, because its color makes it fresh even when it lands on points another word has already used.</p><p>A comma is the stop, and the stop is what lifts the pen. After every word there is one comma,</p></section><section class="layer" id="p6"><p> so the line ends, the shape closes, and the brain knows that word is done before the next color starts. Where a sentence already has a real comma, there are two commas together, one for the word stop and one for the real pause, so the count itself carries the meaning, one comma means word break, two commas mean word break plus a real pause, and nothing has to be guessed from spacing.</p><p>Crossing is allowed, and color is what makes a crossing readable. In ordinary writing every A gets a fresh spot on the page, but on the circle</p></section><section class="layer" id="p7"><p> A is always the same point, so the next word that needs A has to go back to that point, and the shapes share points and cross each other.</p><p>Color does not uncross the lines on the paper, it lets the eye follow one color through the crossing and ignore the other colors, the way you follow one road through a junction, and that is why the line and the color have to work together, because the line alone would tangle and the color alone would be a pile of dots with no path.</p></section><section class="layer" id="p8"><p>Take AND THE as the worked example, in the order the colors run. AND is red, and it runs from A at 0 degrees to N at 117 degrees to D at 27 degrees and back to A, and then it stops with a comma. THE is orange, and it runs from T at 171 degrees to H at 63 degrees to E at 36 degrees and back to T, and then it stops with a comma.</p><p>The two triangles cross each other in the picture, but the red triangle is still one word and the orange triangle is still the next word, because the eye can stay on red until its</p></section><section class="layer" id="p9"><p> comma and then change to orange. If the sentence were AND AND, the second AND would be the same red triangle drawn again in orange, the same shape in a new color, and the color would be the only thing telling you it is a second word, which is exactly the job color was brought in to do.</p><p>A sentence fits in one circle, and a paragraph becomes a row of circles. A paragraph of about 500 characters, at about 100 characters a sentence, becomes about five circles, the same information packed into a much smaller space,</p></section><section class="layer" id="p10"><p> with more detail in each spot, because one circle carries letters, degrees, directions, word shapes, commas, and order all at once. The color order restarts at every sentence, because a sentence is its own circle, so a paragraph can run as long as it needs to with as many circles as it needs, and no sentence has to carry the colors of the sentence before it.</p><p>Color alone has a limit, and the limit breaks cleanly. A person can tell about 12 to 20 colors apart at a glance, not 100, so a very long sentence would run out of fresh colors. When</p></section><section class="layer" id="p11"><p> the colors run out, the pattern starts again, but the line itself changes so the second time through is not mistaken for the first, solid lines for the first run through the colors and dashed lines for the second run, or the second run steps inward to a smaller ring at the same angles.</p><p>Those two breaks were offered in chat and are not yet settled as the one rule, and neither is the question of whether the spiral inward is used on its own, the color is used on its own, or both are used together, but color was called</p></section><section class="layer" id="p12"><p> one of the important principles of learning the language, so color stays in the detail either way.</p><p>To read a circle, then, you do three things in one look. You see the shape and know the word, you follow its color and know where it sits in the sentence, and you watch for its comma and know where it ends. The line gives you the spelling path, the color gives you the order, and the comma gives you the stop, and together they let a whole sentence sit in one circle without the words melting into</p></section><section class="layer" id="p13"><p> each other.</p></section><section class="layer" id="p14">
 <div class="back"><a href="../reading.html">Back to the Reading index</a></div>
 </section>
 </main>

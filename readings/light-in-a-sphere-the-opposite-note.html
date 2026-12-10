@@ -10,7 +10,7 @@
   * { box-sizing: border-box; }
   .counter { position: fixed; top: .7rem; right: 1rem; color: #b8b2a4; font-size: .85rem; font-style: italic; z-index: 60; }
   .stack { position: relative; z-index: 1; }
-  .layer { height: 100dvh; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 2.4rem 1rem 5.4rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow: hidden; }
+  .layer { height: 100dvh; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 2.4rem 1rem 8.5rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow: hidden; }
   .layer.active { display: flex; }
   .roomhead { text-align:center; font-size:.95rem; letter-spacing:.12em; color:#9fc7e8; margin-bottom:.25rem; }
   h1 { text-align:center; font-size:2.6rem; margin:.2rem 0 .4rem; color:#f5f1e6; line-height:1.15; }
@@ -34,28 +34,17 @@
 <body>
 <div class="counter" id="counter">Page 1 of 1</div>
 <main class="stack">
-<section class="layer" id="p1">
-<div class="roomhead">MocGooGLE.coM &middot; free</div>
+<section class="layer active" id="p1">
+<div class="roomhead">MocGooGLE.coM · free</div>
 <h1 class="rtitle">Light in a Sphere (the opposite note)</h1>
 <div class="dateline">October 26, 2026 (draft)</div>
 </section>
-<section class="layer" id="p2">
-<p>Light in a sphere, Rick&#x27;s question, October 26, 2026</p>
-<p>Rick asked: if you put a light in a sphere and locked it up, it can never land directly opposite from each other, right, because there is no actual exact opposite side, so it would always change places.</p>
-</section>
-<section class="layer" id="p3">
-<p>Answer in his terms, with the standard separation kept plain: in a textbook perfect sphere, you could aim a ray exactly through the center and it would hit the exact opposite point, but that takes a perfect sphere and a perfect aim, both of which are ideal, not real. In a real sphere, a sphere is lopsided by nature, pi never terminates, so there is no exact opposite point to land on. A ray locked inside will always land a little off, and the next bounce will land a little more off, so its landing places keep changing, it never repeats exactly, it wanders.</p>
-</section>
-<section class="layer" id="p4">
-<p>That drift is pi&#x27;s one-off again, in a sphere: the opposite is always almost, never exactly.</p>
-</section>
-<section class="layer" id="p5">
-<p>Printer, pointer, cycle, Rick&#x27;s follow-up, October 26, 2026: you are not looking too deep, and halfway is right for the every-other case. If a pointer steps by a fixed amount each bounce, the cycle it runs depends on that step. With 30 spots, a step of 2, every other spot, runs 15 spots, half the ring, then back to the start, never touching the other 15 spots in that cycle, those other 15 are a second cycle, starting one spot over. A step of 1, or any step with no common factor with 30, runs all 30 spots, a full cycle, before it repeats.</p>
-</section>
-<section class="layer" id="p6">
-<p>A step that is irrational, pi-based, never repeats at all, it keeps landing on new places, which is the wandering case above. So every other is half, full step is full, irrational is never full, all three are real cases, not too deep.</p>
-</section>
-<section class="layer" id="p7">
+
+
+
+
+
+<section class="layer" id="p2"><p>Light in a sphere, Rick's question, October 26, 2026</p><p>Rick asked: if you put a light in a sphere and locked it up, it can never land directly opposite from each other, right, because there is no actual exact opposite side, so it would always change places.</p><p>Answer in his terms, with the standard separation kept plain: in a textbook perfect sphere, you could aim a ray exactly through the center and it would hit the exact opposite point, but that takes a perfect sphere and a</p></section><section class="layer" id="p3"><p> perfect aim, both of which are ideal, not real. In a real sphere, a sphere is lopsided by nature, pi never terminates, so there is no exact opposite point to land on. A ray locked inside will always land a little off, and the next bounce will land a little more off, so its landing places keep changing, it never repeats exactly, it wanders.</p><p>That drift is pi's one-off again, in a sphere: the opposite is always almost, never exactly.</p><p>Printer, pointer, cycle, Rick's follow-up, October 26, 2026: you are not looking too</p></section><section class="layer" id="p4"><p> deep, and halfway is right for the every-other case. If a pointer steps by a fixed amount each bounce, the cycle it runs depends on that step. With 30 spots, a step of 2, every other spot, runs 15 spots, half the ring, then back to the start, never touching the other 15 spots in that cycle, those other 15 are a second cycle, starting one spot over. A step of 1, or any step with no common factor with 30, runs all 30 spots, a full cycle, before it repeats.</p><p>A step that is irrational, pi-based, never repeats at all, it keeps landing on new places, which is</p></section><section class="layer" id="p5"><p> the wandering case above. So every other is half, full step is full, irrational is never full, all three are real cases, not too deep.</p></section><section class="layer" id="p6">
 <div class="back"><a href="../reading.html">Back to the Reading index</a></div>
 </section>
 </main>

@@ -10,7 +10,7 @@
   * { box-sizing: border-box; }
   .counter { position: fixed; top: .7rem; right: 1rem; color: #b8b2a4; font-size: .85rem; font-style: italic; z-index: 60; }
   .stack { position: relative; z-index: 1; }
-  .layer { height: 100dvh; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 2.4rem 1rem 5.4rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow: hidden; }
+  .layer { height: 100dvh; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 2.4rem 1rem 8.5rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow: hidden; }
   .layer.active { display: flex; }
   .roomhead { text-align:center; font-size:.95rem; letter-spacing:.12em; color:#9fc7e8; margin-bottom:.25rem; }
   h1 { text-align:center; font-size:2.6rem; margin:.2rem 0 .4rem; color:#f5f1e6; line-height:1.15; }
@@ -34,56 +34,20 @@
 <body>
 <div class="counter" id="counter">Page 1 of 1</div>
 <main class="stack">
-<section class="layer" id="p1">
-<div class="roomhead">MocGooGLE.coM &middot; free</div>
-<h1 class="rtitle">Thermos Gravity Habitat — Numbers for the &#x27;Long One&#x27;</h1>
+<section class="layer active" id="p1">
+<div class="roomhead">MocGooGLE.coM · free</div>
+<h1 class="rtitle">Thermos Gravity Habitat — Numbers for the 'Long One'</h1>
 </section>
-<section class="layer" id="p2">
-<p><em>Prepared 2026-10-04 for Rick&#x27;s parked next step: a long (not disk) rotating gravity section living in the thermos layer of the Capture-of-Atmospheres ship.</em></p>
-<h2>The one equation</h2>
-<p>a = ω²r — the gravity you feel depends <strong>only on radius and spin rate</strong>. Length is not in the equation.</p>
-<h2>What the movies did vs. what you want</h2>
-<p><strong>Disks</strong> (2001, Interstellar, Elysium): spin a ring. Works, but the floor area is a thin donut.</p>
-</section>
-<section class="layer" id="p3">
-<p><strong>Your long one</strong>: spin a cylinder on its long axis, live on the inside of the wall. Floor area = 2πrL — a 4 m-radius, 40 m-long drum gives ~1,000 m² of deck, a quarter-acre of floor. Length buys ROOM. Radius buys GRAVITY. They are separate purchases.</p>
-<h2>The real references</h2>
-<p><strong>O&#x27;Neill&#x27;s Island Three</strong> (Gerard K. O&#x27;Neill, <em>The High Frontier</em>, 1976): the actual engineering design — two <strong>counter-rotating</strong> cylinders (the pair cancels the gyroscopic torque that would otherwise fight the ship&#x27;s steering), each ~6.4–8 km diameter × 32 km long, spinning at ~0.5 rpm for 1g. Source: https://en.wikipedia.org/wiki/O%27Neill_cylinder</p>
-</section>
-<section class="layer" id="p4">
-<p><strong>Rama</strong> (Clarke, <em>Rendezvous with Rama</em>): the sci-fi version of your long one — ~50 km long, ~16 km across inside, spinning at 0.25 rpm. Source: https://en.wikipedia.org/wiki/Rendezvous_with_Rama</p>
-<p>Reality check: <strong>no crewed rotating habitat has ever flown.</strong> ISS has zero artificial gravity. This is paper-and-simulation territory — which is exactly where your ship lives right now.</p>
-<h2>The honest table (computed, a = ω²r, g = 9.81)</h2>
-<p><strong>Radius needed for 1g at a given spin rate:</strong></p>
-</section>
-<section class="layer" id="p5">
-<p>| spin | radius for 1g | |------|---------------| | 2 rpm (comfort zone) | ~224 m | | 4 rpm | ~56 m | | 6 rpm | ~25 m | | 10 rpm | ~9 m | | 15 rpm | ~4 m |</p>
-<p><strong>What a ship-scale drum (r ≈ 4 m, fits a Starship-diameter hull) actually gives:</strong></p>
-<p>| spin | gravity felt | |------|--------------| | 2 rpm (comfortable) | 0.02g — basically floating | | 6 rpm | 0.16g — Moon-like, Coriolis noticeable | | 9 rpm | 0.38g — Mars-like, most people queasy | | 15 rpm | 1.0g — puke city |</p>
-</section>
-<section class="layer" id="p6">
-<p>Comfort ceiling commonly cited around 1–2 rpm (NASA rotating-room work); much past ~4 rpm Coriolis starts bothering most people.</p>
-<h2>The verdict for your ship</h2>
-<p>At Starship scale you cannot buy 1g decks — the radius isn&#x27;t there. Three honest options:</p>
-</section>
-<section class="layer" id="p7">
-<p>1. <strong>Partial-g longhouse</strong>: spin the long drum at ~6–9 rpm for Moon-to-Mars gravity. Enough to keep bones and muscles honest on a long cruise, and the long cylinder gives the crew <em>room</em> — which is what you actually asked for. 2. <strong>Sleep/exercise centrifuge</strong>: a smaller fast drum just for bunks or workouts — high g where it counts, zero-g everywhere else. 3. <strong>Station-scale</strong>: a real 1g cylinder needs ~200+ m radius — that&#x27;s a station you dock to, not a section you fly.</p>
-<h2>The torque problem (your language: torque, not wander)</h2>
-</section>
-<section class="layer" id="p8">
-<p>Spin a drum inside the ship and the ship feels the opposite twist. O&#x27;Neill&#x27;s real answer was the <strong>counter-rotating pair</strong> — two drums, opposite spins, torques cancel, ship steers clean. Single drum alternative: spin it up for cruise, spin it down (or lock it) before maneuvers.</p>
-<h2>The thermos synergy (this is the good part)</h2>
-</section>
-<section class="layer" id="p9">
-<p>Your habitat lives in the <strong>vacuum gap between the thermos hulls</strong> — and vacuum is a free spin chamber: no air drag on the drum, no heating, no seals fighting pressure. Spin bearings? <strong>Maglev</strong> — your own Maglev Cargo Spine thread (2026-10-01): magnetic tracks doing the work, no contact, no wear. Spin it up once, geometry does the work. The thermos was already paying for vacuum insulation; the habitat rides for free.</p>
-<h2>Render pointers for the next session</h2>
-<p>Cutaway view: outer scaled hull → vacuum gap → long inner drum on maglev bearing rings at each end.</p>
-</section>
-<section class="layer" id="p10">
-<p>Optional: twin counter-rotating drums side by side (the honest O&#x27;Neill answer), or one drum + a counterweight flywheel.</p>
-<p>The through-shot comes later, when the bottom thrusters are lit — per your call, the pipe stays closed in stills.</p>
-</section>
-<section class="layer" id="p11">
+
+
+
+
+
+
+
+
+
+<section class="layer" id="p2"><p><em>Prepared 2026-10-04 for Rick's parked next step: a long (not disk) rotating gravity section living in the thermos layer of the Capture-of-Atmospheres ship.</em></p><h2>The one equation</h2><p>a = ω²r — the gravity you feel depends <strong>only on radius and spin rate</strong>. Length is not in the equation.</p><h2>What the movies did vs. what you want</h2><p><strong>Disks</strong> (2001, Interstellar, Elysium): spin a ring. Works, but the floor area is a thin donut.</p></section><section class="layer" id="p3"><p><strong>Your long one</strong>: spin a cylinder on its long axis, live on the inside of the wall. Floor area = 2πrL — a 4 m-radius, 40 m-long drum gives ~1,000 m² of deck, a quarter-acre of floor. Length buys ROOM. Radius buys GRAVITY. They are separate purchases.</p><h2>The real references</h2><p><strong>O'Neill's Island Three</strong> (Gerard K. O'Neill, <em>The High Frontier</em>, 1976): the actual engineering design — two <strong>counter-rotating</strong> cylinders (the pair cancels the gyroscopic torque that would otherwise fight the ship's</p></section><section class="layer" id="p4"><p> steering), each ~6.4–8 km diameter × 32 km long, spinning at ~0.5 rpm for 1g. Source: https://en.wikipedia.org/wiki/O%27Neill_cylinder</p><p><strong>Rama</strong> (Clarke, <em>Rendezvous with Rama</em>): the sci-fi version of your long one — ~50 km long, ~16 km across inside, spinning at 0.25 rpm. Source: https://en.wikipedia.org/wiki/Rendezvous_with_Rama</p><p>Reality check: <strong>no crewed rotating habitat has ever flown.</strong> ISS has zero artificial gravity. This is paper-and-simulation territory — which is exactly where your ship lives right</p></section><section class="layer" id="p5"><p> now.</p><h2>The honest table (computed, a = ω²r, g = 9.81)</h2><p><strong>Radius needed for 1g at a given spin rate:</strong></p><p>| spin | radius for 1g | |------|---------------| | 2 rpm (comfort zone) | ~224 m | | 4 rpm | ~56 m | | 6 rpm | ~25 m | | 10 rpm | ~9 m | | 15 rpm | ~4 m |</p><p><strong>What a ship-scale drum (r ≈ 4 m, fits a Starship-diameter hull) actually gives:</strong></p></section><section class="layer" id="p6"><p>| spin | gravity felt | |------|--------------| | 2 rpm (comfortable) | 0.02g — basically floating | | 6 rpm | 0.16g — Moon-like, Coriolis noticeable | | 9 rpm | 0.38g — Mars-like, most people queasy | | 15 rpm | 1.0g — puke city |</p><p>Comfort ceiling commonly cited around 1–2 rpm (NASA rotating-room work); much past ~4 rpm Coriolis starts bothering most people.</p><h2>The verdict for your ship</h2><p>At Starship scale you cannot buy 1g decks — the radius isn't there. Three honest options:</p></section><section class="layer" id="p7"><p>1. <strong>Partial-g longhouse</strong>: spin the long drum at ~6–9 rpm for Moon-to-Mars gravity. Enough to keep bones and muscles honest on a long cruise, and the long cylinder gives the crew <em>room</em> — which is what you actually asked for. 2. <strong>Sleep/exercise centrifuge</strong>: a smaller fast drum just for bunks or workouts — high g where it counts, zero-g everywhere else. 3. <strong>Station-scale</strong>: a real 1g cylinder needs ~200+ m radius — that's a station you dock to, not a section you fly.</p></section><section class="layer" id="p8"><h2>The torque problem (your language: torque, not wander)</h2><p>Spin a drum inside the ship and the ship feels the opposite twist. O'Neill's real answer was the <strong>counter-rotating pair</strong> — two drums, opposite spins, torques cancel, ship steers clean. Single drum alternative: spin it up for cruise, spin it down (or lock it) before maneuvers.</p><h2>The thermos synergy (this is the good part)</h2></section><section class="layer" id="p9"><p>Your habitat lives in the <strong>vacuum gap between the thermos hulls</strong> — and vacuum is a free spin chamber: no air drag on the drum, no heating, no seals fighting pressure. Spin bearings? <strong>Maglev</strong> — your own Maglev Cargo Spine thread (2026-10-01): magnetic tracks doing the work, no contact, no wear. Spin it up once, geometry does the work. The thermos was already paying for vacuum insulation; the habitat rides for free.</p><h2>Render pointers for the next session</h2></section><section class="layer" id="p10"><p>Cutaway view: outer scaled hull → vacuum gap → long inner drum on maglev bearing rings at each end.</p><p>Optional: twin counter-rotating drums side by side (the honest O'Neill answer), or one drum + a counterweight flywheel.</p><p>The through-shot comes later, when the bottom thrusters are lit — per your call, the pipe stays closed in stills.</p></section><section class="layer" id="p11">
 <div class="back"><a href="../reading.html">Back to the Reading index</a></div>
 </section>
 </main>
