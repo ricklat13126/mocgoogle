@@ -26,6 +26,7 @@ jobs:
           cd /tmp/rr
           npm init -y
           npm i playwright
-          npx playwright install --with-deps chromium
+          sudo apt-get update || true
+          npx playwright install --with-deps chromium || npx playwright install chromium
       - name: Run reading-room tool
         run: node "$GITHUB_WORKSPACE/tools/reading-room.mjs" "${{ inputs.mode }}"
