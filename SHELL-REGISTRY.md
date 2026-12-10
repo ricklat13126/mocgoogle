@@ -63,3 +63,33 @@ Generated from podcasts/epN.html and dragons.html / dragons/*.html.
 | v57 | Episode 57 — Why Dark Energy Might Not Exist | https://mocgoogle.com/player.html?ep=57 |
 | v58 | Episode 58 — Nanoscale Physics Limits of 3D Microchips | https://mocgoogle.com/player.html?ep=58 |
 | v59 | Episode 59 — From Carbon Flywheels to Quantum Diamonds | https://mocgoogle.com/player.html?ep=59 |
+| v60 | Mr. Toothpaste's Big Day | https://mocgoogle.com/dragons/mr-toothpaste-big-day.html |
+| v61 | The Gang Rides the Lion | https://mocgoogle.com/dragons/the-gang-rides-the-lion.html |
+| v62 | Mr. Toothpaste | https://mocgoogle.com/dragons/introducing-mr-toothpaste.html |
+| v63 | Mr. Toothpaste Teaches Brushing | https://mocgoogle.com/dragons/mr-toothpaste-teaches-brushing.html |
+| v64 | Mr. Toothpaste's Trick | https://mocgoogle.com/dragons/mr-toothpaste-orb-splash-bucket.html |
+| v65 | Mr. Toothpaste Rides the Lion | https://mocgoogle.com/dragons/mr-toothpaste-rides-the-lion.html |
+| v66 | Free Rides | https://mocgoogle.com/dragons/free-rides.html |
+| v67 | Shifty and Baby Alice | https://mocgoogle.com/dragons/shifty-and-baby-alice.html |
+| v68 | Shifty and Baby Alice | https://mocgoogle.com/dragons/shifty-and-baby-alice-playtime.html |
+| v69 | The Lighthouse Ride | https://mocgoogle.com/dragons/lighthouse-ride.html |
+| v70 | The Underwater Ride | https://mocgoogle.com/dragons/underwater-ride.html |
+| v71 | Over the House | https://mocgoogle.com/dragons/over-the-house.html |
+| v72 | Bubble Vortex Dragon | https://mocgoogle.com/dragons/bubble-vortex-dragon.html |
+| v73 | Part 1: The First Try | https://mocgoogle.com/dragons/merlin-part1-fail.html |
+| v74 | Part 2: The Baby Dragon Is Born | https://mocgoogle.com/dragons/merlin-part2-baby-born.html |
+| v75 | Part 3: Dad Arrives | https://mocgoogle.com/dragons/merlin-part3-dad.html |
+| v76 | Part 4: Mad Mommy Arrives | https://mocgoogle.com/dragons/merlin-part4-mommy.html |
+| v77 | The Cave Dragon | https://mocgoogle.com/dragons/cave-grotto-cast.html |
+| v78 | The Harbor Ride | https://mocgoogle.com/dragons/dragon-ride-harbor.html |
+| v79 | The Dragon in the Vortex | https://mocgoogle.com/dragons/dragon-vortex.html |
+| v80 | The Storm Dragon and the Snow Ride | https://mocgoogle.com/dragons/storm-dragon-snow-ride.html |
+| v81 | The Rose Dragon | https://mocgoogle.com/dragons/rose-dragon.html |
+| v82 | The Dragon in the Gold Ripples | https://mocgoogle.com/dragons/gold-ripples-scare.html |
+| v83 | The Dragon in the Fractal Flower | https://mocgoogle.com/dragons/fractal-dragon-birth.html |
+| v84 | The Space Dragon and Three Rides | https://mocgoogle.com/dragons/space-dragon-and-rides.html |
+| v85 | What's Next | https://mocgoogle.com/dragons/whats-next-dragon.html |
+| v86 | Protector | https://mocgoogle.com/dragons/riverside-catch.html |
+| v87 | Mother | https://mocgoogle.com/dragons/mother.html |
+| v88 | The Baby Dragon's Song | https://mocgoogle.com/dragons/baby-dragon-kingdom-rise.html |
+| v89 | The House on the Cliff | https://mocgoogle.com/dragons/house-cliff.html |
