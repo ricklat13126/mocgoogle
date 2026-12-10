@@ -1,0 +1,33 @@
+name: Validate Episode 59 Scripts
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check player and episode 59 script blocks
+        run: |
+          python - <<'PY'
+          import re, pathlib, subprocess, sys
+          for fname in ["player.html", "podcasts/ep59.html", "podcasts.html"]:
+              html = pathlib.Path(fname).read_text()
+              blocks = re.findall(r"<script>(.*?)</script>", html, re.S)
+              print(f"{fname}: found {len(blocks)} inline script block(s)")
+              for i, code in enumerate(blocks):
+                  p = pathlib.Path(f"/tmp/check-{fname.replace('/', '-')}-{i}.js")
+                  p.write_text(code)
+                  r = subprocess.run(["node", "--check", str(p)], capture_output=True, text=True)
+                  print(f"{fname} block {i}: {'OK' if r.returncode == 0 else 'FAIL'}")
+                  if r.returncode != 0:
+                      print(r.stdout)
+                      print(r.stderr)
+                      sys.exit(1)
+          print("All inline script blocks parse OK")
+          PY
