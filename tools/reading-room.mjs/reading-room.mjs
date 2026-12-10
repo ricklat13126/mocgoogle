@@ -11,6 +11,8 @@
 // v2: a page counts as changed when any block moves to another page or
 //   any paragraph is split (a split plus a merge can leave the page
 //   count unchanged, so count alone must not decide whether to write).
+// v3: the commit confirmation uses git log --oneline in a try/catch,
+//   so a logging failure can never block the push.
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
@@ -381,7 +383,9 @@ async function fixAll(page) {
   sh('git config user.name "github-actions[bot]"');
   sh('git config user.email "41898282+github-actions[bot]@users.noreply.github.com"');
   sh('git commit -m "' + COMMIT_MSG + '"');
-  console.log('COMMITTED: ' + sh('git log -1 --format=%H %s'));
+  let committed = '';
+  try { committed = sh('git log -1 --oneline'); } catch (e) { committed = '(log unavailable: ' + e.message + ')'; }
+  console.log('COMMITTED: ' + committed);
   sh('git push');
   console.log('PUSHED');
 }
