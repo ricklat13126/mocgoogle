@@ -10,8 +10,8 @@
   * { box-sizing: border-box; }
   .counter { position: fixed; top: .7rem; right: 1rem; color: #b8b2a4; font-size: .85rem; font-style: italic; z-index: 60; }
   .stack { position: relative; z-index: 1; }
-  .layer { height: 100dvh; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 2.4rem 1rem 5.4rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow: hidden; }
-  .layer.active { display: flex; }
+  .layer { height: 100dvh; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 2.4rem 1rem 8.5rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow-y: auto; }
+  .layer.active { display: flex; } #p1 { padding-top: 1.2rem; }
   .roomhead { text-align:center; font-size:.95rem; letter-spacing:.12em; color:#9fc7e8; margin-bottom:.25rem; }
   h1 { text-align:center; font-size:2.6rem; margin:.2rem 0 .4rem; color:#f5f1e6; line-height:1.15; }
   h1.rtitle { font-size:2rem; }
@@ -21,7 +21,7 @@
   .dateline { text-align:center; color:#d9b45b; font-style:italic; font-size:1.05rem; margin-bottom:1.4rem; }
   .roomline { text-align:center; font-size:1.19rem; line-height:1.55; max-width:36rem; }
   a { color:#9fc7e8; }
-  .back { text-align:center; margin-top:2rem; font-size:1.05rem; }
+  .back { text-align:center; margin-top:1rem; font-size:1.05rem; }
   .nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: .6rem; padding: .8rem; z-index: 60; }
   .nav button { font-size: 1.2rem; color: #d9b45b; background: #18202a; border: 1px solid #d9b45b; border-radius: 50%; width: 2.6rem; height: 2.6rem; cursor: pointer; font-family: Georgia, 'Times New Roman', serif; }
   .entry { display:flex; flex-wrap:wrap; gap:.1rem .8rem; align-items:baseline; width:100%; padding:.38rem 0; border-bottom:1px solid #232c3a; }
@@ -59,7 +59,7 @@
     <div class="entry"><a href="readings/the-cosmic-fractal-blueprint-merged-edition.html">The Cosmic Fractal Blueprint (merged edition)</a><span class="meta">Book piece &middot; 2,199 words &middot; Oct 2026</span></div>
     </section> <section class="layer" id="book4"> <h2>Physics &amp; Science</h2> <div class="entry"><a href="readings/alien-mechanics-pure-gen-theory-blended-notes.html">Alien Mechanics: Pure Gen Theory — Blended Notes</a><span class="meta">Book piece &middot; 739 words &middot; Oct 2026 &middot; (draft)</span></div>
     <div class="entry"><a href="readings/physics-in-alien-space-the-chapters-introduction-and-chapters-one-through-nine.html">Physics in Alien Space — The Chapters (Introduction and Chapters One through Nine)</a><span class="meta">Book piece &middot; 7,266 words &middot; Oct 2026</span></div>
-    <div class="entry"><a href="readings/physics-in-alien-space-chapter-ten-the-vr-node-partial.html">Physics in Alien Space, Chapter Ten: The VR Node (partial)</a><span class="meta">Book piece &middot; 279 words &middot; Oct 2026 &middot; (draft)</span></div>
+    </section> <section class="layer" id="book4b"> <h2>Physics &amp; Science</h2> <div class="entry"><a href="readings/physics-in-alien-space-chapter-ten-the-vr-node-partial.html">Physics in Alien Space, Chapter Ten: The VR Node (partial)</a><span class="meta">Book piece &middot; 279 words &middot; Oct 2026 &middot; (draft)</span></div>
     </section> <section class="layer" id="book5"> <h2>Physics &amp; Science</h2> <div class="entry"><a href="readings/the-red-giant-and-the-gas-station.html">The Red Giant and the Gas Station</a><span class="meta">Book piece &middot; 17,428 words &middot; Oct 2026</span></div>
     <div class="entry"><a href="readings/eyes-centers-and-what-lives-before-reflection.html">Eyes, Centers, and What Lives Before Reflection</a><span class="meta">Book piece &middot; 2,684 words &middot; Oct 2026</span></div>
   
@@ -94,7 +94,7 @@
     <h2>The Dictionary</h2>
     <div class="entry"><a href="readings/the-new-dictionary-book-one.html">The New Dictionary, Book One</a><span class="meta">Dictionary &middot; 1,910 words &middot; Oct 2026</span></div>
     <div class="entry"><a href="readings/the-new-dictionary-addendum-candidates-october-20.html">The New Dictionary — Addendum Candidates (October 20)</a><span class="meta">Dictionary &middot; 490 words &middot; Oct 2026 &middot; (draft)</span></div>
-    <div class="entry"><a href="readings/brainiac-flashcard-dictionary-addendum-a.html">Brainiac Flashcard Dictionary: Addendum A</a><span class="meta">Dictionary &middot; 274 words &middot; Oct 2026 &middot; (draft)</span></div>
+    </section> <section class="layer" id="dict1b"> <h2>The Dictionary</h2> <div class="entry"><a href="readings/brainiac-flashcard-dictionary-addendum-a.html">Brainiac Flashcard Dictionary: Addendum A</a><span class="meta">Dictionary &middot; 274 words &middot; Oct 2026 &middot; (draft)</span></div>
     <div class="back"><a href="#p1">Back to the kinds</a></div>
   </section>
   <section class="layer" id="stories1">
@@ -107,7 +107,7 @@
     <div class="entry"><a href="readings/ocean-of-pressure-addendum-the-october-29-extension.html">Ocean of Pressure — Addendum (the October 29 extension)</a><span class="meta">Standalone &middot; 5,242 words &middot; Oct 2026 &middot; (draft)</span></div>
     </section> <section class="layer" id="stories3"> <h2>Stories &amp; Pieces</h2> <div class="entry"><a href="readings/platform-friction-and-centralized-control.html">Platform Friction and Centralized Control</a><span class="meta">Standalone &middot; 234 words &middot; Oct 2026</span></div>
   <div class="entry"><a href="readings/the-moc-bargain-people-are-the-value.html">The moc Bargain: People Are the Value (other AI writeup)</a><span class="meta">Other &middot; 1,634 words &middot; Oct 2026</span></div>
-    <div class="entry"><a href="readings/gravity-shedding-planetary-pauses-and-the-river-refined-package.html">Gravity, Shedding, Planetary Pauses, and the River (refined package)</a><span class="meta">Standalone &middot; 686 words &middot; Oct 2026 &middot; (draft)</span></div>
+    </section> <section class="layer" id="stories3b"> <h2>Stories &amp; Pieces</h2> <div class="entry"><a href="readings/gravity-shedding-planetary-pauses-and-the-river-refined-package.html">Gravity, Shedding, Planetary Pauses, and the River (refined package)</a><span class="meta">Standalone &middot; 686 words &middot; Oct 2026 &middot; (draft)</span></div>
     </section> <section class="layer" id="stories4"> <h2>Stories &amp; Pieces</h2> <div class="entry"><a href="readings/gravity-shedding-as-the-carrier.html">Gravity: Shedding as the Carrier</a><span class="meta">Standalone &middot; 466 words &middot; Oct 2026</span></div>
     <div class="entry"><a href="readings/brainiac-a-curiosity-based-learning-system.html">Brainiac: A Curiosity-Based Learning System</a><span class="meta">Standalone &middot; 862 words &middot; Oct 2026</span></div>
     <div class="entry"><a href="readings/gravity-through-permanent-eddies.html">Gravity Through Permanent Eddies</a><span class="meta">Standalone &middot; 821 words &middot; Oct 2026</span></div>
@@ -135,7 +135,7 @@
     <div class="entry"><a href="readings/brainiac-circle-technical-writeup-other-ai.html">Brainiac Circle, Technical Writeup (other AI) (other AI writeup)</a><span class="meta">Standalone &middot; 445 words &middot; Oct 2026</span></div>
     </section> <section class="layer" id="stories12"> <h2>Stories &amp; Pieces</h2> <div class="entry"><a href="readings/harmony-the-song-the-echo-chamber-the-band-and-the-perfect-speaker.html">Harmony the Song, The Echo Chamber the Band, and the Perfect Speaker</a><span class="meta">Standalone &middot; 307 words &middot; Oct 2026</span></div>
     <div class="entry"><a href="readings/keep-the-knowledge-moving-the-sister-writeup.html">Keep the Knowledge Moving (the Sister writeup) (other AI writeup)</a><span class="meta">Standalone &middot; 1,476 words &middot; Oct 2026</span></div>
-  <div class="entry"><a href="readings/the-brainiac-three-days-of-building.html">The Brainiac: Three Days of Building</a><span class="meta">Standalone &middot; 7,796 words &middot; Oct 2026</span></div>
+  </section> <section class="layer" id="stories12b"> <h2>Stories &amp; Pieces</h2> <div class="entry"><a href="readings/the-brainiac-three-days-of-building.html">The Brainiac: Three Days of Building</a><span class="meta">Standalone &middot; 7,796 words &middot; Oct 2026</span></div>
     </section> <section class="layer" id="stories13"> <h2>Stories &amp; Pieces</h2> <div class="entry"><a href="readings/the-difference-between-inside-and-outside-other-ai-writeup.html">The Difference Between Inside and Outside (other-AI writeup) (other AI writeup)</a><span class="meta">Standalone &middot; 820 words &middot; Oct 2026</span></div>
     <div class="entry"><a href="readings/the-math-and-english-bridge-the-brainiac-circle.html">The Math and English Bridge, the Brainiac Circle</a><span class="meta">Standalone &middot; 1,192 words &middot; Oct 2026</span></div>
     <div class="entry"><a href="readings/the-reciprocal-universe-other-ai-session.html">The Reciprocal Universe (other-AI session) (other AI writeup)</a><span class="meta">Standalone &middot; 2,205 words &middot; Oct 2026</span></div>
@@ -154,7 +154,7 @@
     <div class="entry"><a href="readings/evening-closing-chain-the-stubborn-atom-to-the-vibrating-wave.html">Evening Closing Chain: the Stubborn Atom to the Vibrating Wave</a><span class="meta">Standalone &middot; 1,214 words &middot; Oct 2026 &middot; (draft)</span></div>
     </section> <section class="layer" id="stories18"> <h2>Stories &amp; Pieces</h2> <div class="entry"><a href="readings/eyes-want-four-two-perspectives-for-each-eye.html">Eyes Want Four, Two Perspectives for Each Eye (other AI writeup)</a><span class="meta">Standalone &middot; 469 words &middot; Oct 2026</span></div>
     <div class="entry"><a href="readings/lunar-orbital-depot-the-solar-oberth-dive-and-ships-that-never-land.html">Lunar Orbital Depot, the Solar Oberth Dive, and Ships That Never Land</a><span class="meta">Standalone &middot; 1,546 words &middot; Oct 2026</span></div>
-    <div class="entry"><a href="readings/snowball-to-chart-the-smallest-bubbles-own-the-rim.html">Snowball to Chart: the Smallest Bubbles Own the Rim</a><span class="meta">Standalone &middot; 2,386 words &middot; Oct 2026</span></div>
+    </section> <section class="layer" id="stories18b"> <h2>Stories &amp; Pieces</h2> <div class="entry"><a href="readings/snowball-to-chart-the-smallest-bubbles-own-the-rim.html">Snowball to Chart: the Smallest Bubbles Own the Rim</a><span class="meta">Standalone &middot; 2,386 words &middot; Oct 2026</span></div>
     </section> <section class="layer" id="stories19"> <h2>Stories &amp; Pieces</h2> <div class="entry"><a href="readings/add-on-the-harvested-spirit-story-material.html">Add On: The Harvested Spirit (story material)</a><span class="meta">Other &middot; 401 words &middot; Oct 2026 &middot; (draft)</span></div>
     <div class="entry"><a href="readings/proposal-the-pure-gen-protocol-and-freedom-lottery.html">Proposal: The Pure Gen Protocol and Freedom Lottery</a><span class="meta">Other &middot; 365 words &middot; Oct 2026</span></div>
   <div class="entry"><a href="readings/the-gel-packed-node-pitch.html">The Gel-Packed Node Pitch</a><span class="meta">Other &middot; 275 words &middot; Oct 2026</span></div>
@@ -163,11 +163,11 @@
     <div class="entry"><a href="readings/theories-working-session-document.html">Theories, Working Session Document</a><span class="meta">Other &middot; 2,991 words &middot; Oct 2026 &middot; (draft)</span></div>
     </section> <section class="layer" id="stories21"> <h2>Stories &amp; Pieces</h2> <div class="entry"><a href="readings/toy-model-plan-nested-voids-nonlocal-signaling-and-radiative-release.html">Toy Model Plan: Nested Voids, Nonlocal Signaling, and Radiative Release</a><span class="meta">Other &middot; 460 words &middot; Oct 2026 &middot; (draft)</span></div>
     <div class="entry"><a href="readings/a-quick-question-for-cosmologists-are-we-confusing-a-radius-with-an-edge.html">A Quick Question for Cosmologists: Are We Confusing a Radius with an Edge?</a><span class="meta">Standalone &middot; 415 words &middot; Oct 2026</span></div>
-    <div class="entry"><a href="readings/cmb-perspective-saved-research-session.html">CMB Perspective (saved research session) (other AI writeup)</a><span class="meta">Standalone &middot; 3,359 words &middot; Oct 2026</span></div>
+    </section> <section class="layer" id="stories21b"> <h2>Stories &amp; Pieces</h2> <div class="entry"><a href="readings/cmb-perspective-saved-research-session.html">CMB Perspective (saved research session) (other AI writeup)</a><span class="meta">Standalone &middot; 3,359 words &middot; Oct 2026</span></div>
   </section>
   <section class="layer" id="stories22"> <h2>Stories &amp; Pieces</h2> <div class="entry"><a href="readings/dig-sideways-crater-mining-and-the-mars-water-race.html">Dig Sideways: Crater Mining and the Mars Water Race</a><span class="meta">Standalone &middot; 793 words &middot; Oct 2026</span></div>
     <div class="entry"><a href="readings/maps-compilation-crypto-current-and-unified-pulse-material.html">Maps Compilation (Crypto-Current and Unified Pulse material) (other AI writeup)</a><span class="meta">Standalone &middot; 2,874 words &middot; Oct 2026</span></div>
-    <div class="entry"><a href="readings/mining-without-digging.html">Mining Without Digging (other AI writeup)</a><span class="meta">Standalone &middot; 267 words &middot; Oct 2026</span></div>
+    </section> <section class="layer" id="stories22b"> <h2>Stories &amp; Pieces</h2> <div class="entry"><a href="readings/mining-without-digging.html">Mining Without Digging (other AI writeup)</a><span class="meta">Standalone &middot; 267 words &middot; Oct 2026</span></div>
     </section> <section class="layer" id="stories23"> <h2>Stories &amp; Pieces</h2> <div class="entry"><a href="readings/multiple-discovery-a-note-from-another-ai.html">Multiple Discovery, a Note from Another AI (other AI writeup)</a><span class="meta">Standalone &middot; 473 words &middot; Oct 2026</span></div>
     <div class="entry"><a href="readings/quantum-foam-as-micro-eddies.html">Quantum Foam as Micro Eddies (other AI writeup)</a><span class="meta">Standalone &middot; 326 words &middot; Oct 2026</span></div>
     <div class="entry"><a href="readings/radiant-heat-as-a-thread.html">Radiant Heat as a Thread (other AI writeup)</a><span class="meta">Standalone &middot; 354 words &middot; Oct 2026</span></div>
@@ -214,7 +214,7 @@
     <div class="entry"><a href="readings/fluid-planck-theory-paper.html">Fluid Planck Theory Paper</a><span class="meta">Standalone &middot; 940 words &middot; Aug 2026</span></div>
     </section> <section class="layer" id="stories37"> <h2>Stories &amp; Pieces</h2> <div class="entry"><a href="readings/capture-of-atmospheres-concept-sheet.html">Capture of Atmospheres — Concept Sheet</a><span class="meta">Other &middot; 2,088 words</span></div>
     <div class="entry"><a href="readings/parametric-ship-sizing-rick-s-design-rule-worked.html">Parametric Ship Sizing — Rick&#x27;s Design Rule, Worked</a><span class="meta">Other &middot; 507 words</span></div>
-    <div class="entry"><a href="readings/thermos-gravity-habitat-numbers-for-the-long-one.html">Thermos Gravity Habitat — Numbers for the &#x27;Long One&#x27;</a><span class="meta">Other &middot; 667 words</span></div>
+    </section> <section class="layer" id="stories37b"> <h2>Stories &amp; Pieces</h2> <div class="entry"><a href="readings/thermos-gravity-habitat-numbers-for-the-long-one.html">Thermos Gravity Habitat — Numbers for the &#x27;Long One&#x27;</a><span class="meta">Other &middot; 667 words</span></div>
     <div class="back"><a href="#p1">Back to the kinds</a></div>
   </section>
   <section class="layer" id="transcripts1">
