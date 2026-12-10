@@ -1,0 +1,36 @@
+name: Validate Player Scripts (one-off)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check player.html inline script blocks with node --check
+        run: |
+          python3 - <<'PY'
+          import re, pathlib, subprocess, sys
+          html = pathlib.Path("player.html").read_text()
+          found = re.findall(r"<script([^>]*)>(.*?)</script>", html, re.S)
+          checked = 0
+          for attrs, code in found:
+              if not code.strip():
+                  continue
+              checked += 1
+              ext = ".mjs" if "module" in attrs else ".js"
+              p = pathlib.Path("/tmp/player-script-" + str(checked) + ext)
+              p.write_text(code)
+              r = subprocess.run(["node", "--check", str(p)], capture_output=True, text=True)
+              print("block", checked, ext, "rc=", r.returncode, r.stdout, r.stderr)
+              if r.returncode != 0:
+                  sys.exit(1)
+          print("inline script blocks checked:", checked)
+          assert checked > 0, "no inline script blocks found"
+          print("All player.html inline script blocks pass node --check")
+          PY
