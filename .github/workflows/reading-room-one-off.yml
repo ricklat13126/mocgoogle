@@ -1,0 +1,31 @@
+name: Reading Room 14-line fix (one-off)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "audit or fix"
+        required: true
+        default: "audit"
+        type: choice
+        options:
+          - audit
+          - fix
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install Playwright
+        run: |
+          mkdir -p /tmp/rr
+          cd /tmp/rr
+          npm init -y
+          npm i playwright
+          npx playwright install --with-deps chromium
+      - name: Run reading-room tool
+        run: node "$GITHUB_WORKSPACE/tools/reading-room.mjs" "${{ inputs.mode }}"
