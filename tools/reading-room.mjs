@@ -22,6 +22,11 @@
 //   argument; a page function cannot see Node-side constants, so
 //   the limit must travel as an argument (v4 referenced
 //   PAGINATE_LIMIT inside the serialized function and threw).
+// v6: a paragraph is split only at a word boundary the original
+//   text follows with whitespace (or end of paragraph). Splitting
+//   between two tokens that touch with no space (for example across
+//   an inline element) would insert a space on re-serializing and
+//   create an extra word; v5 did that once, in the-two-spirals.
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
@@ -119,17 +124,22 @@ function paginateInPage(LINES) {
     return { cost: Math.ceil(((h + mb) / bodyLine) * 100) / 100, lines: w };
   }
   function wordsIn(el) {
-    const out = [];
+    const nodes = [];
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     let tn;
-    while ((tn = walker.nextNode())) {
-      const t = tn.data; let i = 0;
+    while ((tn = walker.nextNode())) nodes.push(tn);
+    const out = [];
+    for (let ni = 0; ni < nodes.length; ni++) {
+      const node = nodes[ni]; const t = node.data; let i = 0;
       while (i < t.length) {
         while (i < t.length && /\s/.test(t[i])) i++;
         if (i >= t.length) break;
         const s = i;
         while (i < t.length && !/\s/.test(t[i])) i++;
-        out.push({ node: tn, start: s, end: i });
+        let nextChar = null;
+        if (i < t.length) nextChar = t[i];
+        else for (let nj = ni + 1; nj < nodes.length; nj++) { if (nodes[nj].data.length > 0) { nextChar = nodes[nj].data[0]; break; } }
+        out.push({ node, start: s, end: i, followedBySpace: nextChar === null || /\s/.test(nextChar) });
       }
     }
     return out;
@@ -151,11 +161,14 @@ function paginateInPage(LINES) {
       chunk.appendChild(frag);
       return { chunk, remaining: clone };
     }
-    let lo = 1, hi = words.length, best = 1;
+    const validKs = [];
+    for (let k = 1; k <= words.length; k++) if (words[k - 1].followedBySpace) validKs.push(k);
+    if (!validKs.length) validKs.push(words.length);
+    let lo = 0, hi = validKs.length - 1, best = validKs[0];
     while (lo <= hi) {
       const mid = (lo + hi) >> 1;
-      const { chunk } = chunkFor(mid);
-      if (costOf(chunk).cost <= room) { best = mid; lo = mid + 1; } else { hi = mid - 1; }
+      const { chunk } = chunkFor(validKs[mid]);
+      if (costOf(chunk).cost <= room) { best = validKs[mid]; lo = mid + 1; } else { hi = mid - 1; }
     }
     const res = chunkFor(best);
     const remText = norm(res.remaining.textContent);
