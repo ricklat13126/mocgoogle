@@ -33,7 +33,7 @@ jobs:
           bg = Image.alpha_composite(bg, overlay)
           d = ImageDraw.Draw(bg)
           title_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 72)
-          sub_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 40)
+          sub_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 32)
           head_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 44)
           gold = (255, 201, 60)
           white = (255, 255, 255)
