@@ -70,9 +70,16 @@ jobs:
               items.append((n, title, desc, image, target))
           dragons_html = Path("dragons.html").read_text(encoding="utf-8")
           seen = []
-          for f in re.findall(r'href="dragons/([^"]+\.html)"', dragons_html):
+          for slug in re.findall(r'<div class="ep" id="([^"]+)"', dragons_html):
+              f = slug + ".html"
               if f not in seen:
                   seen.append(f)
+          if not seen:
+              for f in re.findall(r'data-share="https://mocgoogle\.com/dragons/([^"]+\.html)"', dragons_html):
+                  if f not in seen:
+                      seen.append(f)
+          if not seen:
+              sys.exit("no dragon items found in dragons.html")
           print(f"dragon share pages in dragons.html order: {len(seen)} {seen}")
           for i, f in enumerate(seen):
               n = 60 + i
