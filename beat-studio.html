@@ -8,14 +8,14 @@
     <title>MocGoogle Beat Studio</title>
     <style>
       * { box-sizing: border-box; }
-      html, body { margin: 0; padding: 0; }
+      html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
       body {
         background: #040812;
-        min-height: 100vh;
+        height: 100dvh;
         display: flex;
-        align-items: flex-start;
+        align-items: center;
         justify-content: center;
-        padding: 16px 10px 32px;
+        padding: 10px;
         font-family: system-ui, sans-serif;
       }
       @media (min-width: 520px) {
@@ -322,7 +322,7 @@
 <meta name="theme-color" content="#070d1a">
 <title>MocGoogle Beat Studio — Offline Pocket App</title>
 <style>
-  body { background: #070d1a; margin: 0; padding: 12px; display: flex; justify-content: center; align-items: center; min-height: 100dvh; }
+  body { background: #070d1a; margin: 0; padding: 12px; display: flex; justify-content: center; align-items: center; height: 100dvh; overflow: hidden; }
 </style>
 ${styles}
 </head>
