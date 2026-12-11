@@ -40,6 +40,7 @@ jobs:
           git config user.email "ricklat13126@users.noreply.github.com"
           git status --short
           git diff --stat
+          git rm .github/workflows/rename-back-links.yml
           git add -A
           git commit -m "Reading Room: back links say Back to Main Reading Index"
           git push origin main
