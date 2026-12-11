@@ -42,7 +42,7 @@ jobs:
           head = m.group(1)
           assert "<style>" in head, "no style element in head"
 
-          layers = re.findall(r'<section class="layer" id="p\d+">(.*?)</section>', html, re.S)
+          layers = re.findall(r'<section class="layer[^"]*" id="p\d+">(.*?)</section>', html, re.S)
           print("static layers:", len(layers), flush=True)
           assert len(layers) == 26, f"expected 26 static layers, got {len(layers)}"
 
