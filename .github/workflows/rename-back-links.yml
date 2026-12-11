@@ -1,0 +1,45 @@
+name: Rename back links (one-time)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Rename back links
+        run: |
+          set -euo pipefail
+          echo "BEFORE readings occurrences of old wording:"
+          grep -r -o 'Back to the Reading index' readings/ | wc -l
+          echo "BEFORE readings files containing old wording:"
+          grep -rl 'Back to the Reading index' readings/ | wc -l
+          echo "BEFORE reading.html occurrences of old wording:"
+          grep -o 'Back to the Main Index' reading.html | wc -l
+          sed -i 's/Back to the Reading index/Back to Main Reading Index/g' readings/*.html
+          sed -i 's/Back to the Main Index/Back to Main Reading Index/g' reading.html
+          echo "AFTER readings occurrences of new wording:"
+          grep -r -o 'Back to Main Reading Index' readings/ | wc -l
+          echo "AFTER reading.html occurrences of new wording:"
+          grep -o 'Back to Main Reading Index' reading.html | wc -l
+          if grep -R 'Back to the Reading index' readings/; then echo "ERROR old wording remains in readings"; exit 1; fi
+          if grep -q 'Back to the Main Index' reading.html; then echo "ERROR old wording remains in reading.html"; exit 1; fi
+          echo "Heading checks (Main Index / Categories lines):"
+          grep -c 'Main Index' reading.html
+          grep -c 'Categories' reading.html
+      - name: Commit rename to main
+        run: |
+          set -euo pipefail
+          git config user.name "ricklat13126"
+          git config user.email "ricklat13126@users.noreply.github.com"
+          git status --short
+          git diff --stat
+          git add -A
+          git commit -m "Reading Room: back links say Back to Main Reading Index"
+          git push origin main
