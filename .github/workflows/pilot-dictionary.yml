@@ -50,7 +50,7 @@ jobs:
           print("first layer head:", repr(t[:200]), flush=True)
           assert "<p>" not in t, "title layer contains paragraphs"
           roomhead = re.search(r'<div class="roomhead">(.*?)</div>', html, re.S).group(1)
-          title = re.search(r'<h1 class="title">(.*?)</h1>', html, re.S).group(1)
+          title = re.search(r'<h1 class="rtitle">(.*?)</h1>', html, re.S).group(1)
           dateline = re.search(r'<div class="dateline">(.*?)</div>', html, re.S).group(1)
 
           bm = re.search(r'<div class="back"><a href="([^"]+)">([^<]+)</a></div>', html)
@@ -266,10 +266,10 @@ jobs:
             openSheet();
             var t = DATA.title;
             var rhLines = measureLines("div", "roomhead", t.roomhead);
-            var tiLines = measureLines("h1", "title", t.title);
+            var tiLines = measureLines("h1", "rtitle", t.title);
             var dlLines = measureLines("div", "dateline", t.dateline);
             addTextEl("div", "roomhead", t.roomhead, rhLines.length);
-            addTextEl("h1", "title", t.title, tiLines.length);
+            addTextEl("h1", "rtitle", t.title, tiLines.length);
             addTextEl("div", "dateline", t.dateline, dlLines.length);
             addGap();
             var tokIdx = 0;
@@ -303,7 +303,7 @@ jobs:
             sheets.forEach(function (s) { stack.appendChild(s.el); });
             var dealtParts = [];
             sheets.forEach(function (s) {
-              var els = s.el.querySelectorAll(".roomhead,.title,.dateline,.ln");
+              var els = s.el.querySelectorAll(".roomhead,.rtitle,.dateline,.ln");
               for (var i = 0; i < els.length; i++) dealtParts.push(els[i].textContent);
             });
             var dealtText = dealtParts.join(" ").replace(/\s+/g, " ").trim();
