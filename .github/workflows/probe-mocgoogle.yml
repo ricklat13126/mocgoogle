@@ -1,0 +1,45 @@
+name: Probe mocgoogle references (one-off)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Probe references and templates
+        run: |
+          echo "=== FILES WITH SHELF MP4 REFS ==="
+          grep -rln --include="*.html" --include="*.js" --include="*.json" --include="*.xml" --include="*.md" --include="*.txt" "episode-[0-9][0-9]*-[A-Za-z0-9-]*\.mp4" . || echo NONE
+          echo "=== OCCURRENCES PER FILE ==="
+          grep -rno --include="*.html" --include="*.js" --include="*.json" --include="*.xml" --include="*.md" --include="*.txt" "episode-[0-9][0-9]*-[A-Za-z0-9-]*\.mp4" . | cut -d: -f1 | sort | uniq -c | sort -rn
+          echo "=== TOTAL OCCURRENCES ==="
+          grep -rho --include="*.html" --include="*.js" --include="*.json" --include="*.xml" --include="*.md" --include="*.txt" "episode-[0-9][0-9]*-[A-Za-z0-9-]*\.mp4" . | wc -l
+          echo "=== ALREADY-TRIMMED REFS ==="
+          grep -rho --include="*.html" --include="*.js" --include="*.json" --include="*.xml" --include="*.md" --include="*.txt" "episode-[0-9][0-9]*-[A-Za-z0-9-]*-trimmed\.mp4" . | wc -l
+          echo "=== PLAYER EPISODES DICT LINES ==="
+          grep -n "episode-" player.html | head -n 30
+          echo "=== PLAYER INTRO_SKIP ==="
+          grep -n "INTRO_SKIP\|skipIntro\|startPlayback" player.html
+          echo "=== EP1 SCRIPT ==="
+          awk '/<script/,/<\/script>/' podcasts/ep1.html
+          echo "=== EP59 SCRIPT ==="
+          awk '/<script/,/<\/script>/' podcasts/ep59.html
+          echo "=== EP1 DOWNLOAD LINES ==="
+          grep -n "Download\|mocingoogle" podcasts/ep1.html
+          echo "=== EP59 DOWNLOAD LINES ==="
+          grep -n "Download\|mocingoogle" podcasts/ep59.html
+          echo "=== EP30 MARKERS ==="
+          grep -n "pod-audio\|playBtn\|INTRO_SKIP\|<script\|</script" podcasts/ep30.html
+          echo "=== EP54 MARKERS ==="
+          grep -n "pod-audio\|playBtn\|INTRO_SKIP\|<script\|</script" podcasts/ep54.html
+          echo "=== EP2 MARKERS ==="
+          grep -n "pod-audio\|playBtn\|INTRO_SKIP\|<script\|</script" podcasts/ep2.html
+          echo "=== NODE ==="
+          node --version || echo NO_NODE
+          echo "=== EPISODE PAGE COUNT ==="
+          ls podcasts/ep*.html | wc -l
