@@ -32,6 +32,9 @@
 (function () {
   var audio = document.getElementById('pod-audio');
   if (!audio) return;
+var INTRO_SKIP=2.98;function skipIntro(){try{if(audio.currentTime<INTRO_SKIP)audio.currentTime=INTRO_SKIP;}catch(e){}}
+if(audio.readyState===0){audio.addEventListener('loadedmetadata',skipIntro,{once:true});}else{skipIntro();}
+audio.addEventListener('play',skipIntro);
   var sent = {};
   function send(suffix) {
     if (sent[suffix]) return;

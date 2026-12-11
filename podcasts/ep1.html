@@ -49,12 +49,13 @@ audio{display:none}
 <audio id="pod-audio" preload="metadata" src="../audio/the-pinball-physics-of-ricks-wordabet-audio-overview-2026-10-27.m4a"></audio>
 <script>
 const vid=document.querySelector('.bg-video'),aud=document.getElementById('pod-audio'),ui=document.getElementById('ui-layer');
+const INTRO_SKIP=2.98;function skipIntro(){try{if(aud.currentTime<INTRO_SKIP)aud.currentTime=INTRO_SKIP;}catch(e){}}
 const playBtn=document.getElementById('play-btn'),shareBtn=document.getElementById('share-btn');
 const seek=document.getElementById('seek'),cur=document.getElementById('cur'),tot=document.getElementById('tot');
 function fmt(s){if(!isFinite(s)||s<0)return '0:00';s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 function playVid(){vid.muted=true;const p=vid.play();if(p&&p.catch)p.catch(function(){});}
 let lastRetry=0,seeking=false;
-playBtn.onclick=(e)=>{e.stopPropagation();const a=aud.play();if(a&&a.catch)a.catch(function(){});playVid();ui.classList.add('playing');};
+playBtn.onclick=(e)=>{e.stopPropagation();skipIntro();if(aud.readyState===0){aud.addEventListener('loadedmetadata',skipIntro,{once:true});}const a=aud.play();if(a&&a.catch)a.catch(function(){});playVid();ui.classList.add('playing');};
 vid.onclick=()=>{if(!aud.paused){aud.pause();vid.pause();ui.classList.remove('playing');}};
 aud.addEventListener('pause',()=>{vid.pause();ui.classList.remove('playing');});
 aud.addEventListener('ended',()=>{vid.pause();ui.classList.remove('playing');});
