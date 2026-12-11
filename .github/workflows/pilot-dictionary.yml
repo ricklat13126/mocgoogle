@@ -94,6 +94,8 @@ jobs:
           .gap{margin:0;width:100%}
           .layer h1,.layer h2,.layer h3,.layer p{margin:0}
           #measure{position:absolute;visibility:hidden;left:-99999px;top:0;pointer-events:none}
+          .nav{transition:opacity .25s ease}
+          .nav.idle{opacity:0;pointer-events:none}
           """
           head = head.replace("</style>", dealer_css + "</style>", 1)
 
@@ -335,6 +337,19 @@ jobs:
             if (e.key === "ArrowRight") showSheet(shown + 1);
           });
 
+          var navEl = document.querySelector(".nav");
+          var idleTimer = null;
+          function showNav() {
+            if (!navEl) return;
+            navEl.classList.remove("idle");
+            if (idleTimer) clearTimeout(idleTimer);
+            idleTimer = setTimeout(function () { navEl.classList.add("idle"); }, 2000);
+          }
+          ["touchstart", "pointerdown", "keydown"].forEach(function (ev) {
+            document.addEventListener(ev, showNav, { passive: true });
+          });
+          showNav();
+
           function sheetIndexForTok(tok) {
             var idx = 0;
             sheets.forEach(function (s, k) { if (s.firstTok !== null && s.firstTok <= tok) idx = k; });
@@ -418,6 +433,15 @@ jobs:
                   bottom = page.evaluate("() => { const a = document.querySelector('.layer.active'); const k = a.children; return k[k.length-1].getBoundingClientRect().bottom; }")
                   assert bottom <= limit + 0.5, f"sheet {i+1} content bottom {bottom} exceeds safe limit {limit}"
                   assert bottom < nav_top, f"sheet {i+1} content touches the arrow zone (bottom {bottom}, nav top {nav_top})"
+              page.wait_for_timeout(2600)
+              assert page.evaluate("document.querySelector('.nav').classList.contains('idle')"), "arrows did not fade out after 2s idle"
+              op = page.evaluate("parseFloat(getComputedStyle(document.querySelector('.nav')).opacity)")
+              assert op < 0.05, f"arrows not faded: opacity {op}"
+              page.touchscreen.tap(180, 400)
+              page.wait_for_timeout(400)
+              assert not page.evaluate("document.querySelector('.nav').classList.contains('idle')"), "arrows did not return on touch"
+              op2 = page.evaluate("parseFloat(getComputedStyle(document.querySelector('.nav')).opacity)")
+              assert op2 > 0.95, f"arrows not back after touch: opacity {op2}"
               page.evaluate("window.__dealerShow(0)")
               page.click("#next")
               assert page.evaluate("document.getElementById('counter').textContent") == f"Page 2 of {n}"
@@ -432,11 +456,11 @@ jobs:
 
           with sync_playwright() as pw:
               browser = pw.chromium.launch()
-              ctx = browser.new_context(viewport={"width": 360, "height": 800})
+              ctx = browser.new_context(viewport={"width": 360, "height": 800}, has_touch=True)
               page = ctx.new_page()
               page.goto(BASE, wait_until="load")
               n360 = run_checks(page, "360px Georgia")
-              ctx2 = browser.new_context(viewport={"width": 330, "height": 800})
+              ctx2 = browser.new_context(viewport={"width": 330, "height": 800}, has_touch=True)
               page2 = ctx2.new_page()
               page2.goto(BASE, wait_until="load")
               n330 = run_checks(page2, "330px Georgia")
