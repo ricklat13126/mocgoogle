@@ -93,3 +93,4 @@ Generated from podcasts/epN.html and dragons.html / dragons/*.html.
 | v87 | Mother | https://mocgoogle.com/dragons/mother.html |
 | v88 | The Baby Dragon's Song | https://mocgoogle.com/dragons/baby-dragon-kingdom-rise.html |
 | v89 | The House on the Cliff | https://mocgoogle.com/dragons/house-cliff.html |
+| v90 | The Group Story | https://mocgoogle.com/dragons/the-group-story.html |
