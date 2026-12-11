@@ -47,10 +47,11 @@ jobs:
           assert len(layers) == 26, f"expected 26 static layers, got {len(layers)}"
 
           t = layers[0]
-          roomhead = re.search(r'<div class="roomhead">(.*?)</div>', t, re.S).group(1)
-          title = re.search(r'<h1 class="title">(.*?)</h1>', t, re.S).group(1)
-          dateline = re.search(r'<div class="dateline">(.*?)</div>', t, re.S).group(1)
+          print("first layer head:", repr(t[:200]), flush=True)
           assert "<p>" not in t, "title layer contains paragraphs"
+          roomhead = re.search(r'<div class="roomhead">(.*?)</div>', html, re.S).group(1)
+          title = re.search(r'<h1 class="title">(.*?)</h1>', html, re.S).group(1)
+          dateline = re.search(r'<div class="dateline">(.*?)</div>', html, re.S).group(1)
 
           bm = re.search(r'<div class="back"><a href="([^"]+)">([^<]+)</a></div>', html)
           assert bm, "no back link found"
