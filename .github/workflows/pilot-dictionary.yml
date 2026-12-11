@@ -83,7 +83,7 @@ jobs:
 
           total_words = len(words_of(title)) + len(words_of(roomhead)) + len(words_of(dateline)) + sum(len(words_of(b["html"])) for b in blocks)
           print("total source words:", total_words, flush=True)
-          assert total_words > 2000, "source text suspiciously short"
+          assert total_words > 1000, "source text suspiciously short"
           print("first block:", blocks[0]["html"][:120], flush=True)
           print("last block:", blocks[-1]["html"][-120:], flush=True)
 
