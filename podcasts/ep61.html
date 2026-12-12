@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Episode 61 — How Micro-Fi Ends Electronic Waste</title>
+<meta name="description" content="Episode 61 of the mocgoogle.com podcast: How Micro-Fi Ends Electronic Waste. 20 minutes.">
+<meta property="og:title" content="Podcast: How Micro-Fi Ends Electronic Waste - mocgoogle.com">
+<meta property="og:description" content="Episode 61 of the mocgoogle.com podcast: How Micro-Fi Ends Electronic Waste. 20 minutes.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mocgoogle.com/images/share-ep61.jpg">
+<meta property="og:url" content="https://mocgoogle.com/podcasts/ep61.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../favicon.png">
+<style>
+body { font-family: Georgia, serif; line-height: 1.6; max-width: 700px; margin: 2rem auto; padding: 0 1rem; }
+h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+audio { width: 100%; margin: 1rem 0; }
+.nav-links { margin-top: 2rem; }
+.nav-links a { color: #0066cc; text-decoration: none; margin-right: 1rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<main class="content">
+<h1>How Micro-Fi Ends Electronic Waste</h1>
+<p>How Micro-Fi Ends Electronic Waste. 20 minutes.</p>
+<p><a href="https://mocingoogle.com/episode-61-how-micro-fi-ends-electronic-waste-trimmed.mp4">Download Video</a></p>
+<!-- EPISODE 61 NOTE (for wiring): this episode has NO birds markers anywhere, by Rick's word on 2026-12-12. The head of the store audio is a 3.000 s SILENCE pad, not a marker. The INTRO_SKIP = 2.98 s in the script below is unchanged: it lands on the silence pad, so the first spoken word is fully intact. -->
+<audio id="pod-audio" controls preload="metadata" src="../audio/how-micro-fi-ends-electronic-waste-2026-12-11.m4a"></audio>
+<div class="nav-links">
+<a href="../podcasts.html">More Episodes</a>
+<a href="../podcasts/ep1.html">Next episode: The Pinball Physics of Rick's Wordabet</a>
+</div>
+</main>
+</div>
+<script>
+(function () {
+var GOAT = 'https://mocgoogle.goatcounter.com/count';
+function send(path) {
+if (navigator.sendBeacon) { navigator.sendBeacon(GOAT + '?p=' + encodeURIComponent(path)); }
+else { var i = new Image(); i.src = GOAT + '?p=' + encodeURIComponent(path); }
+}
+var audio = document.getElementById('pod-audio');
+var INTRO_SKIP = 2.98;
+var COUNTED = false;
+audio.addEventListener('loadedmetadata', function () { if (audio.duration && audio.duration > INTRO_SKIP + 1 && audio.currentTime < INTRO_SKIP) { audio.currentTime = INTRO_SKIP; } });
+audio.addEventListener('play', function () {
+if (!COUNTED) { COUNTED = true; send('/listen/ep61'); }
+});
+})();
+</script>
+</body>
+  </html>
