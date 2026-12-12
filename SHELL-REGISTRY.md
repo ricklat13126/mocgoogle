@@ -95,3 +95,4 @@ Generated from podcasts/epN.html and dragons.html / dragons/*.html.
 | v89 | The House on the Cliff | https://mocgoogle.com/dragons/house-cliff.html |
 | v90 | The Group Story | https://mocgoogle.com/dragons/the-group-story.html |
 | v91 | Episode 60 — The Plus One Zero Minus One Universe | https://mocgoogle.com/player.html?ep=60 |
+| v92 | Episode 61 — How Micro-Fi Ends Electronic Waste | https://mocgoogle.com/player.html?ep=61 |
