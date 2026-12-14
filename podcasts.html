@@ -34,6 +34,8 @@
   .layer .back-btn:last-child { margin-top: 4px; }
   .nav button.nav-back { width: 6rem; border-radius: 999px; padding: 0; font-size: 1rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; } .nav button.nav-next { width: 6rem; border-radius: 999px; padding: 0; font-size: 1rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; } .nav a.nav-home { color: #d9b45b; background: #18202a; border: 1px solid #d9b45b; border-radius: 999px; padding: 0; width: 6rem; height: 2.6rem; display: none; align-items: center; justify-content: center; font-size: 1rem; font-weight: 700; text-decoration: none; } .nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: .6rem; padding: .8rem; z-index: 5; }
   .nav button { font-size: 1.2rem; color: #d9b45b; background: #18202a; border: 1px solid #d9b45b; border-radius: 50%; width: 2.6rem; height: 2.6rem; cursor: pointer; }
+  .nav { transition: opacity .4s; }
+  .nav-hidden { opacity: 0; pointer-events: none; }
 </style></head>
 <body>
 <div class="counter" id="counter">Page 1 of 17</div>
@@ -237,5 +239,12 @@ var startHash=(location.hash||'').replace('#','');
 if(startHash){ for(var k=0;k<layers.length;k++){ if(layers[k].id===startHash){ i=k; break; } } }
 show(i);
 </script>
-<script> fetch("https://moc-arcade-default-rtdb.firebaseio.com/counters.json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({"podcasts":{".sv":{"increment":1}}})}).catch(function(){}); </script> </body>
+<script> fetch("https://moc-arcade-default-rtdb.firebaseio.com/counters.json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({"podcasts":{".sv":{"increment":1}}})}).catch(function(){}); /* nav-autohide: arrows fade after 2.5s so they never block letters; any touch brings them back */
+var navEl=document.querySelector('.nav');var navTimer=null;
+function showNav(){if(!navEl)return;navEl.classList.remove('nav-hidden');clearTimeout(navTimer);navTimer=setTimeout(function(){navEl.classList.add('nav-hidden');},2500);}
+document.addEventListener('touchstart',showNav,{passive:true});
+document.addEventListener('click',showNav);
+document.addEventListener('scroll',showNav,true);
+showNav();
+</script> </body>
 </html>

@@ -10,7 +10,7 @@
   body { font-family: Georgia, 'Times New Roman', serif; background: #101418; color: #e8e4da; line-height: 1.6; overflow: hidden; }
   .counter { position: fixed; top: .7rem; right: 1rem; color: #b8b2a4; font-size: .85rem; z-index: 5; font-family: system-ui, sans-serif; }
   .stack { position: relative; z-index: 1; }
-  .layer { height: 100dvh; display: none; flex-direction: column; padding: 2.2rem 1.25rem 5rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow: hidden; }
+  .layer { height: 100dvh; display: none; flex-direction: column; padding: 2.2rem 1.25rem 5rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow-y: auto; }
   .layer.active { display: flex; }
   h1 { text-align: center; font-size: 2.6rem; margin: .2rem 0 .1rem; color: #f5f1e6; }
   .tagline { text-align: center; font-size: 1.25rem; font-style: italic; color: #d9b45b; margin: .2rem 0 1.6rem; }
@@ -25,7 +25,9 @@
 #p5 p{font-size:.9rem;line-height:1.45;margin-bottom:.55rem}
 #p5{padding-top:1.4rem;padding-bottom:4.2rem}
  #p5 .back{margin-top:.5rem}
- #p5 .shelves-note{margin-top:.6rem}#p5 h2{font-size:1.1rem;margin:.1rem 0 .5rem}</style>
+ #p5 .shelves-note{margin-top:.6rem}#p5 h2{font-size:1.1rem;margin:.1rem 0 .5rem}  .nav { transition: opacity .4s; }
+  .nav-hidden { opacity: 0; pointer-events: none; }
+</style>
 <script data-goatcounter="https://mocgoogle.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 <meta property="og:type" content="website">
@@ -80,5 +82,12 @@ var startHash=(location.hash||'').replace('#','');
 if(startHash){ for(var k=0;k<layers.length;k++){ if(layers[k].id===startHash){ i=k; break; } } }
 show(i);
 </script>
-<script> fetch("https://moc-arcade-default-rtdb.firebaseio.com/counters.json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({"mission":{".sv":{"increment":1}}})}).catch(function(){}); </script> </body>
+<script> fetch("https://moc-arcade-default-rtdb.firebaseio.com/counters.json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({"mission":{".sv":{"increment":1}}})}).catch(function(){}); /* nav-autohide: arrows fade after 2.5s so they never block letters; any touch brings them back */
+var navEl=document.querySelector('.nav');var navTimer=null;
+function showNav(){if(!navEl)return;navEl.classList.remove('nav-hidden');clearTimeout(navTimer);navTimer=setTimeout(function(){navEl.classList.add('nav-hidden');},2500);}
+document.addEventListener('touchstart',showNav,{passive:true});
+document.addEventListener('click',showNav);
+document.addEventListener('scroll',showNav,true);
+showNav();
+</script> </body>
 </html>

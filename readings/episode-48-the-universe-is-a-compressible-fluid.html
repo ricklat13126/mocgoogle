@@ -10,7 +10,7 @@
   * { box-sizing: border-box; }
   .counter { position: fixed; top: .7rem; right: 1rem; color: #b8b2a4; font-size: .85rem; font-style: italic; z-index: 60; }
   .stack { position: relative; z-index: 1; }
-  .layer { height: 100dvh; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 2.4rem 1rem 5.4rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow: hidden; }
+  .layer { height: 100dvh; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 2.4rem 1rem 7rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow-y: auto; }
   .layer.active { display: flex; }
   .roomhead { text-align:center; font-size:.95rem; letter-spacing:.12em; color:#9fc7e8; margin-bottom:.25rem; }
   h1 { text-align:center; font-size:2.6rem; margin:.2rem 0 .4rem; color:#f5f1e6; line-height:1.15; }
@@ -27,6 +27,8 @@
   .entry { display:flex; flex-wrap:wrap; gap:.1rem .8rem; align-items:baseline; width:100%; padding:.38rem 0; border-bottom:1px solid #232c3a; }
   .entry a { font-size:1.19rem; flex:1 1 11rem; min-width:0; }
   .entry .meta { margin-left:auto; text-align:right; color:#b8b2a4; font-size:.95rem; }
+  .nav { transition: opacity .4s; }
+  .nav-hidden { opacity: 0; pointer-events: none; }
 </style>
 <script data-goatcounter="https://mocgoogle.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
@@ -182,6 +184,13 @@ document.getElementById('next').addEventListener('click',function(){ show(i+1); 
 var startHash=(location.hash||'').replace('#','');
 if(startHash){ for(var k=0;k<layers.length;k++){ if(layers[k].id===startHash){ i=k; break; } } }
 show(i);
+/* nav-autohide: arrows fade after 2.5s so they never block letters; any touch brings them back */
+var navEl=document.querySelector('.nav');var navTimer=null;
+function showNav(){if(!navEl)return;navEl.classList.remove('nav-hidden');clearTimeout(navTimer);navTimer=setTimeout(function(){navEl.classList.add('nav-hidden');},2500);}
+document.addEventListener('touchstart',showNav,{passive:true});
+document.addEventListener('click',showNav);
+document.addEventListener('scroll',showNav,true);
+showNav();
 </script>
 </body>
 </html>

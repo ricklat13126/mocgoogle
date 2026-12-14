@@ -50,6 +50,8 @@
 .vidbar{display:flex;gap:10px;margin:0 0 18px}
 .vidbar button{flex:1;padding:10px 12px;border-radius:10px;border:1px solid #d4a017;background:#1a2233;color:#f5c518;font-weight:700;font-size:15px;cursor:pointer}
 .vidbar button:active{transform:scale(.97)}
+  .nav { transition: opacity .4s; }
+  .nav-hidden { opacity: 0; pointer-events: none; }
 </style>
 <script data-goatcounter="https://mocgoogle.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
@@ -612,7 +614,7 @@
   html, body { height: 100dvh; overflow: hidden; }
   .counter { position: fixed; top: .7rem; right: 1rem; color: #b8b2a4; font-size: .85rem; z-index: 60; font-family: Georgia, 'Times New Roman', serif; }
   .stack { position: relative; z-index: 1; }
-  .layer { height: 100dvh; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 2.4rem 1rem 5.4rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow: hidden; }
+  .layer { height: 100dvh; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 2.4rem 1rem 7rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow-y: auto; }
   .layer.active { display: flex; }
   .layer figure { margin: 0; width: 100%; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .layer .player { flex: 1; min-height: 0; width: 100%; }
@@ -688,7 +690,14 @@ function stepToHosted(dir){var players=Array.prototype.slice.call(document.query
 if(prevBtn){prevBtn.addEventListener('click',function(e){e.stopPropagation();stepToHosted(-1);});}
 if(nextBtn){nextBtn.addEventListener('click',function(e){e.stopPropagation();stepToHosted(1);});}});
 </script>
-<script> fetch("https://moc-arcade-default-rtdb.firebaseio.com/counters.json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({"videos":{".sv":{"increment":1}}})}).catch(function(){}); </script> <style>
+<script> fetch("https://moc-arcade-default-rtdb.firebaseio.com/counters.json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({"videos":{".sv":{"increment":1}}})}).catch(function(){}); /* nav-autohide: arrows fade after 2.5s so they never block letters; any touch brings them back */
+var navEl=document.querySelector('.nav');var navTimer=null;
+function showNav(){if(!navEl)return;navEl.classList.remove('nav-hidden');clearTimeout(navTimer);navTimer=setTimeout(function(){navEl.classList.add('nav-hidden');},2500);}
+document.addEventListener('touchstart',showNav,{passive:true});
+document.addEventListener('click',showNav);
+document.addEventListener('scroll',showNav,true);
+showNav();
+</script> <style>
 /* Open large: the film fills the page on entry (Rick, 2026-12-07) */
 .layer:has(> figure){padding:0;max-width:none}
 .layer figure{position:relative}

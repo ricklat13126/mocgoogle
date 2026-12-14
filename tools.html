@@ -33,6 +33,8 @@ p{color:#f5f1e6;font-size:1rem;line-height:1.55;margin:.4rem 0}
 .piece p{margin:0 0 .25rem;font-size:.97rem}
 .piece .links a{color:#9fc7e8;font-weight:bold;text-decoration:underline;margin-right:1.1rem;font-size:.95rem}
 .small{font-size:.9rem;color:#b8b2a4}
+  .nav { transition: opacity .4s; }
+  .nav-hidden { opacity: 0; pointer-events: none; }
 </style>
 </head>
 <body>
@@ -180,5 +182,12 @@ var startHash=(location.hash||'').replace('#','');
 if(startHash){ for(var k=0;k<layers.length;k++){ if(layers[k].id===startHash){ show(k); break; } } }
 show(i);
 </script>
-<script> fetch("https://moc-arcade-default-rtdb.firebaseio.com/counters.json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({"tools":{".sv":{"increment":1}}})}).catch(function(){}); </script> </body>
+<script> fetch("https://moc-arcade-default-rtdb.firebaseio.com/counters.json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({"tools":{".sv":{"increment":1}}})}).catch(function(){}); /* nav-autohide: arrows fade after 2.5s so they never block letters; any touch brings them back */
+var navEl=document.querySelector('.nav');var navTimer=null;
+function showNav(){if(!navEl)return;navEl.classList.remove('nav-hidden');clearTimeout(navTimer);navTimer=setTimeout(function(){navEl.classList.add('nav-hidden');},2500);}
+document.addEventListener('touchstart',showNav,{passive:true});
+document.addEventListener('click',showNav);
+document.addEventListener('scroll',showNav,true);
+showNav();
+</script> </body>
 </html>
