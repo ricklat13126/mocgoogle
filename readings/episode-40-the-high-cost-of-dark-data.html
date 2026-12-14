@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episode 40 — The High Cost of Dark Data — mocgoogle.com, free</title>
+<style>
+  html, body { height: 100dvh; overflow: hidden; }
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif; background:#101418; color:#e8e4da; line-height:1.6; }
+  * { box-sizing: border-box; }
+  .counter { position: fixed; top: .7rem; right: 1rem; color: #b8b2a4; font-size: .85rem; font-style: italic; z-index: 60; }
+  .stack { position: relative; z-index: 1; }
+  .layer { height: 100dvh; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 2.4rem 1rem 5.4rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow: hidden; }
+  .layer.active { display: flex; }
+  .roomhead { text-align:center; font-size:.95rem; letter-spacing:.12em; color:#9fc7e8; margin-bottom:.25rem; }
+  h1 { text-align:center; font-size:2.6rem; margin:.2rem 0 .4rem; color:#f5f1e6; line-height:1.15; }
+  h1.rtitle { font-size:2rem; }
+  h2 { color:#d9b45b; font-size:1.3rem; margin:.4rem 0 .8rem; width:100%; }
+  h3 { color:#d9b45b; font-size:1.15rem; margin:.4rem 0 .8rem; width:100%; }
+  p { font-size:1.19rem; line-height:1.55; margin:0 0 1rem; width:100%; }
+  .dateline { text-align:center; color:#d9b45b; font-style:italic; font-size:1.05rem; margin-bottom:1.4rem; }
+  .roomline { text-align:center; font-size:1.19rem; line-height:1.55; max-width:36rem; }
+  a { color:#9fc7e8; }
+  .back { text-align:center; margin-top:2rem; font-size:1.05rem; }
+  .nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: .6rem; padding: .8rem; z-index: 60; }
+  .nav button { font-size: 1.2rem; color: #d9b45b; background: #18202a; border: 1px solid #d9b45b; border-radius: 50%; width: 2.6rem; height: 2.6rem; cursor: pointer; font-family: Georgia, 'Times New Roman', serif; }
+  .entry { display:flex; flex-wrap:wrap; gap:.1rem .8rem; align-items:baseline; width:100%; padding:.38rem 0; border-bottom:1px solid #232c3a; }
+  .entry a { font-size:1.19rem; flex:1 1 11rem; min-width:0; }
+  .entry .meta { margin-left:auto; text-align:right; color:#b8b2a4; font-size:.95rem; }
+</style>
+<script data-goatcounter="https://mocgoogle.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="counter" id="counter">Page 1 of 1</div>
+<main class="stack">
+
+<section class="layer" id="p1">
+<div class="roomhead">MocGooGLE.coM &middot; free</div>
+<h1 class="rtitle">Episode 40 — The High Cost of Dark Data</h1>
+<div class="dateline">October 27, 2026</div>
+</section>
+<section class="layer" id="p2">
+<p>A NotebookLM conversation about Richard Latimer&#x27;s work. These are the podcast hosts&#x27; words, written out from the audio. Richard Latimer is the creator they are talking about. Transcribed from the audio on 2026-12-13. Running time 19 minutes 52 seconds. Read in 5 parts of about four minutes each.</p><p class="roomline"><a href="../player.html?ep=40">Listen to Episode 40 (audio)</a></p><p class="roomline"><a href="#sources" onclick="show(layers.length-2);return false;">Sources &amp; verify</a></p><p class="roomline">Full story: read Parts 1&ndash;5 in order. Each part is labeled with its minutes.</p>
+</section>
+<section class="layer" id="p3"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 1 of 5</h1><div class="dateline">About four minutes &middot; minutes 0&ndash;4 of the podcast</div></section>
+<section class="layer" id="p4">
+<p>Right now, your digital devices are quietly hoarding a massive, just an invisible mountain of data that you will probably never look at again. Yeah, we&#x27;ll do it. And it&#x27;s not just you, you know, somewhere out there. These massive global corporations are spending billions of dollars, like write this very second, just to keep gigantic warehouse size server farms humming. Oh, absolutely. And they are doing it just to store what they call dark data, which is data they don&#x27;t even use. We are generating information at a pace that vastly outstrips our ability to comprehend it, let alone manage it. Right.</p>
+</section>
+<section class="layer" id="p5">
+<p>So welcome to this deep dive. Today we are going on a mission to explore the completely hidden invisible life cycle of our data. It&#x27;s a wild ride. It really is. I mean, we generate it. We save it. We hoard it. But what actually happens to it? To figure this out, our stack of sources today includes these really comprehensive Wikipedia articles on digital hoarding, dark data and data sovereignty. Plus, we are going to look at a really incredible GitHub repository for an AI tool called PPT master. It is quite the journey we have mapped out, honestly, moving for the micro to the macro, and then back again.</p>
+</section>
+<section class="layer" id="p6">
+<p>Yeah, exactly. We are going to travel from the messy desktop of your personal computer, straight into those massive energy draining server farms, then we&#x27;ll navigate through some intense international legal battles. And finally, land on a practical tool that actually lets you take your data power back. Sounds like a plan. So get comfortable and let&#x27;s jump right in. I want to start with the personal data avalanche. Right. The stuff on our own phones and laptops. Exactly. The sources introduced this concept called digital hoarding. Some researchers call it e hoarding or cyber hoarding.</p>
+</section>
+<section class="layer" id="p7">
+<p>Basically, it&#x27;s the excessive acquisition of digital material that leads to stress and disorganization. Yeah, the symptoms are universally relatable, aren&#x27;t they? Oh, I felt personally attacked reading this. I mean, we&#x27;re talking about web browsers with just an endless sea of open tabs. Oh, yeah, the tiny little slivers at the top of the screen. Yes, or desktops entirely covered in icons until you can&#x27;t even see the background image. Thousands of unread emails sitting in your inbox. Right. Even like maxing out the 5,000 friends limit on Facebook with complete strangers.</p>
+</section>
+<section class="layer" id="p8">
+<p>It&#x27;s this digital clutter that just accumulates everywhere. It really does. But why? Like, why do we do this to ourselves? Well, it really comes down to a perfect storm of modern technology. And human psychology. First, you have to look at the practical side, which is that data storage is incredibly cheap now. Right. Storage is basically free. Exactly. Devices come with terabytes of space and cloud storage costs pennies. Because of that, the friction of saving something is essentially zero. Yeah, you don&#x27;t even have to think about it.</p>
+</section>
+<section class="layer" id="p9">
+<p>But more importantly, it actually requires significantly less time and effort to just keep everything. Then it does to evaluate and delete files. Okay, let&#x27;s unpack this because wait, isn&#x27;t that true for physical hoarding too? Yeah. Like if I throw a bunch of junk in my physical garage, I still have to eventually sort it. Why does the digital version cause the specific kind of passive paralysis? That is the crucial distinction right there. Because digital files lack physicality. They don&#x27;t decay visibly. Oh, I see. You don&#x27;t trip over a digital folder. You can&#x27;t smell a thousand strong email inbox going bad.</p>
+</section>
+<section class="layer" id="p10">
+<p>You know, I could do this. Right. But because we don&#x27;t experience the spatial reality of it, we only feel the psychological weight. You have to consciously choose to delete something. And for many people that choice induces anxiety because they might need it. Exactly. They fear losing a piece of information that might be important someday. But ironically, because they keep absolutely everything without any kind of methodology, they wouldn&#x27;t be able to find that important file in the future anyway. Wow.</p>
+</section>
+<section class="layer" id="p11"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 2 of 5</h1><div class="dateline">About four minutes &middot; minutes 4&ndash;8 of the podcast</div></section>
+<section class="layer" id="p12">
+<p>So it&#x27;s like renting a massive physical storage unit just because it&#x27;s cheap and throwing unlabeled boxes in there until you can&#x27;t even open the door. That&#x27;s a great way to put it because digital files lack physicality. We don&#x27;t actually see the clutter. We just feel the background anxiety of it. What&#x27;s fascinating here is that we have to distinguish between this kind of passive pathological digital hoarding, which causes the user stress and intentional data hoarding. Oh, intentional like on purpose. Yeah.</p>
+</section>
+<section class="layer" id="p13">
+<p>The sources point out that there are entire communities dedicated to this and their methodology is highly active. Oh, right. The reddit community are data hoarder. I saw that in the sources. Exactly. This is data hoarding as active loss prevention. Okay. Explain that. So for example, in 2018, that community collectively archived about 25 terabytes of adult content from Tumblr right before the platform enacted a ban. 25 terabytes. That is massive. It is, but they recognize that the ban wouldn&#x27;t just remove pornography. It was going to wipe out massive amounts of marginalized art and cultural history. Oh, wow.</p>
+</section>
+<section class="layer" id="p14">
+<p>Yeah. So they build scripts to scrape and save it. Or looking at a more serious example, compiling highly organized databases of the X teen files. Right to make sure it isn&#x27;t just disappear. Exactly. To ensure that public information isn&#x27;t lost to link rot or censorship. That makes perfect sense. I mean, intentional systematic archiving versus just letting the unlabeled boxes. But that brings us to a massive question. If you and I as individuals are paralyzed by our own digital garages.</p>
+</section>
+<section class="layer" id="p15">
+<p>What happens when massive global corporations do the exact same thing on an industrial scale, then you get what the tech industry calls dark data. Dark data. That sounds ominous. It really does. The sources define this as data acquired through network operations, but never used in any manner to derive insights or for decision making. To put it simply, it&#x27;s like a company installing a thousand security cameras on their building, but never plugging them into a monitor. Oh, that&#x27;s wild. The network is absorbing the bandwidth. The servers are saving the footage, but there is no screen for anyone to actually watch.</p>
+</section>
+<section class="layer" id="p16">
+<p>It&#x27;s just a digital black hole. That is exactly what it feels like. And the numbers here blew my mind. Like IDM estimates that 90% of data generated by sensors is never used. And most companies are only analyzing 1% of the data they actually collect. It&#x27;s a massive blind spot. Honestly, every time you interact with an app, it logs your telemetry data, your timestamps, your coordinate things, and they just keep all of it. They do. Companies retain this dark data for a multitude of reasons. Sometimes it&#x27;s for regulatory compliance or basic record keeping. Sure. That makes sense.</p>
+</section>
+<section class="layer" id="p17">
+<p>But very often is driven by that exact same human psychology we just talked about the fear of missing out. Corporate FOMO. Exactly. Organizations hold on to it, believing that maybe Sunday in the future, they will acquire better AI to process all that information. But wait, the source is also point out that according to IBM, about 60% of data loses its value immediately. They use the example of a customer&#x27;s real time geolocation. Like if a retail app tracks you walking past a coffee shop, that data is highly valuable in that specific second to serve you a discount code. Right.</p>
+</section>
+<section class="layer" id="p18">
+<p>But 24 hours later, knowing you were outside of Starbucks is utterly useless. Yet it gets saved indefinitely. So companies are spending billions to power servers holding useless data. It&#x27;s like keeping a giant refrigerator running just to store expired milk in case you invent a time machine. That perfectly captures the absurdity of the mechanism at play here and the costs of running that giant refrigerator are severe. I can imagine. By 2020, it was estimated that storing and managing this underutilized data would cost organizations $891 billion. Almost a trillion dollars. Just for unused data.</p>
+</section>
+<section class="layer" id="p19"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 3 of 5</h1><div class="dateline">About four minutes &middot; minutes 8&ndash;12 of the podcast</div></section>
+<section class="layer" id="p20">
+<p>But the financial cost is only half the story. The other half is the massive physical toll this invisible data takes on the real world. Right. If we connect this to the bigger picture, according to the New York Times, 90% of the energy used by data centers is wasted. Wait, 90%. How is that even possible? How do you waste 90% of the energy? Because data centers aren&#x27;t just collections of hard drives. They are massive industrial facilities. Okay. The servers are provisioned for peak loads that rarely actually happen. So they sit idle. Oh, I see. But an idling server still draws massive amounts of electrical power.</p>
+</section>
+<section class="layer" id="p21">
+<p>And more importantly, it generates incredible amounts of heat. So they have to cool it down. Yes. You need industrial water chillers and heavy duty HVAC cooling systems running 24 hours a day, seven days a week, just to stop the room from physically melting down. Wow. So to protect the expired milk, they&#x27;re burning literal tons of carbon. Precisely. Our invisible digital habits are translating into very real environmental strain. And we haven&#x27;t even touched on the security risk. Oh, right. Hackers. Exactly.</p>
+</section>
+<section class="layer" id="p22">
+<p>If you are hoarding sensitive information that you aren&#x27;t even monitoring, it&#x27;s just sitting there waiting to be breached. Massive identity thefts often happen because hackers find an old forgotten server full of unencrypted dark data. That is terrifying. But you know, the weight of that cloud isn&#x27;t just an environmental problem or a hacker&#x27;s dream because those massive energy hugging buildings physically sit inside the borders of specific countries. That dark data suddenly becomes a massive geopolitical liability. Oh, absolutely. This brings us to the realm of data sovereignty. Right.</p>
+</section>
+<section class="layer" id="p23">
+<p>And its core data sovereignty is the legal principle that data generated within a country&#x27;s borders is governed by that nation&#x27;s laws. Which sounds straightforward, you know, until you remember how the internet actually works. Right. It&#x27;s not that simple. The source is highlight that the real catalyst for this becoming a global flashpoint where the Edwards Snowden NSA revelations and the US Patriot Act. Like before the cloud, data was mostly local. If you lived in Toronto, your data was on a floppy disk or a local hard drive in Toronto. The US law couldn&#x27;t touch it. Exactly.</p>
+</section>
+<section class="layer" id="p24">
+<p>But the Patriot Act essentially said that US officials were granted access to any information physically stored on a US server regardless of where in the world that information originated. And you can imagine how that terrified foreign governments and international businesses. Oh, I bet. If a Canadian citizen&#x27;s sensitive data was routed through or backed up on the server physically located in Seattle, the US government claimed jurisdiction over it simply because the building was on their soil. Here&#x27;s where it gets really interesting though. It forces you to remember that a cloud isn&#x27;t actually in the sky.</p>
+</section>
+<section class="layer" id="p25">
+<p>It&#x27;s a building with security guards and massive air conditioning units sitting in a specific country subject to specific laws. Exactly. And this has led to some incredible legal clashes between sovereign nations. It&#x27;s like what? Well, on one side, you have the US Cloud Act, which essentially allows US authorities to request data from US base providers globally, regardless of where in the world that data is physically stored. Okay. So the US wants it all. Right. On the other side, you have the European Union&#x27;s GDPR, the general data protection regulation and GDPR attaches to the citizen, not the location.</p>
+</section>
+<section class="layer" id="p26">
+<p>Oh, interesting. It fiercely protects EU citizens data, extending its jurisdiction to any company processing that data anywhere in the world. So tech companies are just caught in an impossible buying here. They really are. The sources detailed this massive case between Microsoft and the US Department of Justice. Yes. The DOJ served a warrant for emails related to an narcotics case, but those specific emails were stored on a hot mail server located in Dublin, Ireland. All right. Let&#x27;s look at the actual causality of what happened here. The US Cloud Act essentially told Microsoft you are an American company.</p>
+</section>
+<section class="layer" id="p27">
+<p>So we own access to your servers period and the emails over. Wow. But the EU&#x27;s privacy laws essentially said this data physically resides in Europe and belongs to a European resident. So they couldn&#x27;t just hand it over exactly the EU said if you bypass Irish legal channels and just handed over to America. You are committing a crime and we will find you into oblivion. What a nightmare. Microsoft was legally bound to break the law and no matter what they did pretty much the sources say the US courts initially ruled that Microsoft had to hand the data over.</p>
+</section>
+<section class="layer" id="p28"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 4 of 5</h1><div class="dateline">About four minutes &middot; minutes 12&ndash;16 of the podcast</div></section>
+<section class="layer" id="p29">
+<p>Then an appeals court started with Microsoft and eventually the case was dropped after the DOJ revised its policies. Yeah, they sort of side stepped it. But the underlying tension, the mechanism of whose laws apply to your data remains entirely unresolved on a global scale. It really is a profound mess of invisible borders drawn across physical servers. It is. But this invisible border war isn&#x27;t just about massive governments wrestling with tech monopolies. You know, it happens at the most local human level imaginable. That&#x27;s true. The sources bring up a totally different and deeply profound layer to this.</p>
+</section>
+<section class="layer" id="p30">
+<p>It is about local communities fighting to own their own history and identities. Yes, the movement for indigenous data sovereignty. This shifts the conversation entirely from corporate compliance to fundamental human rights and self governance. Yeah, the sources look at indigenous groups in places like New Zealand, Canada, Australia and the US. And they are fighting for the right to control their own data. We are talking about the right to determine who is counted among their populations and the right to manage their own health and genomic data.</p>
+</section>
+<section class="layer" id="p31">
+<p>To understand why this specific control is so crucial, you really have to look at the historical context. Right. The sources emphasize that many indigenous groups are understandably reluctant to share health or genetic data due to a long history of exploitation. Yeah, they&#x27;ve been burned before. Exactly. Historically, settler governments or researchers might take indigenous blood samples for one stated purpose like say diabetes research. Okay. And then without consent, repurpose that genetic data for entirely different studies like tracing human migration patterns.</p>
+</section>
+<section class="layer" id="p32">
+<p>Studies that sometimes even contradicted the community&#x27;s own origin beliefs. Exactly. It&#x27;s a massive violation of trust. So data sovereignty in this context is about preventing biological and cultural theft. When you hear about these communities fighting for their data, it really forces you to look at your own phone differently. It does. Like we treat our data like a receipt we throw away, but they recognize it for what it actually is a permanent record of human identity. This raises an important question really about autonomy. Empowering indigenous people to control that data is transformative. How so?</p>
+</section>
+<section class="layer" id="p33">
+<p>Well, the UN&#x27;s declaration on the rights of indigenous peoples actually confirms their right to control their scientific and technical data. When communities have autonomy, like the Mawhari Tehmana Roronga Network in New Zealand, or the efforts by the Christian Accination in Canada, it completely changes the dialogue. In a good way. Yes, it creates real accountability. The data can actually be used for informed decision making that reflects the values and priorities of the community itself, rather than decisions being imposed from the outside. It&#x27;s data sovereignty as a tool for autonomy.</p>
+</section>
+<section class="layer" id="p34">
+<p>It&#x27;s incredibly powerful. But you know, this leaves us with a very practical dilemma just as those communities are taking their data off settler government servers to protect their autonomy. There is a growing movement for you to pull your personal data off corporate servers to protect yours. That makes a lot of sense. We all want the analytical benefits of processing our data. Sure. We want AI to help us sort through our digital clutter to make sense of our personal dark data. But how do you do that without violating your own personal data sovereignty?</p>
+</section>
+<section class="layer" id="p35">
+<p>Like how do you use AI to summarize a sensitive document without uploading it to a random server in another country where you lose all control? Well, the source&#x27;s point is toward a very compelling, practical solution to this exact tension. Tell me. It&#x27;s an open source project on GitHub called PPT Master, built by a developer named Hugo Heat. Right. And what&#x27;s fascinating is Hugo&#x27;s background. He&#x27;s a finance professional, a CPA and a consulting engineer. So this is someone who regularly deals with highly sensitive, confidential, corporate data.</p>
+</section>
+<section class="layer" id="p36"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 5 of 5</h1><div class="dateline">About four minutes &middot; minutes 16&ndash;20 of the podcast</div></section>
+<section class="layer" id="p37">
+<p>He intimately understands the mechanism of the cloud and the risks of uploading financial projections to a random web service. Right. He knows the stakes. So he built a tool that resolves the conflict. PPT Master uses AI to take dense documents or topics and turns them into real native PowerPoint decks. Wait, native decks? Yes. And I mean, it interfaces with the actual XML structure of a PowerPoint file. Oh, wow. It creates real slide masters, native editable shapes, transitions, and data-backed charts.</p>
+</section>
+<section class="layer" id="p38">
+<p>It doesn&#x27;t just flatten your information into an uneditable image like a lot of other cloud-based generators do. So what does this all mean? The absolute crucial detail. The thing that ties this whole deep dive together is how it works. It runs locally on your machine. Yes. This represents a vital shift toward edge computing. Okay. Let&#x27;s define that because edge computing sounds like more tech jargon. It is actually quite simple. Instead of sending your data hundreds of miles away to a supercomputer in a massive data center to be processed and sent back. Right. Which takes a lot of energy. Exactly.</p>
+</section>
+<section class="layer" id="p39">
+<p>Edge computing means your own laptops processor is doing the heavy lifting right on your desk. You run the language model on your own hardware. So you feed it your confidential 50 page PDF report that you&#x27;ve hoarded on your desktop for six months. And the data never actually leaves your motherboard. Exactly. PPT master synthesizes it into a usable editable presentation. And you achieve this without violating your own data sovereignty. That is amazing. Your data stays local. There&#x27;s no platform login. You aren&#x27;t feeding those energy hungry server farms we talked about. You aren&#x27;t adding to the dark data pile.</p>
+</section>
+<section class="layer" id="p40">
+<p>And you aren&#x27;t risking your information crossing an invisible international border. It&#x27;s personal data sovereignty. It perfectly answers the privacy and security fears we discussed. It gives you the analytical power of the cloud. But the absolute security of a local hard drive. Yeah. It&#x27;s a prime example of technology adapting to give the user their agency back. It is such a brilliant convergence of all these massive themes into one practical tool. I mean, we have really gone on a journey today. We really have. We started on the messy anxiety inducing desktop of personal digital hoarding.</p>
+</section>
+<section class="layer" id="p41">
+<p>We scaled up to the billion dollar energy wasting reality of corporate dark data. Right. We navigated the impossible legal clashes of international data sovereignty. And we learned how indigenous communities are fighting to reclaim their digital heritage. Now it&#x27;s all connected. And finally, we looked at how local AI tools like PPT master are putting the power of data processing securely back in your hands. It fundamentally changes how we interact with our digital footprint, which leaves us with a final somewhat provocative thought to ponder. Ooh, let&#x27;s hear it.</p>
+</section>
+<section class="layer" id="p42">
+<p>As local AI tools become increasingly sophisticated, as edge computing gets better at instantly accessing, synthesizing, and formatting our local files, will the concept of digital clutter eventually disappear entirely? Oh, that&#x27;s interesting. Think about the mechanism of hoarding we discussed earlier. The stress comes from knowing you have the data, but lacking the ability to find it or use it. Right. The unlabeled boxes in the storage unit. Exactly. But if a local AI can perfectly recall, analyze, and beautifully present any file you have ever saved, regardless of how deeply it&#x27;s carried on your hard drive.</p>
+</section>
+<section class="layer" id="p43">
+<p>Yeah. Are you still a digital hoarder? Or have you simply become the curator of your own infinite, perfectly organized, completely sovereign digital archive? Wow, if the AI is the ultimate local librarian, then the messy storage unit just becomes a highly efficient warehouse. I love that. The invisible muddy waters finally become clear. Well, thank you so much for joining us on this deep dive. Keep exploring, keep questioning where your data live, and we&#x27;ll catch you next time.</p>
+</section>
+<section class="layer" id="sources">
+<div class="roomhead">MocGooGLE.coM &middot; free</div>
+<h1 class="rtitle">Sources &amp; verify</h1>
+<div class="dateline">Episode 40 &middot; full reading in 5 labeled parts</div>
+<p>Check any line against the sound: <a href="../player.html?ep=40">listen to the full Episode 40 audio</a>. Every part above is labeled with its minutes in the podcast, so a reader can jump to that minute and hear the words.</p>
+<p>These words were written out from the episode audio on December 13, 2026, by machine listening (about 98% word accuracy), then built into this reading page. Names Rick uses often — Latimer, Brainiac, Wordabet — were spelled Rick's way at page-build time.</p>
+<p>Rick's related source readings from his notebook shelf: <a href="latimer-universe-dark-matter-threading-google-doc.html">Latimer Universe: Dark Matter Threading (Google Doc) (other AI writeup)</a>.</p>
+<p>More full readings: <a href="../reading.html#transcripts1">the Transcripts shelf</a> at <a href="../index.html">mocgoogle.com</a>, free.</p>
+</section>
+<section class="layer" id="p44">
+<div class="back"><a href="../reading.html">Back to the Reading index</a></div>
+</section>
+</main>
+<div class="nav"><button id="prev" type="button" aria-label="Previous page">&#8592;</button><button id="next" type="button" aria-label="Next page">&#8594;</button></div>
+<script>
+var layers=Array.prototype.slice.call(document.querySelectorAll('.layer'));
+var counter=document.getElementById('counter');
+var i=0;
+function show(n){
+  i=Math.max(0,Math.min(layers.length-1,n));
+  layers.forEach(function(l,k){ l.classList.toggle('active',k===i); });
+  counter.textContent='Page '+(i+1)+' of '+layers.length;
+  try{ history.replaceState(null,'','#'+layers[i].id); }catch(e){}
+}
+document.getElementById('prev').addEventListener('click',function(){ show(i-1); });
+document.getElementById('next').addEventListener('click',function(){ show(i+1); });
+var startHash=(location.hash||'').replace('#','');
+if(startHash){ for(var k=0;k<layers.length;k++){ if(layers[k].id===startHash){ i=k; break; } } }
+show(i);
+</script>
+</body>
+</html>

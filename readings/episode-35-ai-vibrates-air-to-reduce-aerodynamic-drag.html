@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episode 35 — AI vibrates air to reduce aerodynamic drag — mocgoogle.com, free</title>
+<style>
+  html, body { height: 100dvh; overflow: hidden; }
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif; background:#101418; color:#e8e4da; line-height:1.6; }
+  * { box-sizing: border-box; }
+  .counter { position: fixed; top: .7rem; right: 1rem; color: #b8b2a4; font-size: .85rem; font-style: italic; z-index: 60; }
+  .stack { position: relative; z-index: 1; }
+  .layer { height: 100dvh; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 2.4rem 1rem 5.4rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow: hidden; }
+  .layer.active { display: flex; }
+  .roomhead { text-align:center; font-size:.95rem; letter-spacing:.12em; color:#9fc7e8; margin-bottom:.25rem; }
+  h1 { text-align:center; font-size:2.6rem; margin:.2rem 0 .4rem; color:#f5f1e6; line-height:1.15; }
+  h1.rtitle { font-size:2rem; }
+  h2 { color:#d9b45b; font-size:1.3rem; margin:.4rem 0 .8rem; width:100%; }
+  h3 { color:#d9b45b; font-size:1.15rem; margin:.4rem 0 .8rem; width:100%; }
+  p { font-size:1.19rem; line-height:1.55; margin:0 0 1rem; width:100%; }
+  .dateline { text-align:center; color:#d9b45b; font-style:italic; font-size:1.05rem; margin-bottom:1.4rem; }
+  .roomline { text-align:center; font-size:1.19rem; line-height:1.55; max-width:36rem; }
+  a { color:#9fc7e8; }
+  .back { text-align:center; margin-top:2rem; font-size:1.05rem; }
+  .nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: .6rem; padding: .8rem; z-index: 60; }
+  .nav button { font-size: 1.2rem; color: #d9b45b; background: #18202a; border: 1px solid #d9b45b; border-radius: 50%; width: 2.6rem; height: 2.6rem; cursor: pointer; font-family: Georgia, 'Times New Roman', serif; }
+  .entry { display:flex; flex-wrap:wrap; gap:.1rem .8rem; align-items:baseline; width:100%; padding:.38rem 0; border-bottom:1px solid #232c3a; }
+  .entry a { font-size:1.19rem; flex:1 1 11rem; min-width:0; }
+  .entry .meta { margin-left:auto; text-align:right; color:#b8b2a4; font-size:.95rem; }
+</style>
+<script data-goatcounter="https://mocgoogle.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="counter" id="counter">Page 1 of 1</div>
+<main class="stack">
+
+<section class="layer" id="p1">
+<div class="roomhead">MocGooGLE.coM &middot; free</div>
+<h1 class="rtitle">Episode 35 — AI vibrates air to reduce aerodynamic drag</h1>
+<div class="dateline">October 27, 2026</div>
+</section>
+<section class="layer" id="p2">
+<p>A NotebookLM conversation about Richard Latimer&#x27;s work. These are the podcast hosts&#x27; words, written out from the audio. Richard Latimer is the creator they are talking about. Transcribed from the audio on 2026-12-13. Running time 21 minutes 54 seconds. Read in 6 parts of about four minutes each.</p><p class="roomline"><a href="../player.html?ep=35">Listen to Episode 35 (audio)</a></p><p class="roomline"><a href="#sources" onclick="show(layers.length-2);return false;">Sources &amp; verify</a></p><p class="roomline">Full story: read Parts 1&ndash;6 in order. Each part is labeled with its minutes.</p>
+</section>
+<section class="layer" id="p3"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 1 of 6</h1><div class="dateline">About four minutes &middot; minutes 0&ndash;4 of the podcast</div></section>
+<section class="layer" id="p4">
+<p>So, what if the secret to making an airplane slice through the air wasn&#x27;t about building a smoother wing? Right. But instead, it was building a wing that violently vibrates the air around it. I mean, it sounds completely counterintuitive. It really does. Because, you know, when you look at a commercial jet, the solution to reducing drag is almost always a static physical thing, like those little flipped-up pieces of metal at the ends of the wings? Yeah, the winglets. Exactly.</p>
+</section>
+<section class="layer" id="p5">
+<p>But today, we are taking a deep dive into an artificial intelligence that was asked to reduce aerodynamic drag, and it basically ended up finding loopholes in the laws of fluid dynamics. Loopholes that human engineers didn&#x27;t even know were there. It fundamentally flips how we think about moving objects through a fluid. Because, like you mentioned, the traditional approach with those static winglets, that&#x27;s called passive flow control. Right. The metal has been a certain way, the air hits it, and the drag goes down. But the source we&#x27;re exploring today, which is a fascinating study by Palvera.</p>
+</section>
+<section class="layer" id="p6">
+<p>It moves us into the world of active flow control. And active control is a whole different beast. Oh, absolutely. It&#x27;s about dynamically interacting with the air while it&#x27;s moving over a surface, which, if you ask any physicist, is a notorious chaotic nightmare to deal with. Yeah, and the stakes for solving that nightmare are massive for you and everyone else. I mean, think about the fuel costs for a global shipping company, or the battery life limits on search and rescue drones. Exactly.</p>
+</section>
+<section class="layer" id="p7">
+<p>Reducing drag by even a couple of percentage points, translates to billions of dollars saved, and obviously massive drops in global emissions. It&#x27;s huge. So our mission in this deep dive is to unpack this paper, which is titled Deep Reinforcement Learning for Flow Control exploits different physics for increasing Reynolds number regimes. We want to show you how this AI wasn&#x27;t just, you know, program to memorize aerodynamic formulas. It actually learned to manipulate physics in real time just through trial and error. Right.</p>
+</section>
+<section class="layer" id="p8">
+<p>And to appreciate how the AI actually pulled this off, you really have to understand how blind it was going into the simulation. Okay, let&#x27;s unpack this setup. So the researchers basically built a virtual wind tunnel. They created this two-dimensional domain, essentially a flat rectangular channel. A 2D box, basically, yeah, 2D box. And right in the middle of this channel, it&#x27;s a simple circular cylinder. Fluid flows past the cylinder from left to right. It&#x27;s a very classic fundamental test in fluid dynamics. But the AI isn&#x27;t like looking at a video feed of this wind tunnel, right?</p>
+</section>
+<section class="layer" id="p9">
+<p>It needs some way to perceive what&#x27;s happening. Right. It relies on a sort of digital nervous system. The researchers placed 151 individual witness points, which are basically digital pressure sensors. Like little probes. Exactly. 151 little probes scattered strategically around the surface of the cylinder and also trailing behind it in the wake. Okay. So the AI reads the pressure at these points to understand what the fluid is doing at any given millisecond. And to actually interact with the fluid, they gave it hands in a way. The synthetic jets. Yes.</p>
+</section>
+<section class="layer" id="p10">
+<p>Two synthetic jets placed directly on the cylinder walls, one at the top and one at the bottom. So it has this sensory network of pressure probes and two jets to push and pull the air. And the brain that&#x27;s processing all of this is using a deep reinforcement learning algorithm. I think the paper said it uses proximal policy optimization. It did. Yeah. Keep you, which is actually really essential detail here. Why is that? Well, proximal policy optimization is a type of algorithm that makes sure the AI doesn&#x27;t make wild catastrophic changes to its strategy, while it&#x27;s training.</p>
+</section>
+<section class="layer" id="p11"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 2 of 6</h1><div class="dateline">About four minutes &middot; minutes 4&ndash;8 of the podcast</div></section>
+<section class="layer" id="p12">
+<p>Oh, because reinforcement learning is usually just trying random stuff to see what sticks, right? Exactly. It tries random actions, but fluid dynamics are so chaotic that a single extreme action from the jets could just completely break the simulation. It would crash the math. Right. Crash the whole thing. So this PPO algorithm keeps the AI&#x27;s learning stable. It tethers its new strategies pretty closely to its previous ones. So it has to learn incrementally. Okay, wait, hold on. Let me look at this from a real world engineering perspective for a second. Sure.</p>
+</section>
+<section class="layer" id="p13">
+<p>You&#x27;re telling me this AI is controlling tiny air pumps that are actively blowing and suctioning air on the surface of a vehicle. Yes. But doesn&#x27;t powering those air pumps burn way more energy than you&#x27;re actually saving by reducing the aerodynamic drag. That is the make a break question for active flow control. Honestly. If the system uses more energy than it saves, I mean, it&#x27;s just a fun math puzzle. It&#x27;s not a real world solution. Right. You wouldn&#x27;t put it on the plane. No, you wouldn&#x27;t. So the researchers encounter for this by strictly capping the AI&#x27;s maximum jet intensity. Okay, how strict? Very.</p>
+</section>
+<section class="layer" id="p14">
+<p>The absolute maximum mass flow the jets are allowed to move is limited to just 6% of the mass flow that is actively intercepting the cylinder from the main current. Wow. Okay. So it&#x27;s barely a fraction of the air that&#x27;s already hitting the object naturally. Exactly. By mathematically restricting the jets to such a tiny output, the guarantee that the energy consumed to run them is entirely negligible, especially compared to the massive aerodynamic drag reduction they end up achieving. That makes sense. And on top of that, it operates as a zero net mass flow system. Meaning what goes in must come out. Precisely.</p>
+</section>
+<section class="layer" id="p15">
+<p>Whatever amount of air the top jet injects into the flow, the bottom jet has to simultaneously suction out. So it&#x27;s literally just shifting the existing air around not generating any new thrust. That is a brilliant constraint. It really forces the AI to be smart, not just forceful. Okay, so we have the wind tunnel, the pressure sensors, the jets, and this strict energy budget. The AI gets dropped into the simulation. How do the researchers measure the difficulty of the environment it&#x27;s facing? Well, fluid dynamics is measure that complexity using something called the Reynolds number. The Reynolds number.</p>
+</section>
+<section class="layer" id="p16">
+<p>Yeah, it&#x27;s essentially a ratio. It describes the battle between momentum and viscosity. Or simply put, it tells us how chaotic the flow is. It&#x27;s got it. So the researchers start the AI on easy mode. Basically Reynolds number 100, meaning the viscosity, like the stickiness of the fluid is keeping things relatively stable. Exactly that. At Reynolds number 100, the fluid is smooth. It&#x27;s predictable. As the fluid moves past the cylinder, it creates a very steady alternating pattern of swirling whirlpools behind it. Oh, I&#x27;ve seen diagrams of this.</p>
+</section>
+<section class="layer" id="p17">
+<p>Yeah, we call these whirlpools of on carbon street or just vortex shedding. It looks almost like a perfectly rhythmic waving flag of air, right, trailing behind the object. That&#x27;s a great way to picture it. And the AI&#x27;s goal, its reward function is to minimize the drag on the cylinder that&#x27;s caused by those swirling whirlpools. But there is a very funny alignment issue they ran into here, right? Oh, the lift penalization factor. Yeah, yeah, explain this because I found this hilarious. So when you train an AI, it will do exactly what you tell it to do. Even if it completely breaks the spirit of the rules. Right.</p>
+</section>
+<section class="layer" id="p18">
+<p>If they only told the AI, hey, minimize drag, the AI quickly realizes that the absolute fastest way to drop drag is to turn both jets on full blast, blowing air in the exact same vertical direction. Which would just turn the cylinder into a rocket. Literally, it would generate massive lift and wildly spin the object straight up. I mean, if this were applied to an airplane fuselage or a semi truck on the highway, it would be a catastrophic fatal crash. Oh, yeah. It solves the mathematical drag problem perfectly, but it completely destroys the vehicle in the real world. A minor side effect. Right.</p>
+</section>
+<section class="layer" id="p19"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 3 of 6</h1><div class="dateline">About four minutes &middot; minutes 8&ndash;12 of the podcast</div></section>
+<section class="layer" id="p20">
+<p>So the researchers had to rewrite the reward function to severely penalize the AI if it generated any unnecessary lift. It forces it to play fair. Exactly. The AI is forced to find a strategy that reduces drag while keeping the object perfectly stable. Okay. So keeping all those guardrails in mind, the AI goes to work at Reynolds number 100, and the result is an 8.9% drop in the drag coefficient. Which is huge. Yeah. That is a massive fuel savings for such a tiny energy output from the jets. But I want to really understand the physical mechanism here. Like, how does it actually achieve that drop?</p>
+</section>
+<section class="layer" id="p21">
+<p>Well, is it kind of similar to pushing a kid on a swing, like where you wait for the exact perfect moment in the arc of the swing to push against it and slow down the momentum? The underlying physics follow that exact logic, actually. Oh, really? Yeah. The AI discovers what we call an opposition control strategy. It observes the rhythmic waving of those vortices shedding behind the cylinder, the von Karman Street, right. And it precisely times its blowing and suctioning to push against that natural wake. But how does pushing against the wake actually reduce the drag on the cylinder itself?</p>
+</section>
+<section class="layer" id="p22">
+<p>Think about what drag actually is. It is essentially a pressure differential. Okay. When an object moves through the air, you have high pressure building up on the front of it and a low pressure zone wake trailing behind it. Right. Like a vacuum. Exactly. That low pressure wake is literally sucking the object backward. So by timing its jets to a very specific low frequency, the AI actively opposes the natural formation of those vortices. And what does that do to the vacuum? This action physically stretches that low pressure wake further downstream.</p>
+</section>
+<section class="layer" id="p23">
+<p>Well, I see it pushes the suction zone further away from the back of the object. Yes. Exactly. By elongating that recirculation bubble behind the cylinder, the suction force on the actual physical object weakens. It calms the swirling von Karman Street and just smooths out the air. So it finds a natural rhythm in a smooth flow and just uses it to its advantage. Exactly. But you know, an 8.9% drag reduction in a smooth predictable environment is one thing. If you think about real world aerodynamics, like a freight train cutting through crosswinds or car on a bumpy highway, the air isn&#x27;t smooth.</p>
+</section>
+<section class="layer" id="p24">
+<p>It&#x27;s incredibly messy. Oh, it&#x27;s completely chaotic. Right. So what happens when the researchers crank up the difficulty? Well, the escalate the simulation to Reynolds number 2000. And how bad is that? At this level, you are entering highly chaotic flow. That beautiful rhythmic vortex shedding we talked about, it completely disappears. Just gone. Gone replaced by erratic, unpredictable turbulence. And just to simulate this level of chaos, the researchers had to completely upgrade their computational firepower.</p>
+</section>
+<section class="layer" id="p25">
+<p>Because you can&#x27;t just run millions of unpredictable fluid particles interacting in real time on like a standard desktop computer. No, absolutely not. You need facilities normally reserved for forecasting global weather patterns. Wow. They use the Marnostrum 4 supercomputer. And they ran the simulation through something called the aliasolver. The aliasolver. Yeah, it&#x27;s a very specialized piece of software that&#x27;s robust enough to conserve energy, momentum and angular momentum at microscopic discrete levels across the whole simulation. That sounds intense. It is.</p>
+</section>
+<section class="layer" id="p26">
+<p>And to speed up the AI&#x27;s training process, they ran 20 parallel environments simultaneously across 920 CPUs. That is insane. They are essentially playing out 20 timelines at once to force the AI to learn faster. Exactly. So it gets dumped into this chaotic Reynolds number 2000 storm. It checks its 151 pressure sensors. Does its old kid on a swing timing strategy still work? It fails immediately. Just totally falls apart. Completely. The AI quickly realizes that in a highly turbulent flow, waiting for a rhythm that doesn&#x27;t exist is a losing game. Right because there&#x27;s no rhythm to time the push is to. Exactly.</p>
+</section>
+<section class="layer" id="p27"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 4 of 6</h1><div class="dateline">About four minutes &middot; minutes 12&ndash;16 of the podcast</div></section>
+<section class="layer" id="p28">
+<p>It cannot time its actions because the wake is unpredictable. So through millions of trial and error micro failures, it abandons the low frequency timing completely. It essentially has to invent entirely new physics to survive. Okay, here&#x27;s where it gets really interesting. What does it physically do to the error instead? It discovers a high frequency strategy. High frequency, okay? Yeah. Instead of long timed breaths from the jets, the AI starts rapidly firing them, just suctioning and blowing at a frenetic pace. How fast are we talking? We are talking about a frequency peak of 1.1.</p>
+</section>
+<section class="layer" id="p29">
+<p>Compared to the baseline of 0.24, it used in the calm flow. Wow. So way faster. It violently vibrates the air right at the surface of the cylinder, which injects energy into the boundary layer. Okay, let&#x27;s break down the boundary layer for a second because that&#x27;s crucial here for you listening. That is the microscopic layer of error that actually sticks to the surface of the object as it moves, right? That&#x27;s one. Yep. In a normal flow, that thin layer of air hugs the front of the cylinder. But as it curves around the sides, it loses energy and peels off. And when it peels off?</p>
+</section>
+<section class="layer" id="p30">
+<p>When it peels off, it creates that massive low pressure wake that sucks the cylinder backward. Okay, so by rapidly vibrating the jets, the AI is pumping energy into that sticky layer of air so it can hold on to the curve of the cylinder longer. Exactly. It&#x27;s almost like a sweeping water on a slick floor. How do you mean? Like if you push the broom slowly, the water just pulls up and drags heavily behind the bristles. But if you rapidly vibrate the broom back and forth, you break the surface tension and the water scatters before it can pull up into a heavy drag force. That is a fantastic analogy.</p>
+</section>
+<section class="layer" id="p31">
+<p>That captures the physical mechanism perfectly. By vibrating the boundary layer, the AI forces the flow to stay attached to the cylinder much longer. Which means a smaller wake. Yes, this physically narrows the wake trailing behind it. And a narrower wake means there is significantly less surface area being subjected to that backward suction. It just doesn&#x27;t have the space to pull on the object. Right. The high frequency pulsing literally shatters the large chaotic vortices into much smaller manageable ones before they can ever cause a massive drag penalty.</p>
+</section>
+<section class="layer" id="p32">
+<p>It&#x27;s preventing the big suction zones from ever fully forming in the first place. Precisely. And the result of this high frequency vibration. What&#x27;s the number? A massive 17% reduction in drag. 17% in a chaotic flow. In a highly chaotic flow. Okay. The AI artificially induces a known physical phenomenon called the drag crisis. The drag crisis. Yeah. Normally a drag crisis only happens at extremely high speeds. Where the turbulence itself naturally energizes the boundary layer. Oh, I see. I figured out how to artificially trigger this aerodynamic cheat code at much lower speeds just by vibrating the surface here.</p>
+</section>
+<section class="layer" id="p33">
+<p>Okay. A 17% reduction in a chaotic environment is staggering. But as we mentioned, getting to that number took a massive supercomputer. 920 CPUs and vast amounts of time in electricity. It was not cheap. Right. Which leads to the most practical question in the paper. If an engineering firm wants to put this AI on a fleet of delivery trucks tomorrow. They can afford to rent a supercomputer for thousands of hours to train it for every single weather condition. No, that would bankrupt them. So could a cheaper, simpler AI survive in that chaotic environment without all that expensive training?</p>
+</section>
+<section class="layer" id="p34">
+<p>This right here is the experiment that elevates the study from an interesting computer science trick to a fundamental physics discovery. Okay. I love where this is going. The researchers took the AI agents that had previously been trained on the simpler, cheaper flows. The ones that didn&#x27;t need the supercomputer. Exactly. They took the agent trained at Reynolds number 100. And an intermediate agent they had trained at Reynolds number 1000. Okay. And they dropped both of these pre-trained brains into the chaotic Reynolds number 2000 environment with zero additional training. Just to see if they could survive.</p>
+</section>
+<section class="layer" id="p35"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 5 of 6</h1><div class="dateline">About four minutes &middot; minutes 16&ndash;20 of the podcast</div></section>
+<section class="layer" id="p36">
+<p>So let&#x27;s start with the Reynolds number 100 agent. The one that learned the slow timed kid on a swing method. When they dropped that into the severe turbulence, what happens? Total failure. Just crashes. Yeah, the environment is just too harsh. The dynamics are way too erratic. And the simple timing strategy completely collapses. It achieves zero drag reduction. It&#x27;s like taking someone who knows how to casually sail on a calm, glassy lake and dropping them into raging rapids. Exactly. Their mental model of the water just doesn&#x27;t apply anymore. But then we have the Reynolds number 1000 agent. Right.</p>
+</section>
+<section class="layer" id="p37">
+<p>This AI was trained on a flow that was starting to get messy but wasn&#x27;t fully chaotic. They drop it into the severe turbulence. Does it crash too? It doesn&#x27;t just survive. It actually outperforms the supercomputer AI. Wait, what? I&#x27;m serious. The agent trained on the simpler Reynolds 1000 flow achieves a 19% drag reduction when tested in the highly chaotic Reynolds 2000 flow. 19%? Yeah. That is two full percentage points better than the agent that&#x27;s spent thousands of hours specifically training for that exact chaotic environment. Wait, how is that even physically possible?</p>
+</section>
+<section class="layer" id="p38">
+<p>Did the simpler AI somehow invent the high frequency vibration strategy on the fly without being trained to do it? Nope. It didn&#x27;t. Then what did it do? The Reynolds 1000 agent looked at this severe chaos, completely ignored the high frequency vibration strategy and stubbornly used its original low frequency opposition strategy. It stuck to pushing the swing. It stuck to pushing the swing. And it worked beautifully. I mean, it used the wrong physics equation for the environment and it got a better answer. How does fluid dynamics even allow that?</p>
+</section>
+<section class="layer" id="p39">
+<p>It feels this profound quirk in how fluid dynamics operate at this specific scale. The researchers realize that the Reynolds number 2000 flow is actually what we call a transition regime. A transition regime? Meaning it sits right on the border between two different states of physics? Precisely. It is a transitional sweet spot in nature that accepts two entirely different mathematical control strategies to achieve the exact same goal. Wow. The supercomputer AI chose to use high frequency energization to shatter the vortices and shrink the wake.</p>
+</section>
+<section class="layer" id="p40">
+<p>But the simpler AI chose to use low frequency opposition to stretch the wake further downstream. Nature allows both mechanisms to solve the drag problem in this specific transitional space. So the AI basically highlighted a hidden flexibility in the laws of physics? Exactly. And if you are listening to this and wondering how this impacts the future of technology, this transition regime is a massive loophole for engineers. Oh, absolutely. Because training an AI from scratch for highly chaotic real world aerodynamics costs millions of dollars in compute time.</p>
+</section>
+<section class="layer" id="p41">
+<p>But what this cross application test proves is that you just don&#x27;t have to do that. You don&#x27;t? An aerospace company can train an AI on a slightly simpler, much cheaper flow, like Reynolds number 1000, and then confidently bolt that cheaper AI onto a drone experiencing a highly chaotic Reynolds number 2000 crosswind, knowing the underlying physics will still support its strategy. It is an incredible shortcut. Uh-huh. I mean, you say vast amounts of money and computational energy by training the AI in the shallow end of the turbulence pool, essentially.</p>
+</section>
+<section class="layer" id="p42">
+<p>Because the laws of physics guarantee its strategy will still hold up when you throw it into the deep end. It completely reframes our approach to aerodynamic engineering. I mean, we started this deep dive watching an AI learn to gently time its air jets in a calma flow, pushing against the natural wake to reduce suction. Right. Then we watched it graduate to a weather forecasting supercomputer where it faced severe turbulence, completely abandoned its old rules, and learned to violently vibrate the boundary layer to artificially induce a drag crisis. Which was amazing on its own.</p>
+</section>
+<section class="layer" id="p43"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 6 of 6</h1><div class="dateline">About four minutes &middot; minutes 20&ndash;22 of the podcast</div></section>
+<section class="layer" id="p44">
+<p>Yeah, and finally, we saw it reveal a fundamental secret of a transitional physics regime proving that nature offers multiple vastly different cheat codes to solve the exact same aerodynamic puzzle. And this brings us to a final sort of lingering question regarding the scope of this research. Oh, what&#x27;s that? Well, everything we have discussed today, the simulation, the cylinder, the wind tunnel, it was done entirely in two dimensions to save computation time. Right, it was just a flat plane. Yeah, a flat plane with air moving across the circle.</p>
+</section>
+<section class="layer" id="p45">
+<p>But the real world, the world where planes actually fly and trucks drive is three-dimensional. Yeah. And as depth, it has complex geometries and crosswinds coming from multiple angles simultaneously. The ultimate chaotic environment. Exactly. So if an artificial intelligence can discover multiple hidden physical strategies, entirely different mechanisms of manipulating air pressure in a flattened, highly simplified 2D simulation, what entirely unnamed undiscovered aerodynamic principles might it uncover when scientists finally unleash it a fully turbulent three-dimensional reality? Oh, wow.</p>
+</section>
+<section class="layer" id="p46">
+<p>That is the thought I want you to sit with today. We usually expect rigid precision from engineering. You know, we want the mathematical certainty of a solid metal winglet bolted to an airplane wing. Right. We like predictability. But this AI is waiting into the murky, unpredictable waters of fluid dynamics, and it isn&#x27;t just surviving the chaos, it&#x27;s mastering it. Could AI eventually teach human physicists laws of fluid dynamics that have always existed all around us but that our brains were just too limited to see? It really makes you wonder what else is out there.</p>
+</section>
+<section class="layer" id="p47">
+<p>It makes you wonder what other invisible currents are just waiting to be controlled. Thank you so much for joining us on this deep dive into the source material. Stay curious, and we&#x27;ll catch you next time.</p>
+</section>
+<section class="layer" id="sources">
+<div class="roomhead">MocGooGLE.coM &middot; free</div>
+<h1 class="rtitle">Sources &amp; verify</h1>
+<div class="dateline">Episode 35 &middot; full reading in 6 labeled parts</div>
+<p>Check any line against the sound: <a href="../player.html?ep=35">listen to the full Episode 35 audio</a>. Every part above is labeled with its minutes in the podcast, so a reader can jump to that minute and hear the words.</p>
+<p>These words were written out from the episode audio on December 13, 2026, by machine listening (about 98% word accuracy), then built into this reading page. Names Rick uses often — Latimer, Brainiac, Wordabet — were spelled Rick's way at page-build time.</p>
+<p>Rick's related source readings from his notebook shelf: <a href="drag-and-drop-and-the-smarter-keyboard.html">Drag and Drop, and the Smarter Keyboard</a>.</p>
+<p>More full readings: <a href="../reading.html#transcripts1">the Transcripts shelf</a> at <a href="../index.html">mocgoogle.com</a>, free.</p>
+</section>
+<section class="layer" id="p48">
+<div class="back"><a href="../reading.html">Back to the Reading index</a></div>
+</section>
+</main>
+<div class="nav"><button id="prev" type="button" aria-label="Previous page">&#8592;</button><button id="next" type="button" aria-label="Next page">&#8594;</button></div>
+<script>
+var layers=Array.prototype.slice.call(document.querySelectorAll('.layer'));
+var counter=document.getElementById('counter');
+var i=0;
+function show(n){
+  i=Math.max(0,Math.min(layers.length-1,n));
+  layers.forEach(function(l,k){ l.classList.toggle('active',k===i); });
+  counter.textContent='Page '+(i+1)+' of '+layers.length;
+  try{ history.replaceState(null,'','#'+layers[i].id); }catch(e){}
+}
+document.getElementById('prev').addEventListener('click',function(){ show(i-1); });
+document.getElementById('next').addEventListener('click',function(){ show(i+1); });
+var startHash=(location.hash||'').replace('#','');
+if(startHash){ for(var k=0;k<layers.length;k++){ if(layers[k].id===startHash){ i=k; break; } } }
+show(i);
+</script>
+</body>
+</html>

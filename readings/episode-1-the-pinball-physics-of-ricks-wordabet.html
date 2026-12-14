@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episode 1 — The Pinball Physics of Rick&#x27;s Wordabet — mocgoogle.com, free</title>
+<style>
+  html, body { height: 100dvh; overflow: hidden; }
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif; background:#101418; color:#e8e4da; line-height:1.6; }
+  * { box-sizing: border-box; }
+  .counter { position: fixed; top: .7rem; right: 1rem; color: #b8b2a4; font-size: .85rem; font-style: italic; z-index: 60; }
+  .stack { position: relative; z-index: 1; }
+  .layer { height: 100dvh; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 2.4rem 1rem 5.4rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow: hidden; }
+  .layer.active { display: flex; }
+  .roomhead { text-align:center; font-size:.95rem; letter-spacing:.12em; color:#9fc7e8; margin-bottom:.25rem; }
+  h1 { text-align:center; font-size:2.6rem; margin:.2rem 0 .4rem; color:#f5f1e6; line-height:1.15; }
+  h1.rtitle { font-size:2rem; }
+  h2 { color:#d9b45b; font-size:1.3rem; margin:.4rem 0 .8rem; width:100%; }
+  h3 { color:#d9b45b; font-size:1.15rem; margin:.4rem 0 .8rem; width:100%; }
+  p { font-size:1.19rem; line-height:1.55; margin:0 0 1rem; width:100%; }
+  .dateline { text-align:center; color:#d9b45b; font-style:italic; font-size:1.05rem; margin-bottom:1.4rem; }
+  .roomline { text-align:center; font-size:1.19rem; line-height:1.55; max-width:36rem; }
+  a { color:#9fc7e8; }
+  .back { text-align:center; margin-top:2rem; font-size:1.05rem; }
+  .nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: .6rem; padding: .8rem; z-index: 60; }
+  .nav button { font-size: 1.2rem; color: #d9b45b; background: #18202a; border: 1px solid #d9b45b; border-radius: 50%; width: 2.6rem; height: 2.6rem; cursor: pointer; font-family: Georgia, 'Times New Roman', serif; }
+  .entry { display:flex; flex-wrap:wrap; gap:.1rem .8rem; align-items:baseline; width:100%; padding:.38rem 0; border-bottom:1px solid #232c3a; }
+  .entry a { font-size:1.19rem; flex:1 1 11rem; min-width:0; }
+  .entry .meta { margin-left:auto; text-align:right; color:#b8b2a4; font-size:.95rem; }
+</style>
+<script data-goatcounter="https://mocgoogle.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="counter" id="counter">Page 1 of 1</div>
+<main class="stack">
+
+<section class="layer" id="p1">
+<div class="roomhead">MocGooGLE.coM &middot; free</div>
+<h1 class="rtitle">Episode 1 — The Pinball Physics of Rick&#x27;s Wordabet</h1>
+<div class="dateline">October 27, 2026</div>
+</section>
+<section class="layer" id="p2">
+<p>A NotebookLM conversation about Richard Latimer&#x27;s work. These are the podcast hosts&#x27; words, written out from the audio. Richard Latimer is the creator they are talking about. Transcribed from the audio on 2026-12-13. Running time 21 minutes 10 seconds. Read in 6 parts of about four minutes each.</p><p class="roomline"><a href="../player.html?ep=1">Listen to Episode 1 (audio)</a></p><p class="roomline"><a href="#sources" onclick="show(layers.length-2);return false;">Sources &amp; verify</a></p><p class="roomline">Full story: read Parts 1&ndash;6 in order. Each part is labeled with its minutes.</p>
+</section>
+<section class="layer" id="p3"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 1 of 6</h1><div class="dateline">About four minutes &middot; minutes 0&ndash;4 of the podcast</div></section>
+<section class="layer" id="p4">
+<p>Imagine trying to read a word, but instead of scanning a simple line of text from left to right, the letters just sort of explode. Right. They explode into this vibrating color-coded geometric shape. Yeah, exactly. A shape that bounces around like a pinball and literally maps out the flow of time. Sounds incredibly chaotic, right? Oh, totally chaotic. But, you know, what if that wild spatial method is actually a far more logical way for your brain to process language? It really challenges everything we take for granted about reading.</p>
+</section>
+<section class="layer" id="p5">
+<p>We&#x27;re so conditioned to think of language as a little rigid, two-dimensional list. Yeah, you read a word, look at a definition, and move straight down the page. And sure, it gets the job done. But it forces your brain into a very narrow line-by-line box. Which brings us to the stack of design notes sitting right in front of us. These are incredibly detailed diagrams, completely fresh, all dated today actually, October 26, 2026. Right. From a creator named Rick. Yeah, Rick.</p>
+</section>
+<section class="layer" id="p6">
+<p>And Rick&#x27;s mission here is to basically tear up the traditional dictionary and replace it with something he calls a word about, which is essentially a book of circles. A book of circles that entirely shifts the paradigm. We aren&#x27;t just changing fonts or page layouts here. We are changing the actual architecture of how a word exists on a page. Okay, let&#x27;s unpack this. How do we even begin to build this new word-a-bit circle? Like, if I&#x27;m looking at a blank page, what&#x27;s the first step? We have to start by building the canvas. Rick&#x27;s very first iteration was pretty logical conceptually.</p>
+</section>
+<section class="layer" id="p7">
+<p>He took the standard 26 letters of the English alphabet. And he just bent them around a full 360-degree circle. Which, I mean, makes sense on the surface. You want to use the whole space, right? Right. But when you actually do the math, it totally falls apart. If you divide it 360-degree circle by 26 letters, you end up with each letter sitting about 13.85 degrees apart. Oh, wait. 13.85. That&#x27;s a terrible number. It&#x27;s this completely messy fraction. It&#x27;s mathematically ugly. And it makes drawing precise shapes really difficult. Now, this full circle design actually superseded an earlier draft he had.</p>
+</section>
+<section class="layer" id="p8">
+<p>In that one, he tried spacing the letters at exactly 9 degrees to make the math cleaner. Oh, okay. But think about what happens if you space 26 letters just 9 degrees apart. Yeah, you don&#x27;t cover the whole circle. Right, let me picture that 9 times 26 is what? About 234 degrees. You leave a massive chunk of the circle totally blank. Exactly. It would look completely lopsided. I&#x27;ll clumped up on the right side. Precisely. You end up with an empty west side as he called it. So a full 360 degrees spread is visually better, but that 13.85 degrees step is just a nightmare. I can imagine.</p>
+</section>
+<section class="layer" id="p9">
+<p>And beyond the ugly math, there&#x27;s a much more glaring problem with a 26 letter ring. I mean, how do you write a sentence without punctuation? Oh, wow. Yeah, you can&#x27;t add dictionary or, you know, any written language can&#x27;t just be letters. You need periods, commas, all of it. So how did he fix it? This is where we get to the breakthrough from today&#x27;s notes. Rick introduced what he calls the clock rule. He realized he needed to expand the ring. Okay. So instead of 26 characters, he bumped it up to exactly 30 characters. Oh, I see where this is going.</p>
+</section>
+<section class="layer" id="p10">
+<p>So if we take a 360 degrees circle and divide it by 30, that&#x27;s exactly 12 degrees per step. Exactly 12 degrees. No fractions. That&#x27;s incredibly clean. It creates a perfectly symmetrical arena. Let&#x27;s visualize it like a clock face. You place the letter A, write a top dead center, noon or zero degrees. Got it. You just walk clockwise. Every 12 degrees, you place the next letter. So B is at 12 degrees, C is at 24 degrees, and so on. Where does the alphabet actually end in that setup? By the time you get to Z, you are sitting at exactly 300 degrees on the circle. Let me think about that clock face for a second.</p>
+</section>
+<section class="layer" id="p11"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 2 of 6</h1><div class="dateline">About four minutes &middot; minutes 4&ndash;8 of the podcast</div></section>
+<section class="layer" id="p12">
+<p>300 degrees is like the 10 o&#x27;clock position. So from 10 o&#x27;clock back up to noon, you have this 60 degree gap just sitting there empty. I&#x27;m assuming that&#x27;s where the punctuation lives. That is the genius of the clock rule. That remaining gap perfectly fits four punctuation marks to bring us to 30 total characters. Right after Z, you place a period at 312 degrees, then a comma at 324, an exclamation point at 336, and finally a question mark at 348 degrees, which closes the gap right before you hit A again. It&#x27;s like the punctuation marks are the final hour of a clock winding down before midnight.</p>
+</section>
+<section class="layer" id="p13">
+<p>It&#x27;s really satisfying how neatly that locks into place. It really is. But okay, we have our clock face now. We&#x27;ve got perfectly spaced letters and punctuation. How do you actually read something? If I open this Wordabet, I&#x27;m just looking at a ring. Well, this is where the static text becomes a dynamic geometric shape. You no longer read line by line in this system, you read shape by shape. Shape by shape. Every single word creates a specific path across the circle, and that path is actually color coded based on the grammatical function of the word.</p>
+</section>
+<section class="layer" id="p14">
+<p>So the color tells you what kind of word it is before you even know what it says. Exactly. I&#x27;m looking at the examples in the notes here. Let&#x27;s take the word tree. Rick classifies this as a noun, so the path drawn between its letters is sky blue. Think about what that does for a learner. Your eye sees sky blue, and you bring instantly categorized as the object. Yeah, that&#x27;s powerful. To draw it, you start at the T, draw a straight line across the inner circle to the R, then align down to the E, and so on. It creates this very specific sky blue constellation. And it changes for other parts of speech.</p>
+</section>
+<section class="layer" id="p15">
+<p>The word make is a verb, so its geometric shape is drawn in this vibrant orange. You bounce from M to A to K to E. Right, vibrant orange for verbs. And good is an adjective, so it&#x27;s mapped out in neon green. And words that link things together like that, which he calls a connector, get traced out in electric purple. It adds an entirely new dimension to reading, but no matter what color the shape is, every word has to show you where to begin. The very first letter of the word always gets a gold star. That&#x27;s your anchor point. Here&#x27;s where it gets really interesting, though. Let&#x27;s go back to the word tree.</p>
+</section>
+<section class="layer" id="p16">
+<p>It has a double letter to ease. Yep. If I&#x27;m drawing lines from letter to letter, and I land on the E, how do I draw a line to a letter I&#x27;m already standing on? You don&#x27;t draw a line. Rick solved this with something he calls the circling rule. If you hit a letter point, and the spelling requires that exact same letter immediately again, you don&#x27;t try to draw a line to nowhere. Right. Instead, you just draw a little circle around that letter&#x27;s point on the ring. So for T-R-E-E, the sky blue line goes from T to R to E, and then you literally just loop a little circle around the E point. Yes.</p>
+</section>
+<section class="layer" id="p17">
+<p>That little circle explicitly signifies a count of two. You hit the point twice, so you say the letter twice. Makes sense. Same thing for our neon green adjective, G-O-O-D. You draw a line from G to O, loop a circle around the O to show the double letter, and then draw a line to D. Okay, but let me push back on this for a second because the word that in electric purple starts with a T and ends with a T. Right. If I draw from T to H to A and then back to T, do I draw a circle around the T at the end? No. And it&#x27;s a very important distinction in how the geometry works.</p>
+</section>
+<section class="layer" id="p18"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 3 of 6</h1><div class="dateline">About four minutes &middot; minutes 8&ndash;12 of the podcast</div></section>
+<section class="layer" id="p19">
+<p>A return to your starting point doesn&#x27;t get a circle. Oh, it doesn&#x27;t. For that, you start at the gold star on T, go to H, go to A, and then the line shoots straight back to the starting star. The shape physically closes. Gotcha. The line returning is all the visual data your brain needs to know you&#x27;ve hit T a second time. The little circle is reserved strictly for consecutive double letters in the middle of a path. Got it. The closed loop tells its own story. But looking at these more complex words in the notes, I&#x27;m seeing a massive logistical problem. Oh, yeah.</p>
+</section>
+<section class="layer" id="p20">
+<p>If you have lines jumping all the way across the 360 degree circle, sometimes moving clockwise, sometimes counterclockwise, they are going to cross over each other constantly. True. It&#x27;s going to look like a spider web. How does my brain know which way the spelling is actually moving? I feel like I&#x27;d get completely lost in the shape. And you would. Yeah. If the path just jumps wildly back and forth across the center, the geometry becomes visual noise. Rick recognized this and his solution is something he calls the direction patch. He implemented it using what he termed the black dot standard. Black dots.</p>
+</section>
+<section class="layer" id="p21">
+<p>Where are they putting those on the letters? No, they sit exactly in the empty gaps between the letters. If every letter is 12 degrees apart, the black dots sit right at the halfway mark between them. Oh, I see. Mathematically, they sit at the letters angle plus six degrees. So they are dead center in the negative space, right? Visually, these dots sit just inside the black outer ring resting on the white face of the circle. This makes them highly visible. They aren&#x27;t just empty space anymore. There are physical waypoints that the lines have to interact with.</p>
+</section>
+<section class="layer" id="p22">
+<p>And this is where Rick introduces this analogy that I completely love. He calls it the pinball model. The great analogy. We have to stop thinking of these words as static drawings. And imagine this circle as a literal pinball machine. The spelling, you know, the sequence of letters you were trying to build is the pinball. The letters themselves or the targets the ball has to hit. Right. And those black dots sitting between the letters, those are the bumpers. What&#x27;s fascinating here is how Rick takes Newton&#x27;s law of action and reaction and applies it to reading. Think about how a bumper works on a pinball table.</p>
+</section>
+<section class="layer" id="p23">
+<p>It&#x27;s bolted down. Yeah. When the ball hits it, there is an equal and opposite reaction. The ball pushes into the bumper and the bumper pushes the ball back, deflecting it toward the next target. It physically bounces off the dot. It bounces. And because the bumper is fixed, that reaction always propels the spelling forward to the next step. Wait, let me make sure I&#x27;m wrapping my head around this. Let&#x27;s say the ball hits a bumper on the far right side of the circle. And the reaction bounces it all the way back to a letter on the far left side. Okay. It completely changed direction in physical space.</p>
+</section>
+<section class="layer" id="p24">
+<p>Doesn&#x27;t that mean I&#x27;m reading backward? That is exactly the illusion Rick is breaking. It changes direction in space, but the spelling never goes backward in time. Oh. The spelling is always moving forward from one target to the next. The bounce resolves the confusion. You don&#x27;t have to guess which line came first when they cross. You just follow the trajectory of the bounces, and you are always reading in the correct chronological order. Oh wow. It completely separates space and time. Spatial direction can shift constantly with every bounce, but the forward momentum of the spelling never stops.</p>
+</section>
+<section class="layer" id="p25">
+<p>You just follow the physics. It&#x27;s a brilliant application of mechanics. And there&#x27;s actually a really elegant layer of math beneath these bounces, specifically regarding what Rick calls odd to even parity. Parity, like matching things up. How does that work with 30 characters? Well, let&#x27;s assign numbers to our clock face. A is character 1, B is 2, C is 3, and so on. A is not a number. Right. Now, if you are at A, and you draw straight line directly across the dead center of the circle to the exact opposite point, which is 180 degrees away, you are taking exactly 15 steps along the ring. Okay. I&#x27;m with you.</p>
+</section>
+<section class="layer" id="p26"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 4 of 6</h1><div class="dateline">About four minutes &middot; minutes 12&ndash;16 of the podcast</div></section>
+<section class="layer" id="p27">
+<p>1 plus 15 is 16. And 16 is an even number. Because 15 is an odd number of steps. Jumping perfectly across the center of a 30 character circle will always flip the parity. You go from an odd character to an even character or from an even to an odd. Okay, I follow the math. An odd number plus 15 is an even number. But pushback here, so what? So what? Yeah. Why does this mathematical rhythm matter to me if I&#x27;m just a learner trying to spell the word APPLE? I&#x27;m not thinking about odds and evens. You aren&#x27;t consciously thinking about it, but your brain is.</p>
+</section>
+<section class="layer" id="p28">
+<p>The brain is constantly looking for underlying patterns to reduce cognitive load. That&#x27;s true. Think about the black top bumpers again. They sit exactly between the letters. They act as mirrors between neighbors. And since neighbors are sequential, you know, 1, 2, 3, 4, they are always one odd and one even. Oh, I see. So bouncing off a bumper between two letters is always swapping an odd for an even. Right. Whether you bounce off a bumper or jump straight across the middle, the word-a-bit maintains a strict odd to even rhythm. It prevents the visual information from becoming total chaos. Wow.</p>
+</section>
+<section class="layer" id="p29">
+<p>You&#x27;re subconscious tracks that alternating rhythm, kind of like a metronome. And it helps lock the sequence into your memory far better than random, un-patterned lines ever could. That is wild. You&#x27;re experiencing geometry, physics, and a mathematical metronome just by looking at a word. But okay, as brilliant as the pinball physics and the parity rhythms are, I noticed a pretty big loophole in the notes. A loophole? Yeah. Let&#x27;s go back to our electric purple connector word, THAT. We said it starts at T with a gold star, bounces around, and then the shape closes by returning to the exact same T.</p>
+</section>
+<section class="layer" id="p30">
+<p>Yes, the closed loop. If I am a student, and I get handed this flash card for the very first time, and the shape is a perfect closed loop, how do I know where the first line goes? Ah. You said there&#x27;s a gold star at T, but the line&#x27;s coming in and going out of T, look identical. I could follow the loop backward and read THT instead of THAT. The pinball bumpers don&#x27;t help if I don&#x27;t know the starting launch angle. That&#x27;s a legitimate flaw in a purely geometric system. The circling rule doesn&#x27;t help because it&#x27;s not a double letter in the middle.</p>
+</section>
+<section class="layer" id="p31">
+<p>The bumpers don&#x27;t help because you&#x27;re starting and stopping on the same spot. Exactly. Rick recognized that physics alone couldn&#x27;t fix this start timing, so he introduced a numerical layer to the design. So what did he do? Did he just number the lines? He numbered the steps on the card itself. For the word THAT, the starting T gets a 1 placed just to its left. Visually this one is printed in white and sits out on the black outer ring. Okay, a 1 on the black ring. Then, because the spelling dictates that you&#x27;re going to hit that exact same T again to close the word, it gets a 3 placed on its right side.</p>
+</section>
+<section class="layer" id="p32">
+<p>That 3 is printed in black, sitting on the white interface of the circle. Wait, hold on. A 3 next to the T in that. But that has 4 letters, THAT. Why is there a 3 if the final T is the fourth letter of the word? That&#x27;s exactly what trips most people up at first. It doesn&#x27;t mean it&#x27;s the third letter. It means it happens exactly three steps later in the sequence. Oh! Okay, let me walk through that. I&#x27;m at the starting T. Moving from T to H is one step. From H to A is step two. Right. And moving from A back to T is step three. It&#x27;s measuring the physical leaps not counting the letters. Exactly.</p>
+</section>
+<section class="layer" id="p33">
+<p>And this introduces a concept Rick calls dual memory. By integrating the letters on the ring with these step numbers, you are giving the brain two entirely distinct codes to lock on to. Two codes. Yeah. The numbers act as temporary lockers holding the timing pattern of the word. So the spelling itself, the letters, is one code. And the numerical pattern of the steps is a second completely parallel code. And because a word spelling never changes, its number pattern will never change either. They are permanently locked together. Which is incredibly robust for memory retention.</p>
+</section>
+<section class="layer" id="p34"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 5 of 6</h1><div class="dateline">About four minutes &middot; minutes 16&ndash;20 of the podcast</div></section>
+<section class="layer" id="p35">
+<p>You now have two distinct pathways in your brain to recall the exact same word. That makes total sense. Remember the visual shape it makes. Or you can remember the rhythmic timing of the numbers. If you forget one, your brain can rely on the other to bring the word back. So what does this all mean? We&#x27;ve gone from looking at a heavy boring list of words on a piece of paper to this 30 point geometric clock face. Spelling is now a pinball bouncing through time, generating color-coded shapes that are locked together by odd even parity and numerical step codes. It&#x27;s a lot.</p>
+</section>
+<section class="layer" id="p36">
+<p>It&#x27;s incredibly dense, but somehow feels more natural. Well, if we connect this to the bigger picture, it leads to a profound realization Rick documented today regarding pi. And what it tells us about the nature of time itself. What? Pi? Like 3.14? How did we get to pi? Because the entire Wordabet relies on circles. In any time you deal with a perimeter of a circle, you are inherently bound by pi. Right. Pi, as we know, is the ratio of a circle&#x27;s circumference to its diameter and its decimals never terminate. It goes on forever. Now, in terms of angles, our math was clean.</p>
+</section>
+<section class="layer" id="p37">
+<p>30 steps of 12 degrees, perfectly equals 360 degrees. Very clean. But when you try to measure the actual physical arc length along the curved edge of the circle in real units, like millimeters or inches, you have to multiply by pi. And because pi never ends, that physical measurement is never going to be a perfectly clean whole number. There&#x27;s always going to be a messy remainder. Right. Rick points out that the circle carries this inherent lopsidedness because of pi. It can never be sliced into perfectly whole, terminating physical units along its edge.</p>
+</section>
+<section class="layer" id="p38">
+<p>Okay, I get the math theory there, but how does the lopsided edge of a circle relate to a dictionary? It relates to what Rick calls the arc of time. In this system, a word isn&#x27;t just a static shape floating in empty space. It&#x27;s a sequence that actually unfolds in time. Oh, I see. Think about speaking. Every time you hit a letter on the ring, that represents a distinct moment. And the physical curved arc along the edge of the circle between two letters. That represents the actual span of time between speaking those sounds. Whoa. Let me make sure I&#x27;m grasping this.</p>
+</section>
+<section class="layer" id="p39">
+<p>So a longer physical line drawn on the flash card literally represents a longer stretch of time passing in the real world when you say the word. Yes. A longer physical arc equates to a longer amount of time. A shorter arc is a shorter amount of time. And when the pinball bounces off a blank space bumper, that represents a distinct beat, a moment of reflection in that timeline. That&#x27;s incredible. Space and time are completely unified in the geometry of the drawing. You are visually seeing how far apart the letters are in space. And simultaneously mapping how much time sits between them when spoken aloud.</p>
+</section>
+<section class="layer" id="p40">
+<p>And it links back to pie. Exactly. Because time itself is continuous and doesn&#x27;t break into perfect little terminating blocks, it mirrors the non-terminating nature of pie on the circle. That is just, well, it&#x27;s a stunning way to visualize human language. It really is. This all up, this deep dive shows how Rick&#x27;s notes completely dismantle our understanding of what a dictionary can be. We are taking words away from being simple flat lists. Right. We&#x27;re turning them into dynamic vibrating shapes governed by geometry by the physics of action and reaction and by the continuous flow of time.</p>
+</section>
+<section class="layer" id="p41">
+<p>It caters to multiple dimensions of learning simultaneously. Visual, spatial, numerical, and chronological. You aren&#x27;t just reading. You&#x27;re experiencing the architecture of a word. It truly is a total sensory and mathematical mapping of language. But, you know, this raises an important question, something that wasn&#x27;t explicitly spelled out in the notes, but feels like the inevitable next frontier for this design. What&#x27;s that?</p>
+</section>
+<section class="layer" id="p42"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 6 of 6</h1><div class="dateline">About four minutes &middot; minutes 20&ndash;22 of the podcast</div></section>
+<section class="layer" id="p43">
+<p>Well, if every single word in this word about has its own distinct measurable geometric shape and numerical rhythm, completely bypassing the traditional linear reading of letters left to right, could this visual dual code fundamentally revolutionize how people with dyslexia or reading based learning disabilities process language? Oh, absolutely. Think about it. If a brain struggles to decode linear phonetic symbols but excels at spatial reasoning and pattern recognition, this system effectively allows them to see a word as a single spatial color coded object. It becomes a shape that can recognize instantly.</p>
+</section>
+<section class="layer" id="p44">
+<p>Exactly. Right. Rather than a frustrating string of characters, they have to decode piece by piece. It could be the key to bypassing those phonetic hurdles entirely. Well, that is a massive paradigm shift. Instead of forcing a brain to adapt to a rigid line of text, you just change the geometry of the language to match how the brain naturally wants to work. It&#x27;s an incredible thought to mull over, and it really shows the potential power of this Wordabet. Thank you all so much for joining us on this deep dive today. Keep questioning, keep exploring, and we&#x27;ll catch you next time.</p>
+</section>
+<section class="layer" id="sources">
+<div class="roomhead">MocGooGLE.coM &middot; free</div>
+<h1 class="rtitle">Sources &amp; verify</h1>
+<div class="dateline">Episode 1 &middot; full reading in 6 labeled parts</div>
+<p>Check any line against the sound: <a href="../player.html?ep=1">listen to the full Episode 1 audio</a>. Every part above is labeled with its minutes in the podcast, so a reader can jump to that minute and hear the words.</p>
+<p>These words were written out from the episode audio on December 13, 2026, by machine listening (about 98% word accuracy), then built into this reading page. Names Rick uses often — Latimer, Brainiac, Wordabet — were spelled Rick's way at page-build time.</p>
+<p>Rick's source readings for this episode: <a href="wordabet-a-book-of-circles.html">Wordabet, a Book of Circles</a>, <a href="the-new-dictionary-book-one.html">The New Dictionary, Book One</a>, <a href="the-new-dictionary-addendum-candidates-october-20.html">The New Dictionary — Addendum Candidates (October 20)</a>, and <a href="brainiac-flashcard-dictionary-addendum-a.html">Brainiac Flashcard Dictionary: Addendum A</a>. In Part 1 the hosts describe working from Rick's design notes dated October 26, 2026.</p><p>Rick's related source readings from his notebook shelf: <a href="wordabet-a-book-of-circles.html">Wordabet, a Book of Circles</a>, <a href="physics-in-alien-space-the-chapters-introduction-and-chapters-one-through-nine.html">Physics in Alien Space — The Chapters (Introduction and Chapters One through Nine)</a>, <a href="physics-in-alien-space-fourth-binding-frame-contents-and-binding-notes.html">Physics in Alien Space (fourth binding) — frame, contents, and binding notes</a>.</p>
+<p>More full readings: <a href="../reading.html#transcripts1">the Transcripts shelf</a> at <a href="../index.html">mocgoogle.com</a>, free.</p>
+</section>
+<section class="layer" id="p45">
+<div class="back"><a href="../reading.html">Back to the Reading index</a></div>
+</section>
+</main>
+<div class="nav"><button id="prev" type="button" aria-label="Previous page">&#8592;</button><button id="next" type="button" aria-label="Next page">&#8594;</button></div>
+<script>
+var layers=Array.prototype.slice.call(document.querySelectorAll('.layer'));
+var counter=document.getElementById('counter');
+var i=0;
+function show(n){
+  i=Math.max(0,Math.min(layers.length-1,n));
+  layers.forEach(function(l,k){ l.classList.toggle('active',k===i); });
+  counter.textContent='Page '+(i+1)+' of '+layers.length;
+  try{ history.replaceState(null,'','#'+layers[i].id); }catch(e){}
+}
+document.getElementById('prev').addEventListener('click',function(){ show(i-1); });
+document.getElementById('next').addEventListener('click',function(){ show(i+1); });
+var startHash=(location.hash||'').replace('#','');
+if(startHash){ for(var k=0;k<layers.length;k++){ if(layers[k].id===startHash){ i=k; break; } } }
+show(i);
+</script>
+</body>
+</html>

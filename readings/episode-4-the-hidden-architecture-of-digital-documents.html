@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episode 4 — The hidden architecture of digital documents — mocgoogle.com, free</title>
+<style>
+  html, body { height: 100dvh; overflow: hidden; }
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif; background:#101418; color:#e8e4da; line-height:1.6; }
+  * { box-sizing: border-box; }
+  .counter { position: fixed; top: .7rem; right: 1rem; color: #b8b2a4; font-size: .85rem; font-style: italic; z-index: 60; }
+  .stack { position: relative; z-index: 1; }
+  .layer { height: 100dvh; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 2.4rem 1rem 5.4rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow: hidden; }
+  .layer.active { display: flex; }
+  .roomhead { text-align:center; font-size:.95rem; letter-spacing:.12em; color:#9fc7e8; margin-bottom:.25rem; }
+  h1 { text-align:center; font-size:2.6rem; margin:.2rem 0 .4rem; color:#f5f1e6; line-height:1.15; }
+  h1.rtitle { font-size:2rem; }
+  h2 { color:#d9b45b; font-size:1.3rem; margin:.4rem 0 .8rem; width:100%; }
+  h3 { color:#d9b45b; font-size:1.15rem; margin:.4rem 0 .8rem; width:100%; }
+  p { font-size:1.19rem; line-height:1.55; margin:0 0 1rem; width:100%; }
+  .dateline { text-align:center; color:#d9b45b; font-style:italic; font-size:1.05rem; margin-bottom:1.4rem; }
+  .roomline { text-align:center; font-size:1.19rem; line-height:1.55; max-width:36rem; }
+  a { color:#9fc7e8; }
+  .back { text-align:center; margin-top:2rem; font-size:1.05rem; }
+  .nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: .6rem; padding: .8rem; z-index: 60; }
+  .nav button { font-size: 1.2rem; color: #d9b45b; background: #18202a; border: 1px solid #d9b45b; border-radius: 50%; width: 2.6rem; height: 2.6rem; cursor: pointer; font-family: Georgia, 'Times New Roman', serif; }
+  .entry { display:flex; flex-wrap:wrap; gap:.1rem .8rem; align-items:baseline; width:100%; padding:.38rem 0; border-bottom:1px solid #232c3a; }
+  .entry a { font-size:1.19rem; flex:1 1 11rem; min-width:0; }
+  .entry .meta { margin-left:auto; text-align:right; color:#b8b2a4; font-size:.95rem; }
+</style>
+<script data-goatcounter="https://mocgoogle.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="counter" id="counter">Page 1 of 1</div>
+<main class="stack">
+
+<section class="layer" id="p1">
+<div class="roomhead">MocGooGLE.coM &middot; free</div>
+<h1 class="rtitle">Episode 4 — The hidden architecture of digital documents</h1>
+<div class="dateline">October 27, 2026</div>
+</section>
+<section class="layer" id="p2">
+<p>A NotebookLM conversation about Richard Latimer&#x27;s work. These are the podcast hosts&#x27; words, written out from the audio. Richard Latimer is the creator they are talking about. Transcribed from the audio on 2026-12-13. Running time 20 minutes 10 seconds. Read in 6 parts of about four minutes each.</p><p class="roomline"><a href="../player.html?ep=4">Listen to Episode 4 (audio)</a></p><p class="roomline"><a href="#sources" onclick="show(layers.length-2);return false;">Sources &amp; verify</a></p><p class="roomline">Full story: read Parts 1&ndash;6 in order. Each part is labeled with its minutes.</p>
+</section>
+<section class="layer" id="p3"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 1 of 6</h1><div class="dateline">About four minutes &middot; minutes 0&ndash;4 of the podcast</div></section>
+<section class="layer" id="p4">
+<p>So usually when you sit down to read a document, you have this ingrained expectation, right, that the medium you&#x27;re holding is completely passive. Right, it&#x27;s just paper. Exactly. You pull a letter out of an envelope and the paper doesn&#x27;t demand anything of you before you&#x27;re allowed to read the ink. It&#x27;s just, well, it&#x27;s just sitting there waiting for your eyes. Yeah, the medium is supposed to be invisible. I mean, the physical world of paper is just a vehicle, you know. It doesn&#x27;t actively monitor your reading process or check if you have the right kind of eyeglasses before it reveals what&#x27;s written on it.</p>
+</section>
+<section class="layer" id="p5">
+<p>Right, it&#x27;s super straightforward. But today, you and I, and you listen in, we are stepping into the world of modern digital workspaces. And in this environment, that invisible paper is, well, it&#x27;s very, very visible. Oh, absolutely. But we&#x27;re looking at a landscape that fundamentally changes how humans interact with recorded information. And honestly, we stumbled into this entirely by accident based on the sources we have today. Yeah, it&#x27;s such a wild accident. Normally, we take a stack of sources. You know, there&#x27;s a lot of articles, reports, data, and we pull out the most important insights for you to use.</p>
+</section>
+<section class="layer" id="p6">
+<p>Right, the usual deep dive material. Yeah. And today, our sources look standard at first glance. We were given three documents. One is titled Brainiac Flashcard Dictionary Addendum A in parentheses, four new words. Another is called Brainiac&#x27;s word an area. And the last one is simply named untitled document. I mean, it sounds like the digital backpack of a studious, if maybe slightly disorganized learner. Right. I was fully prepared to unpack four new vocabulary words for you. But okay, let&#x27;s unpack this. There&#x27;s a twist, a massive twist.</p>
+</section>
+<section class="layer" id="p7">
+<p>When we actually opened up these sources, because of how the data was scraped, we didn&#x27;t get a list of flashcards. We didn&#x27;t get a dictionary at all. Nope, not even close. We got the raw underlying architectural text of the document platform itself. We got the hidden scaffolding that surrounds the blank page. It&#x27;s incredible. We basically ended up with a complete textual dump of the user interface. The hidden menus, the background error messages, and like all the co-level prompts. So we&#x27;re not treating this as an error. We are treating this as an archeological dig.</p>
+</section>
+<section class="layer" id="p8">
+<p>Today, we are exploring the invisible interface you stare at every single day, but never actually read. And it turns out this hidden metadata reveals some really profound insights. Oh, it&#x27;s wild. It shows us things about conditional access, global communication, and just how software quietly shapes our entire workflow. Because we take the blank page for granted. We assume it&#x27;s just a digital piece of paper. But as these sources demonstrate, that page is a highly complex engine. Continuously running in the background. Yeah. And I want to start with the concept of conditional access, because that hit me right away.</p>
+</section>
+<section class="layer" id="p9">
+<p>It&#x27;s glaring. You open this Brainiac flashcard dictionary, expecting to just study your four little words. And the very first thing the system tells you is this warning literally quote, this browser version is no longer supported. Please upgrade to a supported browser. Followed by a learn more link and a dismiss option. Right. So it feels it feels like trying to enter a public library to read a very simple book. But the librarian is acting like a bouncer at an exclusive club. That&#x27;s a great way to put it. They look at you. Look at your glasses and say, no, sorry. Those glasses are an older model.</p>
+</section>
+<section class="layer" id="p10">
+<p>You can&#x27;t read the books here today. Like why? If this is just plain text, just four vocabulary words. Why is our access conditional on constant software upgrades? I mean, text file is a text file, right? Well, what&#x27;s fascinating here is that we&#x27;re seeing the mechanics of digital decay, digital decay. Yeah. In the physical world, a journal from 100 years ago is still perfectly readable. The content is entirely separate from its medium. Right. The paper doesn&#x27;t break. Exactly. But in the digital workspace, we see in these sources, the content and the medium are hopelessly fused together.</p>
+</section>
+<section class="layer" id="p11"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 2 of 6</h1><div class="dateline">About four minutes &middot; minutes 4&ndash;8 of the podcast</div></section>
+<section class="layer" id="p12">
+<p>You don&#x27;t actually own a static file anymore. Wait. So what do I own? You are leasing access to a viewing environment. If you&#x27;re viewing environment, the browser falls out of date. The platform cuts you off. They do it to ensure uniformity and security on their servers. Wow. So the document isn&#x27;t a file on my hard drive. No, it&#x27;s a live breathing connection to a server somewhere. And the sources show that connection struggling right after the browser warning the text gives us these little ambient status updates, like trying to connect and request edit access.</p>
+</section>
+<section class="layer" id="p13">
+<p>Yeah, you really have to highlight the extreme ephemerality of the modern document. If that server connection drops, or if the platform updates its underlying code and your browser doesn&#x27;t match, your access to your own addendum of four new words can just vanish. That is so fragile, which actually leads perfectly into one of the most interesting, almost haunting details in this entire data dump. Oh, I know exactly what you&#x27;re going to say. Right amidst all this sterile robotic UI text, you know, things like file edit view, tools. There is a single solitary human name that got captured in the scrape.</p>
+</section>
+<section class="layer" id="p14">
+<p>It simply says one viewer, Richard Latimer Idol. Yes, the ghost collaborator. Who is Richard Latimer Idol? He&#x27;s just hanging out there in the metadata, a lone viewer trapped in this unsupported browser state. It&#x27;s such a bizarre artifact to find in the raw code. It really is. But beyond just being funny, it fundamentally changes the psychological space of writing, doesn&#x27;t it? You open a document and you&#x27;re not alone. You have an icon letting you know Richard is watching. It illustrates the ambient traces of collaboration that these platforms engineer historically writing was a solitary act. You in the paper.</p>
+</section>
+<section class="layer" id="p15">
+<p>Right. Totally private. But now when you work in these spaces, the system tracks exactly who is there, whether they are actively typing or in Richard&#x27;s case, just idle. And it broadcasts that presence to everyone else. How he&#x27;s just thought of that as a helpful feature. So you don&#x27;t type over your co-workers paragraph, but you&#x27;re saying it&#x27;s deeper than that. Much deeper. Consider the psychological shift. You were never just drafting a raw thought anymore. You are performing the act of writing for Richard Latimer Idol, whoever he may be. Wow, performing. That&#x27;s a strong word.</p>
+</section>
+<section class="layer" id="p16">
+<p>The system has replaced solitary drafting with constant quiet surveillance of collaboration. The fact that his name is permanently etched into this raw data scrape shows how deeply embedded this network visibility is the platform prioritizes knowing who is in the room over what is actually being written, precisely, that makes total sense. The document is less about the text and more about the network of people looking at the text. And if we pull the thread on this idea of connecting people that brings us to a part of this data dump that honestly staggered me, the localization list.</p>
+</section>
+<section class="layer" id="p17">
+<p>Yes, the sheer scale of global inclusion. Here&#x27;s where it gets really interesting because when you bypass the immediate barrier of the unsupported browser, you hit this massive sprawling list of human languages. It&#x27;s the drop down menu. You probably never click on unless you&#x27;re setting up a brand new computer, exactly. And it starts alphabetically, right? Offer cons, Azerbaijani, Indonesian, Malay, it continues through Catalan, Czech, Welsh, Danish, German. It even lists regional variations like English for Canada, the UK, the US and Swiss standard German. And then, then it hits entirely different scripts.</p>
+</section>
+<section class="layer" id="p18">
+<p>You see the text for Burmese, Belarusian, Russian, Hebrew, Arabic, all the way down to Chinese, Japanese and Korean. It&#x27;s a massive undertaking. I&#x27;m reading this and I realize I completely take for granted that my digital tools just work in English. Why does this simple blank document need to carry the weight of all these languages at once? Because what you are looking at is the sheer invisible weight of global standardization. For a user anywhere in the world to open an untitled document and just start typing, a massive team of developers had to account for dozens of linguistic frameworks simultaneously.</p>
+</section>
+<section class="layer" id="p19"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 3 of 6</h1><div class="dateline">About four minutes &middot; minutes 8&ndash;12 of the podcast</div></section>
+<section class="layer" id="p20">
+<p>But doesn&#x27;t the computer just like swap out the dictionary? It&#x27;s checking against just a spell check thing. Oh, no, it goes so much deeper than just felt check. Think about the engineering required to support Arabic or Hebrew. Right because they read right to left. Exactly. The entire visual interface has to flip and render right to left. And think about the non-latent character sets like Chinese or Japanese, those require complex back end encoding and specialized font rendering engines just to display thousands of unique symbols without crashing the browser. So they aren&#x27;t just translating words.</p>
+</section>
+<section class="layer" id="p21">
+<p>They are rebuilding the physical mechanics of the page for every single culture on that list. Exactly. The digital workspace has shifted from being a localized tool built for one specific market into a universal standard of communication. The ambition embedded in that list is staggering. It really is. The developers are attempting to build the definitive unified container for human thought across the entire globe. To make this interface invisible to you, they had to build an infrastructure that understands how the entire world communicates.</p>
+</section>
+<section class="layer" id="p22">
+<p>It is wild to think that the exact same scaffolding is holding up my grocery list and a business proposal in Tokyo. It&#x27;s the exact same architecture. That&#x27;s crazy, but this actually brings up a great question. We&#x27;ve talked about human languages, but the sources show us that to use this tool, you actually have to interact with a completely different language altogether. Ah, yes. The machine language. Right. The keyboard shortcuts and command functions. The sources are absolutely packed with these hidden keystrokes. It honestly reminds me of being a kid and finding a secret cheat code menu in a video game.</p>
+</section>
+<section class="layer" id="p23">
+<p>Like pressing up up down down for infinite lives. Yes, exactly. So in these documents, you press control plus shift plus S and you activate voice typing. The machine is suddenly listening to you. Press control plus shift plus Y and you summon the dictionary F2 triggers approvals. It&#x27;s a hidden layer of physical interaction that radically alters how you interface with the system. You are just pointing and clicking through a visual menu anymore. You are learning a courted language to speak directly to the processor.</p>
+</section>
+<section class="layer" id="p24">
+<p>And what really struck me was how prominent the accessibility features are within this secret language. They are very front and center. Yeah, right near the top of the raw text in the main menu list, we see accessibility right alongside standard things like file, edit and view. And then deeper in the text, it literally gives instructions, quote, to enable screen reader support, press control plus alt plus C. And we also see the command verbalized to screen reader with options to read out edits, comments, footnotes, headings, graphics, lists, links, tables. I mean, the granularity is incredible.</p>
+</section>
+<section class="layer" id="p25">
+<p>Okay, I want to pause on that because I think most people definitely myself included think of a screen reader as just a basic text to speech robot. Like it just reads the words left to right. And that&#x27;s it. Right. Like a simple audiobook. Exactly. But looking at these commands, it seems a lot more complicated than that. It is immensely more complicated. A document is fundamentally a two dimensional spatial grid. Okay, when you look at a page, your eyes can jump from a header down to a footnote over to a table and back to a paragraph.</p>
+</section>
+<section class="layer" id="p26">
+<p>You intuitively understand the spatial relationship of the information because I can see the whole layout at once. Right. But a screen reader has to translate that two dimensional visual grid into a one dimensional sequential audio stream. Oh, wow. Yeah. So how does it handle something like a complex table with columns and rows. That&#x27;s exactly why those granular verbalized commands are baked into the raw architecture. The system has to contain variables that can announce, you know, you are entering row two column three. The header is X. The data is Y. That&#x27;s intense.</p>
+</section>
+<section class="layer" id="p27"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 4 of 6</h1><div class="dateline">About four minutes &middot; minutes 12&ndash;16 of the podcast</div></section>
+<section class="layer" id="p28">
+<p>It has to announce when a footnote appears so the user can choose to follow it or skip it. It&#x27;s not just reading words. It is narrating the physical architecture of the document. That is fascinating. The document is essentially translating itself in real time. But why is this so heavily integrated into the core text of the platform. Usually you have to dig into a computer system settings to find accessibility tools. But here it&#x27;s treated with the same importance as saving or printing a file. Well, if we connect this to the bigger picture, it represents a fundamental shift in the philosophy of universal design.</p>
+</section>
+<section class="layer" id="p29">
+<p>Universal design. Yeah. When you build the definitive global container for text, you can&#x27;t treat non-visual interaction as an add on or an afterthought. The architecture itself must be completely agnostic to how the information is consumed. Oh, I see. It democratizes access completely redefining what it means to read or write. The interface doesn&#x27;t care if you are using your eyes or your ears. It operates as a deeply complex translation engine to ensure the data is accessible. I love that framing. It&#x27;s not a piece of paper. It&#x27;s a translation engine.</p>
+</section>
+<section class="layer" id="p30">
+<p>And you know, if we take that idea that the document is an active functioning engine rather than a passive sheet of paper, it perfectly explains the final major element in our source text. It really does because if you look closely at these menus, it becomes undeniably clear that a document isn&#x27;t really a document anymore. The paradigm shift here is profound. The sources show us a transition from a static record to a dynamic application. So let&#x27;s talk about the building blocks down in the text. There is a section that literally pitches a new way of working to the user.</p>
+</section>
+<section class="layer" id="p31">
+<p>It says, save time and optimize your workflow with building blocks. And then it defines them as, quote, reusable, customizable and integrated with workspace. And the examples the UI text provides for these blocks are communication, meetings, project management and contact lists. Plus earlier in the UI text, there are commands for variables, linked objects and record video. Okay. I hear the word variable on I instantly think of high school algebra. Right. Finding X. Yeah. What does an algebraic variable have to do with me writing down four vocabulary words are typing up meeting notes?</p>
+</section>
+<section class="layer" id="p32">
+<p>Well, in computer science, a variable is simply a placeholder for a value that can change or be updated. Okay. If your document relies on variables, it means the content on the page is no longer static. It is designed to pull external data, update itself automatically or trigger actions in other software. Can you give me an analogy for that because it feels like a massive leap from just typing on a keyboard? Sure. Think about the difference between a thermometer and a smart thermostat. Okay. I&#x27;m following a traditional word processor is like a thermometer.</p>
+</section>
+<section class="layer" id="p33">
+<p>You type words on to the page and the document simply displays what you typed to static readout. The ultimate goal was to simulate a typewriter and eventually print it out. Right. And you actually still see the print preview and print current tab commands in the text, but honestly reading them now, they almost feel like archaic legacy features compared to the rest of it. Exactly because the new digital document is the smart thermostat. This raises an important question. What is the document actually doing? It doesn&#x27;t just display the temperature and actively triggers the air conditioning based on external inputs.</p>
+</section>
+<section class="layer" id="p34">
+<p>So how does that look on the page? When you insert a meeting building block into this document, you aren&#x27;t just typing text. You were essentially writing a query to a database. Wait, really? So it&#x27;s talking to other programs. Yes, that block likely links directly to your calendar data, pulls in the contact information of the attendees and allows you to assign actionable tasks right there on the page. That&#x27;s wild. If an attendee changes their RSVP in their email, the variable in your document updates automatically. The document is no longer a passive record of a meeting.</p>
+</section>
+<section class="layer" id="p35"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 5 of 6</h1><div class="dateline">About four minutes &middot; minutes 16&ndash;20 of the podcast</div></section>
+<section class="layer" id="p36">
+<p>It is an active functional node in a corporate workflow. That is slightly terrifying, honestly. It is a bit much. Yeah, it&#x27;s almost like the document is trying to organize itself. You go in with the intention of just jotting down some thoughts and the system is like tapping its foot, handing you project management modules and dynamic variables, quietly pressuring you to optimize your workflow. It wants you to be productive. It shifts the entire purpose of the space from expressing a thought to managing a process. It is an environment engineered for maximum efficiency and corporate integration.</p>
+</section>
+<section class="layer" id="p37">
+<p>It wants to capture your workflow, not just your words. And honestly, the brilliance of its design is that it does all of this while maintaining the visual illusion of just being a simple blank page. Wow. Okay, let&#x27;s take a step back and recap this journey for you, the listener, because this has been a surprisingly deep rabbit hole. A very unexpected one. Right. What started as a simple request to review a Brainiac&#x27;s word and airy and an addendum of four flash card words turned into an archeological dig into the hidden vocabulary of the internet itself.</p>
+</section>
+<section class="layer" id="p38">
+<p>We essentially examined the invisible rules of our digital workspaces. We started with a concept of conditional access that library bouncer disguised as an unsupported browser warning. It reminded us that we don&#x27;t own our digital tools. We lease them and our access to our own thoughts is permanently fused to the medium. And we saw the ghost of Richard Latimer idle. Yes, proving that the modern act of writing is never solitary. It is an ambient networked performance. Then we move from ambient connection to global standardization, looking at the massive localization menus.</p>
+</section>
+<section class="layer" id="p39">
+<p>It highlighted the staggering engineering required to make a single platform function universally, accounting for distinct character sets, right to left rendering and dozens of cultural frameworks. Then we explored the secret machine language of keyboard shortcuts. And more importantly, how deeply accessibility is woven into the architecture. We learned how a screen reader isn&#x27;t just reading aloud. No, it&#x27;s a complex translation engine, turning a two dimensional visual grid into a sequential audio experience, proving the document is fundamentally agnostic to physical ability.</p>
+</section>
+<section class="layer" id="p40">
+<p>And finally, we unpacked the evolution of the document itself. We saw how building blocks, variables and linked objects have transformed the blank page from a passive digital typewriter into a dynamic, programmable application, a smart, thermostat for corporate project management. It is so much more than just a place to type text. The underlying text of this interface reveals a machine designed to categorize, translate, and process human thought on a massive scale. Yeah, that&#x27;s exactly it. The vital takeaway here is to remember that this hidden architecture is always present.</p>
+</section>
+<section class="layer" id="p41">
+<p>Every single time you open a new tab, whether you are writing a novel, a grocery list, or just a set of flashcards, this complex engine is quietly running in the background, always watching. It is checking your browser permissions, pinging servers, waiting for keyboard, chords, and offering you programmable blocks. This invisible infrastructure fundamentally dictates the mechanics of how humanity records and shares knowledge today, which leaves us with one final provocative thing for you to ponder. We&#x27;ve spent this entire deep dive looking at the structure that surrounds the text.</p>
+</section>
+<section class="layer" id="p42">
+<p>We&#x27;ve seen how rigid it is, how complex it is, and how demanding it can be telling you to upgrade, prompting you to optimize constantly pinging the network. It&#x27;s a lot of pressure from a blank screen really is. So the next time you sit down at your computer, bypass the browser warnings, ignore the ghost collaborators, and finally stare into that completely empty blinking cursor. Consider all the invisible infrastructure waiting just behind the screen. Think about the rules it&#x27;s imposing. Exactly.</p>
+</section>
+<section class="layer" id="p43">
+<p>If the design of this interface is quietly dictating the rigid rules of how you can type, how you must share, and how you should format your workflow, how much does the architecture of this empty space secretly dictate the way you actually think? A very compelling question to leave off on. Until next time, keep diving deep.</p>
+</section>
+<section class="layer" id="p44"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 6 of 6</h1><div class="dateline">About four minutes &middot; minutes 20&ndash;21 of the podcast</div></section>
+<section class="layer" id="sources">
+<div class="roomhead">MocGooGLE.coM &middot; free</div>
+<h1 class="rtitle">Sources &amp; verify</h1>
+<div class="dateline">Episode 4 &middot; full reading in 6 labeled parts</div>
+<p>Check any line against the sound: <a href="../player.html?ep=4">listen to the full Episode 4 audio</a>. Every part above is labeled with its minutes in the podcast, so a reader can jump to that minute and hear the words.</p>
+<p>These words were written out from the episode audio on December 13, 2026, by machine listening (about 98% word accuracy), then built into this reading page. Names Rick uses often — Latimer, Brainiac, Wordabet — were spelled Rick's way at page-build time.</p>
+<p>Rick's related source readings from his notebook shelf: <a href="unified-pulse-architecture-original-spec.html">Unified Pulse Architecture (original spec)</a>, <a href="system-architecture-compass-the-yo-yo-oscillation-model-unified.html">System Architecture Compass: The Yo-Yo Oscillation Model (unified)</a>.</p>
+<p>More full readings: <a href="../reading.html#transcripts1">the Transcripts shelf</a> at <a href="../index.html">mocgoogle.com</a>, free.</p>
+</section>
+<section class="layer" id="p45">
+<div class="back"><a href="../reading.html">Back to the Reading index</a></div>
+</section>
+</main>
+<div class="nav"><button id="prev" type="button" aria-label="Previous page">&#8592;</button><button id="next" type="button" aria-label="Next page">&#8594;</button></div>
+<script>
+var layers=Array.prototype.slice.call(document.querySelectorAll('.layer'));
+var counter=document.getElementById('counter');
+var i=0;
+function show(n){
+  i=Math.max(0,Math.min(layers.length-1,n));
+  layers.forEach(function(l,k){ l.classList.toggle('active',k===i); });
+  counter.textContent='Page '+(i+1)+' of '+layers.length;
+  try{ history.replaceState(null,'','#'+layers[i].id); }catch(e){}
+}
+document.getElementById('prev').addEventListener('click',function(){ show(i-1); });
+document.getElementById('next').addEventListener('click',function(){ show(i+1); });
+var startHash=(location.hash||'').replace('#','');
+if(startHash){ for(var k=0;k<layers.length;k++){ if(layers[k].id===startHash){ i=k; break; } } }
+show(i);
+</script>
+</body>
+</html>

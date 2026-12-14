@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episode 23 — Circuit Spirals and Digital Ant Swarms — mocgoogle.com, free</title>
+<style>
+  html, body { height: 100dvh; overflow: hidden; }
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif; background:#101418; color:#e8e4da; line-height:1.6; }
+  * { box-sizing: border-box; }
+  .counter { position: fixed; top: .7rem; right: 1rem; color: #b8b2a4; font-size: .85rem; font-style: italic; z-index: 60; }
+  .stack { position: relative; z-index: 1; }
+  .layer { height: 100dvh; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 2.4rem 1rem 5.4rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow: hidden; }
+  .layer.active { display: flex; }
+  .roomhead { text-align:center; font-size:.95rem; letter-spacing:.12em; color:#9fc7e8; margin-bottom:.25rem; }
+  h1 { text-align:center; font-size:2.6rem; margin:.2rem 0 .4rem; color:#f5f1e6; line-height:1.15; }
+  h1.rtitle { font-size:2rem; }
+  h2 { color:#d9b45b; font-size:1.3rem; margin:.4rem 0 .8rem; width:100%; }
+  h3 { color:#d9b45b; font-size:1.15rem; margin:.4rem 0 .8rem; width:100%; }
+  p { font-size:1.19rem; line-height:1.55; margin:0 0 1rem; width:100%; }
+  .dateline { text-align:center; color:#d9b45b; font-style:italic; font-size:1.05rem; margin-bottom:1.4rem; }
+  .roomline { text-align:center; font-size:1.19rem; line-height:1.55; max-width:36rem; }
+  a { color:#9fc7e8; }
+  .back { text-align:center; margin-top:2rem; font-size:1.05rem; }
+  .nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: .6rem; padding: .8rem; z-index: 60; }
+  .nav button { font-size: 1.2rem; color: #d9b45b; background: #18202a; border: 1px solid #d9b45b; border-radius: 50%; width: 2.6rem; height: 2.6rem; cursor: pointer; font-family: Georgia, 'Times New Roman', serif; }
+  .entry { display:flex; flex-wrap:wrap; gap:.1rem .8rem; align-items:baseline; width:100%; padding:.38rem 0; border-bottom:1px solid #232c3a; }
+  .entry a { font-size:1.19rem; flex:1 1 11rem; min-width:0; }
+  .entry .meta { margin-left:auto; text-align:right; color:#b8b2a4; font-size:.95rem; }
+</style>
+<script data-goatcounter="https://mocgoogle.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="counter" id="counter">Page 1 of 1</div>
+<main class="stack">
+
+<section class="layer" id="p1">
+<div class="roomhead">MocGooGLE.coM &middot; free</div>
+<h1 class="rtitle">Episode 23 — Circuit Spirals and Digital Ant Swarms</h1>
+<div class="dateline">October 27, 2026</div>
+</section>
+<section class="layer" id="p2">
+<p>A NotebookLM conversation about Richard Latimer&#x27;s work. These are the podcast hosts&#x27; words, written out from the audio. Richard Latimer is the creator they are talking about. Transcribed from the audio on 2026-12-13. Running time 21 minutes 11 seconds. Read in 6 parts of about four minutes each.</p><p class="roomline"><a href="../player.html?ep=23">Listen to Episode 23 (audio)</a></p><p class="roomline"><a href="#sources" onclick="show(layers.length-2);return false;">Sources &amp; verify</a></p><p class="roomline">Full story: read Parts 1&ndash;6 in order. Each part is labeled with its minutes.</p>
+</section>
+<section class="layer" id="p3"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 1 of 6</h1><div class="dateline">About four minutes &middot; minutes 0&ndash;4 of the podcast</div></section>
+<section class="layer" id="p4">
+<p>Imagine standing at a giant whiteboard, right? You get a marker in your hand, and you are asked to draw a path connecting point A to point B. You draw a straight line. Exactly. You just draw a straight line. I mean, it is pure geometry. We trust that logic complicitly because, you know, we&#x27;re taught from a young age that the shortest fastest distance between two points is a straight line. But in the invisible really high-stakes spaces running our modern world, deep inside the silicon of the smartphone in your pocket, or within the global logistics network delivering a package to your door.</p>
+</section>
+<section class="layer" id="p5">
+<p>That straight line is actually a trap. It is a complete illusion. And honestly, when you strip away our geometric bias, the solutions that actually keep our technology functioning, they look completely chaotic to the naked human eye. Our unifying theme today is really how these extreme spatial constraints and these massive optimization challenges, they just force us to look way beyond traditional human logic. Welcome to today&#x27;s deep dive. Our mission for you today is exploring the pursuit of the perfect path. We&#x27;ve got two sources today that seem totally unrelated, but are actually deeply connected.</p>
+</section>
+<section class="layer" id="p6">
+<p>First, an engineering article by Barry Owning on physical matched length routing for circuit boards. Highly technical stuff. Oh, yeah. And second, a computer science paper by Marco Durego and Luca Maria Gombradella on using the ant colony system to solve the traveling salesman problem. We are going to uncover how engineers and computer scientists are completely rethinking the way things travel. Okay, let&#x27;s unpack this. Sounds good. To understand why the straight line fails us, we kind of have to start microscopic, right? We need to dive into the printed circuit board.</p>
+</section>
+<section class="layer" id="p7">
+<p>So think about how modern DDR memory actually works, it relies on source synchronous interfaces. Right, which means the system doesn&#x27;t rely on a single centralized clock. Comiternome sitting in the middle of the motherboard, dictating time for every component. Exactly. The clock signal actually travels alongside the data. Right, the clock of the data are running in parallel. They are experiencing the same temperature fluctuations, the same interference. They are synchronized right at the source, which is great. It solves one problem, but it creates a terrifying physical constraint.</p>
+</section>
+<section class="layer" id="p8">
+<p>You have a data line at a clock line racing across a fiberglass board at, you know, a fraction of the speed of light, fast incredibly fast. And they must arrive at the memory chip at the exact same picosecond for something like DDR2 memory, we are talking about a physical length tolerance of 50 mil 50 mil. Yeah, that is a target window, so incredibly small, a human hair could bridge it. If one signal arrives a fraction of a nanosecond to late, the data is just corrupted and the system fails.</p>
+</section>
+<section class="layer" id="p9">
+<p>So if the memory controller is, let&#x27;s say, two inches away from the RAM chip, but data line A has a direct one inch path while data line B has to route around the capacitor and takes two inches. Data line A is going to arrive way too early. Right. So engineers have to artificially lengthen data line A to delay it. So they have to literally build a detour. Exactly. And the industry standard for decades has been the serpentine trace. You take that short copper trace and you bend it back and forth in a tight zigzag, like a U pattern, like a snake. Yeah, exactly until its physical length matches the longer trace.</p>
+</section>
+<section class="layer" id="p10">
+<p>I mean, on paper, that makes perfect sense. A three inch straight line and a three inch squiggly line are both three inches long. Right. geometry says they are identical, but very only is engineering analysis on matched length routing completely tears that assumption apart. Oh, really? Yeah. The actual physical reality is that the propagation delay of a serpentine trace is significantly shorter than an equivalent straight trace. Wait, let me wrap my hand around this. You bend a copper wire back and forth specifically to trap the signal, right.</p>
+</section>
+<section class="layer" id="p11"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 2 of 6</h1><div class="dateline">About four minutes &middot; minutes 4&ndash;8 of the podcast</div></section>
+<section class="layer" id="p12">
+<p>Deforce it to travel a longer physical path and take more time, but the electrical signal gets there faster. It does. It somehow beats the geometry. It does because a portion of the electrical signal completely ignores the corners of your zigzag. It propagates perpendicularly, just cutting straight across the serpentine pattern. It&#x27;s like driving out a winding mountain road with tight switchbacks. You are steering your car back and forth back and forth trying to get up the mountain.</p>
+</section>
+<section class="layer" id="p13">
+<p>But instead of driving the whole curve, your car somehow magnetically jumps across the canyon to the next tier of the road, skipping the hairpin turn entirely. But why does it jump? That mountain canyon gap is bridged by a phenomenon called self coupling. Self coupling. Right. Okay. Tightly packed serpentine traces feature these long parallel segments of copper spaced incredibly close together to form those U bends. When a high speed electrical pulse travels down one side of that bend, it generates an expanding electromagnetic field.</p>
+</section>
+<section class="layer" id="p14">
+<p>And because the other side of the U is sitting a fraction of a millimeter away, that electromagnetic field washes over the neighboring segment and actually induces a current in it. The signal is coupling with itself across the empty space. This creates both forward and reverse crosstalk. The energy literally bleeds across the gap, artificially shortening the electrical path regardless of how long the copper wire actually is. So the wire is just a highway, but the electromagnetic field doesn&#x27;t care about the asphalt. It just leaps the gap. Exactly.</p>
+</section>
+<section class="layer" id="p15">
+<p>And as our devices get smaller and rise times shrink into the picoseconds, these invisible electrical quirks can completely crash the timing budgets of your hardware. So only points out a spatial dilemma here, right. Because you can mitigate that self coupling by simply spacing out the U bends. You can. The engineering rule of thumb is a 5x trace with spacing. Just push the lines further apart. But circuit boards inside a modern smartphone or laptop are packed to the absolute millimeter. Oh, absolutely.</p>
+</section>
+<section class="layer" id="p16">
+<p>If you enforce a massive 5x spacing rule for every single match length memory signal, you&#x27;re going to run out of physical real estate on the board almost instantly. Exactly. You need a geometry that traps the signal, prevents it from jumping the gap, but doesn&#x27;t consume half the motherboard, which brings us to a mathematical solution from 1928. Wait, 1928, 1928, Harold Wheeler&#x27;s planar octagonal spiral coil inductor. Okay, Wheeler was working on radio coils during the jazz age decades before the microchip even existed. Right.</p>
+</section>
+<section class="layer" id="p17">
+<p>Yet his equation for an octagonal spiral, basically routing the trace inward like a snail shell instead of zigzagging is somehow the perfect spatial miracle for modern high speed memory. It really is an octagonal spiral pattern takes up less than a quarter of the space of a serpentine pattern less than a quarter less than a quarter. That&#x27;s huge. The spatial efficiency is undeniable, but the mechanics of how it handles the physics of the signal are even more impressive. How so? Well, it still couples, but the nature of the crosstalk changes entirely.</p>
+</section>
+<section class="layer" id="p18">
+<p>In a serpentine trace, the current is constantly reversing direction up, down, up, down, right. That opposing flow generates destructive reverse crosstalk, which travels backward to the source and causes chaotic signal reflections. It&#x27;s a mess. But in a Wheeler spiral, the current continuously flows in the same uniform direction as its circles inward or outward, meaning no reverse crosstalk at all. Zero. You only experience forward crosstalk. Only ran heavy simulations on this, and the forward crosstalk in the spiral manifests as just a 500 millivolt overshoot right on the rising edge of the signal.</p>
+</section>
+<section class="layer" id="p19"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 3 of 6</h1><div class="dateline">About four minutes &middot; minutes 8&ndash;12 of the podcast</div></section>
+<section class="layer" id="p20">
+<p>Wait, normally throwing 500 millivolts of noise onto a memory signal would be catastrophic, wouldn&#x27;t it? If it were random noise, absolutely. But because this is the signal imposing energy on itself, perfectly quench it with its own rising edge, it doesn&#x27;t skew the timing threshold. It just creates a tiny predictable voltage spike that pushes the signal up without distorting the delay. Here&#x27;s where it gets really interesting.</p>
+</section>
+<section class="layer" id="p21">
+<p>Fixing the timing delay is only half the battle, right, because the physical shape of the copper creates massive unintended consequences in the physical world, specifically regarding radiation. Electromagnetic interference. EMI. This is where the serpentine trace reveals its absolute worst flaw. Think back to 1953 when engineers invented the Mianderline antenna. Okay. It&#x27;s still used in mobile phones today specifically for its compact size. Right. And a Mianderline antenna is quite literally a serpentine trace. Exactly.</p>
+</section>
+<section class="layer" id="p22">
+<p>So when a hardware engineer drops a zigzag line onto a motherboard just to delay a DDR signal, they are accidentally building microscopic radio antennas right next to the processor. Yes. The electrical wave resonates on those microstrip layers and violently leaks radiation from the uncoupled ends of every single U-band. That sounds bad. It&#x27;s not great. The spiral pattern, conversely, is remarkably contained.</p>
+</section>
+<section class="layer" id="p23">
+<p>Only spectrum analyzer simulations demonstrated that at five gigahertz, which is a super common frequency for modern electronics, the octagonal spiral emits 13 decibels less radiation than the serpentine trace. 13 decibels less. Yeah. It has fewer harmonics. It&#x27;s quieter. It&#x27;s vastly smaller. And the timing is rock solid. Okay. I have to push back here. Sure. If Wheeler&#x27;s 1928 spiral takes up a fraction of this space, completely eliminates reverse crosstalk. And leaks substantially less radiation. I mean, why is an every engineer on earth using it right now?</p>
+</section>
+<section class="layer" id="p24">
+<p>Why is the serpentine trace still the industry standard? It&#x27;s a great question. And the answers that are tools constrain our imagination. The practical hurdle is modern CAD software. The design software. Yeah. The shape-based interactive routing software that engineers rely on to design these complex multilayer boards is aggressively programmed to hate spirals. Wait, it actively fights the user? Relentlessly. The software is optimized to automatically clean up or gloss the traces behind the cursor, forcing everything into efficient, standard geometric angles, usually 45 or 90 degrees. How I see.</p>
+</section>
+<section class="layer" id="p25">
+<p>Yeah, so when you attempt to route an octagonal spiral, the algorithm assumes you&#x27;ve made a catastrophic routing error. It auto-deletes the spiral and just snaps the line back to a straight or serpentine path. That is so frustrating. To actually use the Wheeler spiral, an engineer must turn off all automatic cleanup rules and route it manually, millimeter by millimeter. So the very software we rely on to design our hardware is trapped in this linear geometric mindset. Exactly. It actively fights the engineer who tries to use a highly optimized, continuous biological shape.</p>
+</section>
+<section class="layer" id="p26">
+<p>That makes me wonder what happens when the path we are trying to find isn&#x27;t physical copper etched on a board, but a massive web of mathematical possibilities. Right, you are crossing the bridge from physical routing constraints to pure algorithmic optimization. Let&#x27;s look at the computer science paper by Marco Derego and Luca Maria Gamberdella. To set the stakes for this, we need to talk about the traveling salesman problem, the TSP. And specifically, the nightmare variant they were targeting, the asymmetric TSP. The standard traveling salesman problem is deceptively easy to explain.</p>
+</section>
+<section class="layer" id="p27">
+<p>A salesman must visit a set of cities exactly once and return home, finding the absolute shortest route. In a symmetric TSP, the cost or distance between city A and city B is identical, regardless of direction. But the real world isn&#x27;t symmetric. Not at all. If you are routing a delivery truck from a warehouse at the top of a mountain, down into a valley city, the fuel and time cost is vastly different than driving at heavy truck from the valley back up the mountain. Right, one way streets, wind resistance, traffic patterns, these real world conditions make the problem asymmetric.</p>
+</section>
+<section class="layer" id="p28"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 4 of 6</h1><div class="dateline">About four minutes &middot; minutes 12&ndash;16 of the podcast</div></section>
+<section class="layer" id="p29">
+<p>And asymmetry breaks standard mathematical algorithms. It shatters them. The number of permutations explodes exponentially. A supercomputer cannot brute force a 50 city asymmetric TSP. It would take centuries to calculate every route. Wow, centuries. You need a decentralized, heuristic approach to search the web of possibilities. Which is why do we go on Gambertella, abandoned traditional mathematics entirely, and look to nature&#x27;s original routing protocol? The ant. Right, real biological ants are effectively blind. They possess almost no visual cues or complex spatial awareness.</p>
+</section>
+<section class="layer" id="p30">
+<p>Yet an ant colony can flawlessly discover the absolute shortest path from a nest to a food source, navigating complex obstacles with just terrifying efficiency. And they do this using pheromones. Right, chemical markers left on the dirt. Exactly. When a group of ants encounters a new obstacle, they face a decision point. Lacking vision, the first ants choose left or right randomly. But they walk at a relatively constant speed. Okay, meaning the ants that randomly chose the shorter path around the left side of the obstacle will reach the food and return to the nest faster than the ants on the right. Yes.</p>
+</section>
+<section class="layer" id="p31">
+<p>And consequently, they are laying down their pheromone trail over that short path more frequently within the same time frame. I like to visualize this like the frisk snowfall in a massive public park. Oh, that&#x27;s a good way to look at it. Yes, so the very first person to cross the park just trudges a random jagged path through the deep snow. Highly inefficient. Right, they&#x27;re just pushing through. But eventually someone else finds a slightly more direct line and they leave footprints.</p>
+</section>
+<section class="layer" id="p32">
+<p>The next person arrives, sees those footprints and fall of them because stepping in footprints is slightly easier than breaking fresh snow. Makes sense. Every person who follows that slightly faster trail packs the snow down a little more. Soon everyone is walking that exact path until it&#x27;s a deeply packed trench. And all the other random paths just fill back in with snow. What&#x27;s fascinating here is that there is a formal scientific term for that exact environmental feedback loop. Stigmergy. Stigmergy. Yes, it is an indirect form of communication mediated entirely by modifying the physical space.</p>
+</section>
+<section class="layer" id="p33">
+<p>The ants aren&#x27;t talking to each other, just like the people in the park aren&#x27;t actively coordinating their roots. Right, they&#x27;re not holding a meeting. No, they are just leaving localized information in the environment that pheromones the packed snow. And that memory guides the collective behavior of the entire swarm. So, Durego and Gammerdele translated this biological stigma into computer code, creating the ant colony system or ACS. They basically unleashed swarms of digital ants into a virtual map of asymmetric cities. But, I mean, how do you code a digital pheromone?</p>
+</section>
+<section class="layer" id="p34">
+<p>Through a delicate algorithmic balance, they call the pseudo-random proportional rule. Okay, that&#x27;s a mouthful. It is. But basically, when a virtual ant is sitting in city A, evaluating which city to visit next, it has to weigh two competing urges. Exploitation versus biased exploration. Exploitation, meaning taking the path that is already heavily packed down in the snow. Exactly. The ant looks at the digital pheromone weight on all available paths and factors in the heuristic distance, like the actual length of the edge. Most of the time, the ant behaves greedily.</p>
+</section>
+<section class="layer" id="p35">
+<p>It exploits the known data, choosing the path with the strongest pheromone and the shortest distance. Makes sense. But, if they only exploited, the entire colony would immediately converge on the very first mediocre path they found, missing a potentially better route hiding just one city over. Right, they&#x27;d pack down a terrible path just because it was there first. So, the algorithm forces biased exploration. Yes, using a tuned random number generator, the virtual ant will occasionally ignore the strongest pheromone trail and just roll the dice on a different path.</p>
+</section>
+<section class="layer" id="p36"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 5 of 6</h1><div class="dateline">About four minutes &middot; minutes 16&ndash;20 of the podcast</div></section>
+<section class="layer" id="p37">
+<p>This guarantees the swarm is constantly scouting the perimeter of the known solution. Okay, I really want to dig into the mechanics of how the digital pheromone actually updates because the code uses local updating and global updating. And the local updating rule honestly blew my mind when I realized what it was doing. It&#x27;s brilliant. So, local updating happens while the ant is actively building its tour. Every time a virtual ant travels down a path between two cities, it actively removes a small fraction of the digital pheromone from that specific path. Wait, removing it. Yes, evaporating it.</p>
+</section>
+<section class="layer" id="p38">
+<p>That seems completely counterintuitive to me. If an ant finds a good path, shouldn&#x27;t it add pheromone so the others follow? You would assume so, but that leads to premature convergence. The local updating rule is deeply inspired by queue learning. Right, the machine learning concept. Exactly, a reinforcement learning concept where you heavily discount immediate rewards to maximize long-term gains. If every ant immediately strengthened the path it was on, the first trail found would become mathematically irresistible instantly. Oh, I see.</p>
+</section>
+<section class="layer" id="p39">
+<p>By evaporating or removing a bit of pheromone locally, the ant makes that specific edge temporarily less attractive to the next ant in the swarm. So, it actively penalizes early adoption. It forces the other ants arriving at that same city to fan out and explore parallel edges, rather than just blindly following the leader. Precisely. It guarantees diverse exploration and prevents the algorithm from getting trapped in a local minimum. Okay, so then when does the actual packing down of the snow happen? The true positive feedback loop is reserved entirely for the global updating rule.</p>
+</section>
+<section class="layer" id="p40">
+<p>Only the globally best ant is granted the privilege of depositing positive pheromones. Just one ant? Just one. Once the entire swarm has finished their routes, the system identifies the single ant that discovered the absolute shortest overall tour since the algorithm began. The system then heavily reinforces the pheromones only on the edges, comprising that specific master route. Wow. So, the local rule forces them to scatter and explore. While the global rule forces the system to laser-focus the collective memory on the best discovery. Exactly. It is an incredibly directed dynamic search.</p>
+</section>
+<section class="layer" id="p41">
+<p>And the results are just staggering. When they paired this ant colony system with a localized search procedure, they called it ACF&#x27;s 3-Opt. It obliterated the benchmarks for asymmetric TSP problems. It really did. It vastly outperformed other major nature-inspired algorithms, like simulated annealing and evolutionary computation. If we connect this to the bigger picture, it proved that decentralized systems composed of radically simple agents that only cooperate through a shared environmental memory can solve asymmetric optimization problems that would completely paralyze traditional centralized supercomputers.</p>
+</section>
+<section class="layer" id="p42">
+<p>This brings everything into focus for you, the listener, right? Whether you are a hardware engineer trying to cheat the physical laws of propagation delay by bending microscopic copper into a 1928 Wheeler spiral, or you are a computer scientist unleashing millions of virtual insects to find an optimal mathematical route through a web of asymmetric constraints. The pursuit of the perfect path demands that we break out of linear human thinking. The straight line is a conceptual trap.</p>
+</section>
+<section class="layer" id="p43">
+<p>The next time you are streaming a high-definition video or tracking a logistics map as a driver navigates one-way streets to deliver your package, remember the hidden architecture making it all possible. It&#x27;s everywhere. There are invisible octagonal spirals humming inside your hardware, mitigating self-coupling radiation, and there are digital ants swarming through server farms laying down stigmagic pheromones to calculate the exact route that delivery driver is taking. So what does this all mean?</p>
+</section>
+<section class="layer" id="p44"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 6 of 6</h1><div class="dateline">About four minutes &middot; minutes 20&ndash;22 of the podcast</div></section>
+<section class="layer" id="p45">
+<p>We started by talking about how traditional cats off where fights human engineers, right, forcing continuous spirals back into rigid, inefficient zigzags. But if artificial ants are the undisputed masters of finding the most hyper-efficient nonlinear spatial routes and our physical circuit boards desperately need complex nonlinear routing to save real estate and reduce electromagnetic interference, what happens when we stop trying to draw the hardware ourselves? That&#x27;s a profound thought.</p>
+</section>
+<section class="layer" id="p46">
+<p>What if, in the very near future, the actual microscopic geometry of our processors isn&#x27;t drafted by human engineers fighting CAD software, but is instead directly drawn into the silicon by the digital, stigmagic footprints of an ant colony system? It suggests our hardware will eventually look less like a neatly organized city grid and far more like a living, breathing ecosystem. And maybe that ecosystem is exactly what we need to finally get from point A to point B. Thank you for joining us on this deep dive into the source material.</p>
+</section>
+<section class="layer" id="p47">
+<p>We explored some dense mechanics today from the physics of forward crosstalk to the q-learning logic of digital pheromones. But that&#x27;s what we do here. Keep questioning the straight lines in your life, keep digging deep, and we will catch you next time.</p>
+</section>
+<section class="layer" id="sources">
+<div class="roomhead">MocGooGLE.coM &middot; free</div>
+<h1 class="rtitle">Sources &amp; verify</h1>
+<div class="dateline">Episode 23 &middot; full reading in 6 labeled parts</div>
+<p>Check any line against the sound: <a href="../player.html?ep=23">listen to the full Episode 23 audio</a>. Every part above is labeled with its minutes in the podcast, so a reader can jump to that minute and hear the words.</p>
+<p>These words were written out from the episode audio on December 13, 2026, by machine listening (about 98% word accuracy), then built into this reading page. Names Rick uses often — Latimer, Brainiac, Wordabet — were spelled Rick's way at page-build time.</p>
+<p>Rick's related source readings from his notebook shelf: <a href="the-two-spirals.html">The Two Spirals</a>.</p>
+<p>More full readings: <a href="../reading.html#transcripts1">the Transcripts shelf</a> at <a href="../index.html">mocgoogle.com</a>, free.</p>
+</section>
+<section class="layer" id="p48">
+<div class="back"><a href="../reading.html">Back to the Reading index</a></div>
+</section>
+</main>
+<div class="nav"><button id="prev" type="button" aria-label="Previous page">&#8592;</button><button id="next" type="button" aria-label="Next page">&#8594;</button></div>
+<script>
+var layers=Array.prototype.slice.call(document.querySelectorAll('.layer'));
+var counter=document.getElementById('counter');
+var i=0;
+function show(n){
+  i=Math.max(0,Math.min(layers.length-1,n));
+  layers.forEach(function(l,k){ l.classList.toggle('active',k===i); });
+  counter.textContent='Page '+(i+1)+' of '+layers.length;
+  try{ history.replaceState(null,'','#'+layers[i].id); }catch(e){}
+}
+document.getElementById('prev').addEventListener('click',function(){ show(i-1); });
+document.getElementById('next').addEventListener('click',function(){ show(i+1); });
+var startHash=(location.hash||'').replace('#','');
+if(startHash){ for(var k=0;k<layers.length;k++){ if(layers[k].id===startHash){ i=k; break; } } }
+show(i);
+</script>
+</body>
+</html>

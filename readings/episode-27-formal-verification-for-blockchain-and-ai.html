@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episode 27 — Formal Verification for Blockchain and AI — mocgoogle.com, free</title>
+<style>
+  html, body { height: 100dvh; overflow: hidden; }
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif; background:#101418; color:#e8e4da; line-height:1.6; }
+  * { box-sizing: border-box; }
+  .counter { position: fixed; top: .7rem; right: 1rem; color: #b8b2a4; font-size: .85rem; font-style: italic; z-index: 60; }
+  .stack { position: relative; z-index: 1; }
+  .layer { height: 100dvh; display: none; flex-direction: column; align-items: center; justify-content: flex-start; padding: 2.4rem 1rem 5.4rem; max-width: 44rem; margin: 0 auto; width: 100%; overflow: hidden; }
+  .layer.active { display: flex; }
+  .roomhead { text-align:center; font-size:.95rem; letter-spacing:.12em; color:#9fc7e8; margin-bottom:.25rem; }
+  h1 { text-align:center; font-size:2.6rem; margin:.2rem 0 .4rem; color:#f5f1e6; line-height:1.15; }
+  h1.rtitle { font-size:2rem; }
+  h2 { color:#d9b45b; font-size:1.3rem; margin:.4rem 0 .8rem; width:100%; }
+  h3 { color:#d9b45b; font-size:1.15rem; margin:.4rem 0 .8rem; width:100%; }
+  p { font-size:1.19rem; line-height:1.55; margin:0 0 1rem; width:100%; }
+  .dateline { text-align:center; color:#d9b45b; font-style:italic; font-size:1.05rem; margin-bottom:1.4rem; }
+  .roomline { text-align:center; font-size:1.19rem; line-height:1.55; max-width:36rem; }
+  a { color:#9fc7e8; }
+  .back { text-align:center; margin-top:2rem; font-size:1.05rem; }
+  .nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: .6rem; padding: .8rem; z-index: 60; }
+  .nav button { font-size: 1.2rem; color: #d9b45b; background: #18202a; border: 1px solid #d9b45b; border-radius: 50%; width: 2.6rem; height: 2.6rem; cursor: pointer; font-family: Georgia, 'Times New Roman', serif; }
+  .entry { display:flex; flex-wrap:wrap; gap:.1rem .8rem; align-items:baseline; width:100%; padding:.38rem 0; border-bottom:1px solid #232c3a; }
+  .entry a { font-size:1.19rem; flex:1 1 11rem; min-width:0; }
+  .entry .meta { margin-left:auto; text-align:right; color:#b8b2a4; font-size:.95rem; }
+</style>
+<script data-goatcounter="https://mocgoogle.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="counter" id="counter">Page 1 of 1</div>
+<main class="stack">
+
+<section class="layer" id="p1">
+<div class="roomhead">MocGooGLE.coM &middot; free</div>
+<h1 class="rtitle">Episode 27 — Formal Verification for Blockchain and AI</h1>
+<div class="dateline">October 27, 2026</div>
+</section>
+<section class="layer" id="p2">
+<p>A NotebookLM conversation about Richard Latimer&#x27;s work. These are the podcast hosts&#x27; words, written out from the audio. Richard Latimer is the creator they are talking about. Transcribed from the audio on 2026-12-13. Running time 24 minutes 30 seconds. Read in 7 parts of about four minutes each.</p><p class="roomline"><a href="../player.html?ep=27">Listen to Episode 27 (audio)</a></p><p class="roomline"><a href="#sources" onclick="show(layers.length-2);return false;">Sources &amp; verify</a></p><p class="roomline">Full story: read Parts 1&ndash;7 in order. Each part is labeled with its minutes.</p>
+</section>
+<section class="layer" id="p3"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 1 of 7</h1><div class="dateline">About four minutes &middot; minutes 0&ndash;4 of the podcast</div></section>
+<section class="layer" id="p4">
+<p>If a physical suspension bridge fails, you hear the steel groaning, you see the cracks forming in the concrete. There is this tangible warning before disaster strikes. Right, yeah, physical warning. Yeah, exactly. But when the software managing our municipal power grids, or routing billions of dollars in global finance fails, there is no sound. There is no crack. A billion dollars can simply vanish in a single invisible millisecond. It just changes the entire calculus of engineering. How so? Well, we used to worry about our computers freezing up and losing an hour of work.</p>
+</section>
+<section class="layer" id="p5">
+<p>But now we&#x27;re relying on these invisible digital bridges to act on our behalf autonomously. Right. So a single edge case bug in a modern autonomous system isn&#x27;t just an inconvenience anymore, it&#x27;s a catastrophic event. The rules of physical gravity don&#x27;t apply. So we basically have to invent new ways to keep these systems tethered to react. Which brings us to the mission of today&#x27;s deep dive. Looking at the stack of sources you&#x27;ve shared with us, we are going to unpack one massive question. How do we keep our software from going rogue or completely draining our physical resources? Yeah, it&#x27;s a huge question.</p>
+</section>
+<section class="layer" id="p6">
+<p>It is. And for you listening, we are essentially tracing the evolution of trust in computing. We have to figure out how we manage this massive leap from writing simple predictable code to deploying high stakes decentralized finance contracts to caging wildly unpredictable AI agents. And finally, reckoning with the physical energy limits of the hardware powering at all. It is a fascinating trajectory really. And to truly understand how we are trying to secure autonomous AI today, we kind of have to look back at how we ever learned to trust standard code in the first place. Right.</p>
+</section>
+<section class="layer" id="p7">
+<p>The foundation of that trust was formalized decades ago, long before blockchains or large language models were even dominating the conversation. Okay, let&#x27;s unpack this because looking at the 2006 foundational computer science paper in our sources, it all starts with the Java modeling language. Yep. JML. Right. JML. And this concept called design by contract. And you know, the way I read it, design by contract is basically acting like a bouncer at a nightclub. Okay, I like that analogy. So the bouncer has a precondition. Right. You need to show a valid ID to get in.</p>
+</section>
+<section class="layer" id="p8">
+<p>If you don&#x27;t have it, you&#x27;re stopped at the door. But if you do have the ID, the club owner has a post condition, like a promise to you. Right. Once you&#x27;re inside, you get to party safely and listen to good music. Exactly. It&#x27;s a formalized agreement between the person calling the code and the code itself. But here is my pushback on this. Let&#x27;s hear it. If the code is already written to do the work, like if it physically has to check if a number is positive before finding a square root, why write a completely separate contract that is sometimes just as long as the code itself?</p>
+</section>
+<section class="layer" id="p9">
+<p>I mean, isn&#x27;t that totally redundant? What&#x27;s fascinating here is that the contract isn&#x27;t about redundancy at all. It&#x27;s about this concept called blame assignment. Blame assignment. Yeah. Think about it. When a massive multi-layered software system crashes in the real world, the absolute hardest question to answer is whose fault is it? Oh, that makes sense. Right. Without a contract, you just have a broken system and different teams of developers pointing fingers at each other. The UI team blames the database team, the database team blames the middleware.</p>
+</section>
+<section class="layer" id="p10">
+<p>Wait, let me see if I can stretch that nightclub analogy then. So if you get into a fight inside the club without an ID, the club gets shut down. That&#x27;s a system crash. And it&#x27;s clearly the balancer&#x27;s fault for letting you in exactly. But if you have your ID, you get inside and the roof suddenly collapses. That&#x27;s the club owner&#x27;s fault. The contract essentially tells the lawyers exactly who to sue when things go wrong. It&#x27;s like a liability waiver for code. That captures the mechanism perfectly. Yeah.</p>
+</section>
+<section class="layer" id="p11"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 2 of 7</h1><div class="dateline">About four minutes &middot; minutes 4&ndash;8 of the podcast</div></section>
+<section class="layer" id="p12">
+<p>If a precondition fails, meaning the caller passed bad data, like a negative number for a square root, you immediately blame the client. The caller messed up. Right. But if the precondition was met and the post-condition fails, meaning the program did the math wrong and gave a bad answer, you blamed the implementer of the method. Wow. Okay. And JML makes this liability waiver directly into Java using special syntax right in the comments. Developers use tags like at requires to state the preconditions and at ensures for the post-conditions. Right.</p>
+</section>
+<section class="layer" id="p13">
+<p>And I noticed there&#x27;s also a keyword they mentioned called backslash old backslash old is incredibly clever. Okay. It allows the contract to evaluate the state of a variable before the method executed and then compare it to the state after. Oh, interesting. So give me an example. So say a method is supposed to add a $50 deposit to a bank account. The post-condition contract can literally state ensure that the new balance equals the backslash old balance plus $50. Okay. Wow. It remembers the past state to mathematically verify the future state.</p>
+</section>
+<section class="layer" id="p14">
+<p>Which seems incredibly useful for figuring out if your code is actually doing what it claims to do. It is. And it leads to the ultimate benefit of JML, which is modular reasoning. Imagine an enterprise code base with like two million lines of code. A nightmare. Exactly. If a developer wants to understand what a specific method does, they shouldn&#x27;t have to read its internal code and then trace all the nested methods at calls, burrowing down a rabbit hole for hours. They just read the contract precisely.</p>
+</section>
+<section class="layer" id="p15">
+<p>They understand the inputs required and the outputs promised creating a trusted modular boundary around every piece of code. Okay. So we established these liability waivers. These trusted boundaries for a standard enterprise software. But the stakes in 2006 were very different from the stakes today. A contract is helpful when you&#x27;re building a desktop application. But when the code is autonomously handling millions of dollars of decentralized finance. A simple liability waiver just isn&#x27;t enough. No, not at all. Which brings us to the DM blockchain and meta&#x27;s research on the move proofer.</p>
+</section>
+<section class="layer" id="p16">
+<p>Now, I have to admit I was completely caught off guard by a claim in this meta paper. Oh, yeah. Yeah. They assert that smart contracts are actually easier to mathematically verify. Then standard run of the mill software. That makes no sense to me. It sounds totally backwards, right? Yeah. Isn&#x27;t blockchain supposed to be this hyper complex, unregulated wild west of finance? Why is it actually easier for a mathematical verifier like the move proofer to analyze a smart contract?</p>
+</section>
+<section class="layer" id="p17">
+<p>I know it&#x27;s counterintuitive at first glance, but consider the physical reality of what a smart contract actually is compared to a massive piece of software like a web browser or a video game. Smart contracts are microscopically tiny in terms of code size. Okay. So they&#x27;re just smaller. Smaller, but more importantly, they operate in highly isolated, entirely predictable environments. Their computations are completely sequential and deterministic. Meaning if you feed the exact same inputs into a smart contract, you will get the exact same outputs every single time without fail.</p>
+</section>
+<section class="layer" id="p18">
+<p>Because there are no messy explicit IO operations like what? Like there is no unpredictable user, suddenly unplugging a mouse. There&#x27;s no external network dropping a packet halfway through a file download. No operating system interrupting the process to run a virus scan. All right. It&#x27;s totally closed off. Exactly. This smart contract just sits in its sandbox on the blockchain, takes a transaction, updates a ledger and stops because the environment is so rigidly constrained formal verification tools can actually mathematically prove the code&#x27;s behavior rather than just guessing at it through software testing.</p>
+</section>
+<section class="layer" id="p19"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 3 of 7</h1><div class="dateline">About four minutes &middot; minutes 8&ndash;12 of the podcast</div></section>
+<section class="layer" id="p20">
+<p>Right. But the meta paper makes it clear that building a tool fast enough to do this verification is incredibly difficult. We highlight a few specific architecture choices that make the move prove or work. The first one they lean into heavily is that move uses an alias free memory model. Yes. Now, I understand an alias is having two names for the same thing, but how does that apply to computer memory? Well, in many older programming languages, you can have two different variables or pointers referencing the exact same location in the computer&#x27;s memory. Okay.</p>
+</section>
+<section class="layer" id="p21">
+<p>People holding different remote controls for the exact same television. If you are a verification tool trying to guarantee what person A is doing with their remote, you have to constantly account for the infinite ways person B might suddenly press a button on their remote and change to the channel. Oh, which would just ruin your calculations. Exactly. It ruins the proof. So move restricts this behavior. You cannot easily create these alias pointers, which drastically simplifies the underlying math required to prove the memory is safe. Okay, so you fix the memory aliasing problem.</p>
+</section>
+<section class="layer" id="p22">
+<p>You take away the second remote control, but that only ensures the data is safe at a standstill, right? If a smart contract is executing a thousand complex steps in a row, how do you ensure it doesn&#x27;t break the rules halfway through step 500? You just wait for the end and see if it crashed? Waiting until the end is what standard testing does and honestly it&#x27;s why standard testing misses critical bugs. So what does the move prover do? The move prover uses fine-grained invariant checking.</p>
+</section>
+<section class="layer" id="p23">
+<p>Instead of evaluating the safety of the system only at the very end of the transaction, it checks the rules the invariants at a highly granular level literally step by step. Wow. Okay. So if a rule is violated at step 500, the prover catches it at step 500 during the mathematical modeling phase long before the code is ever deployed. That is super thorough and that brings up the third approach they mentioned. Monomorphization. Yes, monomorphization. Which sounds like a wizard spell from a fantasy novel.</p>
+</section>
+<section class="layer" id="p24">
+<p>You mentioned earlier it essentially means taking generic abstract code and turning it into specific concrete code. Exactly. So like if you have a generic blueprint for a box, monomorphization creates the specific blueprints for a woodbox, a steel box, a plastic box. But why does a mathematical verifier care about that? To just verify the generic blueprint and save time. Because mathematical verifiers absolutely despise infinity. Infinity. Yeah, they need finite concrete boundaries to construct a mathematical proof. Abstract generic code represents an almost infinite number of possibilities.</p>
+</section>
+<section class="layer" id="p25">
+<p>If a verifier tries to run a proof on a generic data structure, the amount of possible states the system could be in just explodes and the tool grinds to a halt. So by monomorphizing the code, generating a specific concrete version for every type of data it will actually handle. The verifier only has to solve finite concrete mathematical problems. It makes the verification process exponentially faster. For you listening, think about why this matters when you interact with a digital world today.</p>
+</section>
+<section class="layer" id="p26">
+<p>When you&#x27;re dealing with financial and regulatory risks on a decentralized ledger, you don&#x27;t just want a software team saying, hey, we ran 100 test transactions on this code and it didn&#x27;t crash. No, you definitely don&#x27;t. You want a mathematical proof, an absolute certainty that the code will behave exactly as intended. That&#x27;s the power, the move-proof replaces and developers&#x27; hands, before they ever merge their code into the main branch. It really elevates software engineering from this practice of trial and error to a discipline of mathematical certainty.</p>
+</section>
+<section class="layer" id="p27">
+<p>But, and this is a big but, that mathematical certainty relies entirely on one concept, determinism. Smart contracts are predictable, which is a perfect pivot to the elephant in the room. What happens when we try to verify an AI agent? Yes, the AI agents. Because an AI is the definition non-deterministic. It hallucinates, it changes its mind, it gives you a brilliant answer on the Tuesday, an absolute nonsense on a Wednesday. It really does. That&#x27;s where it gets really interesting. I&#x27;m looking at our next source, the 2026 preprint on agent verified by Eric Feng.</p>
+</section>
+<section class="layer" id="p28"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 4 of 7</h1><div class="dateline">About four minutes &middot; minutes 12&ndash;16 of the podcast</div></section>
+<section class="layer" id="p29">
+<p>The paper notes that monolithic neural verification, which basically means trying to verify the AI&#x27;s brain directly by analyzing his neural network, has a catastrophic failure rate. A massive failure rate. Yeah, it functions at only 13.33% accuracy. Trying to mathematically verify a large language model sounds like trying to write a legally binding behavioral contract for a toddler. How is agent verified actually solving this if the AI itself is fundamentally unpredictable?</p>
+</section>
+<section class="layer" id="p30">
+<p>Well, if we connect this to the bigger picture, the brilliant shift in agent verify is the realization that you shouldn&#x27;t even try to verify the toddler. You verify the play pen. The play pen. Oh, I like that. So, we abandon the brain and focus on the physical boundaries. Exactly. The researchers treat the LLM, the neural network itself, as a non-deterministic oracle. It is a black box that just spits out unpredictable text. Okay. But for that black box to actually affect the real world, it has to interact with a larger orchestration layer. Right, it can just do things with its mind. Precisely.</p>
+</section>
+<section class="layer" id="p31">
+<p>The LLM can&#x27;t just leak your private data via a thought. It has to explicitly use a memory tool to read the data and then explicitly use a network tool to send it. Wow. So agent verify applies formal verification to those observable control flows. They monitor the memory operations, the tool invocations, the model context protocol, and the human in the loop boundaries. Okay, wait, before you go on. What exactly is a model context protocol? We can&#x27;t just drop that term and keep moving. What is the AI actually doing there? Right. Sorry.</p>
+</section>
+<section class="layer" id="p32">
+<p>So it is essentially a standardized umbilical cord between the AI and external tools. The model context protocol is an open standard that allows an AI model to securely connect to outside data sources. Like what kind of sources? Like reading a file from your Google Drive or querying a local database. Got it. So by monitoring that specific protocol agent verify doesn&#x27;t need to know why the AI decided to ask for a file. It just monitors the strict rules of how and when it is allowed to ask for it.</p>
+</section>
+<section class="layer" id="p33">
+<p>So even if the AI decides it wants to execute this malicious plan, it still has to get past the bouncer at the club door that we talked about in 2006. Exactly. The club bouncer has evolved. An agent verify implements the surveillance using a two-tier architecture. Okay, two tiers. Tier one is a runtime monitor. It is incredibly lightweight, operating with O1 overhead per event. Now, O1 and computer science means constant time, right? Yes, exactly. Is that a plan that takes the exact same tiny fraction of a millisecond to check the AI&#x27;s first action as it does to check its 10 millionth action? Yes.</p>
+</section>
+<section class="layer" id="p34">
+<p>The performance never degrades regardless of how much history the AI agent has generated. Tier one acts as a hyperfast reflex. Okay, give me an example of how that works. Imagine the AI suddenly attempts an unsafe sequence, like it tries to delete a critical system file. And then immediately attempts to email the server logs to an unknown address, all without pausing to ask for human confirmation. Yikes. Right. The O1 runtime monitor instantly catches that sequence of tool calls and freezes the agent mid-action. It enforces the immediate local rules. But a fast reflex can only see what&#x27;s directly in front of it.</p>
+</section>
+<section class="layer" id="p35">
+<p>Can&#x27;t see the big picture. What is tier two doing? Tier two is the deep post-hawk Krippkey structure analyzer. The what analyzer? A Krippkey structure? It&#x27;s basically a mathematical graph that maps out every single possible state a system can exist in. And every valid path to move between those states. Okay. So tier two does not run in real time. It runs after the fact. It takes the entire execution trace of what the agent did during its session. And audits it against a library of 23 complex temporal logic specifications. Well on temporal logic, are we talking about time travel? What makes logic temporal?</p>
+</section>
+<section class="layer" id="p36"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 5 of 7</h1><div class="dateline">About four minutes &middot; minutes 16&ndash;20 of the podcast</div></section>
+<section class="layer" id="p37">
+<p>Nothing sci fi unfortunately. Temporal logic simply means the rules apply to the sequence of events over time rather than just a single isolated moment. Okay. So it&#x27;s about the order of operations. Exactly. Yeah. So a standard logic rule might just say don&#x27;t send personal data. But a temporal logic rule says you must never send personal data until you have explicitly asked the user for permission. And you must always log the action after sending it. Ah, I see. Tier two exhaustively checks the AI&#x27;s entire historical path against these time based rules.</p>
+</section>
+<section class="layer" id="p38">
+<p>So it&#x27;s like the detective carefully reviewing hours of security footage after the shift is over. Just to make sure no one picked a lock when the bouncer was looking away. That&#x27;s a great way to put it. And the results they achieved with this two tier system are absolutely stunning. Tell me. By completely ignoring the internal neural network and focusing purely on the observable control flow, the play pen, verification accuracy jumps from that dismal 13.33% up to 86.67%. That is a massive jump. It is. And more importantly, they achieved a 100% detection rate for catastrophic failures.</p>
+</section>
+<section class="layer" id="p39">
+<p>In their benchmark tests, every single unauthorized personal data leak or destructive action was caught. That is huge. I mean, we go from not trusting a hallucinating AI at all to having a system that mathematically guarantees it will trap the most dangerous behaviors by rigidly enforcing the play pen&#x27;s boundaries. Exactly. So we&#x27;ve essentially built a massive, mathematically perfect penopticon to monitor these AI toddlers. But running that level of surveillance on billions of AI actions every second brings up a completely different kind of crisis. It really does.</p>
+</section>
+<section class="layer" id="p40">
+<p>Because we aren&#x27;t just burning processing power to verify all this code. We are literally draining the physical power grid. The physical tool is immense, which is why our final source, Kirsten Eder&#x27;s presentation on energy-aware system design is so critical to this conversation. Definitely. We often treat computing as if it happens in the ether, you know, a purely logical realm. But every single line of code draws literal power from a physical wall socket. Now, I have to push back on traditional thinking here. Because usually, if I want my laptop battery to last longer, I intervene physically. Right.</p>
+</section>
+<section class="layer" id="p41">
+<p>I give them the screen. I turn off the Wi-Fi. I change a hardware setting. If the hardware is what&#x27;s actually plugging into the wall, how much can software really do to save energy? I mean, are software engineers actually responsible for the power grid? It turns out they hold the keys to the kingdom, honestly, because software dictates exactly what the hardware does. Okay. Fair point. Eder points out a foundational truth from early research. Choosing the most energy-efficient algorithmic approach can lead to power savings that completely dwarf the benefits of isolated hardware tweaks. Wow. Really? Yes.</p>
+</section>
+<section class="layer" id="p42">
+<p>The potential for optimization at the algorithmic level is massively higher than optimizations at the silicon level. But traditionally, software engineers have just been blissfully unaware of this. Right, because they just wanted to run fast. Exactly. Their mandate is performance. Execute this task as fast as possible. Energy consumption has historically just been an afterthought. What are some specific examples she gives of how software can change the physical energy draw of a machine? So, memory access is one of the biggest power drains in modern computing.</p>
+</section>
+<section class="layer" id="p43">
+<p>Every single time the CPU has to fetch data for memory, it burns energy. Eder highlights a specific hardware structure called the register file. The register file. Okay. It is the absolute fastest, most active memory sitting right inside the CPU core. And researchers observed a massive imbalance. Just 25% of the registers in that file account for 83% of the access time. Oh, wow. So, it&#x27;s super concentrated. Very concentrated. These are the hot regions, while the rest are rarely used. So, by profiling the software, developers can actually partition that register file.</p>
+</section>
+<section class="layer" id="p44"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 6 of 7</h1><div class="dateline">About four minutes &middot; minutes 20&ndash;24 of the podcast</div></section>
+<section class="layer" id="p45">
+<p>But, wait, how does a line of code actually dim a piece of silicon? Are developers writing commands that physically lower the voltage to certain parts of the chip when they know a variable won&#x27;t be used for a few milliseconds? Through the instruction set architecture, yes, essentially. That&#x27;s incredible. The software communicates to the hardware controller, allowing it to put the unused portions of the register file into this low voltage drowsy state. They aren&#x27;t fully turned off, so they don&#x27;t lose their data. But, they draw significantly less power. And, does that actually make a dent in the power bill?</p>
+</section>
+<section class="layer" id="p46">
+<p>Oh, absolutely. Implementing the software-driven partitioning achieved average energy savings above 54% for the register file compared to a non-partitioned approach. Wow. But, to execute these strategies, software engineers need specialized tools to actually see their energy footprint in the first place. Which brings up the watch tool, she mentions. How does watch give developers that visibility? Well, watch is an architectural level power analysis simulator. Historically, checking power consumption requires gate level simulation, analyzing the actual physical layout of the microscopic transistors.</p>
+</section>
+<section class="layer" id="p47">
+<p>Which sounds slow. Highly accurate, but incredibly slow, yes. And, it happens way too late in the design process to change the core software algorithms. Got it. Watch bridges of the gap. It provides power estimates that are within 10% of the highly accurate layout level tools, but it runs more than a thousand times faster. It exposes the hardware&#x27;s energy properties to the software engineers early in the design cycle, so it allows them to optimize their code for power, not just speed. It also talks about a concept called approximate computation, which I find fascinating.</p>
+</section>
+<section class="layer" id="p48">
+<p>For you listening, think about your own daily tech usage for a second. If you have an app syncing background data, or rendering a tiny shadow under a widget animation, do you really need 100% mathematical precision for that computation? Probably not. Right. And eat your points out that new programming languages can actually support precise versus approximate data types. Yeah, and this represents a profound shift in how we think about accuracy. By allowing the programmer to explicitly tag certain variables as approximate, the compiler knows it doesn&#x27;t need to work as hard. Okay.</p>
+</section>
+<section class="layer" id="p49">
+<p>So the hardware can reduce the floating point bit width, or utilize lower power slightly noisier storage mediums. Eater notes this deliberate relaxation of precision can reduce the energy per operation by up to 66% without a noticeable loss of quality for the end user. So what does this all mean? If we trace this whole deep dive back, we started in 2006 with Java developers writing basic contractual promises to figure out who to blame when simple code crashes. Right. Then the financial stakes got higher.</p>
+</section>
+<section class="layer" id="p50">
+<p>We moved to decentralized blockchains where we literally need mathematical proofs, like the moveprover, to ensure millions of dollars don&#x27;t vanish due to a memory alias. Yep. Then we introduced AI, which just through determinism out the window entirely, forcing us to build agent verify to put these unpredictable toddlers into highly monitored, formally verified playpens. Exactly. And finally, we hit the physical wall. We realized that the elegance and efficiency of all these algorithms dictate the literal energy consumption of our physical world, requiring a massive shift toward energy-aware design.</p>
+</section>
+<section class="layer" id="p51">
+<p>And this raises an important question, and it really connects the dots between Edder&#x27;s work on energy and Fang&#x27;s work on AI agents. How so? Well, Kirsten Edder advocates for approximate computation to save physical energy, recognizing that we don&#x27;t always need 64-bit precision to render a shadow. At the same time, agent verify shows us that modern AI is inherently non-deterministic. It is fundamentally approximate in its reasoning, which forces us to verify its boundaries rather than its brain. Right.</p>
+</section>
+<section class="layer" id="p52">
+<p>So are we entering a new era of computer science, where we no longer demand perfect mathematical accuracy from our machines, but simply require them to be good enough and safe enough? And if so, how does that fundamentally change our relationship with the technology we rely on for our finances, our data, and our daily lives? It makes you wonder if our digital bridges don&#x27;t need to be made of rigid, perfect steel anymore. Maybe they just need to be flexible enough to bend in the wind, and monitor closely enough to ensure they never actually break, even if they sway a little bit.</p>
+</section>
+<section class="layer" id="p53"><div class="roomhead">MocGooGLE.coM &middot; free</div><h1 class="rtitle">Part 7 of 7</h1><div class="dateline">About four minutes &middot; minutes 24&ndash;25 of the podcast</div></section>
+<section class="layer" id="p54">
+<p>Thank you for joining us on this deep dive. Keep asking questions. Keep digging into the sources, and we&#x27;ll catch you on the next one.</p>
+</section>
+<section class="layer" id="sources">
+<div class="roomhead">MocGooGLE.coM &middot; free</div>
+<h1 class="rtitle">Sources &amp; verify</h1>
+<div class="dateline">Episode 27 &middot; full reading in 7 labeled parts</div>
+<p>Check any line against the sound: <a href="../player.html?ep=27">listen to the full Episode 27 audio</a>. Every part above is labeled with its minutes in the podcast, so a reader can jump to that minute and hear the words.</p>
+<p>These words were written out from the episode audio on December 13, 2026, by machine listening (about 98% word accuracy), then built into this reading page. Names Rick uses often — Latimer, Brainiac, Wordabet — were spelled Rick's way at page-build time.</p>
+<p>Rick's related source readings from his notebook shelf: <a href="thermos-gravity-habitat-numbers-for-the-long-one.html">Thermos Gravity Habitat — Numbers for the &#x27;Long One&#x27;</a>, <a href="the-three-doors-for-the-can-of-speed-and-the-speed-paint.html">The Three Doors, for the Can of Speed and the Speed Paint</a>, <a href="the-path-to-1-000-years-a-blueprint-for-universal-true-freedom.html">The Path to 1,000 Years: A Blueprint for Universal True Freedom</a>.</p>
+<p>More full readings: <a href="../reading.html#transcripts1">the Transcripts shelf</a> at <a href="../index.html">mocgoogle.com</a>, free.</p>
+</section>
+<section class="layer" id="p55">
+<div class="back"><a href="../reading.html">Back to the Reading index</a></div>
+</section>
+</main>
+<div class="nav"><button id="prev" type="button" aria-label="Previous page">&#8592;</button><button id="next" type="button" aria-label="Next page">&#8594;</button></div>
+<script>
+var layers=Array.prototype.slice.call(document.querySelectorAll('.layer'));
+var counter=document.getElementById('counter');
+var i=0;
+function show(n){
+  i=Math.max(0,Math.min(layers.length-1,n));
+  layers.forEach(function(l,k){ l.classList.toggle('active',k===i); });
+  counter.textContent='Page '+(i+1)+' of '+layers.length;
+  try{ history.replaceState(null,'','#'+layers[i].id); }catch(e){}
+}
+document.getElementById('prev').addEventListener('click',function(){ show(i-1); });
+document.getElementById('next').addEventListener('click',function(){ show(i+1); });
+var startHash=(location.hash||'').replace('#','');
+if(startHash){ for(var k=0;k<layers.length;k++){ if(layers[k].id===startHash){ i=k; break; } } }
+show(i);
+</script>
+</body>
+</html>
