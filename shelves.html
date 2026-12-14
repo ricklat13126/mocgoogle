@@ -64,8 +64,8 @@
 .cube-title{margin-top:.2rem}
 .controls{margin-top:.6rem}
 .scene{height:auto}
-.cube{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;transform:none!important}
-.face{flex:1 1 240px;max-width:340px;background:#141c28;border:2px solid #d9b45b;border-radius:14px;padding:16px;text-align:center}
+.cube{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:flex-start;transform:none!important}
+.face{flex:1 1 240px;max-width:340px;margin:0;background:#141c28;border:2px solid #d9b45b;border-radius:14px;padding:16px;text-align:center}
 .face h2{margin-top:.4rem}
 </style>
 <script data-goatcounter="https://mocgoogle.goatcounter.com/count"
@@ -99,7 +99,6 @@
 <div class="face bottom"><div><span class="face-tag">Bottom Side</span><h2>Short - October 14, 2026</h2><p>A Short by Rick Latimer, October 14, 2026.</p></div><a href="https://www.youtube.com/watch?v=UcikVUivMKE" class="action-btn">Watch the Short</a></div>
 </div></div>
 <div class="controls">
-<div class="turn-pad"><button class="turn-btn" onclick="turnHorizontal(1)">Left</button><button class="turn-btn" onclick="flipVertical('top')">Top</button><button class="turn-btn" onclick="resetFront()">Front</button><button class="turn-btn" onclick="flipVertical('bottom')">Bottom</button><button class="turn-btn" onclick="turnHorizontal(-1)">Right</button></div>
 <p class="cube-back"><a href="https://mocgoogle.com" class="action-btn">Back to Main Box</a></p>
 <div class="wheel-credit">Powered by Mouse in the spinning gerbil wheel</div>
 </div>
