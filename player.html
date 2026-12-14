@@ -473,6 +473,48 @@
   vid.src = current.video; vid2.src = current.video;
   aud.src = current.audio;
 
+  /* Resume links: ?ep=1&t=240&source=youtube — load the episode, jump to the
+     second the teaser stopped, and play. If the browser blocks auto-play,
+     show one big Resume button in the center. The source tag is counted in
+     the store counters (Firebase + GoatCounter) so Rick can see how many
+     listeners jump over from YouTube vs TikTok. */
+  function parseT(v){ if(!v) return 0; v=String(v).trim(); if(v.indexOf(':')>=0){ var p=v.split(':').map(Number); if(p.some(isNaN)) return 0; return p.length===2 ? p[0]*60+p[1] : p[0]*3600+p[1]*60+p[2]; } var n=parseFloat(v); return (isFinite(n)&&n>0)?n:0; }
+  const startAt = parseT(params.get('t') || params.get('start') || '');
+  const srcTag = (params.get('source') || '').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,32);
+  if (srcTag) {
+    try {
+      var cbody = {}; cbody['source_' + srcTag] = {'.sv': {increment: 1}}; cbody['source_' + srcTag + '_ep' + epId] = {'.sv': {increment: 1}};
+      fetch('https://moc-arcade-default-rtdb.firebaseio.com/counters.json', {method:'PATCH', headers:{'Content-Type':'application/json'}, body: JSON.stringify(cbody), keepalive: true}).catch(function(){});
+    } catch(e) {}
+    var gcTries = 0, gcTimer = setInterval(function(){
+      gcTries++;
+      if (window.goatcounter && window.goatcounter.count) { try { window.goatcounter.count({path: '/source/' + srcTag + '/ep' + epId, event: true}); } catch(e) {} clearInterval(gcTimer); }
+      else if (gcTries > 20) clearInterval(gcTimer);
+    }, 250);
+  }
+  if (startAt > 0) {
+    var resumeWrap = document.createElement('div');
+    resumeWrap.id = 'resume-wrap';
+    resumeWrap.style.cssText = 'position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:60;background:rgba(10,14,20,.55)';
+    resumeWrap.innerHTML = '<button id="resume-btn" type="button" style="font-size:1.6rem;font-weight:800;padding:1.2rem 2rem;border:3px solid #d9b45b;border-radius:1rem;background:#18202a;color:#f5f1e6;box-shadow:0 8px 30px rgba(0,0,0,.6)">\u25B6 Resume Episode ' + epId + ' at ' + fmt(startAt) + '</button>';
+    document.body.appendChild(resumeWrap);
+    var resumeBtn = document.getElementById('resume-btn');
+    function applyStart(){ try { if (isFinite(aud.duration) && aud.duration > 0) aud.currentTime = Math.min(startAt, Math.max(0, aud.duration - 1)); else aud.currentTime = startAt; } catch(e) {} seek.value = aud.currentTime; cur.textContent = fmt(aud.currentTime); }
+    function hideResume(){ resumeWrap.style.display = 'none'; }
+    function showResume(){ resumeWrap.style.display = 'flex'; }
+    function tryResume(){
+      applyStart();
+      var p = aud.play();
+      if (p && p.then) { p.then(function(){ hideResume(); playVid(); ui.classList.add('playing'); }, function(){ showResume(); }); }
+      else { setTimeout(function(){ if (aud.paused) showResume(); else { hideResume(); playVid(); ui.classList.add('playing'); } }, 400); }
+    }
+    resumeBtn.addEventListener('click', function(){ applyStart(); var p = aud.play(); if (p && p.then) p.then(function(){ hideResume(); playVid(); ui.classList.add('playing'); }, function(){}); else { hideResume(); playVid(); ui.classList.add('playing'); } });
+    aud.addEventListener('play', hideResume);
+    playBtn.innerHTML = '\u25B6 Resume at ' + fmt(startAt);
+    if (aud.readyState >= 1) tryResume();
+    aud.addEventListener('loadedmetadata', function(){ applyStart(); tryResume(); }, {once: true});
+  }
+
   function fmt(s){ if(!isFinite(s)||s<0) return '0:00'; s=Math.floor(s); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
   function playVid(){ active.muted = true; const p = active.play(); if(p&&p.catch) p.catch(function(){}); }
   let lastRetry = 0, seeking = false;
