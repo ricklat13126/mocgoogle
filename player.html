@@ -492,6 +492,21 @@
       else if (gcTries > 20) clearInterval(gcTimer);
     }, 250);
   }
+  /* Store doors: people arriving from a teaser (source tag or resume link)
+     land in the store, not just a bare player — they can look around. */
+  if (srcTag || startAt > 0) {
+    var doors = document.createElement('div');
+    doors.id = 'store-doors';
+    doors.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;padding:.5rem;background:rgba(16,20,24,.82);border-top:1px solid #d9b45b';
+    var dstyle = 'color:#f5f1e6;text-decoration:none;border:1px solid #d9b45b;border-radius:.5rem;padding:.45rem .7rem;font-size:.95rem;background:#18202a';
+    doors.innerHTML = '<span style="color:#d9b45b;font-weight:700;padding:.45rem .2rem">Look around the store:</span>'
+      + '<a style="' + dstyle + '" href="https://mocgoogle.com/next1.html">Read Part 2</a>'
+      + '<a style="' + dstyle + '" href="reading.html">All readings</a>'
+      + '<a style="' + dstyle + '" href="podcasts.html">More episodes</a>'
+      + '<a style="' + dstyle + '" href="dragons.html">Dragons</a>'
+      + '<a style="' + dstyle + '" href="index.html">Store home</a>';
+    document.body.appendChild(doors);
+  }
   const stopAt = parseT(params.get('end') || '');
   if (stopAt > startAt) {
     var endWrap = document.createElement('div');
@@ -517,7 +532,7 @@
       if (p && p.then) { p.then(function(){ hideResume(); playVid(); ui.classList.add('playing'); }, function(){ showResume(); }); }
       else { setTimeout(function(){ if (aud.paused) showResume(); else { hideResume(); playVid(); ui.classList.add('playing'); } }, 400); }
     }
-    resumeBtn.addEventListener('click', function(){ applyStart(); var p = aud.play(); if (p && p.then) p.then(function(){ hideResume(); playVid(); ui.classList.add('playing'); }, function(){}); else { hideResume(); playVid(); ui.classList.add('playing'); } });
+    resumeWrap.addEventListener('click', function(){ applyStart(); var p = aud.play(); if (p && p.then) p.then(function(){ hideResume(); playVid(); ui.classList.add('playing'); }, function(){}); else { hideResume(); playVid(); ui.classList.add('playing'); } });
     aud.addEventListener('play', hideResume);
     playBtn.innerHTML = '\u25B6 Resume at ' + fmt(startAt);
     if (aud.readyState >= 1) tryResume();
