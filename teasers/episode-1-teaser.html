@@ -6,7 +6,22 @@
 <p class="gold">MocGooGLE.coM · free</p>
 <h1>Episode 1 — The Pinball Physics of Rick's Wordabet</h1>
 <p><strong>Teaser:</strong> Part 1 of 6, minutes 0–4, with the basketball trick loop. The full story is waiting at home.</p>
-<video controls playsinline poster="episode-1-teaser-poster.png" src="episode-1-teaser-trick-video-share.mp4"></video>
+<video id="teaser" controls playsinline poster="episode-1-teaser-poster.png" src="episode-1-teaser-trick-video-share.mp4"></video>
+<div id="nextbox" style="display:none;margin:.7rem auto;padding:1rem;border:2px solid #d9b45b;border-radius:.6rem;background:#18202a;max-width:34rem">
+<p style="font-size:1.3rem;margin:.2rem 0"><strong>Part 1 done.</strong></p>
+<p style="margin:.2rem 0">Going to Part 2 in <span id="count">5</span> seconds…</p>
+<a class="btn" href="https://mocgoogle.com/next1.html"><strong>⏩ Part 2 — press to keep going</strong></a>
+<button id="stay" type="button" style="margin:.4rem;padding:.6rem 1rem;border:1px solid #d9b45b;border-radius:.5rem;background:#101418;color:#e8e4da;font-size:1rem">Stay here</button>
+</div>
+<p><button id="ff" type="button" style="padding:.8rem 1.2rem;border:1px solid #d9b45b;border-radius:.6rem;background:#18202a;color:#f5f1e6;font-size:1.1rem">⏩ Fast-forward to Part 2</button></p>
+<script>
+var v=document.getElementById('teaser'),box=document.getElementById('nextbox'),cnt=document.getElementById('count'),timer=null,n=5;
+function goNext(){location.href='https://mocgoogle.com/next1.html';}
+function showNext(){box.style.display='block';n=5;cnt.textContent=n;clearInterval(timer);timer=setInterval(function(){n--;cnt.textContent=n;if(n<=0){clearInterval(timer);goNext();}},1000);}
+v.addEventListener('ended',showNext);
+document.getElementById('ff').addEventListener('click',function(){try{v.currentTime=Math.max(0,v.duration-14);}catch(e){} showNext();});
+document.getElementById('stay').addEventListener('click',function(){clearInterval(timer);box.style.display='none';});
+</script>
 <a class="btn" href="https://mocgoogle.com/next1.html"><strong>Next: Part 2</strong><br>Keep going right where Part 1 stopped</a>
 <a class="btn" href="https://mocgoogle.com/readings/episode-1-the-pinball-physics-of-ricks-wordabet.html"><strong>Read the full story</strong><br>All 6 parts, labeled by minutes</a>
 <a class="btn" href="https://mocgoogle.com/player.html?ep=1"><strong>Listen to the full episode</strong><br>All 21 minutes of audio</a>
