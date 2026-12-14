@@ -29,4 +29,27 @@ document.getElementById('stay').addEventListener('click',function(){clearInterva
 <a class="btn" href="https://mocgoogle.com/readings/episode-1-the-pinball-physics-of-ricks-wordabet.html#sources"><strong>Sources &amp; verify</strong><br>Check any line against the sound</a>
 <a class="btn" href="https://mocgoogle.com/reading.html#transcripts1"><strong>More episodes</strong><br>All 61 full readings</a>
 <p>Free readings · science podcasts · dragons</p>
-</main></body></html>
+</main>
+<script>
+/* tap-anywhere: Rick's rule — a finger anywhere advances the show.
+   The video starts muted (browsers allow that); any tap turns sound on and
+   plays; a tap after the part ends goes to the next part. Buttons and links
+   keep their own jobs. */
+(function(){
+  var v=document.getElementById('teaser'); if(!v) return;
+  var pill=document.createElement('div');
+  pill.id='tap-anywhere';
+  pill.textContent='\uD83D\uDC46 Tap anywhere to watch with sound';
+  pill.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:1rem;z-index:70;background:#18202a;color:#f5f1e6;border:2px solid #d9b45b;border-radius:2rem;padding:.7rem 1.2rem;font-size:1.05rem;font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.55)';
+  document.body.appendChild(pill);
+  v.muted=true; var p=v.play(); if(p&&p.catch)p.catch(function(){});
+  function hide(){ pill.style.display='none'; }
+  v.addEventListener('volumechange',function(){ if(!v.muted) hide(); });
+  document.addEventListener('pointerdown',function(e){
+    if(e.target.closest('a,button,input')) return;
+    if(v.ended){ location.href='https://mocgoogle.com/next1.html'; return; }
+    v.muted=false; var pp=v.play(); if(pp&&pp.catch)pp.catch(function(){}); hide();
+  });
+})();
+</script>
+</body></html>
