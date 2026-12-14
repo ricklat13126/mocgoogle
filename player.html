@@ -492,6 +492,15 @@
       else if (gcTries > 20) clearInterval(gcTimer);
     }, 250);
   }
+  const stopAt = parseT(params.get('end') || '');
+  if (stopAt > startAt) {
+    var endWrap = document.createElement('div');
+    endWrap.id = 'part-end-wrap';
+    endWrap.style.cssText = 'position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:61;background:rgba(10,14,20,.55)';
+    endWrap.innerHTML = '<div style="text-align:center;background:#18202a;border:2px solid #d9b45b;border-radius:1rem;padding:1.4rem;max-width:90vw"><p style="font-size:1.3rem;margin:.2rem 0 1rem"><strong>That part is done.</strong></p><a href="player.html?ep=' + epId + '&t=' + stopAt + '&end=' + (stopAt + 240) + (srcTag ? '&source=' + srcTag : '') + '" style="display:inline-block;font-size:1.3rem;font-weight:800;padding:1rem 1.6rem;border:3px solid #d9b45b;border-radius:1rem;background:#101418;color:#f5f1e6;text-decoration:none">\u23E9 Next part — keep listening</a><p style="margin:1rem 0 0"><a href="player.html?ep=' + epId + '&t=' + stopAt + (srcTag ? '&source=' + srcTag : '') + '" style="color:#93c5fd">or play the rest of the episode</a></p></div>';
+    document.body.appendChild(endWrap);
+    aud.addEventListener('timeupdate', function(){ if (aud.currentTime >= stopAt && !aud.paused) { aud.pause(); endWrap.style.display = 'flex'; } });
+  }
   if (startAt > 0) {
     var resumeWrap = document.createElement('div');
     resumeWrap.id = 'resume-wrap';
