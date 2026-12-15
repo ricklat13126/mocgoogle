@@ -499,8 +499,22 @@
     doors.id = 'store-doors';
     doors.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;padding:.5rem;background:rgba(16,20,24,.82);border-top:1px solid #d9b45b';
     var dstyle = 'color:#f5f1e6;text-decoration:none;border:1px solid #d9b45b;border-radius:.5rem;padding:.45rem .7rem;font-size:.95rem;background:#18202a';
+    /* Episode 1 parts run 240s of story each; the whistle trim moved the
+       audio 2.74s earlier, so story time is startAt + 3 (rounded). The
+       watch door names the part the listener is hearing now. */
+    var partNo = Math.min(6, Math.floor((startAt + 3) / 240) + 1);
+    var watchDoor = '';
+    if (epId === 1 && partNo === 1) {
+      watchDoor = '<a style="' + dstyle + '" href="teasers/episode-1-teaser.html">Watch Part 1</a>';
+    } else if (epId === 1) {
+      watchDoor = '<a style="' + dstyle + '" href="https://mocgoogle.com/next' + (partNo - 1) + '.html">Watch Part ' + partNo + '</a>';
+    }
+    var readDoor = (epId === 1)
+      ? '<a style="' + dstyle + '" href="readings/episode-1-the-pinball-physics-of-ricks-wordabet.html">Read Episode 1</a>'
+      : '';
     doors.innerHTML = '<span style="color:#d9b45b;font-weight:700;padding:.45rem .2rem">Look around the store:</span>'
-      + '<a style="' + dstyle + '" href="https://mocgoogle.com/next1.html">Read Part 2</a>'
+      + watchDoor
+      + readDoor
       + '<a style="' + dstyle + '" href="reading.html">All readings</a>'
       + '<a style="' + dstyle + '" href="podcasts.html">More episodes</a>'
       + '<a style="' + dstyle + '" href="dragons.html">Dragons</a>'
