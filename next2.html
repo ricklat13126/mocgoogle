@@ -1,7 +1,23 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Episode 1 — Part 3 · MocGoogle</title>
-<meta http-equiv="refresh" content="0;url=teasers/episode-1-part3-teaser.html">
+
 <style>body{margin:0;font-family:Georgia,serif;background:#101418;color:#e8e4da;text-align:center}main{max-width:40rem;margin:0 auto;padding:2rem 1rem}a{display:block;margin:1rem auto;padding:1.2rem;border:1px solid #d9b45b;border-radius:.6rem;background:#18202a;color:#f5f1e6;font-size:1.4rem;text-decoration:none}.gold{color:#d9b45b}</style></head>
 <body><main><p class="gold">mocgoogle.com · free</p><h1>Episode 1 — Part 3</h1><p>Taking you to watch the next part in the store…</p><a href="teasers/episode-1-part3-teaser.html">Watch Part 3</a><p>Free readings · science podcasts · dragons</p></main>
-<script>location.replace('teasers/episode-1-part3-teaser.html');</script></body></html>
+<script>
+(function(){
+  var dest='teasers/episode-1-part3-teaser.html';
+  var q=new URLSearchParams(location.search);
+  var src=(q.get('source')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,32);
+  var keys=['door_next2'];
+  if(src) keys.push('door_next2_'+src);
+  var done=false;
+  function go(){ if(done) return; done=true; location.replace(dest+(src?('?source='+encodeURIComponent(src)) : '')); }
+  try{
+    var body={}; keys.forEach(function(k){ body[k]={'.sv':{'increment':1}}; });
+    fetch('https://moc-arcade-default-rtdb.firebaseio.com/counters.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).catch(function(){});
+    if(src){ var img=new Image(); img.src='https://mocgoogle.goatcounter.com/count?p='+encodeURIComponent('/door/next2/'+src)+'&t='+Date.now(); }
+  }catch(e){}
+  setTimeout(go,350);
+})();
+</script></body></html>
