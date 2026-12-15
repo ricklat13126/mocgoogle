@@ -1,0 +1,6038 @@
+{
+ "generated": "2026-12-14",
+ "note": "Store per-episode listen counting starts 2026-12-14; earlier store plays were counted by room only. Snapchat: 10,000+ total views reported by Rick from his app on Dec 14; per-video Snapchat numbers not publicly readable.",
+ "grand": {
+  "episodes_total": 128,
+  "clips_total": 353,
+  "youtube_all_views": 6833,
+  "youtube_videos_count": 357,
+  "tiktok_all_views": 22180,
+  "tiktok_videos_count": 304,
+  "snapchat_total_reported": "10,000+",
+  "store_room_visits": 837,
+  "door_presses_total": 1
+ },
+ "rooms": {
+  "podcasts": 345,
+  "dragons": 225,
+  "videos": 90,
+  "shorts": 56,
+  "reading": 49,
+  "music": 9,
+  "games": 10,
+  "tools": 7,
+  "reviews": 4,
+  "tts": 2,
+  "mission": 14,
+  "youtube": 26
+ },
+ "sources": {
+  "door_next2": 1,
+  "door_next2_youtube": 1,
+  "source_mocgoogle": 1,
+  "source_mocgoogle_ep1": 1,
+  "source_tiktok": 1,
+  "source_tiktok_ep1": 1,
+  "source_youtube": 19,
+  "source_youtube_ep1": 19
+ },
+ "episodes": [
+  {
+   "episode": 1,
+   "title": "The Pinball Physics Of Rick's Wordabet",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 5,
+   "youtube_videos": [
+    {
+     "title": "Episode 1",
+     "views": 2,
+     "url": "https://www.youtube.com/watch?v=9w_VxE-w-iY"
+    },
+    {
+     "title": "The Pinball Physics of Rick's Wordabet",
+     "views": 3,
+     "url": "https://www.youtube.com/watch?v=c0IQj_VHQ7o"
+    }
+   ],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 1,
+   "total": 5
+  },
+  {
+   "episode": 2,
+   "title": "How Rick Turns Math Into Physical Shapes",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 32,
+   "tiktok_videos": [
+    {
+     "title": "Turning math into physical shapes.            mocgoogle.com",
+     "views": 32,
+     "url": "https://www.tiktok.com/@rick.latimer0/video/7716422353227369759"
+    }
+   ],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 32
+  },
+  {
+   "episode": 3,
+   "title": "The Wordabet Circle Turns Reading Into Geometric Shapes",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 4,
+   "title": "The Hidden Architecture Of Digital Documents",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 1,
+   "youtube_videos": [
+    {
+     "title": "Episode 4",
+     "views": 1,
+     "url": "https://www.youtube.com/watch?v=YlUPZmAMmWY"
+    }
+   ],
+   "tiktok_views": 5,
+   "tiktok_videos": [
+    {
+     "title": "Episode 4 ",
+     "views": 5,
+     "url": "https://www.tiktok.com/@rick.latimer0/video/7716576223383768351"
+    }
+   ],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 6
+  },
+  {
+   "episode": 5,
+   "title": "Why Modern Blank Pages Are Never Empty",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 7,
+   "tiktok_videos": [
+    {
+     "title": "Episode 5",
+     "views": 7,
+     "url": "https://www.tiktok.com/@rick.latimer0/video/7716610056581631262"
+    }
+   ],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 7
+  },
+  {
+   "episode": 6,
+   "title": "Black Holes And The Hourglass Universe",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 7,
+   "title": "Why Galaxies And Neutrinos Share One Geometry",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 2,
+   "youtube_videos": [
+    {
+     "title": "Episode 7",
+     "views": 2,
+     "url": "https://www.youtube.com/watch?v=c2ScsD7ckbQ"
+    }
+   ],
+   "tiktok_views": 10,
+   "tiktok_videos": [
+    {
+     "title": "Episode 7",
+     "views": 10,
+     "url": "https://www.tiktok.com/@rick.latimer0/video/7716627143404342558"
+    }
+   ],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 12
+  },
+  {
+   "episode": 8,
+   "title": "Shattering Light Speed With Ten Dimensions",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 3,
+   "youtube_videos": [
+    {
+     "title": "Episode 8",
+     "views": 1,
+     "url": "https://www.youtube.com/watch?v=mSsaUn85UcI"
+    },
+    {
+     "title": "Episode 8",
+     "views": 2,
+     "url": "https://www.youtube.com/watch?v=13tn4IBRt9I"
+    }
+   ],
+   "tiktok_views": 5,
+   "tiktok_videos": [
+    {
+     "title": "Episode 8",
+     "views": 5,
+     "url": "https://www.tiktok.com/@rick.latimer0/video/7716638959639530783"
+    }
+   ],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 8
+  },
+  {
+   "episode": 9,
+   "title": "The Hidden Surveillance Of Blank Documents",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 1,
+   "youtube_videos": [
+    {
+     "title": "Episode 9",
+     "views": 1,
+     "url": "https://www.youtube.com/watch?v=Ys7SjaSMeWQ"
+    }
+   ],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 1
+  },
+  {
+   "episode": 10,
+   "title": "How Asymmetric Signals Boost Wireless Data",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 3,
+   "youtube_videos": [
+    {
+     "title": "Episode 10",
+     "views": 3,
+     "url": "https://www.youtube.com/watch?v=1z82hM191YI"
+    }
+   ],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 3
+  },
+  {
+   "episode": 11,
+   "title": "Why Space Is A Quantum Engine",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 12,
+   "title": "Is The Universe Actually A Fractal",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 13,
+   "title": "How Math Hid The Fractal Universe",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 14,
+   "title": "Why The Universe Is A Fractal",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 15,
+   "title": "How Gravitational Forces Churn Planetary Cores",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 16,
+   "title": "Why The Universe Might Not Be Expanding",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 17,
+   "title": "How Deployable Heat Shields Land Mars Payloads",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 18,
+   "title": "How Static Revealed The Oldest Light",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 19,
+   "title": "How AI Hacks Human Biological Attachment",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 20,
+   "title": "Is Dark Energy Just Cosmic Spin",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 21,
+   "title": "Request Edit Access To The Universe",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 22,
+   "title": "Why Asynchronous Design Beats Rigid Timing",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 23,
+   "title": "Circuit Spirals And Digital Ant Swarms",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 24,
+   "title": "Is Dark Energy Just An Optical Illusion",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 25,
+   "title": "Blockchain For The Decentralized Energy Grid",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 26,
+   "title": "The Invisible Architecture Of Paranoia",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 27,
+   "title": "Formal Verification For Blockchain And AI",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 28,
+   "title": "The Universe Is A Mechanical Fluid",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 29,
+   "title": "Is Gravity Just An Emergent Illusion",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 30,
+   "title": "Fixing The Massive Bugs In The Universe",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 31,
+   "title": "How Black Holes Twist Space And Evaporate",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 32,
+   "title": "Why The Speed Of Light Changes",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 2,
+   "youtube_videos": [
+    {
+     "title": "Episode 32",
+     "views": 2,
+     "url": "https://www.youtube.com/watch?v=LChVsRlNFnA"
+    }
+   ],
+   "tiktok_views": 3,
+   "tiktok_videos": [
+    {
+     "title": "Episode 32",
+     "views": 3,
+     "url": "https://www.tiktok.com/@rick.latimer0/video/7717917937113287967"
+    }
+   ],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 5
+  },
+  {
+   "episode": 33,
+   "title": "The 93 Billion Light Year Spatial Paradox",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 34,
+   "title": "Microscopic Geometry Controls Heat And Sound",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 35,
+   "title": "AI Vibrates AIr To Reduce Aerodynamic Drag",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 36,
+   "title": "The Computational Cost Of Reality",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 37,
+   "title": "The Hidden Architecture Of Energy Cascades",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 38,
+   "title": "ChatGPT Glitches And The Metastable Universe",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 39,
+   "title": "Quantum Vacuums And Automated Abundance",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 40,
+   "title": "The High Cost Of Dark Data",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 41,
+   "title": "How Empty Space Exerts Physical Force",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 42,
+   "title": "Rudy Rucker And The Gnarly Future",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 43,
+   "title": "Fixing Amnesiac AI And Historical Bias",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 44,
+   "title": "Why Dark Matter Is Actually Light",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 45,
+   "title": "Found Missing Matter In The Cosmic Web",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 46,
+   "title": "Space Is A Frictionless Quantum Superfluid",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 1,
+   "youtube_videos": [
+    {
+     "title": "Episode 46 physics",
+     "views": 1,
+     "url": "https://www.youtube.com/watch?v=hI-l1eWE2N0"
+    }
+   ],
+   "tiktok_views": 18,
+   "tiktok_videos": [
+    {
+     "title": "Episode 46",
+     "views": 18,
+     "url": "https://www.tiktok.com/@rick.latimer0/video/7717420164328754463"
+    }
+   ],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 19
+  },
+  {
+   "episode": 47,
+   "title": "Ancient Breath And Alien Megastructures",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 48,
+   "title": "The Universe Is A Compressible Fluid",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 49,
+   "title": "Why Space Time Is A Physical Fluid",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 50,
+   "title": "The Universe As A Google Doc",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 51,
+   "title": "How Empty Space Governs Physical Reality",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 52,
+   "title": "Shadow Gravity And The Breathing Universe",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 53,
+   "title": "Absolute Zero And The Bioelectric Body",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 54,
+   "title": "Is Gravity Pushing Instead Of Pulling",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 55,
+   "title": "Space Is A Pressurized Fluid Ocean",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 56,
+   "title": "How Petawatt Lasers Transmute Matter",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 57,
+   "title": "Why Dark Energy Might Not Exist",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 12,
+   "tiktok_videos": [
+    {
+     "title": "Episode 57",
+     "views": 12,
+     "url": "https://www.tiktok.com/@rick.latimer0/video/7718251769087675678"
+    }
+   ],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 12
+  },
+  {
+   "episode": 58,
+   "title": "Nanoscale Physics Limits Of 3D Microchips",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 59,
+   "title": "From Carbon Flywheels To Quantum Diamonds",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  },
+  {
+   "episode": 60,
+   "title": "The Plus One Zero Minus One Universe",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 18,
+   "tiktok_videos": [
+    {
+     "title": "Episode 60",
+     "views": 18,
+     "url": "https://www.tiktok.com/@rick.latimer0/video/7718455220929416479"
+    }
+   ],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 18
+  },
+  {
+   "episode": 61,
+   "title": "How Micro-Fi Ends Electronic Waste",
+   "store_listens": 0,
+   "store_finish": 0,
+   "youtube_views": 0,
+   "youtube_videos": [],
+   "tiktok_views": 0,
+   "tiktok_videos": [],
+   "snapchat_views": null,
+   "door_presses": 0,
+   "total": 0
+  }
+ ],
+ "clips": [
+  {
+   "id": "toothpaste-fire-lion",
+   "title": "toothpaste-fire-lion",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "mint-ember",
+   "title": "mint-ember",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "christmas-snowman",
+   "title": "christmas-snowman",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "the-group-story",
+   "title": "the-group-story",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "mr-toothpaste-big-day",
+   "title": "mr-toothpaste-big-day",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "the-gang-rides-the-lion",
+   "title": "the-gang-rides-the-lion",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "introducing-mr-toothpaste",
+   "title": "introducing-mr-toothpaste",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "mr-toothpaste-teaches-brushing",
+   "title": "mr-toothpaste-teaches-brushing",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "mr-toothpaste-orb-splash-bucket",
+   "title": "mr-toothpaste-orb-splash-bucket",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "mr-toothpaste-rides-the-lion",
+   "title": "mr-toothpaste-rides-the-lion",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "free-rides",
+   "title": "free-rides",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 61,
+   "snapchat_views": null,
+   "total": 61
+  },
+  {
+   "id": "shifty-and-baby-alice",
+   "title": "shifty-and-baby-alice",
+   "store_views": 0,
+   "youtube_views": 10,
+   "tiktok_views": 144,
+   "snapchat_views": null,
+   "total": 154
+  },
+  {
+   "id": "shifty-and-baby-alice-playtime",
+   "title": "shifty-and-baby-alice-playtime",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "lighthouse-ride",
+   "title": "lighthouse-ride",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "underwater-ride",
+   "title": "underwater-ride",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "over-the-house",
+   "title": "over-the-house",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "bubble-vortex-dragon",
+   "title": "bubble-vortex-dragon",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "merlin-part1-fail",
+   "title": "merlin-part1-fail",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "merlin-part2-baby-born",
+   "title": "merlin-part2-baby-born",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "merlin-part3-dad",
+   "title": "merlin-part3-dad",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "merlin-part4-mommy",
+   "title": "merlin-part4-mommy",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "cave-grotto-cast",
+   "title": "cave-grotto-cast",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "dragon-ride-harbor",
+   "title": "dragon-ride-harbor",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "dragon-vortex",
+   "title": "dragon-vortex",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "storm-dragon-snow-ride",
+   "title": "storm-dragon-snow-ride",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "rose-dragon",
+   "title": "rose-dragon",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "gold-ripples-scare",
+   "title": "gold-ripples-scare",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "fractal-dragon-birth",
+   "title": "fractal-dragon-birth",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "space-dragon-and-rides",
+   "title": "space-dragon-and-rides",
+   "store_views": 0,
+   "youtube_views": 15,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 15
+  },
+  {
+   "id": "whats-next-dragon",
+   "title": "whats-next-dragon",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "riverside-catch",
+   "title": "riverside-catch",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "mother",
+   "title": "mother",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  },
+  {
+   "id": "baby-dragon-kingdom-rise",
+   "title": "baby-dragon-kingdom-rise",
+   "store_views": 0,
+   "youtube_views": 7,
+   "tiktok_views": 116,
+   "snapchat_views": null,
+   "total": 123
+  },
+  {
+   "id": "house-cliff",
+   "title": "house-cliff",
+   "store_views": 0,
+   "youtube_views": 0,
+   "tiktok_views": 0,
+   "snapchat_views": null,
+   "total": 0
+  }
+ ],
+ "unmatched_youtube": [
+  {
+   "id": "ju6aIMi5lP0",
+   "title": "March 11, 2026",
+   "views": 1386,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/ju6aIMi5lP0"
+  },
+  {
+   "id": "yB5uLrqhaw4",
+   "title": "November 9, 2025",
+   "views": 1255,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/yB5uLrqhaw4"
+  },
+  {
+   "id": "Cm4iCwWoVLQ",
+   "title": "November 7, 2025",
+   "views": 922,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/Cm4iCwWoVLQ"
+  },
+  {
+   "id": "hzexXZMkt-U",
+   "title": "October 30, 2026",
+   "views": 559,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/hzexXZMkt-U"
+  },
+  {
+   "id": "AajcmlY1AmE",
+   "title": "December 5, 2025",
+   "views": 454,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/AajcmlY1AmE"
+  },
+  {
+   "id": "b3rZIw37XOA",
+   "title": "November 7, 2025",
+   "views": 282,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/b3rZIw37XOA"
+  },
+  {
+   "id": "_6qc5TdAIdM",
+   "title": "November 1, 2026",
+   "views": 94,
+   "duration": 76,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/_6qc5TdAIdM"
+  },
+  {
+   "id": "vfxN5WPXcC4",
+   "title": "November 7, 2025",
+   "views": 92,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/vfxN5WPXcC4"
+  },
+  {
+   "id": "9STLHbisRNU",
+   "title": "Untitled",
+   "views": 66,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/9STLHbisRNU"
+  },
+  {
+   "id": "b-KWRDJcvt4",
+   "title": "October 31, 2026",
+   "views": 62,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/b-KWRDJcvt4"
+  },
+  {
+   "id": "kCLYBf8t3yY",
+   "title": "October 30, 2026",
+   "views": 61,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/kCLYBf8t3yY"
+  },
+  {
+   "id": "_Z9xvklNIwE",
+   "title": "October 30, 2026",
+   "views": 48,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/_Z9xvklNIwE"
+  },
+  {
+   "id": "35Zv9qDSu4I",
+   "title": "October 23, 2026",
+   "views": 44,
+   "duration": 107,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/35Zv9qDSu4I"
+  },
+  {
+   "id": "ltbaZQ42ErA",
+   "title": "April 17, 2026",
+   "views": 32,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/ltbaZQ42ErA"
+  },
+  {
+   "id": "_me2oP0nftQ",
+   "title": "October 30, 2026",
+   "views": 31,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/_me2oP0nftQ"
+  },
+  {
+   "id": "UQHisjRtDKI",
+   "title": "our universe in a fabric of the kingverse",
+   "views": 29,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/UQHisjRtDKI"
+  },
+  {
+   "id": "Q6b5hvsrIws",
+   "title": "Understanding Sadness",
+   "views": 24,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/Q6b5hvsrIws"
+  },
+  {
+   "id": "ZyeB6-1NK4U",
+   "title": "October 30, 2026",
+   "views": 23,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/ZyeB6-1NK4U"
+  },
+  {
+   "id": "xwpnBvjYiBY",
+   "title": "Mercy",
+   "views": 22,
+   "duration": 18,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/xwpnBvjYiBY"
+  },
+  {
+   "id": "PFQLYsjKoow",
+   "title": "Shifty to the rescue",
+   "views": 21,
+   "duration": 26,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/PFQLYsjKoow"
+  },
+  {
+   "id": "AjLcrNEjTdQ",
+   "title": "October 12, 2026",
+   "views": 20,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/AjLcrNEjTdQ"
+  },
+  {
+   "id": "CpE7RczPDk8",
+   "title": "October 31, 2026",
+   "views": 20,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/CpE7RczPDk8"
+  },
+  {
+   "id": "nlCReUju83w",
+   "title": "October 23, 2026",
+   "views": 19,
+   "duration": 11,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=nlCReUju83w"
+  },
+  {
+   "id": "Ba44NGKM9Yw",
+   "title": "Feelings",
+   "views": 19,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/Ba44NGKM9Yw"
+  },
+  {
+   "id": "AA6s7rXPz74",
+   "title": "Brainiacs",
+   "views": 19,
+   "duration": 99,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/AA6s7rXPz74"
+  },
+  {
+   "id": "LlQgIrQqK_M",
+   "title": "October 15, 2026",
+   "views": 18,
+   "duration": 46,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/LlQgIrQqK_M"
+  },
+  {
+   "id": "w_UTOglK-ME",
+   "title": "October 31, 2026",
+   "views": 17,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/w_UTOglK-ME"
+  },
+  {
+   "id": "PfWeSjkY-Tw",
+   "title": "Untitled",
+   "views": 17,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/PfWeSjkY-Tw"
+  },
+  {
+   "id": "gwrtAbbqzAU",
+   "title": "Oswego NY",
+   "views": 16,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=gwrtAbbqzAU"
+  },
+  {
+   "id": "YJ-Me7NtVm8",
+   "title": "Darkness",
+   "views": 16,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/YJ-Me7NtVm8"
+  },
+  {
+   "id": "97rF3NA9iOA",
+   "title": "Mamma Dragon",
+   "views": 16,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/97rF3NA9iOA"
+  },
+  {
+   "id": "JQIWqsRLEaE",
+   "title": "April 22, 2026",
+   "views": 15,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=JQIWqsRLEaE"
+  },
+  {
+   "id": "r54fPmAYh1o",
+   "title": "August 21, 2026",
+   "views": 15,
+   "duration": 8,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/r54fPmAYh1o"
+  },
+  {
+   "id": "GU7ep-bBUjo",
+   "title": "April 15, 2026",
+   "views": 15,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/GU7ep-bBUjo"
+  },
+  {
+   "id": "qJLUFE7laeM",
+   "title": "Lets go",
+   "views": 14,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/qJLUFE7laeM"
+  },
+  {
+   "id": "vPzbIhdnuwE",
+   "title": "Oswego",
+   "views": 14,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/vPzbIhdnuwE"
+  },
+  {
+   "id": "Bnj_-cqDqwI",
+   "title": "October 14, 2026",
+   "views": 13,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/Bnj_-cqDqwI"
+  },
+  {
+   "id": "KMWJ4lrhmRE",
+   "title": "October 12, 2026",
+   "views": 13,
+   "duration": 90,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/KMWJ4lrhmRE"
+  },
+  {
+   "id": "HSqcLygOXk4",
+   "title": "November 7, 2026",
+   "views": 13,
+   "duration": 36,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/HSqcLygOXk4"
+  },
+  {
+   "id": "T1AoraIukqM",
+   "title": "trick your mind",
+   "views": 13,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/T1AoraIukqM"
+  },
+  {
+   "id": "8S8nttz1ihw",
+   "title": "Turn me",
+   "views": 12,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/8S8nttz1ihw"
+  },
+  {
+   "id": "M6C9PEnQkBg",
+   "title": "Blanks",
+   "views": 12,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/M6C9PEnQkBg"
+  },
+  {
+   "id": "hvihBkc5M14",
+   "title": "November 5, 2026",
+   "views": 11,
+   "duration": 32,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/hvihBkc5M14"
+  },
+  {
+   "id": "GFkd5kuZFkg",
+   "title": "October 30, 2026",
+   "views": 11,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/GFkd5kuZFkg"
+  },
+  {
+   "id": "TDS3-ize9ZY",
+   "title": "October 30, 2026",
+   "views": 11,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/TDS3-ize9ZY"
+  },
+  {
+   "id": "w0nCkkuPS1A",
+   "title": "August 21, 2026",
+   "views": 11,
+   "duration": 60,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/w0nCkkuPS1A"
+  },
+  {
+   "id": "Wul4k6Y4FJk",
+   "title": "October 14, 2026",
+   "views": 11,
+   "duration": 54,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/Wul4k6Y4FJk"
+  },
+  {
+   "id": "--2qrTkQjOs",
+   "title": "August 21, 2026",
+   "views": 11,
+   "duration": 43,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/--2qrTkQjOs"
+  },
+  {
+   "id": "yiFFGlO7yxA",
+   "title": "mocgoogle.com/share/3.html",
+   "views": 10,
+   "duration": 13,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/yiFFGlO7yxA"
+  },
+  {
+   "id": "pXVinchDB_g",
+   "title": "HOT \ud83d\udd25",
+   "views": 10,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/pXVinchDB_g"
+  },
+  {
+   "id": "ZAFNMwRsL_8",
+   "title": "October 15, 2026",
+   "views": 10,
+   "duration": 32,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/ZAFNMwRsL_8"
+  },
+  {
+   "id": "NlSXzIgZcHE",
+   "title": "Untitled",
+   "views": 10,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/NlSXzIgZcHE"
+  },
+  {
+   "id": "fD9P-o2rnJc",
+   "title": "October 30, 2026",
+   "views": 10,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/fD9P-o2rnJc"
+  },
+  {
+   "id": "MvNo9XTelnE",
+   "title": "October 31, 2026",
+   "views": 10,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/MvNo9XTelnE"
+  },
+  {
+   "id": "85D5kM6gHoA",
+   "title": "October 10, 2026",
+   "views": 10,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/85D5kM6gHoA"
+  },
+  {
+   "id": "5DQ9x3o2vgI",
+   "title": "Better outcomes",
+   "views": 9,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/5DQ9x3o2vgI"
+  },
+  {
+   "id": "1P4WXKLCazo",
+   "title": "October 12, 2026",
+   "views": 9,
+   "duration": 60,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/1P4WXKLCazo"
+  },
+  {
+   "id": "f2L43iLh1e0",
+   "title": "October 12, 2026",
+   "views": 9,
+   "duration": 96,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/f2L43iLh1e0"
+  },
+  {
+   "id": "YeV-lYotxW4",
+   "title": "October 30, 2026",
+   "views": 9,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/YeV-lYotxW4"
+  },
+  {
+   "id": "ilQ7g7jEnWg",
+   "title": "Take it easy",
+   "views": 9,
+   "duration": 58,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/ilQ7g7jEnWg"
+  },
+  {
+   "id": "C20Njz-uCkI",
+   "title": "October 30, 2026",
+   "views": 9,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/C20Njz-uCkI"
+  },
+  {
+   "id": "Hp472lkujBU",
+   "title": "April 12, 2026",
+   "views": 9,
+   "duration": 8,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/Hp472lkujBU"
+  },
+  {
+   "id": "rKBTl16TyWY",
+   "title": "December 6, 2026",
+   "views": 8,
+   "duration": 1350,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=rKBTl16TyWY"
+  },
+  {
+   "id": "TvkzRnTypZc",
+   "title": "October 12, 2026",
+   "views": 8,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=TvkzRnTypZc"
+  },
+  {
+   "id": "Xi2Wmghb5bs",
+   "title": "Free your mind",
+   "views": 8,
+   "duration": 20,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/Xi2Wmghb5bs"
+  },
+  {
+   "id": "wJZT_lqpSPk",
+   "title": "free",
+   "views": 8,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/wJZT_lqpSPk"
+  },
+  {
+   "id": "xupfO1kG1Xk",
+   "title": "October 12, 2026",
+   "views": 8,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/xupfO1kG1Xk"
+  },
+  {
+   "id": "KdyNDAEUKAk",
+   "title": "October 12, 2026",
+   "views": 8,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/KdyNDAEUKAk"
+  },
+  {
+   "id": "IdKQpA48kZA",
+   "title": "November 18, 2026",
+   "views": 8,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/IdKQpA48kZA"
+  },
+  {
+   "id": "FG9Es7Ve7R8",
+   "title": "October 15, 2026",
+   "views": 8,
+   "duration": 57,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/FG9Es7Ve7R8"
+  },
+  {
+   "id": "_cLaB6Nf5Zc",
+   "title": "October 31, 2026",
+   "views": 8,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/_cLaB6Nf5Zc"
+  },
+  {
+   "id": "hkt1E3Uommw",
+   "title": "October 12, 2026",
+   "views": 8,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/hkt1E3Uommw"
+  },
+  {
+   "id": "-URemWIGAHI",
+   "title": "April 18, 2026",
+   "views": 8,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/-URemWIGAHI"
+  },
+  {
+   "id": "WDhQMCRjz5U",
+   "title": "December 5, 2025",
+   "views": 8,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/WDhQMCRjz5U"
+  },
+  {
+   "id": "6XjeHJTlctk",
+   "title": "October 19, 2026",
+   "views": 7,
+   "duration": 218,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=6XjeHJTlctk"
+  },
+  {
+   "id": "GdWHpEDiLSg",
+   "title": "Artemis moon walking",
+   "views": 7,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=GdWHpEDiLSg"
+  },
+  {
+   "id": "6J9q3xrNwwM",
+   "title": "Yikes",
+   "views": 7,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/6J9q3xrNwwM"
+  },
+  {
+   "id": "HXItpVhaGoU",
+   "title": "The sky is the limit",
+   "views": 7,
+   "duration": 60,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/HXItpVhaGoU"
+  },
+  {
+   "id": "nc_Px4PVr2E",
+   "title": "On my way",
+   "views": 7,
+   "duration": 26,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/nc_Px4PVr2E"
+  },
+  {
+   "id": "NV1BoJexHGM",
+   "title": "a dragons eye",
+   "views": 7,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/NV1BoJexHGM"
+  },
+  {
+   "id": "55zgPAlHpBY",
+   "title": "Oswego steam plant YouTube create",
+   "views": 7,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/55zgPAlHpBY"
+  },
+  {
+   "id": "9eRWOeFvgbw",
+   "title": "Keep watching",
+   "views": 7,
+   "duration": 84,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/9eRWOeFvgbw"
+  },
+  {
+   "id": "ZrYr43Oag4o",
+   "title": "April 21, 2026",
+   "views": 7,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/ZrYr43Oag4o"
+  },
+  {
+   "id": "fiRyA7x3Qig",
+   "title": "April 21, 2026",
+   "views": 7,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/fiRyA7x3Qig"
+  },
+  {
+   "id": "I8sDqTlKaDU",
+   "title": "April 17, 2026",
+   "views": 7,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/I8sDqTlKaDU"
+  },
+  {
+   "id": "RPZvlapw7JA",
+   "title": "April 17, 2026",
+   "views": 7,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/RPZvlapw7JA"
+  },
+  {
+   "id": "lcKf73oBHyQ",
+   "title": "November 5, 2026",
+   "views": 7,
+   "duration": 60,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/lcKf73oBHyQ"
+  },
+  {
+   "id": "umtauhrwvzc",
+   "title": "November 15, 2026",
+   "views": 6,
+   "duration": 426,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=umtauhrwvzc"
+  },
+  {
+   "id": "xIHwSSiFe9g",
+   "title": "What a rush",
+   "views": 6,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/xIHwSSiFe9g"
+  },
+  {
+   "id": "fPdW-ySC9DI",
+   "title": "Rise",
+   "views": 6,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/fPdW-ySC9DI"
+  },
+  {
+   "id": "HPkvDN6R6x4",
+   "title": "November 15, 2026",
+   "views": 6,
+   "duration": 30,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/HPkvDN6R6x4"
+  },
+  {
+   "id": "n6D_Gtvw9MM",
+   "title": "October 31, 2026",
+   "views": 6,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/n6D_Gtvw9MM"
+  },
+  {
+   "id": "JnASOWZtDi4",
+   "title": "April 17, 2026",
+   "views": 6,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/JnASOWZtDi4"
+  },
+  {
+   "id": "oAo4WujcAsE",
+   "title": "November 7, 2025",
+   "views": 6,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/oAo4WujcAsE"
+  },
+  {
+   "id": "DaFMMSMv2Mg",
+   "title": "October 12, 2026",
+   "views": 6,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/DaFMMSMv2Mg"
+  },
+  {
+   "id": "9svE2JgFJSI",
+   "title": "April 21, 2026",
+   "views": 6,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/9svE2JgFJSI"
+  },
+  {
+   "id": "6wzhfGWWbEw",
+   "title": "November 7, 2025",
+   "views": 6,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/6wzhfGWWbEw"
+  },
+  {
+   "id": "SIzl0op9z-U",
+   "title": "November 15, 2026",
+   "views": 6,
+   "duration": 79,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/SIzl0op9z-U"
+  },
+  {
+   "id": "hpEuhR20tYU",
+   "title": "October 30, 2026",
+   "views": 6,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/hpEuhR20tYU"
+  },
+  {
+   "id": "vk9NE6TMmps",
+   "title": "October 12, 2026",
+   "views": 6,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/vk9NE6TMmps"
+  },
+  {
+   "id": "W6H2NbCxQa4",
+   "title": "December 5, 2025",
+   "views": 5,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=W6H2NbCxQa4"
+  },
+  {
+   "id": "BjEGtG425aY",
+   "title": "December 5, 2025",
+   "views": 5,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=BjEGtG425aY"
+  },
+  {
+   "id": "EfQktD8VteE",
+   "title": "Enjoy",
+   "views": 5,
+   "duration": 29,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/EfQktD8VteE"
+  },
+  {
+   "id": "ndHZZH3QxKo",
+   "title": "This is how you do it",
+   "views": 5,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/ndHZZH3QxKo"
+  },
+  {
+   "id": "jk-zGPfMbco",
+   "title": "Nice sneakers",
+   "views": 5,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/jk-zGPfMbco"
+  },
+  {
+   "id": "eaUQyFt9xfg",
+   "title": "Wakey wakey",
+   "views": 5,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/eaUQyFt9xfg"
+  },
+  {
+   "id": "qJ9wPiTJbHI",
+   "title": "Pheromones",
+   "views": 5,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/qJ9wPiTJbHI"
+  },
+  {
+   "id": "BVS7sae_IJ0",
+   "title": "Meet Shifty",
+   "views": 5,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/BVS7sae_IJ0"
+  },
+  {
+   "id": "Wh3Ys7rFAUo",
+   "title": "Forgotten Fire, competition",
+   "views": 5,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/Wh3Ys7rFAUo"
+  },
+  {
+   "id": "DIvS_J8QrVw",
+   "title": "Oswego New York",
+   "views": 5,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/DIvS_J8QrVw"
+  },
+  {
+   "id": "6bU3UVtRim8",
+   "title": "yes",
+   "views": 5,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/6bU3UVtRim8"
+  },
+  {
+   "id": "0nYjf2I5Lss",
+   "title": "October 30, 2026",
+   "views": 5,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/0nYjf2I5Lss"
+  },
+  {
+   "id": "UcikVUivMKE",
+   "title": "October 14, 2026",
+   "views": 5,
+   "duration": 33,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/UcikVUivMKE"
+  },
+  {
+   "id": "_wS5WxQaOeU",
+   "title": "April 19, 2026",
+   "views": 5,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/_wS5WxQaOeU"
+  },
+  {
+   "id": "IlElXHzleyE",
+   "title": "Untitled",
+   "views": 5,
+   "duration": 61,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/IlElXHzleyE"
+  },
+  {
+   "id": "Xkd3PugTxD8",
+   "title": "October 30, 2026",
+   "views": 5,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/Xkd3PugTxD8"
+  },
+  {
+   "id": "QO46Tj53r2Y",
+   "title": "October 30, 2026",
+   "views": 5,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/QO46Tj53r2Y"
+  },
+  {
+   "id": "mUrBb3A7xLo",
+   "title": "March 11, 2026",
+   "views": 5,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/mUrBb3A7xLo"
+  },
+  {
+   "id": "tSyFHamtcCE",
+   "title": "November 7, 2025",
+   "views": 5,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/tSyFHamtcCE"
+  },
+  {
+   "id": "5D0R8-l5Whw",
+   "title": "November 20, 2026",
+   "views": 5,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/5D0R8-l5Whw"
+  },
+  {
+   "id": "k4o3vOdVTp0",
+   "title": "November 18, 2026",
+   "views": 5,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/k4o3vOdVTp0"
+  },
+  {
+   "id": "sbuucwpheI0",
+   "title": "October 12, 2026",
+   "views": 5,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/sbuucwpheI0"
+  },
+  {
+   "id": "NAZK_A_--Cs",
+   "title": "October 12, 2026",
+   "views": 5,
+   "duration": 90,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/NAZK_A_--Cs"
+  },
+  {
+   "id": "pleBdy-VaDc",
+   "title": "October 12, 2026",
+   "views": 5,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/pleBdy-VaDc"
+  },
+  {
+   "id": "shh0QLLZd40",
+   "title": "October 12, 2026",
+   "views": 5,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/shh0QLLZd40"
+  },
+  {
+   "id": "Uq02iy1fTW8",
+   "title": "Friends",
+   "views": 4,
+   "duration": 1473,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=Uq02iy1fTW8"
+  },
+  {
+   "id": "Uss0QByuzWc",
+   "title": "December 7, 2026",
+   "views": 4,
+   "duration": 1032,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=Uss0QByuzWc"
+  },
+  {
+   "id": "DIVRhVDPsts",
+   "title": "November 18, 2026",
+   "views": 4,
+   "duration": 11,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=DIVRhVDPsts"
+  },
+  {
+   "id": "GuXUs75YpOE",
+   "title": "October 17, 2026",
+   "views": 4,
+   "duration": 11,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=GuXUs75YpOE"
+  },
+  {
+   "id": "0O_AHVTCNGg",
+   "title": "October 12, 2026",
+   "views": 4,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=0O_AHVTCNGg"
+  },
+  {
+   "id": "0qVAead49ic",
+   "title": "March 6, 2026",
+   "views": 4,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=0qVAead49ic"
+  },
+  {
+   "id": "pUCm1obAe98",
+   "title": "April 21, 2026",
+   "views": 4,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=pUCm1obAe98"
+  },
+  {
+   "id": "2nXLUkDkse0",
+   "title": "April 21, 2026",
+   "views": 4,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=2nXLUkDkse0"
+  },
+  {
+   "id": "E-URkyniuDk",
+   "title": "Merry Christmas",
+   "views": 4,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/E-URkyniuDk"
+  },
+  {
+   "id": "c_nClqxMA9I",
+   "title": "Cold water",
+   "views": 4,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/c_nClqxMA9I"
+  },
+  {
+   "id": "sV3YqlTATQI",
+   "title": "Breeding",
+   "views": 4,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/sV3YqlTATQI"
+  },
+  {
+   "id": "OPzGT3Jxs9c",
+   "title": "Monster",
+   "views": 4,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/OPzGT3Jxs9c"
+  },
+  {
+   "id": "FQpYk6gVBGA",
+   "title": "Falling",
+   "views": 4,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/FQpYk6gVBGA"
+  },
+  {
+   "id": "CxKufGJ7eXk",
+   "title": "Untitled",
+   "views": 4,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/CxKufGJ7eXk"
+  },
+  {
+   "id": "GLluvPVmRWA",
+   "title": "October 2, 2026",
+   "views": 4,
+   "duration": 60,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/GLluvPVmRWA"
+  },
+  {
+   "id": "nZ6ML9Q1pxg",
+   "title": "December 5, 2025",
+   "views": 4,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/nZ6ML9Q1pxg"
+  },
+  {
+   "id": "qz5nFRwnmhA",
+   "title": "October 12, 2026",
+   "views": 4,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/qz5nFRwnmhA"
+  },
+  {
+   "id": "3Ls5S3keRV0",
+   "title": "April 21, 2026",
+   "views": 4,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/3Ls5S3keRV0"
+  },
+  {
+   "id": "Ra587fXF2_s",
+   "title": "October 14, 2026",
+   "views": 4,
+   "duration": 60,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/Ra587fXF2_s"
+  },
+  {
+   "id": "wXjAOhiXpwc",
+   "title": "November 18, 2026",
+   "views": 4,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/wXjAOhiXpwc"
+  },
+  {
+   "id": "838dJXCuyyk",
+   "title": "October 30, 2026",
+   "views": 4,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/838dJXCuyyk"
+  },
+  {
+   "id": "9JQFoW9rvcA",
+   "title": "October 30, 2026",
+   "views": 4,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/9JQFoW9rvcA"
+  },
+  {
+   "id": "vT1ftOOAi2c",
+   "title": "October 12, 2026",
+   "views": 4,
+   "duration": 180,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/vT1ftOOAi2c"
+  },
+  {
+   "id": "F7QnogC4SNo",
+   "title": "November 7, 2025",
+   "views": 4,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/F7QnogC4SNo"
+  },
+  {
+   "id": "slXmu5547z4",
+   "title": "Friends",
+   "views": 3,
+   "duration": 1200,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=slXmu5547z4"
+  },
+  {
+   "id": "gtUXQ0CLSDA",
+   "title": "November 18, 2026",
+   "views": 3,
+   "duration": 11,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=gtUXQ0CLSDA"
+  },
+  {
+   "id": "ko0LlhzErFA",
+   "title": "October 12, 2026",
+   "views": 3,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=ko0LlhzErFA"
+  },
+  {
+   "id": "S8QfIqU0m2U",
+   "title": "Our solar system in an Ocean ",
+   "views": 3,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=S8QfIqU0m2U"
+  },
+  {
+   "id": "VgTPZndqqXE",
+   "title": "Mirlins dragons",
+   "views": 3,
+   "duration": 40,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/VgTPZndqqXE"
+  },
+  {
+   "id": "ih_WWecVMB4",
+   "title": "Best friends",
+   "views": 3,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/ih_WWecVMB4"
+  },
+  {
+   "id": "TxaZu6nRujM",
+   "title": "Friends",
+   "views": 3,
+   "duration": 49,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/TxaZu6nRujM"
+  },
+  {
+   "id": "jEcJR_5P_s4",
+   "title": "Stay still",
+   "views": 3,
+   "duration": 8,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/jEcJR_5P_s4"
+  },
+  {
+   "id": "SLCL0ljj0dQ",
+   "title": "https://mocgoogle.com",
+   "views": 3,
+   "duration": 44,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/SLCL0ljj0dQ"
+  },
+  {
+   "id": "iWROoNeQ0eI",
+   "title": "Starving",
+   "views": 3,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/iWROoNeQ0eI"
+  },
+  {
+   "id": "tHzp3BqxiQk",
+   "title": "Happy Thanksgiving",
+   "views": 3,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/tHzp3BqxiQk"
+  },
+  {
+   "id": "DSAGY3iNXtE",
+   "title": "Free your mind",
+   "views": 3,
+   "duration": 25,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/DSAGY3iNXtE"
+  },
+  {
+   "id": "HHkyxJcZVso",
+   "title": "Protector",
+   "views": 3,
+   "duration": 21,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/HHkyxJcZVso"
+  },
+  {
+   "id": "cfp_X9NAH5s",
+   "title": "Pappa Dragon",
+   "views": 3,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/cfp_X9NAH5s"
+  },
+  {
+   "id": "9L4QH0MPcZo",
+   "title": "A blink of an eye",
+   "views": 3,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/9L4QH0MPcZo"
+  },
+  {
+   "id": "mSflgPMBwsE",
+   "title": "October 31, 2026",
+   "views": 3,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/mSflgPMBwsE"
+  },
+  {
+   "id": "L-j6mTmU0Mc",
+   "title": "October 30, 2026",
+   "views": 3,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/L-j6mTmU0Mc"
+  },
+  {
+   "id": "_W7Otdzb3EM",
+   "title": "October 12, 2026",
+   "views": 3,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/_W7Otdzb3EM"
+  },
+  {
+   "id": "6jUygUt-sC8",
+   "title": "September 18, 2026",
+   "views": 3,
+   "duration": 13,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/6jUygUt-sC8"
+  },
+  {
+   "id": "YbiliCp2pTU",
+   "title": "Untitled",
+   "views": 3,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/YbiliCp2pTU"
+  },
+  {
+   "id": "pRIsV4B5YK4",
+   "title": "November 1, 2026",
+   "views": 3,
+   "duration": 49,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/pRIsV4B5YK4"
+  },
+  {
+   "id": "3N1UtWwMtzs",
+   "title": "October 31, 2026",
+   "views": 3,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/3N1UtWwMtzs"
+  },
+  {
+   "id": "dBiJ8TI9rpU",
+   "title": "October 12, 2026",
+   "views": 3,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/dBiJ8TI9rpU"
+  },
+  {
+   "id": "NQQUGvnNFiY",
+   "title": "October 12, 2026",
+   "views": 3,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/NQQUGvnNFiY"
+  },
+  {
+   "id": "OlMF_FGnkpI",
+   "title": "September 29, 2026",
+   "views": 3,
+   "duration": 47,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/OlMF_FGnkpI"
+  },
+  {
+   "id": "ZRMJxaMbnu8",
+   "title": "April 19, 2026",
+   "views": 3,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/ZRMJxaMbnu8"
+  },
+  {
+   "id": "uM_VEl7Lrus",
+   "title": "https://mocgoogle.com",
+   "views": 3,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/uM_VEl7Lrus"
+  },
+  {
+   "id": "fUOTOBLvToQ",
+   "title": "short cut",
+   "views": 3,
+   "duration": 22,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/fUOTOBLvToQ"
+  },
+  {
+   "id": "y94GmYDWBHw",
+   "title": "new",
+   "views": 3,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/y94GmYDWBHw"
+  },
+  {
+   "id": "6i_IvcTuvHo",
+   "title": "October 12, 2026",
+   "views": 3,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/6i_IvcTuvHo"
+  },
+  {
+   "id": "a5iI__aMjk0",
+   "title": "September 19, 2026",
+   "views": 3,
+   "duration": 55,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/a5iI__aMjk0"
+  },
+  {
+   "id": "dBSt46BlXk4",
+   "title": "March 11, 2026",
+   "views": 3,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/dBSt46BlXk4"
+  },
+  {
+   "id": "rwKZEYyTcf4",
+   "title": "Tesorex",
+   "views": 3,
+   "duration": 30,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/rwKZEYyTcf4"
+  },
+  {
+   "id": "eyDb2A7pqys",
+   "title": "October 31, 2026",
+   "views": 3,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/eyDb2A7pqys"
+  },
+  {
+   "id": "w_inqo0HvNU",
+   "title": "October 12, 2026",
+   "views": 3,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/w_inqo0HvNU"
+  },
+  {
+   "id": "ffUs9Hp_ijA",
+   "title": "April 21, 2026",
+   "views": 3,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/ffUs9Hp_ijA"
+  },
+  {
+   "id": "Cfq55Vgwraw",
+   "title": "November 19, 2026",
+   "views": 2,
+   "duration": 11,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=Cfq55Vgwraw"
+  },
+  {
+   "id": "M7EBLflgGaY",
+   "title": "November 18, 2026",
+   "views": 2,
+   "duration": 11,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=M7EBLflgGaY"
+  },
+  {
+   "id": "oMgHfYokoU4",
+   "title": "October 30, 2026",
+   "views": 2,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=oMgHfYokoU4"
+  },
+  {
+   "id": "WdpgqbXH5zA",
+   "title": "April 21, 2026",
+   "views": 2,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=WdpgqbXH5zA"
+  },
+  {
+   "id": "qcA-EpzNsIA",
+   "title": "Dramatic",
+   "views": 2,
+   "duration": 43,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/qcA-EpzNsIA"
+  },
+  {
+   "id": "kl3OkfeGUrk",
+   "title": "Fun",
+   "views": 2,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/kl3OkfeGUrk"
+  },
+  {
+   "id": "9lvHiP95Uwo",
+   "title": "Sledding",
+   "views": 2,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/9lvHiP95Uwo"
+  },
+  {
+   "id": "zrbw53d01KM",
+   "title": "Power",
+   "views": 2,
+   "duration": 60,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/zrbw53d01KM"
+  },
+  {
+   "id": "oTvhXmSiLlI",
+   "title": "Aliens",
+   "views": 2,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/oTvhXmSiLlI"
+  },
+  {
+   "id": "6mfJ3rGvBP4",
+   "title": "Sunset",
+   "views": 2,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/6mfJ3rGvBP4"
+  },
+  {
+   "id": "O3TDUswmQTE",
+   "title": "Smooth",
+   "views": 2,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/O3TDUswmQTE"
+  },
+  {
+   "id": "iw6RNuf07mE",
+   "title": "Let it snow",
+   "views": 2,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/iw6RNuf07mE"
+  },
+  {
+   "id": "k8tfnMs7K1c",
+   "title": "Happy shopping",
+   "views": 2,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/k8tfnMs7K1c"
+  },
+  {
+   "id": "5mx6iOtKeUY",
+   "title": "Meow",
+   "views": 2,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/5mx6iOtKeUY"
+  },
+  {
+   "id": "GSAw_000OWE",
+   "title": "Ride",
+   "views": 2,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/GSAw_000OWE"
+  },
+  {
+   "id": "RxtwahvR2Vo",
+   "title": "November 18, 2026",
+   "views": 2,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/RxtwahvR2Vo"
+  },
+  {
+   "id": "A2fX7PpTrTM",
+   "title": "November 2, 2026",
+   "views": 2,
+   "duration": 20,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/A2fX7PpTrTM"
+  },
+  {
+   "id": "t1vpdV7Y4Co",
+   "title": "October 31, 2026",
+   "views": 2,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/t1vpdV7Y4Co"
+  },
+  {
+   "id": "YZAO4jcmXmY",
+   "title": "October 12, 2026",
+   "views": 2,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/YZAO4jcmXmY"
+  },
+  {
+   "id": "MpAFaeNT42k",
+   "title": "November 20, 2026",
+   "views": 2,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/MpAFaeNT42k"
+  },
+  {
+   "id": "bUYnSWOEp1o",
+   "title": "November 18, 2026",
+   "views": 2,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/bUYnSWOEp1o"
+  },
+  {
+   "id": "Y1J5yXiv7Pw",
+   "title": "October 31, 2026",
+   "views": 2,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/Y1J5yXiv7Pw"
+  },
+  {
+   "id": "hpWcFjH1YEI",
+   "title": "October 30, 2026",
+   "views": 2,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/hpWcFjH1YEI"
+  },
+  {
+   "id": "nhhdtFHybIQ",
+   "title": "October 30, 2026",
+   "views": 2,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/nhhdtFHybIQ"
+  },
+  {
+   "id": "Xgu9fq65s50",
+   "title": "October 12, 2026",
+   "views": 2,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/Xgu9fq65s50"
+  },
+  {
+   "id": "hdTa1EkVLrw",
+   "title": "Mercy #lifeisbutadream",
+   "views": 2,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/hdTa1EkVLrw"
+  },
+  {
+   "id": "F0F1ktClTdc",
+   "title": "November 1, 2026",
+   "views": 2,
+   "duration": 58,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/F0F1ktClTdc"
+  },
+  {
+   "id": "-5Wl2PLehjM",
+   "title": "October 31, 2026",
+   "views": 2,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/-5Wl2PLehjM"
+  },
+  {
+   "id": "9SlUEL6BNtg",
+   "title": "October 30, 2026",
+   "views": 2,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/9SlUEL6BNtg"
+  },
+  {
+   "id": "oVQKlhSv_5Q",
+   "title": "October 28, 2026",
+   "views": 2,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/oVQKlhSv_5Q"
+  },
+  {
+   "id": "QpUcrP5Znys",
+   "title": "April 21, 2026",
+   "views": 2,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/QpUcrP5Znys"
+  },
+  {
+   "id": "p3Sx3UJvvGI",
+   "title": "April 20, 2026",
+   "views": 2,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/p3Sx3UJvvGI"
+  },
+  {
+   "id": "vEHjzKVAj_c",
+   "title": "https://mocgoogle.com",
+   "views": 2,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/vEHjzKVAj_c"
+  },
+  {
+   "id": "CKbGigTB_bY",
+   "title": "November 18, 2026",
+   "views": 2,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/CKbGigTB_bY"
+  },
+  {
+   "id": "7MB9EtnjOCI",
+   "title": "November 18, 2026",
+   "views": 2,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/7MB9EtnjOCI"
+  },
+  {
+   "id": "ZTNN4dgFTBY",
+   "title": "November 5, 2026",
+   "views": 2,
+   "duration": 30,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/ZTNN4dgFTBY"
+  },
+  {
+   "id": "833S5wTAc_I",
+   "title": "October 12, 2026",
+   "views": 2,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/833S5wTAc_I"
+  },
+  {
+   "id": "SwAJ4BWqjpg",
+   "title": "March 11, 2026",
+   "views": 2,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/SwAJ4BWqjpg"
+  },
+  {
+   "id": "kEvWryVZnZY",
+   "title": "December 12, 2026",
+   "views": 1,
+   "duration": 1350,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=kEvWryVZnZY"
+  },
+  {
+   "id": "Kux8upohRFU",
+   "title": "Vibrations",
+   "views": 1,
+   "duration": 181,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=Kux8upohRFU"
+  },
+  {
+   "id": "ZiEMoReaxjs",
+   "title": "November 18, 2026",
+   "views": 1,
+   "duration": 6,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=ZiEMoReaxjs"
+  },
+  {
+   "id": "5FP0rUZsEb0",
+   "title": "November 18, 2026",
+   "views": 1,
+   "duration": 11,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=5FP0rUZsEb0"
+  },
+  {
+   "id": "hEUPGblN7W0",
+   "title": "November 18, 2026",
+   "views": 1,
+   "duration": 11,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=hEUPGblN7W0"
+  },
+  {
+   "id": "FCVhUJOPrs0",
+   "title": "November 18, 2026",
+   "views": 1,
+   "duration": 11,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=FCVhUJOPrs0"
+  },
+  {
+   "id": "ruMLxozU20M",
+   "title": "November 18, 2026",
+   "views": 1,
+   "duration": 11,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=ruMLxozU20M"
+  },
+  {
+   "id": "1vG2j39htJw",
+   "title": "November 18, 2026",
+   "views": 1,
+   "duration": 11,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=1vG2j39htJw"
+  },
+  {
+   "id": "V-KZsxMgZrU",
+   "title": "November 18, 2026",
+   "views": 1,
+   "duration": 11,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=V-KZsxMgZrU"
+  },
+  {
+   "id": "WytdlYFX4ow",
+   "title": "November 18, 2026",
+   "views": 1,
+   "duration": 11,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=WytdlYFX4ow"
+  },
+  {
+   "id": "1gZerdDxo7M",
+   "title": "November 18, 2026",
+   "views": 1,
+   "duration": 11,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=1gZerdDxo7M"
+  },
+  {
+   "id": "iQT8oW_3ge8",
+   "title": "October 30, 2026",
+   "views": 1,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=iQT8oW_3ge8"
+  },
+  {
+   "id": "wXVBfGlkgVk",
+   "title": "October 12, 2026",
+   "views": 1,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=wXVBfGlkgVk"
+  },
+  {
+   "id": "Qha9jc8Jn7U",
+   "title": "October 12, 2026",
+   "views": 1,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=Qha9jc8Jn7U"
+  },
+  {
+   "id": "PjqMTd1968Y",
+   "title": "October 12, 2026",
+   "views": 1,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=PjqMTd1968Y"
+  },
+  {
+   "id": "mjIBhYRSwzE",
+   "title": "Our solar system in an Ocean",
+   "views": 1,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=mjIBhYRSwzE"
+  },
+  {
+   "id": "Nf5zILw55UQ",
+   "title": "April 21, 2026",
+   "views": 1,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=Nf5zILw55UQ"
+  },
+  {
+   "id": "wtJuGq_9BHw",
+   "title": "Lets go",
+   "views": 1,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/wtJuGq_9BHw"
+  },
+  {
+   "id": "AW5UaejAC_c",
+   "title": "Friendships",
+   "views": 1,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/AW5UaejAC_c"
+  },
+  {
+   "id": "yPatOKdQeWQ",
+   "title": "Rise",
+   "views": 1,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/yPatOKdQeWQ"
+  },
+  {
+   "id": "wi1jyk9LMfM",
+   "title": "Family",
+   "views": 1,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/wi1jyk9LMfM"
+  },
+  {
+   "id": "76QChAjVG1E",
+   "title": "Mother",
+   "views": 1,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/76QChAjVG1E"
+  },
+  {
+   "id": "zhsvZZrpuNQ",
+   "title": "Forgotten Fire",
+   "views": 1,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/zhsvZZrpuNQ"
+  },
+  {
+   "id": "JXQUStO_NxA",
+   "title": "November 21, 2026",
+   "views": 1,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/JXQUStO_NxA"
+  },
+  {
+   "id": "nXsDvfgC4Eo",
+   "title": "November 20, 2026",
+   "views": 1,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/nXsDvfgC4Eo"
+  },
+  {
+   "id": "CyZyZwQKXRE",
+   "title": "November 18, 2026",
+   "views": 1,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/CyZyZwQKXRE"
+  },
+  {
+   "id": "WYwub7U-WPs",
+   "title": "November 18, 2026",
+   "views": 1,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/WYwub7U-WPs"
+  },
+  {
+   "id": "8rQRFgj9biM",
+   "title": "October 30, 2026",
+   "views": 1,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/8rQRFgj9biM"
+  },
+  {
+   "id": "YF0b-PQl82w",
+   "title": "October 12, 2026",
+   "views": 1,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/YF0b-PQl82w"
+  },
+  {
+   "id": "5rtc6OWYM3k",
+   "title": "April 17, 2026",
+   "views": 1,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/5rtc6OWYM3k"
+  },
+  {
+   "id": "FD0t7nRLreM",
+   "title": "March 11, 2026",
+   "views": 1,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/FD0t7nRLreM"
+  },
+  {
+   "id": "ITTHIXVtz50",
+   "title": "November 7, 2025",
+   "views": 1,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/ITTHIXVtz50"
+  },
+  {
+   "id": "DNKXExcaQ2E",
+   "title": "November 18, 2026",
+   "views": 1,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/DNKXExcaQ2E"
+  },
+  {
+   "id": "NytRWdRlL6c",
+   "title": "November 2, 2026",
+   "views": 1,
+   "duration": 180,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/NytRWdRlL6c"
+  },
+  {
+   "id": "FNugElNEy2o",
+   "title": "October 31, 2026",
+   "views": 1,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/FNugElNEy2o"
+  },
+  {
+   "id": "4TzaVHNy1JY",
+   "title": "October 31, 2026",
+   "views": 1,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/4TzaVHNy1JY"
+  },
+  {
+   "id": "hJLmt1_G1lw",
+   "title": "October 12, 2026",
+   "views": 1,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/hJLmt1_G1lw"
+  },
+  {
+   "id": "Pe-zA9XPPLU",
+   "title": "October 12, 2026",
+   "views": 1,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/Pe-zA9XPPLU"
+  },
+  {
+   "id": "NFi3-Xednbs",
+   "title": "March 13, 2026",
+   "views": 1,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/NFi3-Xednbs"
+  },
+  {
+   "id": "JwAtnrZV9Hc",
+   "title": "November 20, 2026",
+   "views": 1,
+   "duration": 20,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/JwAtnrZV9Hc"
+  },
+  {
+   "id": "FPPkXSVQRDI",
+   "title": "November 19, 2026",
+   "views": 1,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/FPPkXSVQRDI"
+  },
+  {
+   "id": "qeCnq5AyJlE",
+   "title": "November 18, 2026",
+   "views": 1,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/qeCnq5AyJlE"
+  },
+  {
+   "id": "6C-_S90TTCU",
+   "title": "November 18, 2026",
+   "views": 1,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/6C-_S90TTCU"
+  },
+  {
+   "id": "--RspZM7coA",
+   "title": "November 16, 2026",
+   "views": 1,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/--RspZM7coA"
+  },
+  {
+   "id": "vsfBEmB6tpE",
+   "title": "November 5, 2026",
+   "views": 1,
+   "duration": 57,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/vsfBEmB6tpE"
+  },
+  {
+   "id": "djy9JAAbplE",
+   "title": "Out of control",
+   "views": 1,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/djy9JAAbplE"
+  },
+  {
+   "id": "uctriqC3NwA",
+   "title": "October 12, 2026",
+   "views": 1,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/uctriqC3NwA"
+  },
+  {
+   "id": "B-CFjUoLdHA",
+   "title": "October 12, 2026",
+   "views": 1,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/B-CFjUoLdHA"
+  },
+  {
+   "id": "A8tWGNCYfcY",
+   "title": "October 12, 2026",
+   "views": 1,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/A8tWGNCYfcY"
+  },
+  {
+   "id": "Ob29LbeQ26s",
+   "title": "October 12, 2026",
+   "views": 1,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/Ob29LbeQ26s"
+  },
+  {
+   "id": "LzpAu5u07KM",
+   "title": "March 11, 2026",
+   "views": 1,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/LzpAu5u07KM"
+  },
+  {
+   "id": "lKHUUOuGmQc",
+   "title": "November 7, 2025",
+   "views": 1,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/lKHUUOuGmQc"
+  },
+  {
+   "id": "elPWH8Emk54",
+   "title": "November 1, 2026",
+   "views": 1,
+   "duration": 132,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/elPWH8Emk54"
+  },
+  {
+   "id": "K0OFqmg6kVM",
+   "title": "October 31, 2026",
+   "views": 1,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/K0OFqmg6kVM"
+  },
+  {
+   "id": "NMA9nsgbg7U",
+   "title": "October 30, 2026",
+   "views": 1,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/NMA9nsgbg7U"
+  },
+  {
+   "id": "0ezsoi6W1w4",
+   "title": "October 30, 2026",
+   "views": 1,
+   "duration": 4,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/0ezsoi6W1w4"
+  },
+  {
+   "id": "rebauGKL3o0",
+   "title": "October 30, 2026",
+   "views": 1,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/rebauGKL3o0"
+  },
+  {
+   "id": "3aEkbmgShxI",
+   "title": "October 12, 2026",
+   "views": 1,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/3aEkbmgShxI"
+  },
+  {
+   "id": "FN67dXLbWaE",
+   "title": "October 12, 2026",
+   "views": 1,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/FN67dXLbWaE"
+  },
+  {
+   "id": "EDEvtlQdibA",
+   "title": "September 18, 2026",
+   "views": 1,
+   "duration": 13,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/EDEvtlQdibA"
+  },
+  {
+   "id": "FPAuTPgGa0U",
+   "title": "March 11, 2026",
+   "views": 1,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/FPAuTPgGa0U"
+  },
+  {
+   "id": "tF_m7F9QwHY",
+   "title": "Fool",
+   "views": 0,
+   "duration": 11,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=tF_m7F9QwHY"
+  },
+  {
+   "id": "BBhgFt2Yekg",
+   "title": "October 30, 2026",
+   "views": 0,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=BBhgFt2Yekg"
+  },
+  {
+   "id": "fZCgIg7ejyg",
+   "title": "October 30, 2026",
+   "views": 0,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=fZCgIg7ejyg"
+  },
+  {
+   "id": "Oy_qHKP-Lag",
+   "title": "October 30, 2026",
+   "views": 0,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=Oy_qHKP-Lag"
+  },
+  {
+   "id": "R7M3kaCLbvE",
+   "title": "October 30, 2026",
+   "views": 0,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=R7M3kaCLbvE"
+  },
+  {
+   "id": "qnwxV2TpFYQ",
+   "title": "October 12, 2026",
+   "views": 0,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=qnwxV2TpFYQ"
+  },
+  {
+   "id": "28LTx_IFir4",
+   "title": "October 12, 2026",
+   "views": 0,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=28LTx_IFir4"
+  },
+  {
+   "id": "cA3CR5-ikRk",
+   "title": "October 12, 2026",
+   "views": 0,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=cA3CR5-ikRk"
+  },
+  {
+   "id": "IFxRc-y-jr0",
+   "title": "October 12, 2026",
+   "views": 0,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=IFxRc-y-jr0"
+  },
+  {
+   "id": "tEWS5tYHmTY",
+   "title": "October 12, 2026",
+   "views": 0,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=tEWS5tYHmTY"
+  },
+  {
+   "id": "aV9CEDl83YI",
+   "title": "October 12, 2026",
+   "views": 0,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=aV9CEDl83YI"
+  },
+  {
+   "id": "uklGHG7Dme0",
+   "title": "October 12, 2026",
+   "views": 0,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=uklGHG7Dme0"
+  },
+  {
+   "id": "508UOEjNbVU",
+   "title": "Actions looking for reactions ",
+   "views": 0,
+   "duration": 7,
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=508UOEjNbVU"
+  },
+  {
+   "id": "l2LI3Fl7uiE",
+   "title": "Best friends",
+   "views": 0,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/l2LI3Fl7uiE"
+  },
+  {
+   "id": "rVmnE9EKTT8",
+   "title": "Dramitic",
+   "views": 0,
+   "duration": 43,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/rVmnE9EKTT8"
+  },
+  {
+   "id": "ypN2NWZnV4c",
+   "title": "Untitled",
+   "views": 0,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/ypN2NWZnV4c"
+  },
+  {
+   "id": "aDt2z89XD6U",
+   "title": "Untitled",
+   "views": 0,
+   "duration": 20,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/aDt2z89XD6U"
+  },
+  {
+   "id": "EBuo-2O1p1g",
+   "title": "November 18, 2026",
+   "views": 0,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/EBuo-2O1p1g"
+  },
+  {
+   "id": "PiuRxbFneWQ",
+   "title": "November 5, 2026",
+   "views": 0,
+   "duration": 32,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/PiuRxbFneWQ"
+  },
+  {
+   "id": "MDiLH2DIO_k",
+   "title": "October 30, 2026",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/MDiLH2DIO_k"
+  },
+  {
+   "id": "15BGKSRoRYc",
+   "title": "Striking",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/15BGKSRoRYc"
+  },
+  {
+   "id": "pl1lpeVAPe4",
+   "title": "Tilt",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/pl1lpeVAPe4"
+  },
+  {
+   "id": "BPofKTsez14",
+   "title": "October 30, 2026",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/BPofKTsez14"
+  },
+  {
+   "id": "e73kwxz1E2Q",
+   "title": "splater",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/e73kwxz1E2Q"
+  },
+  {
+   "id": "bod5GJBjCKA",
+   "title": "October 30, 2026",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/bod5GJBjCKA"
+  },
+  {
+   "id": "HFoVNlLDLnI",
+   "title": "October 12, 2026",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/HFoVNlLDLnI"
+  },
+  {
+   "id": "TaW7u8ttn4Q",
+   "title": "October 12, 2026",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/TaW7u8ttn4Q"
+  },
+  {
+   "id": "iPQIcTSR5Aw",
+   "title": "April 12, 2026",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/iPQIcTSR5Aw"
+  },
+  {
+   "id": "eYOTSIkRqtY",
+   "title": "Untitled",
+   "views": 0,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/eYOTSIkRqtY"
+  },
+  {
+   "id": "b08aNi94AWA",
+   "title": "Untitled",
+   "views": 0,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/b08aNi94AWA"
+  },
+  {
+   "id": "6U8CmgYS408",
+   "title": "November 7, 2026",
+   "views": 0,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/6U8CmgYS408"
+  },
+  {
+   "id": "cdM73yhwwU4",
+   "title": "October 30, 2026",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/cdM73yhwwU4"
+  },
+  {
+   "id": "dGgzZ-ZRP5c",
+   "title": "bulging",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/dGgzZ-ZRP5c"
+  },
+  {
+   "id": "CeUCGYSe8H0",
+   "title": "eye on you",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/CeUCGYSe8H0"
+  },
+  {
+   "id": "ovERpsp6KzA",
+   "title": "braining",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/ovERpsp6KzA"
+  },
+  {
+   "id": "3lljDvVCMqY",
+   "title": "October 30, 2026",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/3lljDvVCMqY"
+  },
+  {
+   "id": "HkGbmEZkNzg",
+   "title": "October 30, 2026",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/HkGbmEZkNzg"
+  },
+  {
+   "id": "RjHa5Pw-doE",
+   "title": "October 12, 2026",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/RjHa5Pw-doE"
+  },
+  {
+   "id": "Zn7tFY9E0_Y",
+   "title": "from 2d to 3d",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/Zn7tFY9E0_Y"
+  },
+  {
+   "id": "RYBasfobyuM",
+   "title": "March 11, 2026",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/RYBasfobyuM"
+  },
+  {
+   "id": "7s4Ehfh0g0E",
+   "title": "December 5, 2025",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/7s4Ehfh0g0E"
+  },
+  {
+   "id": "uC1buss9J5g",
+   "title": "November 5, 2026",
+   "views": 0,
+   "duration": 18,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/uC1buss9J5g"
+  },
+  {
+   "id": "TSbbB9ce-hs",
+   "title": "October 31, 2026",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/TSbbB9ce-hs"
+  },
+  {
+   "id": "iMsvzY6-ios",
+   "title": "October 30, 2026",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/iMsvzY6-ios"
+  },
+  {
+   "id": "6EQaohxP6Y0",
+   "title": "October 30, 2026",
+   "views": 0,
+   "duration": 4,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/6EQaohxP6Y0"
+  },
+  {
+   "id": "JiXwPbFea4A",
+   "title": "sloppy",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/JiXwPbFea4A"
+  },
+  {
+   "id": "9gH7jfut_qE",
+   "title": "surprise",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/9gH7jfut_qE"
+  },
+  {
+   "id": "SJGz2hNIN2U",
+   "title": "October 30, 2026",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/SJGz2hNIN2U"
+  },
+  {
+   "id": "7ykDuF5kxgo",
+   "title": "November 7, 2025",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/7ykDuF5kxgo"
+  },
+  {
+   "id": "3PoPk_V8rOM",
+   "title": "November 20, 2026",
+   "views": 0,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/3PoPk_V8rOM"
+  },
+  {
+   "id": "1eVuI5-fknU",
+   "title": "November 19, 2026",
+   "views": 0,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/1eVuI5-fknU"
+  },
+  {
+   "id": "poq_IK245BA",
+   "title": "Untitled",
+   "views": 0,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/poq_IK245BA"
+  },
+  {
+   "id": "t7l7vJivi14",
+   "title": "Untitled",
+   "views": 0,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/t7l7vJivi14"
+  },
+  {
+   "id": "6tvaqzVU5KU",
+   "title": "October 31, 2026",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/6tvaqzVU5KU"
+  },
+  {
+   "id": "1bvMuuhg2u0",
+   "title": "October 30, 2026",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/1bvMuuhg2u0"
+  },
+  {
+   "id": "YjgpypMzl9w",
+   "title": "October 30, 2026",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/YjgpypMzl9w"
+  },
+  {
+   "id": "_YE478zFqCw",
+   "title": "October 30, 2026",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/_YE478zFqCw"
+  },
+  {
+   "id": "25IGoYQ0OS8",
+   "title": "October 12, 2026",
+   "views": 0,
+   "duration": 10,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/25IGoYQ0OS8"
+  },
+  {
+   "id": "sxlKHvOm1-U",
+   "title": "April 20, 2026",
+   "views": 0,
+   "duration": 6,
+   "kind": "short",
+   "url": "https://www.youtube.com/shorts/sxlKHvOm1-U"
+  }
+ ],
+ "unmatched_tiktok": [
+  {
+   "id": "7614874874485509407",
+   "title": "",
+   "views": 409,
+   "duration": 13,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7614874874485509407"
+  },
+  {
+   "id": "7648380004669148446",
+   "title": "Balls to the wall",
+   "views": 317,
+   "duration": 243,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7648380004669148446"
+  },
+  {
+   "id": "7622920202279341343",
+   "title": "",
+   "views": 288,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7622920202279341343"
+  },
+  {
+   "id": "7614875155193400606",
+   "title": "",
+   "views": 260,
+   "duration": 13,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7614875155193400606"
+  },
+  {
+   "id": "7631268858145279262",
+   "title": "",
+   "views": 254,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7631268858145279262"
+  },
+  {
+   "id": "7614239205471964446",
+   "title": "",
+   "views": 239,
+   "duration": 13,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7614239205471964446"
+  },
+  {
+   "id": "7641379394161855774",
+   "title": "",
+   "views": 234,
+   "duration": 60,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7641379394161855774"
+  },
+  {
+   "id": "7631332022186773790",
+   "title": "",
+   "views": 227,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7631332022186773790"
+  },
+  {
+   "id": "7629757533468544287",
+   "title": "from 2d to 3d ",
+   "views": 227,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7629757533468544287"
+  },
+  {
+   "id": "7703195742386523423",
+   "title": "Dumbocrats ",
+   "views": 217,
+   "duration": 25,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7703195742386523423"
+  },
+  {
+   "id": "7618633426094050590",
+   "title": "#TikTokTako ",
+   "views": 215,
+   "duration": 5,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7618633426094050590"
+  },
+  {
+   "id": "7629755217738779935",
+   "title": "trick the mind into 3D",
+   "views": 212,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7629755217738779935"
+  },
+  {
+   "id": "7713273713537436959",
+   "title": "Breeding",
+   "views": 208,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7713273713537436959"
+  },
+  {
+   "id": "7668086690430340382",
+   "title": "",
+   "views": 196,
+   "duration": 60,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7668086690430340382"
+  },
+  {
+   "id": "7631266011978665246",
+   "title": "",
+   "views": 191,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7631266011978665246"
+  },
+  {
+   "id": "7674657305580883230",
+   "title": "https://pastebin.com/2C27rmLA #AskTikTok #TikTokDoYourMagic ",
+   "views": 190,
+   "duration": 69,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7674657305580883230"
+  },
+  {
+   "id": "7631177445487480095",
+   "title": "",
+   "views": 190,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7631177445487480095"
+  },
+  {
+   "id": "7627989119309778206",
+   "title": "a quantum monocular look into an atom",
+   "views": 190,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7627989119309778206"
+  },
+  {
+   "id": "7629761525552516382",
+   "title": "",
+   "views": 187,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7629761525552516382"
+  },
+  {
+   "id": "7614271012649078047",
+   "title": "using your imagination can open others mind",
+   "views": 183,
+   "duration": 13,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7614271012649078047"
+  },
+  {
+   "id": "7629752359861734687",
+   "title": "an attempt to make the brain to see a 2 d image as 3 d",
+   "views": 176,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7629752359861734687"
+  },
+  {
+   "id": "7630570966191590686",
+   "title": "",
+   "views": 174,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7630570966191590686"
+  },
+  {
+   "id": "7631187325485190430",
+   "title": "",
+   "views": 173,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7631187325485190430"
+  },
+  {
+   "id": "7629750968325917983",
+   "title": "",
+   "views": 172,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7629750968325917983"
+  },
+  {
+   "id": "7614274573650890015",
+   "title": "to use your  imagination from inside a black hole looking back at our...",
+   "views": 167,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7614274573650890015"
+  },
+  {
+   "id": "7631190845068250399",
+   "title": "",
+   "views": 166,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7631190845068250399"
+  },
+  {
+   "id": "7713267700306283806",
+   "title": "Better outcomes",
+   "views": 158,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7713267700306283806"
+  },
+  {
+   "id": "7629980811734912287",
+   "title": "just another 3D attempt ",
+   "views": 154,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7629980811734912287"
+  },
+  {
+   "id": "7629802262335851807",
+   "title": "",
+   "views": 150,
+   "duration": 132,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7629802262335851807"
+  },
+  {
+   "id": "7713612320408096013",
+   "title": "getting along",
+   "views": 148,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7713612320408096013"
+  },
+  {
+   "id": "7709534004759809311",
+   "title": "",
+   "views": 147,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7709534004759809311"
+  },
+  {
+   "id": "7713283607455993118",
+   "title": "Aliens",
+   "views": 146,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7713283607455993118"
+  },
+  {
+   "id": "7702811940988521759",
+   "title": "",
+   "views": 145,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702811940988521759"
+  },
+  {
+   "id": "7688991405355715871",
+   "title": "#TikTokTako ",
+   "views": 141,
+   "duration": 5,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7688991405355715871"
+  },
+  {
+   "id": "7629759807326522654",
+   "title": "inside out",
+   "views": 138,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7629759807326522654"
+  },
+  {
+   "id": "7714203053200559390",
+   "title": "tooth paste guy",
+   "views": 136,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7714203053200559390"
+  },
+  {
+   "id": "7674656138918366495",
+   "title": "https://pastebin.com/2C27rmLA",
+   "views": 135,
+   "duration": 61,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7674656138918366495"
+  },
+  {
+   "id": "7629763318139374878",
+   "title": "",
+   "views": 132,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7629763318139374878"
+  },
+  {
+   "id": "7713583138601061662",
+   "title": "Eyes",
+   "views": 129,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7713583138601061662"
+  },
+  {
+   "id": "7713257152806227231",
+   "title": "Sunset",
+   "views": 129,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7713257152806227231"
+  },
+  {
+   "id": "7712539731627642126",
+   "title": "In the dark",
+   "views": 129,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7712539731627642126"
+  },
+  {
+   "id": "7710417058541899039",
+   "title": "",
+   "views": 129,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7710417058541899039"
+  },
+  {
+   "id": "7631269679788461342",
+   "title": "",
+   "views": 129,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7631269679788461342"
+  },
+  {
+   "id": "7710698456125295902",
+   "title": "",
+   "views": 125,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7710698456125295902"
+  },
+  {
+   "id": "7630693437284666655",
+   "title": "",
+   "views": 125,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7630693437284666655"
+  },
+  {
+   "id": "7712917494050131230",
+   "title": "MocGoogle.com   Productions",
+   "views": 124,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7712917494050131230"
+  },
+  {
+   "id": "7713365255484738846",
+   "title": "Mercy",
+   "views": 123,
+   "duration": 18,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7713365255484738846"
+  },
+  {
+   "id": "7628002628764486942",
+   "title": "",
+   "views": 123,
+   "duration": 60,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7628002628764486942"
+  },
+  {
+   "id": "7712911612922858783",
+   "title": "Shifty to the rescue",
+   "views": 122,
+   "duration": 25,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7712911612922858783"
+  },
+  {
+   "id": "7712444270363282718",
+   "title": "Happy Thanksgiving",
+   "views": 121,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7712444270363282718"
+  },
+  {
+   "id": "7628916712598949150",
+   "title": "",
+   "views": 121,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7628916712598949150"
+  },
+  {
+   "id": "7711375332808330526",
+   "title": "Tesorex the protector ",
+   "views": 120,
+   "duration": 20,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7711375332808330526"
+  },
+  {
+   "id": "7713959982273793310",
+   "title": "Rick You're not entirely missing the big picture\u2014your intuition about...",
+   "views": 119,
+   "duration": null,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7713959982273793310"
+  },
+  {
+   "id": "7709530492604845343",
+   "title": "",
+   "views": 119,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7709530492604845343"
+  },
+  {
+   "id": "7686915670566554910",
+   "title": "",
+   "views": 119,
+   "duration": 13,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7686915670566554910"
+  },
+  {
+   "id": "7688835162636864799",
+   "title": "",
+   "views": 118,
+   "duration": 37,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7688835162636864799"
+  },
+  {
+   "id": "7616081030738480414",
+   "title": "",
+   "views": 118,
+   "duration": 13,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7616081030738480414"
+  },
+  {
+   "id": "7714810843736722718",
+   "title": "Getter done",
+   "views": 117,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7714810843736722718"
+  },
+  {
+   "id": "7712902001314647327",
+   "title": "Shifty",
+   "views": 116,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7712902001314647327"
+  },
+  {
+   "id": "7713355541992557838",
+   "title": "HOT \ud83e\udd75",
+   "views": 115,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7713355541992557838"
+  },
+  {
+   "id": "7682074846771088671",
+   "title": "feeling the vibes ",
+   "views": 115,
+   "duration": 60,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7682074846771088671"
+  },
+  {
+   "id": "7676647168610012447",
+   "title": "Magic and Dust",
+   "views": 115,
+   "duration": 58,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7676647168610012447"
+  },
+  {
+   "id": "7712900625364684046",
+   "title": "Meet Shifty",
+   "views": 114,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7712900625364684046"
+  },
+  {
+   "id": "7688817603120336159",
+   "title": "https://docs.google.com/document/d/1vSEod2TZPe2N0KD_BbxkgwIkkmbe7hE7n...",
+   "views": 114,
+   "duration": 228,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7688817603120336159"
+  },
+  {
+   "id": "7711108629180517662",
+   "title": "Static rise",
+   "views": 110,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7711108629180517662"
+  },
+  {
+   "id": "7711363458004028702",
+   "title": "What's next",
+   "views": 109,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7711363458004028702"
+  },
+  {
+   "id": "7710401293021367565",
+   "title": "Power",
+   "views": 109,
+   "duration": 20,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7710401293021367565"
+  },
+  {
+   "id": "7711349328262073631",
+   "title": "Ride",
+   "views": 107,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7711349328262073631"
+  },
+  {
+   "id": "7628033035950214431",
+   "title": "",
+   "views": 107,
+   "duration": 60,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7628033035950214431"
+  },
+  {
+   "id": "7716764659839241485",
+   "title": "stay still",
+   "views": 106,
+   "duration": 8,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7716764659839241485"
+  },
+  {
+   "id": "7710711000667852062",
+   "title": "Pappa dragon",
+   "views": 104,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7710711000667852062"
+  },
+  {
+   "id": "7691333703838076191",
+   "title": "https://docs.google.com/document/d/1lzkUgG9PobaqgoxFGbUHuCqMShBproINd...",
+   "views": 104,
+   "duration": 228,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7691333703838076191"
+  },
+  {
+   "id": "7710709904478063885",
+   "title": "",
+   "views": 102,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7710709904478063885"
+  },
+  {
+   "id": "7692064245667728670",
+   "title": "",
+   "views": 101,
+   "duration": 60,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7692064245667728670"
+  },
+  {
+   "id": "7712528944888614174",
+   "title": "Let it snow",
+   "views": 100,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7712528944888614174"
+  },
+  {
+   "id": "7704748879929019678",
+   "title": "",
+   "views": 100,
+   "duration": 30,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7704748879929019678"
+  },
+  {
+   "id": "7712645473454034207",
+   "title": "Understanding sadness lol \ud83d\ude02",
+   "views": 98,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7712645473454034207"
+  },
+  {
+   "id": "7690934887871728926",
+   "title": "",
+   "views": 98,
+   "duration": 27,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7690934887871728926"
+  },
+  {
+   "id": "7714006692232531231",
+   "title": "Turn me ",
+   "views": 97,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7714006692232531231"
+  },
+  {
+   "id": "7709880418652179743",
+   "title": "",
+   "views": 97,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7709880418652179743"
+  },
+  {
+   "id": "7714819434006973726",
+   "title": "Fun",
+   "views": 96,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7714819434006973726"
+  },
+  {
+   "id": "7712490895534263583",
+   "title": "Monster",
+   "views": 95,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7712490895534263583"
+  },
+  {
+   "id": "7702467443700026654",
+   "title": "go",
+   "views": 94,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702467443700026654"
+  },
+  {
+   "id": "7713577560071752991",
+   "title": "Wakey wakey ",
+   "views": 93,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7713577560071752991"
+  },
+  {
+   "id": "7714931437841009950",
+   "title": "Jamming",
+   "views": 92,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7714931437841009950"
+  },
+  {
+   "id": "7703721922332200223",
+   "title": "",
+   "views": 92,
+   "duration": 20,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7703721922332200223"
+  },
+  {
+   "id": "7711163018393947406",
+   "title": "stormy",
+   "views": 91,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7711163018393947406"
+  },
+  {
+   "id": "7702671912786201886",
+   "title": "",
+   "views": 91,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702671912786201886"
+  },
+  {
+   "id": "7702650754288323870",
+   "title": "",
+   "views": 88,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702650754288323870"
+  },
+  {
+   "id": "7709535427732016397",
+   "title": "",
+   "views": 83,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7709535427732016397"
+  },
+  {
+   "id": "7702819869300935966",
+   "title": "",
+   "views": 83,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702819869300935966"
+  },
+  {
+   "id": "7714756185970248990",
+   "title": "Having fun",
+   "views": 82,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7714756185970248990"
+  },
+  {
+   "id": "7710700801252969759",
+   "title": "",
+   "views": 82,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7710700801252969759"
+  },
+  {
+   "id": "7667705470676716830",
+   "title": "",
+   "views": 82,
+   "duration": 60,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7667705470676716830"
+  },
+  {
+   "id": "7699820565581827359",
+   "title": "",
+   "views": 81,
+   "duration": 106,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7699820565581827359"
+  },
+  {
+   "id": "7628000222706175262",
+   "title": "",
+   "views": 81,
+   "duration": 33,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7628000222706175262"
+  },
+  {
+   "id": "7704717701297491231",
+   "title": "",
+   "views": 80,
+   "duration": 56,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7704717701297491231"
+  },
+  {
+   "id": "7711500040824524045",
+   "title": "Family ",
+   "views": 79,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7711500040824524045"
+  },
+  {
+   "id": "7709977680543747358",
+   "title": "",
+   "views": 79,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7709977680543747358"
+  },
+  {
+   "id": "7676644789541932319",
+   "title": "free your mind",
+   "views": 78,
+   "duration": 24,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7676644789541932319"
+  },
+  {
+   "id": "7711139588084895007",
+   "title": "fish",
+   "views": 77,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7711139588084895007"
+  },
+  {
+   "id": "7697002160197782815",
+   "title": "viberizing",
+   "views": 77,
+   "duration": 29,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7697002160197782815"
+  },
+  {
+   "id": "7705833723324861726",
+   "title": "",
+   "views": 76,
+   "duration": 149,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7705833723324861726"
+  },
+  {
+   "id": "7703267774100983071",
+   "title": "Take it easy",
+   "views": 76,
+   "duration": 58,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7703267774100983071"
+  },
+  {
+   "id": "7702810536118930719",
+   "title": "",
+   "views": 76,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702810536118930719"
+  },
+  {
+   "id": "7711145639127633183",
+   "title": "",
+   "views": 75,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7711145639127633183"
+  },
+  {
+   "id": "7702459214492388638",
+   "title": "",
+   "views": 75,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702459214492388638"
+  },
+  {
+   "id": "7629985399510699294",
+   "title": "a cosmic lift",
+   "views": 75,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7629985399510699294"
+  },
+  {
+   "id": "7711349924658433310",
+   "title": "Ride",
+   "views": 74,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7711349924658433310"
+  },
+  {
+   "id": "7628916524245404959",
+   "title": "",
+   "views": 74,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7628916524245404959"
+  },
+  {
+   "id": "7711486619525647647",
+   "title": "Friends",
+   "views": 73,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7711486619525647647"
+  },
+  {
+   "id": "7711140381580217613",
+   "title": "",
+   "views": 73,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7711140381580217613"
+  },
+  {
+   "id": "7709664231573949727",
+   "title": "Dragon Tesorex ",
+   "views": 73,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7709664231573949727"
+  },
+  {
+   "id": "7628028633998740767",
+   "title": "music with depth",
+   "views": 73,
+   "duration": 60,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7628028633998740767"
+  },
+  {
+   "id": "7715156022050016525",
+   "title": "Kids",
+   "views": 72,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7715156022050016525"
+  },
+  {
+   "id": "7702469652034735391",
+   "title": "shut it down",
+   "views": 72,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702469652034735391"
+  },
+  {
+   "id": "7708421311235624223",
+   "title": "Brainiacs ",
+   "views": 71,
+   "duration": 99,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7708421311235624223"
+  },
+  {
+   "id": "7703164104336330014",
+   "title": "Fun",
+   "views": 71,
+   "duration": 75,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7703164104336330014"
+  },
+  {
+   "id": "7712632035659009310",
+   "title": "Understanding sadness ",
+   "views": 70,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7712632035659009310"
+  },
+  {
+   "id": "7711994512402369806",
+   "title": "On my way",
+   "views": 70,
+   "duration": 26,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7711994512402369806"
+  },
+  {
+   "id": "7708511843676949790",
+   "title": "its ok",
+   "views": 70,
+   "duration": 78,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7708511843676949790"
+  },
+  {
+   "id": "7718191113424669982",
+   "title": "Mirlin and the dragons",
+   "views": 69,
+   "duration": 40,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7718191113424669982"
+  },
+  {
+   "id": "7709428725586103583",
+   "title": "",
+   "views": 69,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7709428725586103583"
+  },
+  {
+   "id": "7686912891722730782",
+   "title": "",
+   "views": 68,
+   "duration": 28,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7686912891722730782"
+  },
+  {
+   "id": "7716061436954299679",
+   "title": "Frantic",
+   "views": 67,
+   "duration": 20,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7716061436954299679"
+  },
+  {
+   "id": "7702462572573756703",
+   "title": "",
+   "views": 66,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702462572573756703"
+  },
+  {
+   "id": "7703718202139790622",
+   "title": "",
+   "views": 65,
+   "duration": 20,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7703718202139790622"
+  },
+  {
+   "id": "7702808892949941534",
+   "title": "",
+   "views": 65,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702808892949941534"
+  },
+  {
+   "id": "7702462008657972510",
+   "title": "",
+   "views": 65,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702462008657972510"
+  },
+  {
+   "id": "7709981992611253534",
+   "title": "",
+   "views": 64,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7709981992611253534"
+  },
+  {
+   "id": "7709544487109823775",
+   "title": "",
+   "views": 64,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7709544487109823775"
+  },
+  {
+   "id": "7702450704463498527",
+   "title": "",
+   "views": 64,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702450704463498527"
+  },
+  {
+   "id": "7717342312388365598",
+   "title": "enjoy ",
+   "views": 63,
+   "duration": 28,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7717342312388365598"
+  },
+  {
+   "id": "7710711457742163231",
+   "title": "Momma Dragon",
+   "views": 63,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7710711457742163231"
+  },
+  {
+   "id": "7702656283547045151",
+   "title": "",
+   "views": 63,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702656283547045151"
+  },
+  {
+   "id": "7702457646942653726",
+   "title": "look at this",
+   "views": 63,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702457646942653726"
+  },
+  {
+   "id": "7715330156453285150",
+   "title": "lets go",
+   "views": 62,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7715330156453285150"
+  },
+  {
+   "id": "7705501335310929182",
+   "title": "",
+   "views": 62,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7705501335310929182"
+  },
+  {
+   "id": "7702472531059445022",
+   "title": "2 pumps and a squirt ",
+   "views": 62,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702472531059445022"
+  },
+  {
+   "id": "7711355741298265374",
+   "title": "Meow",
+   "views": 61,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7711355741298265374"
+  },
+  {
+   "id": "7708782527749704990",
+   "title": "",
+   "views": 61,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7708782527749704990"
+  },
+  {
+   "id": "7703191112143375647",
+   "title": "Dumb dumb ",
+   "views": 61,
+   "duration": 49,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7703191112143375647"
+  },
+  {
+   "id": "7702658552929799454",
+   "title": "",
+   "views": 61,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702658552929799454"
+  },
+  {
+   "id": "7716760978716708127",
+   "title": "this is how you do it",
+   "views": 60,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7716760978716708127"
+  },
+  {
+   "id": "7710800519836503327",
+   "title": "",
+   "views": 60,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7710800519836503327"
+  },
+  {
+   "id": "7702465085167504671",
+   "title": "let's do it",
+   "views": 60,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702465085167504671"
+  },
+  {
+   "id": "7717400493223349517",
+   "title": "best friends ",
+   "views": 59,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7717400493223349517"
+  },
+  {
+   "id": "7716073606437965070",
+   "title": "Dramatic ",
+   "views": 59,
+   "duration": 43,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7716073606437965070"
+  },
+  {
+   "id": "7710419877361667359",
+   "title": "",
+   "views": 59,
+   "duration": 15,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7710419877361667359"
+  },
+  {
+   "id": "7708533914544966943",
+   "title": "",
+   "views": 58,
+   "duration": 425,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7708533914544966943"
+  },
+  {
+   "id": "7702819042037452062",
+   "title": "",
+   "views": 58,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702819042037452062"
+  },
+  {
+   "id": "7682067459905555743",
+   "title": "",
+   "views": 58,
+   "duration": 60,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7682067459905555743"
+  },
+  {
+   "id": "7718637287248022814",
+   "title": "cool place",
+   "views": 57,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7718637287248022814"
+  },
+  {
+   "id": "7716378486738357535",
+   "title": "",
+   "views": 57,
+   "duration": 1349,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7716378486738357535"
+  },
+  {
+   "id": "7702643859209096478",
+   "title": "",
+   "views": 57,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702643859209096478"
+  },
+  {
+   "id": "7710267611728104734",
+   "title": "",
+   "views": 56,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7710267611728104734"
+  },
+  {
+   "id": "7710126931609505038",
+   "title": "",
+   "views": 56,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7710126931609505038"
+  },
+  {
+   "id": "7718659816436108574",
+   "title": "Merry Christmas ",
+   "views": 54,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7718659816436108574"
+  },
+  {
+   "id": "7714813677831982367",
+   "title": "Great shot",
+   "views": 54,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7714813677831982367"
+  },
+  {
+   "id": "7712481689078926622",
+   "title": "Happy shopping",
+   "views": 54,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7712481689078926622"
+  },
+  {
+   "id": "7711830260844612895",
+   "title": "can that swirl spin faster and start pinking up all that junk and com...",
+   "views": 54,
+   "duration": null,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7711830260844612895"
+  },
+  {
+   "id": "7708509530237259038",
+   "title": "Good Day",
+   "views": 54,
+   "duration": 37,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7708509530237259038"
+  },
+  {
+   "id": "7703722643492523295",
+   "title": "",
+   "views": 53,
+   "duration": 20,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7703722643492523295"
+  },
+  {
+   "id": "7690928986544819487",
+   "title": "",
+   "views": 53,
+   "duration": 16,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7690928986544819487"
+  },
+  {
+   "id": "7718972522632350989",
+   "title": "",
+   "views": 52,
+   "duration": 20,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7718972522632350989"
+  },
+  {
+   "id": "7710723116309302558",
+   "title": "light it up",
+   "views": 52,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7710723116309302558"
+  },
+  {
+   "id": "7705532311667789086",
+   "title": "",
+   "views": 52,
+   "duration": 35,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7705532311667789086"
+  },
+  {
+   "id": "7702471112311180575",
+   "title": "beat it",
+   "views": 52,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702471112311180575"
+  },
+  {
+   "id": "7712540442855886094",
+   "title": "Smooth",
+   "views": 51,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7712540442855886094"
+  },
+  {
+   "id": "7711144899650817293",
+   "title": "",
+   "views": 51,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7711144899650817293"
+  },
+  {
+   "id": "7710794183145032990",
+   "title": "no panic",
+   "views": 51,
+   "duration": 15,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7710794183145032990"
+  },
+  {
+   "id": "7715159373428870431",
+   "title": "",
+   "views": 50,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7715159373428870431"
+  },
+  {
+   "id": "7703707314083204382",
+   "title": "wonder",
+   "views": 50,
+   "duration": 80,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7703707314083204382"
+  },
+  {
+   "id": "7682069011701435679",
+   "title": "",
+   "views": 50,
+   "duration": 60,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7682069011701435679"
+  },
+  {
+   "id": "7714467230313876766",
+   "title": "Christmas",
+   "views": 49,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7714467230313876766"
+  },
+  {
+   "id": "7711143984281799966",
+   "title": "",
+   "views": 49,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7711143984281799966"
+  },
+  {
+   "id": "7709913777260547341",
+   "title": "YouTube create great free app",
+   "views": 49,
+   "duration": 60,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7709913777260547341"
+  },
+  {
+   "id": "7709540841529888031",
+   "title": "",
+   "views": 49,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7709540841529888031"
+  },
+  {
+   "id": "7702651805355822366",
+   "title": "",
+   "views": 49,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702651805355822366"
+  },
+  {
+   "id": "7714838519335750943",
+   "title": "Smooth",
+   "views": 48,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7714838519335750943"
+  },
+  {
+   "id": "7711146034298096927",
+   "title": "",
+   "views": 48,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7711146034298096927"
+  },
+  {
+   "id": "7702657153185746207",
+   "title": "",
+   "views": 48,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702657153185746207"
+  },
+  {
+   "id": "7702648600110615838",
+   "title": "",
+   "views": 48,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702648600110615838"
+  },
+  {
+   "id": "7702645241110695198",
+   "title": "",
+   "views": 48,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702645241110695198"
+  },
+  {
+   "id": "7718661066451930398",
+   "title": "Be careful ",
+   "views": 47,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7718661066451930398"
+  },
+  {
+   "id": "7713298555422756127",
+   "title": "blank",
+   "views": 47,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7713298555422756127"
+  },
+  {
+   "id": "7711332782932299039",
+   "title": "Forgotten Fire",
+   "views": 47,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7711332782932299039"
+  },
+  {
+   "id": "7709919698724408589",
+   "title": "Oswego New York ",
+   "views": 47,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7709919698724408589"
+  },
+  {
+   "id": "7702664305379937566",
+   "title": "",
+   "views": 47,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702664305379937566"
+  },
+  {
+   "id": "7690932077671271711",
+   "title": "",
+   "views": 46,
+   "duration": 24,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7690932077671271711"
+  },
+  {
+   "id": "7716929306735283486",
+   "title": "What a rush ",
+   "views": 45,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7716929306735283486"
+  },
+  {
+   "id": "7713293820498054431",
+   "title": "Pheromones",
+   "views": 45,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7713293820498054431"
+  },
+  {
+   "id": "7710791190462893325",
+   "title": "",
+   "views": 45,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7710791190462893325"
+  },
+  {
+   "id": "7702669312007441694",
+   "title": "",
+   "views": 45,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702669312007441694"
+  },
+  {
+   "id": "7629992137148386591",
+   "title": "",
+   "views": 45,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7629992137148386591"
+  },
+  {
+   "id": "7710378556202732830",
+   "title": "Tesorex",
+   "views": 44,
+   "duration": 30,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7710378556202732830"
+  },
+  {
+   "id": "7704743931904363806",
+   "title": "",
+   "views": 44,
+   "duration": 62,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7704743931904363806"
+  },
+  {
+   "id": "7703209753333239071",
+   "title": "",
+   "views": 44,
+   "duration": 83,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7703209753333239071"
+  },
+  {
+   "id": "7702662598319197470",
+   "title": "",
+   "views": 44,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702662598319197470"
+  },
+  {
+   "id": "7716208137056931102",
+   "title": "mocgoogle.com",
+   "views": 43,
+   "duration": 172,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7716208137056931102"
+  },
+  {
+   "id": "7711387461569613086",
+   "title": "Oswego ",
+   "views": 43,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7711387461569613086"
+  },
+  {
+   "id": "7710662756122332446",
+   "title": "https://mocgoogle.com",
+   "views": 42,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7710662756122332446"
+  },
+  {
+   "id": "7702673837879495966",
+   "title": "",
+   "views": 42,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702673837879495966"
+  },
+  {
+   "id": "7710790358480784670",
+   "title": "Butterfly ",
+   "views": 41,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7710790358480784670"
+  },
+  {
+   "id": "7704728679624068383",
+   "title": "",
+   "views": 41,
+   "duration": 32,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7704728679624068383"
+  },
+  {
+   "id": "7702649572715171102",
+   "title": "",
+   "views": 41,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702649572715171102"
+  },
+  {
+   "id": "7710797823951850783",
+   "title": "",
+   "views": 40,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7710797823951850783"
+  },
+  {
+   "id": "7710019987448040734",
+   "title": "",
+   "views": 40,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7710019987448040734"
+  },
+  {
+   "id": "7702815048883768607",
+   "title": "",
+   "views": 39,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702815048883768607"
+  },
+  {
+   "id": "7702646716889189663",
+   "title": "",
+   "views": 39,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702646716889189663"
+  },
+  {
+   "id": "7702474776811408670",
+   "title": "",
+   "views": 39,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702474776811408670"
+  },
+  {
+   "id": "7711141013980499231",
+   "title": "",
+   "views": 38,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7711141013980499231"
+  },
+  {
+   "id": "7702828425551121694",
+   "title": "Doom",
+   "views": 38,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702828425551121694"
+  },
+  {
+   "id": "7702670449855008031",
+   "title": "",
+   "views": 38,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702670449855008031"
+  },
+  {
+   "id": "7702661042609917214",
+   "title": "",
+   "views": 38,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702661042609917214"
+  },
+  {
+   "id": "7715279426715421965",
+   "title": "Fell the Balls",
+   "views": 37,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7715279426715421965"
+  },
+  {
+   "id": "7715140004275621150",
+   "title": "",
+   "views": 37,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7715140004275621150"
+  },
+  {
+   "id": "7709542534757829919",
+   "title": "",
+   "views": 37,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7709542534757829919"
+  },
+  {
+   "id": "7702667923671895326",
+   "title": "",
+   "views": 37,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702667923671895326"
+  },
+  {
+   "id": "7717040679825820959",
+   "title": "Yikes ",
+   "views": 36,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7717040679825820959"
+  },
+  {
+   "id": "7712453157854416158",
+   "title": "Fire",
+   "views": 35,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7712453157854416158"
+  },
+  {
+   "id": "7703165432835935519",
+   "title": "FUN",
+   "views": 35,
+   "duration": 75,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7703165432835935519"
+  },
+  {
+   "id": "7702802926678363422",
+   "title": "",
+   "views": 35,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702802926678363422"
+  },
+  {
+   "id": "7702473797332520223",
+   "title": "fire \ud83d\udd25",
+   "views": 35,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702473797332520223"
+  },
+  {
+   "id": "7710798795214245151",
+   "title": "",
+   "views": 34,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7710798795214245151"
+  },
+  {
+   "id": "7709941570912455966",
+   "title": "friends",
+   "views": 34,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7709941570912455966"
+  },
+  {
+   "id": "7702822197823425823",
+   "title": "",
+   "views": 34,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702822197823425823"
+  },
+  {
+   "id": "7719159572073631006",
+   "title": "Fool",
+   "views": 33,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7719159572073631006"
+  },
+  {
+   "id": "7703153869114690846",
+   "title": "light it up",
+   "views": 33,
+   "duration": 132,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7703153869114690846"
+  },
+  {
+   "id": "7709536616670350623",
+   "title": "",
+   "views": 32,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7709536616670350623"
+  },
+  {
+   "id": "7702827890945232158",
+   "title": "",
+   "views": 32,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702827890945232158"
+  },
+  {
+   "id": "7711973733862214925",
+   "title": "",
+   "views": 31,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7711973733862214925"
+  },
+  {
+   "id": "7710644748549131551",
+   "title": "A blink of an eye",
+   "views": 31,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7710644748549131551"
+  },
+  {
+   "id": "7704749679736655135",
+   "title": "",
+   "views": 30,
+   "duration": 30,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7704749679736655135"
+  },
+  {
+   "id": "7702652309108542750",
+   "title": "",
+   "views": 30,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702652309108542750"
+  },
+  {
+   "id": "7712107174578720030",
+   "title": "Free your mind",
+   "views": 29,
+   "duration": 24,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7712107174578720030"
+  },
+  {
+   "id": "7709532404477594911",
+   "title": "",
+   "views": 29,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7709532404477594911"
+  },
+  {
+   "id": "7702826720780471582",
+   "title": "",
+   "views": 29,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702826720780471582"
+  },
+  {
+   "id": "7702452282469698847",
+   "title": "",
+   "views": 28,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702452282469698847"
+  },
+  {
+   "id": "7712108401144122654",
+   "title": "Free your mind",
+   "views": 27,
+   "duration": 24,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7712108401144122654"
+  },
+  {
+   "id": "7710405044012616991",
+   "title": "power",
+   "views": 27,
+   "duration": 20,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7710405044012616991"
+  },
+  {
+   "id": "7702823878220893470",
+   "title": "",
+   "views": 27,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702823878220893470"
+  },
+  {
+   "id": "7702653799780994335",
+   "title": "",
+   "views": 27,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702653799780994335"
+  },
+  {
+   "id": "7709528896374377758",
+   "title": "",
+   "views": 25,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7709528896374377758"
+  },
+  {
+   "id": "7702807381499006239",
+   "title": "",
+   "views": 24,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702807381499006239"
+  },
+  {
+   "id": "7702654864567962910",
+   "title": "",
+   "views": 24,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702654864567962910"
+  },
+  {
+   "id": "7709921594767904030",
+   "title": "Oswego New York ",
+   "views": 23,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7709921594767904030"
+  },
+  {
+   "id": "7702816896747425054",
+   "title": "",
+   "views": 23,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702816896747425054"
+  },
+  {
+   "id": "7702813379634777374",
+   "title": "",
+   "views": 23,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702813379634777374"
+  },
+  {
+   "id": "7702500073338342687",
+   "title": "Striking ",
+   "views": 23,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702500073338342687"
+  },
+  {
+   "id": "7711069041217113374",
+   "title": "",
+   "views": 22,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7711069041217113374"
+  },
+  {
+   "id": "7710657246593568030",
+   "title": "https://mocgoogle.com",
+   "views": 22,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7710657246593568030"
+  },
+  {
+   "id": "7702666325289602335",
+   "title": "",
+   "views": 22,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702666325289602335"
+  },
+  {
+   "id": "7702642084003499295",
+   "title": "blundering ",
+   "views": 22,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702642084003499295"
+  },
+  {
+   "id": "7702943967985323295",
+   "title": "#LIVEIncentiveProgram #GoLIVEGrowFast #PaidPartnership ",
+   "views": 21,
+   "duration": 10,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702943967985323295"
+  },
+  {
+   "id": "7702665588128222495",
+   "title": "",
+   "views": 20,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702665588128222495"
+  },
+  {
+   "id": "7710382774707850526",
+   "title": "Tesorex ",
+   "views": 19,
+   "duration": 30,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7710382774707850526"
+  },
+  {
+   "id": "7703647735005646111",
+   "title": "Dream ",
+   "views": 17,
+   "duration": 217,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7703647735005646111"
+  },
+  {
+   "id": "7716423945326497037",
+   "title": "",
+   "views": 16,
+   "duration": 1393,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7716423945326497037"
+  },
+  {
+   "id": "7712297364295388447",
+   "title": "vibs",
+   "views": 15,
+   "duration": 180,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7712297364295388447"
+  },
+  {
+   "id": "7712288369073540366",
+   "title": "Vibration ",
+   "views": 15,
+   "duration": 217,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7712288369073540366"
+  },
+  {
+   "id": "7702829904441740574",
+   "title": "",
+   "views": 13,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702829904441740574"
+  },
+  {
+   "id": "7709961746672258334",
+   "title": "#creatorsearchinsights ",
+   "views": 12,
+   "duration": 56,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7709961746672258334"
+  },
+  {
+   "id": "7703144168960314655",
+   "title": "oldy",
+   "views": 10,
+   "duration": 217,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7703144168960314655"
+  },
+  {
+   "id": "7709523904104041741",
+   "title": "",
+   "views": 9,
+   "duration": 30,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7709523904104041741"
+  },
+  {
+   "id": "7703145989397384478",
+   "title": "the machine",
+   "views": 9,
+   "duration": 217,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7703145989397384478"
+  },
+  {
+   "id": "7716610945769803038",
+   "title": "",
+   "views": 8,
+   "duration": 1031,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7716610945769803038"
+  },
+  {
+   "id": "7711833463699115295",
+   "title": "",
+   "views": 7,
+   "duration": 30,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7711833463699115295"
+  },
+  {
+   "id": "7702476205450136863",
+   "title": "painful fun",
+   "views": 5,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702476205450136863"
+  },
+  {
+   "id": "7709926635792780575",
+   "title": "YouTube create free",
+   "views": 4,
+   "duration": 27,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7709926635792780575"
+  },
+  {
+   "id": "7702482642041572638",
+   "title": "splater",
+   "views": 3,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702482642041572638"
+  },
+  {
+   "id": "7702477469449768223",
+   "title": "sparky",
+   "views": 3,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702477469449768223"
+  },
+  {
+   "id": "7702476786512252191",
+   "title": "",
+   "views": 3,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702476786512252191"
+  },
+  {
+   "id": "7702485805733874974",
+   "title": "swallowing",
+   "views": 2,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702485805733874974"
+  },
+  {
+   "id": "7702483756623809823",
+   "title": "sloppy",
+   "views": 2,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702483756623809823"
+  },
+  {
+   "id": "7702481358420970782",
+   "title": "searching",
+   "views": 2,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702481358420970782"
+  },
+  {
+   "id": "7702497761857391903",
+   "title": "Bulging ",
+   "views": 1,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702497761857391903"
+  },
+  {
+   "id": "7702495971866987807",
+   "title": "Out of control ",
+   "views": 1,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702495971866987807"
+  },
+  {
+   "id": "7702493181388033310",
+   "title": "Momentum ",
+   "views": 1,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702493181388033310"
+  },
+  {
+   "id": "7702491357583101214",
+   "title": "Majestic Sky ",
+   "views": 1,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702491357583101214"
+  },
+  {
+   "id": "7702489624836427039",
+   "title": "over charge",
+   "views": 1,
+   "duration": 4,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702489624836427039"
+  },
+  {
+   "id": "7702487109147348255",
+   "title": "Releasing",
+   "views": 1,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702487109147348255"
+  },
+  {
+   "id": "7702480284855307551",
+   "title": "pumping",
+   "views": 1,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702480284855307551"
+  },
+  {
+   "id": "7702478935166127390",
+   "title": "relaxing",
+   "views": 1,
+   "duration": 4,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702478935166127390"
+  },
+  {
+   "id": "7702494546701077790",
+   "title": "Drama",
+   "views": 0,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702494546701077790"
+  },
+  {
+   "id": "7702492242291805470",
+   "title": "my eye on you",
+   "views": 0,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702492242291805470"
+  },
+  {
+   "id": "7702488757609549086",
+   "title": "spreading",
+   "views": 0,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702488757609549086"
+  },
+  {
+   "id": "7702487374692928799",
+   "title": "Release",
+   "views": 0,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702487374692928799"
+  },
+  {
+   "id": "7702486368441601310",
+   "title": "Swollowing",
+   "views": 0,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702486368441601310"
+  },
+  {
+   "id": "7702484892600388894",
+   "title": "braining",
+   "views": 0,
+   "duration": 6,
+   "url": "https://www.tiktok.com/@rick.latimer0/video/7702484892600388894"
+  }
+ ],
+ "matched": {
+  "youtube": 14,
+  "youtube_total": 357,
+  "tiktok": 14,
+  "tiktok_total": 304
+ }
+}

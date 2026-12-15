@@ -609,6 +609,13 @@ armJump(vid); armJump(vid2);
         window.goatcounter.count({ path: '/listen/ep' + n + '/' + suffix, event: true });
       }
     } catch (e) {}
+    try {
+      if (suffix === 'start' || suffix === '100') {
+        var fbBody = {};
+        fbBody[suffix === 'start' ? ('listen_ep' + n) : ('listen_ep' + n + '_finish')] = {'.sv': {increment: 1}};
+        fetch('https://moc-arcade-default-rtdb.firebaseio.com/counters.json', {method: 'PATCH', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(fbBody), keepalive: true}).catch(function(){});
+      }
+    } catch (e) {}
   }
   function reset() { sent = {}; }
   audio.addEventListener('play', function () { send('start'); });
