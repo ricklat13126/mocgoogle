@@ -45,9 +45,20 @@
     padding: 13px 26px; font-size: 17px; font-weight: 700; border-radius: 99px;
     border: 2px solid #fff; background: #0284c7; color: #fff; cursor: pointer;
   }
+  #play-btn {
+    padding: 20px 44px; font-size: 24px; font-weight: 900; min-height: 72px; min-width: 220px;
+    border: 3px solid #f5d76e; background: #0284c7; color: #fff;
+    box-shadow: 0 0 22px rgba(245, 215, 110, 0.55), 0 8px 24px rgba(0,0,0,.6);
+  }
   button.sec { background: rgba(15, 23, 42, 0.85); }
-  .nav-links { display: flex; gap: 18px; font-size: 14px; }
-  .nav-links a { color: #93c5fd; text-decoration: underline; }
+  .nav-links { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .nav-links a {
+    color: #f5d76e; text-decoration: underline; font-size: 19px; font-weight: 800;
+    padding: 14px 20px; min-height: 52px; display: inline-flex; align-items: center;
+    background: rgba(2, 132, 199, 0.35); border: 2px solid #f5d76e; border-radius: 99px;
+    text-shadow: 0 2px 8px #000;
+  }
+  #ui-layer.doors-open { padding-bottom: 190px; }
 </style>
 </head>
 <body>
@@ -498,7 +509,7 @@
     var doors = document.createElement('div');
     doors.id = 'store-doors';
     doors.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;padding:.5rem;background:rgba(16,20,24,.82);border-top:1px solid #d9b45b';
-    var dstyle = 'color:#f5f1e6;text-decoration:none;border:1px solid #d9b45b;border-radius:.5rem;padding:.45rem .7rem;font-size:.95rem;background:#18202a';
+    var dstyle = 'color:#f5f1e6;text-decoration:none;border:2px solid #d9b45b;border-radius:.6rem;padding:.8rem 1.1rem;font-size:1.1rem;font-weight:700;min-height:52px;display:inline-flex;align-items:center;background:#18202a';
     /* Episode 1 parts run 240s of story each; the whistle trim moved the
        audio 2.74s earlier, so story time is startAt + 3 (rounded). The
        watch door names the part the listener is hearing now. */
@@ -512,7 +523,8 @@
     var readDoor = (epId === 1)
       ? '<a style="' + dstyle + '" href="readings/episode-1-the-pinball-physics-of-ricks-wordabet.html">Read Episode 1</a>'
       : '';
-    doors.innerHTML = '<span style="color:#d9b45b;font-weight:700;padding:.45rem .2rem">Look around the store:</span>'
+    ui.classList.add('doors-open');
+    doors.innerHTML = '<span style="color:#d9b45b;font-weight:700;padding:.8rem .2rem;font-size:1.1rem">Look around the store:</span>'
       + watchDoor
       + readDoor
       + '<a style="' + dstyle + '" href="reading.html">All readings</a>'
@@ -582,7 +594,9 @@
 armJump(vid); armJump(vid2);
 
   playBtn.onclick = (e) => { e.stopPropagation(); startPlayback(); return; const a = aud.play(); if(a&&a.catch) a.catch(function(){}); playVid(); ui.classList.add('playing'); };
-  vid.onclick = () => { if (!aud.paused) { aud.pause(); pauseBoth(); ui.classList.remove('playing'); } };
+  vid.onclick = () => { if (!aud.paused) { aud.pause(); pauseBoth(); ui.classList.remove('playing'); } else { startPlayback(); } };
+  aud.addEventListener('pause', () => { playBtn.innerHTML = '&#9654; Play'; });
+  aud.addEventListener('play', () => { playBtn.innerHTML = '&#10073;&#10073; Playing — tap screen to pause'; });
   aud.addEventListener('pause', () => { pauseBoth(); ui.classList.remove('playing'); });
   aud.addEventListener('loadedmetadata', () => { tot.textContent = fmt(aud.duration); if(isFinite(aud.duration)) seek.max = aud.duration; });
   aud.addEventListener('timeupdate', () => {
