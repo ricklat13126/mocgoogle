@@ -1,55 +1,37 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Episode 1 Teaser — MocGoogle</title>
-<style>body{margin:0;font-family:Georgia,serif;background:#101418;color:#e8e4da;text-align:center}main{max-width:56rem;margin:0 auto;padding:1rem}h1{color:#f5f1e6;font-size:1.8rem;line-height:1.2}.gold{color:#d9b45b}video{width:100%;height:auto;border:1px solid #d9b45b;border-radius:.5rem;background:#000}.btn{display:block;margin:.7rem auto;padding:1rem;border:1px solid #d9b45b;border-radius:.6rem;background:#18202a;color:#9fc7e8;font-size:1.2rem;text-decoration:none;max-width:34rem}.btn strong{color:#f5f1e6}p{font-size:1.05rem;line-height:1.5}</style></head>
-<body><main>
-<p class="gold">MocGooGLE.coM · free</p>
-<h1>Episode 1 — The Pinball Physics of Rick's Wordabet</h1>
-<p><strong>Teaser:</strong> Part 1 of 6, minutes 0–4, with the basketball trick loop. The full story is waiting at home.</p>
-<video id="teaser" controls playsinline poster="episode-1-teaser-poster.png" src="episode-1-teaser-trick-video-share.mp4"></video>
-<div id="nextbox" style="display:none;margin:.7rem auto;padding:1rem;border:2px solid #d9b45b;border-radius:.6rem;background:#18202a;max-width:34rem">
-<p style="font-size:1.3rem;margin:.2rem 0"><strong>Part 1 done.</strong></p>
-<p style="margin:.2rem 0">Going to Part 2 in <span id="count">5</span> seconds…</p>
-<a class="btn" href="https://mocgoogle.com/next1.html"><strong>⏩ Part 2 — press to keep going</strong></a>
-<button id="stay" type="button" style="margin:.4rem;padding:.6rem 1rem;border:1px solid #d9b45b;border-radius:.5rem;background:#101418;color:#e8e4da;font-size:1rem">Stay here</button>
-</div>
-<p><button id="ff" type="button" style="padding:.8rem 1.2rem;border:1px solid #d9b45b;border-radius:.6rem;background:#18202a;color:#f5f1e6;font-size:1.1rem">⏩ Fast-forward to Part 2</button></p>
-<script>
-var v=document.getElementById('teaser'),box=document.getElementById('nextbox'),cnt=document.getElementById('count'),timer=null,n=5;
-function goNext(){location.href='https://mocgoogle.com/next1.html';}
-function showNext(){box.style.display='block';n=5;cnt.textContent=n;clearInterval(timer);timer=setInterval(function(){n--;cnt.textContent=n;if(n<=0){clearInterval(timer);goNext();}},1000);}
-v.addEventListener('ended',showNext);
-document.getElementById('ff').addEventListener('click',function(){try{v.currentTime=Math.max(0,v.duration-14);}catch(e){} showNext();});
-document.getElementById('stay').addEventListener('click',function(){clearInterval(timer);box.style.display='none';});
-</script>
-<a class="btn" href="https://mocgoogle.com/next1.html"><strong>Next: Part 2</strong><br>Keep going right where Part 1 stopped</a>
-<a class="btn" href="https://mocgoogle.com/player.html?ep=1&t=237&end=477&source=mocgoogle"><strong>▶ Keep listening — Part 2, right where Part 1 stopped</strong></a>
-<a class="btn" href="https://mocgoogle.com/readings/episode-1-the-pinball-physics-of-ricks-wordabet.html"><strong>Read the full story</strong><br>All 6 parts, labeled by minutes</a>
-<a class="btn" href="https://mocgoogle.com/player.html?ep=1"><strong>Listen to the full episode</strong><br>All 21 minutes of audio</a>
-<a class="btn" href="https://mocgoogle.com/readings/episode-1-the-pinball-physics-of-ricks-wordabet.html#sources"><strong>Sources &amp; verify</strong><br>Check any line against the sound</a>
-<a class="btn" href="https://mocgoogle.com/reading.html#transcripts1"><strong>More episodes</strong><br>All 61 full readings</a>
-<p>Free readings · science podcasts · dragons</p>
-</main>
-<script>
-/* tap-anywhere: Rick's rule — a finger anywhere advances the show.
-   The video starts muted (browsers allow that); any tap turns sound on and
-   plays; a tap after the part ends goes to the next part. Buttons and links
-   keep their own jobs. */
-(function(){
-  var v=document.getElementById('teaser'); if(!v) return;
-  var pill=document.createElement('div');
-  pill.id='tap-anywhere';
-  pill.textContent='\uD83D\uDC46 Tap anywhere to watch with sound';
-  pill.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:1rem;z-index:70;background:#18202a;color:#f5f1e6;border:2px solid #d9b45b;border-radius:2rem;padding:.7rem 1.2rem;font-size:1.05rem;font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.55)';
-  document.body.appendChild(pill);
-  v.muted=true; var p=v.play(); if(p&&p.catch)p.catch(function(){});
-  function hide(){ pill.style.display='none'; }
-  v.addEventListener('volumechange',function(){ if(!v.muted) hide(); });
-  document.addEventListener('pointerdown',function(e){
-    if(e.target.closest('a,button,input')) return;
-    if(v.ended){ location.href='https://mocgoogle.com/next1.html'; return; }
-    v.muted=false; var pp=v.play(); if(pp&&pp.catch)pp.catch(function(){}); hide();
-  });
-})();
-</script>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MocGoogle — keep watching</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0b1020;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px 16px 24px}
+  h1{font-size:30px;margin:6px 0 2px;color:#ffd24d;text-align:center}
+  p.sub{margin:0 0 18px;font-size:16px;color:#dbe4ff;text-align:center}
+  a.door{display:block;width:100%;max-width:480px;text-decoration:none;color:#fff;background:#16204a;border:3px solid #ffd24d;border-radius:18px;padding:20px 18px;margin:0 0 16px;text-align:center}
+  a.door .ep{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#ffd24d}
+  a.door .title{font-size:22px;font-weight:700;margin:6px 0}
+  a.door .go{font-size:18px;background:#ffd24d;color:#111;border-radius:999px;display:inline-block;padding:10px 22px;margin-top:8px;font-weight:700}
+  a.home{color:#dbe4ff;font-size:17px;margin-top:4px}
+  p.more{margin:14px 0 0;font-size:15px;text-align:center}
+  p.more a{color:#9fb0e8}
+  .sig{margin-top:auto;padding-top:18px;font-size:14px;color:#9fb0e8}
+</style></head>
+<body>
+  <h1>MocGoogle</h1>
+  <p class="sub">You watched Part 1. Part 2 is waiting — free.</p>
+
+  <a class="door" href="https://mocgoogle.com/nextep2.html?source=tiktok">
+    <div class="ep">Newest story · Episode 2</div>
+    <div class="title">How Rick Turns Math into Physical Shapes</div>
+    <span class="go">▶ Watch Part 2</span>
+  </a>
+
+  <a class="door" href="https://mocgoogle.com/next1.html?source=tiktok">
+    <div class="ep">Episode 1</div>
+    <div class="title">The Pinball Physics of Rick's Wordabet</div>
+    <span class="go">▶ Watch Part 2</span>
+  </a>
+
+  <a class="home" href="https://mocgoogle.com/?source=tiktok">All free stories at MocGoogle →</a>
+  <p class="more"><a href="episode-1-teaser-trick-video-share.mp4">Watch Episode 1 Part 1</a> · <a href="https://mocgoogle.com/readings/episode-1-the-pinball-physics-of-ricks-wordabet.html">Read Episode 1</a></p>
+  <div class="sig">AI🐁 MocGoogle made</div>
 </body></html>
