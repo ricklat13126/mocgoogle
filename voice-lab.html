@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MocGoogle Voice Lab</title>
+<style>
+  body { background: #0a0f1e; color: #fff; font-family: sans-serif; text-align: center; padding: 20px; }
+  h1 { color: #ffd700; }
+  .card { background: #131c36; border: 1px solid #ffd700; border-radius: 14px; padding: 20px; max-width: 420px; margin: 20px auto; }
+  button { background: #ffd700; color: #0a0f1e; border: none; padding: 12px 18px; border-radius: 10px; font-weight: bold; font-size: 16px; margin: 8px; cursor: pointer; }
+  button.recording { background: #ff4444; color: #fff; }
+  button.preset { background: #1d2a52; color: #ffd700; border: 1px solid #ffd700; font-size: 14px; padding: 10px 12px; }
+  input[type=range] { width: 100%; margin: 10px 0; }
+  a.home { color: #ffd700; }
+</style>
+</head>
+<body>
+  <h1>MocGoogle Character Voice Lab</h1>
+  <p>Free. Record your voice, turn it into a character, download your clip.</p>
+  <div class="card">
+    <button id="recBtn">Tap to Record</button>
+    <p id="status">Tap Record and say "Welcome to mocgoogle!"</p>
+
+    <div>
+      <button class="preset" data-pitch="1.35">Mr. Toothpaste</button>
+      <button class="preset" data-pitch="1.55">Mouse</button>
+      <button class="preset" data-pitch="0.85">Mom</button>
+      <button class="preset" data-pitch="0.62">Giant Dragon</button>
+    </div>
+
+    <label>Character Pitch: <span id="pitchVal">1.35x (Mr. Toothpaste)</span></label>
+    <input type="range" id="pitch" min="0.6" max="1.8" step="0.05" value="1.35">
+
+    <div>
+      <button id="playBtn" disabled>Play Character Voice</button>
+      <a id="dlLink" style="display:none;"><button type="button">Download Recording</button></a>
+    </div>
+  </div>
+  <p><a class="home" href="index.html">Back to MocGoogle</a></p>
+  <p>AI🐁 MocGoogle made</p>
+
+<script>
+  let mediaRecorder, audioChunks = [], audioUrl = null, stream = null;
+  const recBtn = document.getElementById('recBtn');
+  const playBtn = document.getElementById('playBtn');
+  const status = document.getElementById('status');
+  const pitch = document.getElementById('pitch');
+  const pitchVal = document.getElementById('pitchVal');
+  const dlLink = document.getElementById('dlLink');
+
+  function showPitch() {
+    const v = parseFloat(pitch.value);
+    let label = "Normal";
+    if (v > 1.45) label = "Mouse / Sprite";
+    else if (v > 1.2) label = "Mr. Toothpaste";
+    else if (v < 0.7) label = "Giant Dragon";
+    else if (v < 0.92) label = "Mom";
+    pitchVal.textContent = v.toFixed(2) + "x (" + label + ")";
+  }
+  pitch.oninput = showPitch;
+  document.querySelectorAll('.preset').forEach(b => {
+    b.onclick = () => { pitch.value = b.dataset.pitch; showPitch(); };
+  });
+
+  recBtn.onclick = async () => {
+    if (mediaRecorder && mediaRecorder.state === "recording") {
+      mediaRecorder.stop();
+      recBtn.textContent = "Record Again";
+      recBtn.classList.remove("recording");
+      return;
+    }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (e) {
+      status.textContent = "Microphone blocked. Allow the mic in your browser, then tap Record again.";
+      return;
+    }
+    audioChunks = [];
+    mediaRecorder = new MediaRecorder(stream);
+    mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+    mediaRecorder.onstop = () => {
+      const blob = new Blob(audioChunks, { type: 'audio/webm' });
+      audioUrl = URL.createObjectURL(blob);
+      playBtn.disabled = false;
+      dlLink.href = audioUrl;
+      dlLink.download = "mocgoogle-character-voice.webm";
+      dlLink.style.display = "inline-block";
+      status.textContent = "Ready! Pick a character and tap Play.";
+      if (stream) stream.getTracks().forEach(t => t.stop());
+    };
+    mediaRecorder.start();
+    recBtn.textContent = "Stop Recording";
+    recBtn.classList.add("recording");
+    status.textContent = "Listening... speak now!";
+  };
+
+  playBtn.onclick = () => {
+    if (!audioUrl) return;
+    const player = new Audio(audioUrl);
+    player.preservesPitch = false;
+    player.mozPreservesPitch = false;
+    player.webkitPreservesPitch = false;
+    player.playbackRate = parseFloat(pitch.value);
+    player.play();
+  };
+</script>
+</body>
+</html>
