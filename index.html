@@ -225,8 +225,9 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
 </script>
 <!-- AUTO-STACKING Z-TUNNEL PLUG-IN (Drop right before <style>
 .auto-z-layer.front{position:relative}
-.auto-z-layer.front::before{content:'';position:absolute;inset:0;background:url('images/mr-toothpaste-welcome.jpg') center top/cover no-repeat;opacity:0.95;transition:opacity 1.5s ease;pointer-events:none;z-index:0}
-.auto-z-layer.front.tp-faded::before{opacity:0.16}
+#mr-toothpaste-wrap{position:absolute;inset:0;z-index:0;pointer-events:none;display:flex;justify-content:center;align-items:center;opacity:0.95;transition:opacity 1.5s ease;overflow:hidden}
+#mr-toothpaste-vid{width:100%;height:100%;object-fit:cover}
+#mr-toothpaste-wrap.faded{opacity:0.16}
 .auto-z-layer.front>*{position:relative;z-index:1}
 #welcome-toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:rgba(10,15,30,0.88);color:#ffd700;border:1px solid #ffd700;padding:8px 16px;border-radius:20px;font-size:14px;z-index:9999;pointer-events:none;transition:opacity 0.8s ease}
 </style>
@@ -234,14 +235,27 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
 (function(){
   function build(){
     var front=document.querySelector('.auto-z-layer.front');
-    var toast=document.createElement('div');toast.id='welcome-toast';toast.textContent='Welcome to mocgoogle! (Tap anywhere for sound)';
+    if(!front)return;
+    var wrap=document.createElement('div');wrap.id='mr-toothpaste-wrap';wrap.setAttribute('aria-hidden','true');
+    var vid=document.createElement('video');vid.id='mr-toothpaste-vid';vid.autoplay=true;vid.muted=true;vid.playsInline=true;vid.setAttribute('playsinline','');vid.preload='auto';vid.poster='images/mr-toothpaste-welcome.jpg';
+    var src=document.createElement('source');src.src='images/mr-toothpaste-welcome.mp4';src.type='video/mp4';vid.appendChild(src);
+    wrap.appendChild(vid);
+    front.insertBefore(wrap,front.firstChild);
+    vid.play().catch(function(){});
+    var toast=document.createElement('div');toast.id='welcome-toast';toast.textContent='Welcome to mocgoogle.com! (Tap anywhere for sound)';
     document.body.appendChild(toast);
-    var audio=document.createElement('audio');audio.id='welcome-audio';audio.src='welcome-mocgoogle.mp3';audio.preload='auto';
-    document.body.appendChild(audio);
-    var greeted=false;
-    setTimeout(function(){if(front)front.classList.add('tp-faded');},2500);
-    function playWelcomeOnce(){if(greeted)return;greeted=true;if(front)front.classList.add('tp-faded');toast.style.opacity='0';audio.play().catch(function(){});}
-    window.addEventListener('pointerdown',playWelcomeOnce,{once:true});
+    var unmuted=false;
+    var autoFade=setTimeout(function(){wrap.classList.add('faded');},5000);
+    vid.addEventListener('ended',function(){
+      wrap.classList.add('faded');toast.style.opacity='0';
+      vid.muted=true;vid.loop=true;vid.play().catch(function(){});
+    });
+    function startWithSound(){
+      if(unmuted)return;unmuted=true;clearTimeout(autoFade);
+      wrap.classList.remove('faded');toast.style.opacity='0';
+      vid.loop=false;vid.muted=false;vid.currentTime=0;vid.play().catch(function(){});
+    }
+    window.addEventListener('pointerdown',startWithSound,{once:true});
   }
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){setTimeout(build,300);});}
   else{setTimeout(build,300);}
