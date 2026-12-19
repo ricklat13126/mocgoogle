@@ -223,18 +223,27 @@ body { margin:0; font-family: Georgia, 'Times New Roman', serif; background-colo
 document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener('click',function(){var u=b.getAttribute('data-share');var t=b.getAttribute('data-title')||'mocgoogle.com — free';if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){var o=b.textContent;b.textContent='Link copied, pass it on';setTimeout(function(){b.textContent=o;},2200);});}});});
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var u=b.getAttribute('data-copy');if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){var o=b.textContent;b.textContent='Copied, pass it on';setTimeout(function(){b.textContent=o;},2200);});}});});
 </script>
-<!-- AUTO-STACKING Z-TUNNEL PLUG-IN (Drop right before <div id="mr-toothpaste-bg" aria-hidden="true"><img src="images/mr-toothpaste-welcome.jpg" alt=""></div>
-<div id="welcome-toast">Welcome to mocgoogle! (Tap anywhere for sound)</div>
-<audio id="welcome-audio" src="welcome-mocgoogle.mp3" preload="auto"></audio>
-<style>
-#mr-toothpaste-bg{position:fixed;inset:0;z-index:0;pointer-events:none;display:flex;justify-content:center;align-items:center;opacity:0.95;transition:opacity 1.5s ease}
-#mr-toothpaste-bg img{max-width:90vw;max-height:85vh;object-fit:contain;animation:gentleFloat 5s ease-in-out infinite}
-#mr-toothpaste-bg.faded{opacity:0.16}
-@keyframes gentleFloat{0%,100%{transform:translateY(0px)}50%{transform:translateY(-12px)}}
-#welcome-toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:rgba(10,15,30,0.88);color:#ffd700;border:1px solid #ffd700;padding:8px 16px;border-radius:20px;font-size:14px;z-index:9999;pointer-events:none;transition:opacity 0.8s ease}
-</style>
-<script>
-(function(){var bg=document.getElementById('mr-toothpaste-bg');var toast=document.getElementById('welcome-toast');var audio=document.getElementById('welcome-audio');var greeted=false;setTimeout(function(){bg.classList.add('faded');},2500);function playWelcomeOnce(){if(greeted)return;greeted=true;bg.classList.add('faded');toast.style.opacity='0';audio.play().catch(function(){});}window.addEventListener('pointerdown',playWelcomeOnce,{once:true});})();
+<!-- AUTO-STACKING Z-TUNNEL PLUG-IN (Drop right before <script>
+(function(){
+  function build(){
+    var style=document.createElement('style');
+    style.textContent='#mr-toothpaste-bg{position:fixed;inset:0;z-index:0;pointer-events:none;display:flex;justify-content:center;align-items:center;opacity:0.95;transition:opacity 1.5s ease}#mr-toothpaste-bg img{max-width:90vw;max-height:85vh;object-fit:contain;animation:gentleFloat 5s ease-in-out infinite}#mr-toothpaste-bg.faded{opacity:0.16}@keyframes gentleFloat{0%,100%{transform:translateY(0px)}50%{transform:translateY(-12px)}}#welcome-toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:rgba(10,15,30,0.88);color:#ffd700;border:1px solid #ffd700;padding:8px 16px;border-radius:20px;font-size:14px;z-index:9999;pointer-events:none;transition:opacity 0.8s ease}';
+    document.head.appendChild(style);
+    var bg=document.createElement('div');bg.id='mr-toothpaste-bg';bg.setAttribute('aria-hidden','true');
+    var img=document.createElement('img');img.src='images/mr-toothpaste-welcome.jpg';img.alt='';bg.appendChild(img);
+    document.body.appendChild(bg);
+    var toast=document.createElement('div');toast.id='welcome-toast';toast.textContent='Welcome to mocgoogle! (Tap anywhere for sound)';
+    document.body.appendChild(toast);
+    var audio=document.createElement('audio');audio.id='welcome-audio';audio.src='welcome-mocgoogle.mp3';audio.preload='auto';
+    document.body.appendChild(audio);
+    var greeted=false;
+    setTimeout(function(){bg.classList.add('faded');},2500);
+    function playWelcomeOnce(){if(greeted)return;greeted=true;bg.classList.add('faded');toast.style.opacity='0';audio.play().catch(function(){});}
+    window.addEventListener('pointerdown',playWelcomeOnce,{once:true});
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){setTimeout(build,300);});}
+  else{setTimeout(build,300);}
+})();
 </script>
 </body> on front page) -->
 <!-- One screen per layer: every layer is exactly 100dvh with overflow hidden. Tall blocks are split across layers in order, never scrolled inside a layer. -->
