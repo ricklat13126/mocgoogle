@@ -135,6 +135,17 @@ body { margin:0; font-family: Georgia, 'Times New Roman', serif; background-colo
 <style>html,body{max-width:100vw;overflow-x:hidden;margin:0;padding:0}body.layer-locked{overflow:hidden;height:100vh}*{box-sizing:border-box;max-width:100%}.back-btn,#auto-prev{transform:none!important;scale:1!important;display:inline-flex;align-items:center;justify-content:center}.layer-content,.auto-z-layer{padding-bottom:85px}video::-webkit-media-controls{display:none!important}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is MocGoogle?", "acceptedAnswer": {"@type": "Answer", "text": "MocGoogle is a free creative hub made by Richard Latimer. It holds his free books, original science podcasts, moving pictures, dragons, and a free text-to-speech Sound App."}}, {"@type": "Question", "name": "Is everything really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Everything on this site is 100 percent free. There are no subscriptions, no paywalls, no hidden fees, and no toll at the door. Free to look, free to listen, and free to carry home."}}, {"@type": "Question", "name": "Do I need an account or a login?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is nothing to sign up for and no login required. Open a page, read a book, or push play on a podcast."}}, {"@type": "Question", "name": "Who made this site?", "acceptedAnswer": {"@type": "Answer", "text": "Richard Latimer of Oswego, New York, a journeyman plumber and former plant manager who writes about physics and the universe in his own words."}}, {"@type": "Question", "name": "Can I share the books, podcasts, and videos?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Everything here is free to carry home and pass along. Every video carries mocgoogle.com on it, so the store travels with the thing itself."}}]}</script>
 </head>
 <body style="background-color:#070913" class="layer-locked">
+<div id="mr-toothpaste-bg" aria-hidden="true"><img src="images/mr-toothpaste-welcome.jpg" alt=""></div>
+<div id="welcome-toast">Welcome to mocgoogle! (Tap anywhere for sound)</div>
+<audio id="welcome-audio" src="welcome-mocgoogle.mp3" preload="auto"></audio>
+<style>
+#mr-toothpaste-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;display:flex;justify-content:center;align-items:center;opacity:0.95;transition:opacity 1.5s ease}
+#mr-toothpaste-bg img{max-width:90vw;max-height:85vh;object-fit:contain;animation:gentleFloat 5s ease-in-out infinite}
+#mr-toothpaste-bg.faded{opacity:0.16}
+@keyframes gentleFloat{0%,100%{transform:translateY(0px)}50%{transform:translateY(-12px)}}
+#welcome-toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:rgba(10,15,30,0.88);color:#ffd700;border:1px solid #ffd700;padding:8px 16px;border-radius:20px;font-size:14px;z-index:9999;pointer-events:none;transition:opacity 0.8s ease}
+</style>
+
 
 
 
@@ -222,7 +233,10 @@ body { margin:0; font-family: Georgia, 'Times New Roman', serif; background-colo
 document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener('click',function(){var u=b.getAttribute('data-share');var t=b.getAttribute('data-title')||'mocgoogle.com — free';if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){var o=b.textContent;b.textContent='Link copied, pass it on';setTimeout(function(){b.textContent=o;},2200);});}});});
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var u=b.getAttribute('data-copy');if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){var o=b.textContent;b.textContent='Copied, pass it on';setTimeout(function(){b.textContent=o;},2200);});}});});
 </script>
-<!-- AUTO-STACKING Z-TUNNEL PLUG-IN (Drop right before </body> on front page) -->
+<!-- AUTO-STACKING Z-TUNNEL PLUG-IN (Drop right before <script>
+(function(){var bg=document.getElementById('mr-toothpaste-bg');var toast=document.getElementById('welcome-toast');var audio=document.getElementById('welcome-audio');var greeted=false;setTimeout(function(){bg.classList.add('faded');},2500);function playWelcomeOnce(){if(greeted)return;greeted=true;bg.classList.add('faded');toast.style.opacity='0';audio.play().catch(function(){});}window.addEventListener('pointerdown',playWelcomeOnce,{once:true});})();
+</script>
+</body> on front page) -->
 <!-- One screen per layer: every layer is exactly 100dvh with overflow hidden. Tall blocks are split across layers in order, never scrolled inside a layer. -->
 <style>
   html, body {
