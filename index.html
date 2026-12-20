@@ -529,7 +529,7 @@ tick();
 #mr-toothpaste-vid{width:100%;height:100%;object-fit:cover;object-position:center 18%}
 #mr-toothpaste-wrap.faded{opacity:0.3}
 .auto-z-layer.front>*{position:relative;z-index:2}
-#welcome-toast{position:fixed;bottom:14px;left:14px;background:rgba(10,15,30,0.88);color:#ffd700;border:1px solid #ffd700;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.04em;z-index:9999;pointer-events:none;transition:opacity 0.8s ease;animation:tpPulse 1.6s ease-in-out infinite}@keyframes tpPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+#welcome-toast{position:fixed;bottom:14px;left:14px;background:rgba(10,15,30,0.88);color:#ffd700;border:1px solid #ffd700;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.04em;z-index:9999;pointer-events:auto;cursor:pointer;transition:opacity 0.8s ease;animation:tpPulse 1.6s ease-in-out infinite}@keyframes tpPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 </style>
 <script>
 (function(){
@@ -554,9 +554,16 @@ tick();
     function startWithSound(){
       if(unmuted)return;unmuted=true;clearTimeout(autoFade);
       wrap.classList.remove('faded');toast.style.opacity='0';
-      vid.loop=false;vid.muted=false;vid.currentTime=0;vid.play().catch(function(){});
+      vid.loop=false;vid.muted=false;
+      try{vid.currentTime=0;}catch(e){}
+      var pr=vid.play();
+      if(pr&&pr.catch){pr.catch(function(){vid.muted=true;vid.play().then(function(){vid.muted=false;}).catch(function(){unmuted=false;toast.style.opacity='1';wrap.classList.add('faded');});});}
     }
-    window.addEventListener('pointerdown',startWithSound,{once:true});
+    toast.addEventListener('pointerdown',function(e){e.stopPropagation();startWithSound();});
+    window.addEventListener('pointerdown',function(e){
+      if(e.target.closest&&e.target.closest('.auto-push-dock,a,button,input,select,textarea'))return;
+      startWithSound();
+    });
   }
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){setTimeout(build,300);});}
   else{setTimeout(build,300);}
