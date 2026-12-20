@@ -342,7 +342,7 @@ if(nextBtn){nextBtn.addEventListener('click',function(e){e.stopPropagation();ste
   <button id="cover-close" type="button" style="background:none;border:1px solid #ffd700;color:#ffd700;border-radius:999px;padding:6px 16px;cursor:pointer">Close cover</button>
 </div>
 <script>
-(function(){var b=document.getElementById('cover-btn'),c=document.getElementById('cover-page'),x=document.getElementById('cover-close');function open(){c.style.display='flex';b.textContent='Close';var d=document.querySelector('.auto-push-dock');if(d)d.classList.remove('hidden');}function close(){c.style.display='none';b.textContent='Cover';}b.addEventListener('click',function(){c.style.display==='flex'?close():open();});x.addEventListener('click',close);document.addEventListener('click',function(e){if(c.style.display==='flex'&&e.target.closest&&e.target.closest('.auto-push-dock'))close();},true);})();
+(function(){var b=document.getElementById('cover-btn'),c=document.getElementById('cover-page'),x=document.getElementById('cover-close');var wakeT=null;function open(){c.style.display='flex';b.textContent='Close';var d=document.querySelector('.auto-push-dock');if(d){d.classList.remove('hidden');wakeT=setInterval(function(){d.classList.remove('hidden');},800);}}function close(){c.style.display='none';b.textContent='Cover';if(wakeT){clearInterval(wakeT);wakeT=null;}}b.addEventListener('click',function(){c.style.display==='flex'?close():open();});x.addEventListener('click',close);document.addEventListener('click',function(e){if(c.style.display==='flex'&&e.target.closest&&e.target.closest('.auto-push-dock'))close();},true);})();
 </script>
 </body>
 </html>
