@@ -541,10 +541,11 @@ tick();
     var src=document.createElement('source');src.src='images/mr-toothpaste-welcome.mp4?v=2';src.type='video/mp4';vid.appendChild(src);
     wrap.appendChild(vid);
     front.insertBefore(wrap,front.firstChild);
-    vid.play().catch(function(){});
+    vid.muted=false;
+    vid.play().then(function(){unmuted=true;}).catch(function(){vid.muted=true;vid.play().catch(function(){});});
     var toast=document.createElement('div');toast.id='welcome-toast';toast.textContent='Welcome to mocgoogle.com! (Tap anywhere for sound)';
     document.body.appendChild(toast);
-    var unmuted=false;
+    var unmuted=false;window.__tpUnmuted=function(){return unmuted};
     var autoFade=setTimeout(function(){wrap.classList.add('faded');},5000);
     vid.addEventListener('ended',function(){
       wrap.classList.add('faded');toast.style.opacity='0';
