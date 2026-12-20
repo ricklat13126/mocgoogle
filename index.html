@@ -524,11 +524,11 @@ applyTheme(seasonFor(new Date()));
 tick();
 </script>
 <style>
-.auto-z-layer.front{position:relative}
-#mr-toothpaste-wrap{position:absolute;inset:0;z-index:0;pointer-events:none;display:flex;justify-content:center;align-items:center;opacity:0.95;transition:opacity 1.5s ease;overflow:hidden}
+.auto-z-layer.front{position:relative;z-index:0}
+#mr-toothpaste-wrap{position:absolute;inset:0;z-index:1;pointer-events:none;display:flex;justify-content:center;align-items:center;opacity:0.95;transition:opacity 1.5s ease;overflow:hidden}
 #mr-toothpaste-vid{width:100%;height:100%;object-fit:cover;object-position:center 18%}
 #mr-toothpaste-wrap.faded{opacity:0.3}
-.auto-z-layer.front>*{position:relative;z-index:1}
+.auto-z-layer.front>*{position:relative;z-index:2}
 #welcome-toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:rgba(10,15,30,0.88);color:#ffd700;border:1px solid #ffd700;padding:8px 16px;border-radius:20px;font-size:14px;z-index:9999;pointer-events:none;transition:opacity 0.8s ease}
 </style>
 <script>
