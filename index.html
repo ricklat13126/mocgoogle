@@ -543,6 +543,8 @@ tick();
     front.insertBefore(wrap,front.firstChild);
     vid.muted=false;
     vid.play().then(function(){unmuted=true;}).catch(function(){vid.muted=true;vid.play().catch(function(){});});
+    var tries=0;var retry=setInterval(function(){tries++;if(vid.paused&&!unmuted){vid.muted=true;vid.play().catch(function(){});}if(!vid.paused||tries>20)clearInterval(retry);},700);
+    vid.addEventListener('canplay',function(){if(vid.paused&&!unmuted){vid.muted=true;vid.play().catch(function(){});}});
     var toast=document.createElement('div');toast.id='welcome-toast';toast.textContent='Touch';
     document.body.appendChild(toast);
     var unmuted=false;window.__tpUnmuted=function(){return unmuted};
