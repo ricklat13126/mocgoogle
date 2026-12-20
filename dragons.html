@@ -332,7 +332,7 @@ if(prevBtn){prevBtn.addEventListener('click',function(e){e.stopPropagation();ste
 if(nextBtn){nextBtn.addEventListener('click',function(e){e.stopPropagation();stepToLayer(1);});}});
 </script>
 <script> fetch("https://moc-arcade-default-rtdb.firebaseio.com/counters.json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({"dragons":{".sv":{"increment":1}}})}).catch(function(){}); </script> <style>.auto-z-layer .player-controls .nav-btn{display:none}.auto-z-layer .player:not(.is-full) .player-controls{bottom:3.8rem}.layer figcaption{bottom:11.6rem}</style><button id="cover-btn" type="button" style="position:fixed;top:12px;right:12px;z-index:9998;background:rgba(10,15,30,.88);color:#ffd700;border:1px solid #ffd700;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer">Cover</button>
-<div id="cover-page" hidden style="position:fixed;inset:0;z-index:9997;background:#070d1a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px">
+<div id="cover-page" style="position:fixed;inset:0;z-index:9997;background:#070d1a;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px">
   <div style="color:#9fc7ff;letter-spacing:.12em;font-size:20px">MocGooGLE.coM</div>
   <h1 style="margin:0;font-size:34px">Dragons</h1>
   <div style="color:#ffd700;font-style:italic;font-size:18px;max-width:30rem">Merlin makes a baby dragon, and the family comes after.</div>
@@ -342,7 +342,7 @@ if(nextBtn){nextBtn.addEventListener('click',function(e){e.stopPropagation();ste
   <button id="cover-close" type="button" style="background:none;border:1px solid #ffd700;color:#ffd700;border-radius:999px;padding:6px 16px;cursor:pointer">Close cover</button>
 </div>
 <script>
-(function(){var b=document.getElementById('cover-btn'),c=document.getElementById('cover-page'),x=document.getElementById('cover-close');b.addEventListener('click',function(){c.hidden=false;});x.addEventListener('click',function(){c.hidden=true;});})();
+(function(){var b=document.getElementById('cover-btn'),c=document.getElementById('cover-page'),x=document.getElementById('cover-close');function open(){c.style.display='flex';b.textContent='Close';var d=document.querySelector('.auto-push-dock');if(d)d.classList.remove('hidden');}function close(){c.style.display='none';b.textContent='Cover';}b.addEventListener('click',function(){c.style.display==='flex'?close():open();});x.addEventListener('click',close);document.addEventListener('click',function(e){if(c.style.display==='flex'&&e.target.closest&&e.target.closest('.auto-push-dock'))close();},true);})();
 </script>
 </body>
 </html>
