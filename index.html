@@ -527,7 +527,7 @@ tick();
 .auto-z-layer.front{position:relative;z-index:0}
 #mr-toothpaste-wrap{position:absolute;inset:0;z-index:1;pointer-events:none;display:flex;justify-content:center;align-items:center;opacity:0.95;transition:opacity 1.5s ease;overflow:hidden}
 #mr-toothpaste-vid{width:100%;height:100%;object-fit:cover;object-position:center 18%}
-#mr-toothpaste-wrap.faded{opacity:0.3}
+#mr-toothpaste-wrap.faded{opacity:0.62}
 .auto-z-layer.front>*{position:relative;z-index:2}
 #welcome-toast{position:fixed;bottom:14px;left:14px;background:rgba(10,15,30,0.88);color:#ffd700;border:1px solid #ffd700;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.04em;z-index:9999;pointer-events:auto;cursor:pointer;transition:opacity 0.8s ease;animation:tpPulse 1.6s ease-in-out infinite}@keyframes tpPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 </style>
@@ -548,7 +548,7 @@ tick();
     var toast=document.createElement('div');toast.id='welcome-toast';toast.textContent='Touch';
     document.body.appendChild(toast);
     var unmuted=false;window.__tpUnmuted=function(){return unmuted};
-    var autoFade=setTimeout(function(){wrap.classList.add('faded');},5000);
+    var autoFade=setTimeout(function(){wrap.classList.add('faded');},9000);
     vid.addEventListener('ended',function(){
       wrap.classList.add('faded');toast.style.opacity='0';
       vid.muted=true;vid.loop=true;vid.play().catch(function(){});
