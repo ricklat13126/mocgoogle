@@ -28,6 +28,7 @@
 
 <div class="shelf">
   <button class="on" data-src="snaps-media/shifty-rescue.mp4" data-t="Shifty to the Rescue" data-d="When the storm comes, a friend becomes the shelter. Shifty turns into the roof so everybody stays safe.">🌧️ Shifty Rescue</button>
+  <button data-src="snaps-media/tour-bus.mp4" data-poster="snaps-media/tour-bus-cover.jpg" data-t="Rolling Rocking Friends — The Tour Bus" data-d="The stage stays behind. Shifty becomes the bus and carries everybody home through the snow.">🚌 The Tour Bus</button>
   <button data-src="snaps-media/storm-rescue.mp4" data-t="Nobody Rides the Storm Alone" data-d="Sparky holds Mouse in the rain. Mom arrives and carries them safe in her pouch — the pouch story lives loud here at home.">🦘 Storm Rescue</button>
   <button data-src="snaps-media/mom-leap.mp4" data-t="Mom Leaps to Protect Them" data-d="A snake, a sneaking lion, and one big leap. Sparky says: Good ears, Mom.">💨 Mom Leap</button>
   <button data-src="snaps-media/cartoon-fun.mp4" data-t="Cartoon Fun" data-d="Star sunglasses, a top-hat snake, and everybody laughing. The silly one that made Rick smile.">😎 Cartoon Fun</button>
@@ -41,7 +42,7 @@ var v=document.getElementById('v'),t=document.getElementById('t'),d=document.get
 document.querySelectorAll('.shelf button').forEach(function(b){
   b.addEventListener('click',function(){
     document.querySelectorAll('.shelf button').forEach(function(x){x.classList.remove('on')});
-    b.classList.add('on'); v.src=b.dataset.src; t.textContent=b.dataset.t; d.textContent=b.dataset.d;
+    b.classList.add('on'); if(b.dataset.poster){v.poster=b.dataset.poster;} v.src=b.dataset.src; t.textContent=b.dataset.t; d.textContent=b.dataset.d;
     v.play().catch(function(){});
   });
 });
