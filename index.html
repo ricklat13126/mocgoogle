@@ -534,10 +534,10 @@ tick();
 </script>
 <style>
 .auto-z-layer.front{position:relative;z-index:0}
-#mr-toothpaste-wrap{position:absolute;right:3%;top:29%;width:min(34vw,170px);aspect-ratio:9/16;z-index:1;pointer-events:none;opacity:0.98;transition:all 1.2s ease;overflow:hidden;border-radius:18px;box-shadow:0 6px 24px rgba(0,0,0,.45);animation:tpBuzz 4.5s ease-in-out infinite}
+#mr-toothpaste-wrap{position:absolute;right:2%;top:23%;width:min(27vw,135px);aspect-ratio:9/16;z-index:3;pointer-events:none;opacity:0.98;transition:all 1.2s ease;overflow:hidden;border-radius:18px;box-shadow:0 6px 24px rgba(0,0,0,.45);animation:tpBuzz 4.5s ease-in-out infinite}
 #mr-toothpaste-vid{width:100%;height:100%;object-fit:cover;object-position:center 20%}
 #mr-toothpaste-wrap.faded{opacity:0.9}
-#mr-toothpaste-wrap.greeting{right:50%;top:16%;width:min(62vw,300px);transform:translateX(50%);animation:none;z-index:3}
+#mr-toothpaste-wrap.greeting{right:50%;top:16%;width:min(62vw,300px);transform:translateX(50%);animation:none;z-index:4}
 @keyframes tpBuzz{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-14px) rotate(1.5deg)}}
 .auto-z-layer.front>*{position:relative;z-index:2}
 #welcome-toast{position:fixed;bottom:14px;left:14px;background:rgba(10,15,30,0.88);color:#ffd700;border:1px solid #ffd700;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.04em;z-index:9999;pointer-events:auto;cursor:pointer;transition:opacity 0.8s ease;animation:tpPulse 1.6s ease-in-out infinite}@keyframes tpPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
