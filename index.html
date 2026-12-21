@@ -165,7 +165,7 @@ body { margin:0; font-family: Georgia, 'Times New Roman', serif; background-colo
 <a href="watch.html"><span class="sname">Videos &amp; Shorts<span class="roomcount" data-room="videos"></span></span></a>
 <a href="snaps.html"><span class="sname">MocSnaps — Mom, Sparky &amp; Mouse</span></a>
 <a href="reading.html"><span class="sname">Reading<span class="roomcount" data-room="reading"></span></span></a>
-<a href="podcasts.html"><span class="sname">Physics &amp; Science Audio<span class="roomcount" data-room="podcasts"></span></span></a>
+<a href="podcasts.html"><span class="sname">Physics &amp; Science Podcasts<span class="roomcount" data-room="podcasts"></span></span></a>
 <a href="https://muse.ai/s/sound-app-xrz6xs56mwxvxqxt/_QtIj1mEgSojZsiM89f3J1_fBw4ol0camcM9iFyliC4" onclick="try{fetch('https://moc-arcade-default-rtdb.firebaseio.com/counters.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({tts:{'.sv':{increment:1}}}),keepalive:true}).catch(function(){});}catch(e){}"><span class="sname">Text-to-Speech Reader<span class="roomcount" data-room="tts"></span></span></a>
 <button class="tabflip" type="button" id="flip-to-2">More Goodies &#8594;</button>
 </div>
@@ -229,28 +229,7 @@ body { margin:0; font-family: Georgia, 'Times New Roman', serif; background-colo
 document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener('click',function(){var u=b.getAttribute('data-share');var t=b.getAttribute('data-title')||'mocgoogle.com — free';if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){var o=b.textContent;b.textContent='Link copied, pass it on';setTimeout(function(){b.textContent=o;},2200);});}});});
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var u=b.getAttribute('data-copy');if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){var o=b.textContent;b.textContent='Copied, pass it on';setTimeout(function(){b.textContent=o;},2200);});}});});
 </script>
-<!-- AUTO-STACKING Z-TUNNEL PLUG-IN (Drop right before <style>
-/* Two front pages, big easy tabs (Rick, Dec 21) */
-.auto-z-layer.front .smallindex{padding-bottom:92px !important}
-.auto-z-layer.front .smallindex a{display:flex !important;align-items:center;justify-content:center;min-height:60px !important;padding:12px 16px !important;margin:0 0 10px !important;font-size:1.08rem !important;border-width:2px !important}
-.auto-z-layer.front .smallindex a .sname{font-size:1.08rem !important}
-.tabpage{display:flex;flex-direction:column}
-.tabpage[hidden]{display:none !important}
-.tabflip{display:flex !important;align-items:center;justify-content:center;min-height:60px !important;margin:2px 0 0;padding:12px 16px;font-size:1.1rem;font-weight:800;color:#0b1020 !important;background:linear-gradient(180deg,#ffe98a,#f4d06f) !important;border:2px solid #ffd700;border-radius:2rem;cursor:pointer}
-#season-preview{z-index:6}
-</style>
-<script>
-/* Delegated flip: survives the layer builder moving/cloning front nodes. */
-document.addEventListener('click',function(e){
-  var t=e.target.closest?e.target.closest('#flip-to-2,#flip-to-1'):null;
-  if(!t)return;
-  var p1=document.getElementById('tabpage-1'),p2=document.getElementById('tabpage-2');
-  if(!p1||!p2)return;
-  var to2=(t.id==='flip-to-2');
-  p1.hidden=to2;p2.hidden=!to2;
-  p1.style.display=to2?'none':'flex';p2.style.display=to2?'flex':'none';
-});
-</script>
+<!-- AUTO-STACKING Z-TUNNEL PLUG-IN (Drop right before 
 </body> on front page) -->
 <!-- One screen per layer: every layer is exactly 100dvh with overflow hidden. Tall blocks are split across layers in order, never scrolled inside a layer. -->
 <style>
@@ -600,6 +579,28 @@ tick();
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){setTimeout(build,300);});}
   else{setTimeout(build,300);}
 })();
+</script>
+<style>
+/* Two front pages, big easy tabs (Rick, Dec 21) */
+.auto-z-layer.front .smallindex{padding-bottom:92px !important}
+.auto-z-layer.front .smallindex a{display:flex !important;align-items:center;justify-content:center;min-height:62px !important;padding:12px 16px !important;margin:0 0 11px !important;font-size:1.1rem !important;border-width:2px !important}
+.auto-z-layer.front .smallindex a .sname{font-size:1.1rem !important}
+.tabpage{display:flex;flex-direction:column}
+.tabpage[hidden]{display:none !important}
+.tabflip{display:flex !important;align-items:center;justify-content:center;min-height:62px !important;margin:2px 0 0;padding:12px 16px;font-size:1.12rem;font-weight:800;color:#0b1020 !important;background:linear-gradient(180deg,#ffe98a,#f4d06f) !important;border:2px solid #ffd700;border-radius:2rem;cursor:pointer}
+#season-preview{z-index:6}
+</style>
+<script>
+/* Delegated flip: survives the layer builder moving/cloning front nodes. */
+document.addEventListener('click',function(e){
+  var t=e.target.closest?e.target.closest('#flip-to-2,#flip-to-1'):null;
+  if(!t)return;
+  var p1=document.getElementById('tabpage-1'),p2=document.getElementById('tabpage-2');
+  if(!p1||!p2)return;
+  var to2=(t.id==='flip-to-2');
+  p1.hidden=to2;p2.hidden=!to2;
+  p1.style.display=to2?'none':'flex';p2.style.display=to2?'flex':'none';
+});
 </script>
 </body>
 </html>
