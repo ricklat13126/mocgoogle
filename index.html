@@ -537,7 +537,7 @@ tick();
 #mr-toothpaste-wrap{position:absolute;right:1%;top:17%;width:min(22vw,112px);aspect-ratio:9/16;z-index:1;pointer-events:none;opacity:0.98;transition:all 1.2s ease;overflow:hidden;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse at center,black 55%,transparent 95%);mask-image:radial-gradient(ellipse at center,black 55%,transparent 95%);animation:tpBuzz 4.5s ease-in-out infinite}
 #mr-toothpaste-vid{width:100%;height:100%;object-fit:cover;object-position:center 20%;mix-blend-mode:screen}
 #mr-toothpaste-wrap.faded{opacity:0.72}
-#mr-toothpaste-wrap.greeting{right:50%;top:16%;width:min(62vw,300px);transform:translateX(50%);animation:none;z-index:10;opacity:1}
+#mr-toothpaste-wrap.greeting{right:50%;top:16%;width:min(62vw,300px);transform:translateX(50%);animation:none;z-index:9999;opacity:1}
 @keyframes tpBuzz{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-20px) rotate(2deg)}}
 .auto-z-layer.front>*{position:relative;z-index:2}
 #welcome-toast{position:fixed;bottom:14px;left:14px;background:rgba(10,15,30,0.88);color:#ffd700;border:1px solid #ffd700;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.04em;z-index:9999;pointer-events:auto;cursor:pointer;transition:opacity 0.8s ease;animation:tpPulse 1.6s ease-in-out infinite}@keyframes tpPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
@@ -563,12 +563,12 @@ tick();
     var unmuted=false;window.__tpUnmuted=function(){return unmuted};
     var autoFade=setTimeout(function(){wrap.classList.add('faded');},9000);
     vid.addEventListener('ended',function(){
-      wrap.classList.add('faded');wrap.classList.remove('greeting');toast.style.opacity='0';
+      wrap.classList.add('faded');wrap.classList.remove('greeting');wrap.style.position='absolute';front.appendChild(wrap);toast.style.opacity='0';
       vid.muted=true;vid.loop=true;vid.play().catch(function(){});
     });
     function startWithSound(){
       if(unmuted)return;unmuted=true;clearTimeout(autoFade);
-      wrap.classList.remove('faded');wrap.classList.add('greeting');toast.style.opacity='0';
+      wrap.classList.remove('faded');document.body.appendChild(wrap);wrap.style.position='fixed';wrap.classList.add('greeting');toast.style.opacity='0';
       vid.loop=false;vid.muted=false;
       try{vid.currentTime=0;}catch(e){}
       var pr=vid.play();
