@@ -231,20 +231,25 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
 </script>
 <!-- AUTO-STACKING Z-TUNNEL PLUG-IN (Drop right before <style>
 /* Two front pages, big easy tabs (Rick, Dec 21) */
-.auto-z-layer.front .smallindex{padding-bottom:92px}
-.auto-z-layer.front .smallindex a{display:flex;align-items:center;justify-content:center;min-height:58px;padding:10px 16px;margin:0 0 9px;font-size:1.05rem;border-width:2px}
-.auto-z-layer.front .smallindex a .sname{font-size:1.05rem}
+.auto-z-layer.front .smallindex{padding-bottom:92px !important}
+.auto-z-layer.front .smallindex a{display:flex !important;align-items:center;justify-content:center;min-height:60px !important;padding:12px 16px !important;margin:0 0 10px !important;font-size:1.08rem !important;border-width:2px !important}
+.auto-z-layer.front .smallindex a .sname{font-size:1.08rem !important}
 .tabpage{display:flex;flex-direction:column}
-.tabflip{display:flex;align-items:center;justify-content:center;min-height:58px;margin:2px 0 0;padding:10px 16px;font-size:1.08rem;font-weight:800;color:#0b1020;background:linear-gradient(180deg,#ffe98a,#f4d06f);border:2px solid #ffd700;border-radius:2rem;cursor:pointer}
+.tabpage[hidden]{display:none !important}
+.tabflip{display:flex !important;align-items:center;justify-content:center;min-height:60px !important;margin:2px 0 0;padding:12px 16px;font-size:1.1rem;font-weight:800;color:#0b1020 !important;background:linear-gradient(180deg,#ffe98a,#f4d06f) !important;border:2px solid #ffd700;border-radius:2rem;cursor:pointer}
 #season-preview{z-index:6}
 </style>
 <script>
-(function(){var p1=document.getElementById('tabpage-1'),p2=document.getElementById('tabpage-2');
-function show(n){if(!p1||!p2)return;p1.hidden=(n!==1);p2.hidden=(n!==2);}
-var b2=document.getElementById('flip-to-2'),b1=document.getElementById('flip-to-1');
-if(b2)b2.addEventListener('click',function(){show(2);});
-if(b1)b1.addEventListener('click',function(){show(1);});
-})();
+/* Delegated flip: survives the layer builder moving/cloning front nodes. */
+document.addEventListener('click',function(e){
+  var t=e.target.closest?e.target.closest('#flip-to-2,#flip-to-1'):null;
+  if(!t)return;
+  var p1=document.getElementById('tabpage-1'),p2=document.getElementById('tabpage-2');
+  if(!p1||!p2)return;
+  var to2=(t.id==='flip-to-2');
+  p1.hidden=to2;p2.hidden=!to2;
+  p1.style.display=to2?'none':'flex';p2.style.display=to2?'flex':'none';
+});
 </script>
 </body> on front page) -->
 <!-- One screen per layer: every layer is exactly 100dvh with overflow hidden. Tall blocks are split across layers in order, never scrolled inside a layer. -->
