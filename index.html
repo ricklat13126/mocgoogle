@@ -534,7 +534,7 @@ tick();
 </script>
 <style>
 .auto-z-layer.front{position:relative;z-index:0}
-#mr-toothpaste-wrap{position:absolute;right:1%;top:17%;width:min(22vw,112px);aspect-ratio:9/16;z-index:3;pointer-events:none;opacity:0.98;transition:all 1.2s ease;overflow:hidden;mix-blend-mode:screen;animation:tpBuzz 4.5s ease-in-out infinite}
+#mr-toothpaste-wrap{position:absolute;right:1%;top:17%;width:min(22vw,112px);aspect-ratio:9/16;z-index:3;pointer-events:none;opacity:0.98;transition:all 1.2s ease;overflow:hidden;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse 92% 92% at 50% 50%,black 58%,transparent 98%);mask-image:radial-gradient(ellipse 92% 92% at 50% 50%,black 58%,transparent 98%);animation:tpBuzz 4.5s ease-in-out infinite}
 #mr-toothpaste-vid{width:100%;height:100%;object-fit:cover;object-position:center 20%;mix-blend-mode:screen}
 #mr-toothpaste-wrap.faded{opacity:0.9}
 #mr-toothpaste-wrap.greeting{right:50%;top:16%;width:min(62vw,300px);transform:translateX(50%);animation:none;z-index:4}
