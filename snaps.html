@@ -14,11 +14,8 @@
   .home{position:fixed;left:12px;bottom:12px;color:#fff;font-size:14px;font-weight:800;text-decoration:none;text-shadow:0 2px 6px #000;background:rgba(0,0,0,.35);padding:7px 12px;border-radius:999px}
 </style></head><body>
 <video id="v" controls playsinline preload="metadata" poster="snaps-media/realistic-tree-cover.jpg" src="snaps-media/realistic-tree.mp4"></video>
-<div class="title" id="t">Shifty and Friends Light the Tree</div>
-<div class="count" id="c"></div>
 <button class="arrow" id="prev" aria-label="Previous story">&#8249;</button>
 <button class="arrow" id="next" aria-label="Next story">&#8250;</button>
-<a class="home" href="https://mocgoogle.com/">mocgoogle.com</a>
 <script>
 var chapters=[
 ["snaps-media/shifty-rescue.mp4","","Shifty to the Rescue"],
@@ -32,12 +29,12 @@ var chapters=[
 ["snaps-media/mom-leap.mp4","","Mom Leaps to Protect Them"],
 ["snaps-media/cartoon-fun.mp4","","Cartoon Fun"]
 ];
-var i=7,v=document.getElementById('v'),t=document.getElementById('t'),c=document.getElementById('c');
+var i=7,v=document.getElementById('v');
 function show(n,play){
   i=(n+chapters.length)%chapters.length;
   var ch=chapters[i];
   if(ch[1])v.poster=ch[1]; else v.removeAttribute('poster');
-  v.src=ch[0]; t.textContent=ch[2]; c.textContent=(i+1)+' of '+chapters.length;
+  v.src=ch[0]; 
   if(play)v.play().catch(function(){});
 }
 document.getElementById('prev').addEventListener('click',function(){show(i-1,true)});
