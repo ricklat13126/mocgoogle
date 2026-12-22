@@ -15,8 +15,8 @@
 <link rel="icon" href="/favicon.png?v=6">
 <link rel="stylesheet" href="podcasts/season.css">
 <style>
-.stack{position:relative;z-index:1}
-.layer{min-height:100dvh;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1.25rem 5rem;box-sizing:border-box;max-width:34rem;margin:0 auto}
+html,body{overflow:hidden;height:100%}body{position:fixed;inset:0}.stack{position:relative;z-index:1}
+.layer{height:100dvh;overflow:hidden;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1.25rem 5rem;box-sizing:border-box;max-width:34rem;margin:0 auto}
 .layer.active{display:flex}
 .mark{color:#9fc7e8;letter-spacing:.12em;font-weight:bold;font-size:1.1rem}
 h1{color:#f5f1e6;font-size:1.7rem;margin:.4rem 0 .6rem}
@@ -76,7 +76,7 @@ p{color:#f5f1e6;font-size:1rem;line-height:1.55;margin:.4rem 0}
 <h2>Take It Home — The Code Shelf</h2>
 <p>Everything on this shelf is a working piece of this store. The player the videos play in. The stack the pages step through. The frames and skins the rooms wear.</p>
 <p>Other houses charge rent for pieces like these and fence them with rules. Here they are free: read the code, take the file home, build your own walls with it. The apps above are code too, and their files are listed at the end of the shelf.</p>
-<p class="small">Step down for the bricks.</p>
+
 
 </section>
 <section class="layer"><p class="mark">The Player and the Frames</p><div class="piece">
