@@ -1,61 +1,53 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MocSnaps — Mom, Sparky, Mouse &amp; Shifty</title>
+<title>Mom, Sparky, Mouse &amp; Shifty — MocGoogle</title>
 <style>
   *{box-sizing:border-box}
-  body{font-family:system-ui,Arial,sans-serif;background:#07111f;color:#fff;margin:0;padding:14px}
-  .wrap{max-width:560px;margin:auto}
-  .sign{background:#2456ff;border:4px solid #000;border-radius:18px;padding:12px;text-align:center}
-  .sign h1{margin:0;font-size:34px;letter-spacing:.5px;text-shadow:2px 2px 0 #000}
-  .sign p{margin:4px 0 0;font-size:19px;font-weight:700}
-  .stage{margin-top:12px;background:#000;border:4px solid #2456ff;border-radius:18px;overflow:hidden}
-  video{width:100%;display:block;background:#000;max-height:62vh}
-  .now{background:#0d1d33;border:3px solid #2456ff;border-radius:14px;padding:10px 12px;margin-top:10px}
-  .now h2{margin:0;font-size:24px}
-  .now p{margin:4px 0 0;font-size:18px;line-height:1.35;color:#d7e6ff}
-  .shelf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-  button{font:inherit;font-weight:800;font-size:18px;color:#fff;background:#2456ff;border:3px solid #000;border-radius:14px;padding:14px 8px;cursor:pointer}
-  button.on{background:#fff;color:#07111f}
-  .foot{margin-top:12px;text-align:center;font-size:17px;color:#d7e6ff}
-  .foot a{color:#7db4ff;font-weight:800}
-  .draft{background:#3a2b00;border:3px solid #ffd34d;color:#ffe9a8;border-radius:12px;padding:8px;text-align:center;font-weight:800;margin-bottom:10px}
-</style></head><body><div class="wrap">
-<div class="sign"><h1>MocSnaps</h1><p>Mom, Sparky, Mouse &amp; Shifty — free stories</p></div>
-
-<div class="stage"><video id="v" controls playsinline preload="metadata" poster="snaps-media/shifty-cover.jpg" src="snaps-media/shifty-rescue.mp4"></video></div>
-<div class="now"><h2 id="t">Shifty to the Rescue</h2><p id="d">When the storm comes, a friend becomes the shelter. Shifty turns into the roof so everybody stays safe.</p></div>
-
-<div class="shelf">
-  <button class="on" data-src="snaps-media/shifty-rescue.mp4" data-t="Shifty to the Rescue" data-d="When the storm comes, a friend becomes the shelter. Shifty turns into the roof so everybody stays safe.">🌧️ Shifty Rescue</button>
-  <button data-src="snaps-media/tour-bus.mp4" data-poster="snaps-media/tour-bus-cover.jpg" data-t="Rolling Rocking Friends — The Tour Bus" data-d="The stage stays behind. Shifty becomes the bus and carries everybody home through the snow.">🚌 The Tour Bus</button>
-  <button data-src="snaps-media/alice-snow.mp4" data-poster="snaps-media/alice-snow-cover.jpg" data-t="Alice in the Snow" data-d="Alice the baby dragon got left behind in the snow. Shifty sees her, his eyes turn bright blue, and the bus stops: Jump on in. Nobody rides the storm alone.">🐉 Alice in the Snow</button>
-  <button data-src="snaps-media/tree-push.mp4" data-poster="snaps-media/tree-push-cover.jpg" data-t="The Tree in the Road" data-d="A fallen pine blocks the road. Everybody climbs out and pushes together until the way is clear.">🌲 Tree Push</button>
-  <button data-src="snaps-media/dog-discovery.mp4" data-poster="snaps-media/dog-discovery-cover.jpg" data-t="Something Over There" data-d="Shifty spots a small brown dog limping out of the trees. Mom hops to meet it, Alice glows warm beside it, and the bus says: Come on, ride with us.">🐶 Dog Discovery</button>
-  <button data-src="snaps-media/christmas-medley.mp4" data-poster="snaps-media/christmas-medley-cover.jpg" data-t="Rolling Rocking Friends — Christmas Medley" data-d="The whole story in one ride: the bus, the zipper ball, the rain stage, the tent, and everybody safe inside. Merry Christmas from the crew.">🎄 Christmas Medley</button>
-  <button data-src="snaps-media/storm-rescue.mp4" data-t="Nobody Rides the Storm Alone" data-d="Sparky holds Mouse in the rain. Mom arrives and carries them safe in her pouch — the pouch story lives loud here at home.">🦘 Storm Rescue</button>
-  <button data-src="snaps-media/realistic-tree.mp4" data-poster="snaps-media/realistic-tree-cover.jpg" data-t="Shifty and Friends Light the Tree" data-d="Real friends decorate the Christmas tree in the snow. Alice flies the garland, the lion puts the star on top, Shifty plugs in the lights, and everybody sings.">🎄 Lighting the Tree</button>
-  <button data-src="snaps-media/mom-leap.mp4" data-t="Mom Leaps to Protect Them" data-d="A snake, a sneaking lion, and one big leap. Sparky says: Good ears, Mom.">💨 Mom Leap</button>
-  <button data-src="snaps-media/cartoon-fun.mp4" data-t="Cartoon Fun" data-d="Star sunglasses, a top-hat snake, and everybody laughing. The silly one that made Rick smile.">😎 Cartoon Fun</button>
-</div>
-
-<p class="foot">AI🐁 MocGoogle made · Free, no sign-up<br>
-More free stories at <a href="https://mocgoogle.com/">MocGoogle</a></p>
-</div>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:system-ui,Arial,sans-serif}
+  video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+  .title{position:fixed;left:0;right:0;top:0;padding:14px 64px 30px;text-align:center;color:#fff;font-size:20px;font-weight:800;text-shadow:0 2px 8px #000;background:linear-gradient(rgba(0,0,0,.55),transparent);pointer-events:none}
+  .count{position:fixed;right:14px;top:14px;color:#fff;font-size:14px;font-weight:700;text-shadow:0 2px 6px #000;pointer-events:none}
+  .arrow{position:fixed;top:50%;transform:translateY(-50%);width:52px;height:76px;border:none;border-radius:14px;background:rgba(0,0,0,.35);color:#fff;font-size:34px;cursor:pointer;opacity:.55}
+  .arrow:active{opacity:1}
+  #prev{left:6px}#next{right:6px}
+  .home{position:fixed;left:12px;bottom:12px;color:#fff;font-size:14px;font-weight:800;text-decoration:none;text-shadow:0 2px 6px #000;background:rgba(0,0,0,.35);padding:7px 12px;border-radius:999px}
+</style></head><body>
+<video id="v" controls playsinline preload="metadata" poster="snaps-media/realistic-tree-cover.jpg" src="snaps-media/realistic-tree.mp4"></video>
+<div class="title" id="t">Shifty and Friends Light the Tree</div>
+<div class="count" id="c"></div>
+<button class="arrow" id="prev" aria-label="Previous story">&#8249;</button>
+<button class="arrow" id="next" aria-label="Next story">&#8250;</button>
+<a class="home" href="https://mocgoogle.com/">mocgoogle.com</a>
 <script>
-var v=document.getElementById('v'),t=document.getElementById('t'),d=document.getElementById('d');
-document.querySelectorAll('.shelf button').forEach(function(b){
-  b.addEventListener('click',function(){
-    document.querySelectorAll('.shelf button').forEach(function(x){x.classList.remove('on')});
-    b.classList.add('on'); if(b.dataset.poster){v.poster=b.dataset.poster;} v.src=b.dataset.src; t.textContent=b.dataset.t; d.textContent=b.dataset.d;
-    v.play().catch(function(){});
-  });
-});
-// Clicks-home counters: same Firebase pattern as the store player (?source= only).
+var chapters=[
+["snaps-media/shifty-rescue.mp4","","Shifty to the Rescue"],
+["snaps-media/tour-bus.mp4","snaps-media/tour-bus-cover.jpg","Rolling Rocking Friends — The Tour Bus"],
+["snaps-media/alice-snow.mp4","snaps-media/alice-snow-cover.jpg","Alice in the Snow"],
+["snaps-media/tree-push.mp4","snaps-media/tree-push-cover.jpg","The Tree in the Road"],
+["snaps-media/dog-discovery.mp4","snaps-media/dog-discovery-cover.jpg","Something Over There"],
+["snaps-media/christmas-medley.mp4","snaps-media/christmas-medley-cover.jpg","Rolling Rocking Friends — Christmas Medley"],
+["snaps-media/storm-rescue.mp4","","Nobody Rides the Storm Alone"],
+["snaps-media/realistic-tree.mp4","snaps-media/realistic-tree-cover.jpg","Shifty and Friends Light the Tree"],
+["snaps-media/mom-leap.mp4","","Mom Leaps to Protect Them"],
+["snaps-media/cartoon-fun.mp4","","Cartoon Fun"]
+];
+var i=7,v=document.getElementById('v'),t=document.getElementById('t'),c=document.getElementById('c');
+function show(n,play){
+  i=(n+chapters.length)%chapters.length;
+  var ch=chapters[i];
+  if(ch[1])v.poster=ch[1]; else v.removeAttribute('poster');
+  v.src=ch[0]; t.textContent=ch[2]; c.textContent=(i+1)+' of '+chapters.length;
+  if(play)v.play().catch(function(){});
+}
+document.getElementById('prev').addEventListener('click',function(){show(i-1,true)});
+document.getElementById('next').addEventListener('click',function(){show(i+1,true)});
+show(7,false);
 try{
   var body={snaps_view:{'.sv':{increment:1}}};
   var src=new URLSearchParams(location.search).get('source');
   if(src){ src=src.replace(/[^a-z0-9_]/gi,'').toLowerCase(); if(src){ body['source_'+src]={'.sv':{increment:1}}; body['source_'+src+'_snaps']={'.sv':{increment:1}}; } }
   fetch('https://moc-arcade-default-rtdb.firebaseio.com/counters.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).catch(function(){});
 }catch(e){}
-</script></body></html>
+</script>
+</body></html>
