@@ -179,6 +179,13 @@ body { margin:0; font-family: Georgia, 'Times New Roman', serif; background-colo
 <a href="tools.html"><span class="sname">Free Tools &amp; Code<span class="roomcount" data-room="tools"></span></span></a>
 <a href="https://meet.jit.si/MocGoogleLiveChat" target="_blank" rel="noopener"><span class="sname">Live Chat</span></a>
 <a href="reviews.html"><span class="sname">Reviews, Comments &amp; Q&amp;A<span class="roomcount" data-room="reviews"></span></span></a>
+<div style="display:flex;gap:8px"><button class="tabflip" type="button" data-gopage="1" style="width:48%;margin:2px 0 0">&#8592; Back</button><button class="tabflip" type="button" data-gopage="4" style="width:48%;margin:2px 0 0">More &#8594;</button></div>
+</div>
+<div class="tabpage" id="tabpage-4" hidden>
+<a href="snaps.html"><span class="sname">Newest Videos<span class="roomcount" data-room="snaps_view"></span></span></a>
+<a href="snaps.html"><span class="sname">More to Come</span></a>
+<a href="snaps.html"><span class="sname">More to Come</span></a>
+<a href="snaps.html"><span class="sname">More to Come</span></a>
 <button class="tabflip" type="button" data-gopage="1">&#8592; Back to the Goodies</button>
 </div>
 </div>
@@ -602,7 +609,7 @@ document.addEventListener('click',function(e){
   var t=e.target.closest?e.target.closest('.tabflip'):null;
   if(!t)return;
   var n=t.getAttribute('data-gopage');
-  ['tabpage-1','tabpage-2','tabpage-3'].forEach(function(id){
+  ['tabpage-1','tabpage-2','tabpage-3','tabpage-4'].forEach(function(id){
     var el=document.getElementById(id);if(!el)return;
     var show=(id==='tabpage-'+n);el.hidden=!show;el.style.display=show?'flex':'none';
   });
