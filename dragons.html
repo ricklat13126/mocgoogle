@@ -278,8 +278,12 @@ document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener
   document.body.appendChild(dock); var autoDockIdle=null; function wakeAutoDock(){dock.classList.remove('hidden');if(autoDockIdle)clearTimeout(autoDockIdle);autoDockIdle=setTimeout(function(){dock.classList.add('hidden');},3000);} ['touchstart','mousemove','mousedown','keydown','wheel'].forEach(function(ev){document.addEventListener(ev,wakeAutoDock,{passive:true});}); wakeAutoDock();
 
   const layers = stage.querySelectorAll('.auto-z-layer');
-  // No counter element in the round-arrow dock.
+  const counter = document.createElement('div');
+  counter.style.cssText='position:fixed;right:14px;top:14px;color:#fff;font-size:20px;font-weight:800;background:rgba(0,0,0,.55);padding:6px 14px;border-radius:999px;z-index:50;pointer-events:none;font-family:system-ui,Arial,sans-serif';
+  document.body.appendChild(counter);
   let idx = 0, lock = false;
+  function paintCount(){ counter.textContent = 'Page ' + (idx + 1) + ' of ' + layers.length; }
+  paintCount();
 
   function stepAuto(dir) {
     idx = (idx + dir + layers.length) % layers.length;
@@ -292,7 +296,7 @@ document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener
         l.classList.add('passed');
       }
     });
-    // counter.textContent = (idx + 1) + ' / ' + layers.length;
+    paintCount();
   }
 
   // Deep-link: #<video-layer-id> opens that video's layer first; otherwise the intro layer stays first.
@@ -306,6 +310,7 @@ document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener
     var n = Array.prototype.indexOf.call(layers, layer);
     if (n < 0) return;
     idx = n;
+    paintCount();
     layers.forEach(function (l, i) {
       l.classList.toggle('front', i === idx);
       l.classList.toggle('passed', i < idx);
