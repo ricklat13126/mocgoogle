@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>MocGoogle Smart Player</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050811;overflow:hidden;width:100dvw;height:100dvh;font-family:sans-serif}#stage{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}#ambient{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(28px) brightness(.65);z-index:1;pointer-events:none}#main-vid{position:relative;z-index:2;max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 0 40px rgba(0,0,0,.8)}#badge{position:absolute;top:14px;left:16px;z-index:3;color:#f5c542;font-size:13px;background:rgba(5,8,17,.65);padding:5px 10px;border-radius:6px;pointer-events:none;transition:opacity .6s}</style></head>
+<body><div id="stage"><div id="badge">Measuring screen...</div><video id="ambient" muted loop playsinline></video><video id="main-vid" controls playsinline></video></div>
+<script>
+const VIDEO_FILE=new URLSearchParams(location.search).get('v')||'snaps-media/shifty-new-year.mp4';
+const mainVid=document.getElementById('main-vid'),ambient=document.getElementById('ambient'),badge=document.getElementById('badge');
+mainVid.src=VIDEO_FILE;ambient.src=VIDEO_FILE;
+mainVid.addEventListener('play',()=>ambient.play());mainVid.addEventListener('pause',()=>ambient.pause());mainVid.addEventListener('seeked',()=>{ambient.currentTime=mainVid.currentTime});
+function calibrateScreen(){const key='mocgoogle_screen_profile',current=window.innerWidth+'x'+window.innerHeight,saved=localStorage.getItem(key);badge.textContent=(saved===current?'Screen remembered (':'Calibrated & saved for this screen (')+current+')';localStorage.setItem(key,current);badge.style.opacity='1';setTimeout(()=>{badge.style.opacity='0'},3000)}
+window.addEventListener('load',calibrateScreen);window.addEventListener('resize',calibrateScreen);
+</script></body></html>
